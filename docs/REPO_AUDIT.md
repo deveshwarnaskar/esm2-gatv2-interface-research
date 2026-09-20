@@ -11,8 +11,12 @@ paths were updated and tests rerun. No new architecture extension was silently
 introduced by this migration. New research decisions are explicitly proposals.
 
 The record below describes the **original** repository audit, not files present
-in this new repository. The original main remains at `df71234a`; its research
-branch is retained as history, not a second active research destination.
+in this new repository. A final live check found that the user's account had
+already merged original PR #1 on 2026-09-20 at 20:08:43 UTC, before this migration
+turn. Original main is therefore `b50cbc84ba74219e1f205da7dcf436199f89b815`, not
+`df71234a`. This migration did not perform or reverse that merge. Older tutorial
+files themselves were preserved; the old repository also contains the earlier
+research additions. Continue research in this standalone repository.
 
 Audited 2026-09-21. Repository: `deveshwarnaskar/esm2-gatv2-proj`.
 Starting commit: `df71234a2c619394232922c614522e65553bf9e0` (main).
