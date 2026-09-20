@@ -62,4 +62,3 @@ used. The two supplied paper PDFs remain preserved in the project mirror.
 
 After implementation, `git diff --name-status df71234a` must list only additions.
 No result from the parity tutorial is included in the new research evidence.
-

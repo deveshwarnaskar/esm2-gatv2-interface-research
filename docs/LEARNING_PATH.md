@@ -45,4 +45,3 @@ method next to borrowed concepts, state what was changed, and record dependencie
 and source revisions. Compare any future batched/vectorized implementation against
 this reference on identical inputs and gradients before replacing it. External
 code and weights retain their upstream licenses; citing a repo is not a license.
-

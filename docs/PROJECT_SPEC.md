@@ -127,4 +127,3 @@ per-residue gate. No biological effectiveness follows from passing software test
 
 Tubulin/longevity is optional future case-study context after primary validation.
 It has no role in selecting hyperparameters or claiming therapeutic benefit.
-
