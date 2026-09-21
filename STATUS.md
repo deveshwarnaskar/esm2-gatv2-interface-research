@@ -1,6 +1,6 @@
 # What is actually finished?
 
-The canonical, detailed status and code-reading order are in [ARCHITECTURE.md](ARCHITECTURE.md), section 28. Current development is on `research/non-de-novo-mvp`, draft PR #2; main is preserved.
+The canonical, detailed status and code-reading order are in [ARCHITECTURE.md](ARCHITECTURE.md), section 28. Current development is on `research/non-de-novo-mvp`, draft PR #3. PR #2 was merged externally during the session; no direct main commits were made.
 
 Implemented: frozen internal ESM-2 intervention, asymmetric mean/GAT/GATv2, zero gate, real PINDER alignment/interface path, deterministic manifests/masking, ragged batches, trainer, adapter/optimizer checkpoints, evaluation, and optional invariant N/CA/C geometry.
 

@@ -1472,7 +1472,7 @@ architecture above describes both executable and future stages; a file-tree
 entry in section 22 is a proposed destination unless listed as implemented here.
 The frozen core on original main was `9d438070901d95b5bdc970de2e2d7f797b3f8836`.
 The first preserved pilot commit is `357b82e` on `research/non-de-novo-mvp`.
-Main has not been modified by this work.
+No direct main commit was made. PR #2 was merged externally at 7cc841c during this session (main merge 1a50696); the final results/PDF follow-up is draft PR #3.
 
 ### 28.1 Exact data and tensor contract
 

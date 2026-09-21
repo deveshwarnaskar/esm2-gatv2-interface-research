@@ -1,5 +1,7 @@
 # Executed validation record
 
+PR #2 was merged externally at `7cc841c` while this task was running; its main merge is `1a50696`. Final reports/results are a follow-up in draft PR #3.
+
 ## Current branch: research/non-de-novo-mvp, 2026-09-21
 
 Original main: `9d438070901d95b5bdc970de2e2d7f797b3f8836` (PR #1 merged).
