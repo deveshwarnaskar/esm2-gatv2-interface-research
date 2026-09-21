@@ -1,3 +1,5 @@
+> Historical background: current implementation status, reading order and decisions are maintained in [the canonical architecture](../ARCHITECTURE.md). Earlier status estimates here are superseded.
+
 # Experiment matrix and decision rules
 
 ## Reassessment additions

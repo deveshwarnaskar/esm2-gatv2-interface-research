@@ -1,3 +1,5 @@
+> Historical background: current implementation status, reading order and decisions are maintained in [the canonical architecture](../ARCHITECTURE.md). Earlier status estimates here are superseded.
+
 # Learning path: read and run one concept at a time
 
 The numbered tutorials remain only in the older `esm2-gatv2-proj` repository.

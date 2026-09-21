@@ -1,3 +1,5 @@
+> Historical background: current implementation status, reading order and decisions are maintained in [the canonical architecture](../ARCHITECTURE.md). Earlier status estimates here are superseded.
+
 # Theory, connected to the code
 
 ## 1. What is being predicted?

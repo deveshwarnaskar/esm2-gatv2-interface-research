@@ -1,3 +1,88 @@
+# Executed validation record
+
+## Current branch: research/non-de-novo-mvp, 2026-09-21
+
+Original main: `9d438070901d95b5bdc970de2e2d7f797b3f8836` (PR #1 merged).
+The initial unchanged-main audit passed 27 tests. The preserved trainer/pilot
+commit `357b82e` passed 34 tests with all integration opt-ins enabled.
+After adding optional N/CA/C frames and a seed-aggregation test, the suite passed
+**36 tests, 1 upstream warning in 29.35 seconds**. Executed on Windows CPU,
+Python 3.12.14, PyTorch 2.14.0+cpu, fair-esm 2.0.0. The warning is official
+ProteinMPNN's deprecated torch.cross default; no upstream code was modified.
+
+PowerShell invocation:
+
+```powershell
+$env:RUN_PRETRAINED='1'
+$env:RUN_REAL_DATA='1'
+$env:PROTEINMPNN_DIR=(Resolve-Path runs/proteinmpnn).Path
+python -m pytest -q
+```
+
+New tests cover immutable manifest checksums, fixed masks/order, matching paired
+IDs/masks, known metric arithmetic, exact resumed versus uninterrupted learning,
+frozen-backbone gradients, homology grouping, rigid superposition, official
+ProteinMPNN hidden-label independence, invariant local frames, degenerate/missing
+frame masks, zero-gate identity with 33-feature graphs and metric aggregation
+across seeds. A first geometry test accidentally supplied a masked target; the
+reference validation correctly rejected it. The test fixture was corrected to
+keep the target unmasked, then passed. No reference core validation was weakened.
+
+`model.py`, `adapter.py`, `graph.py` and `objectives.py` have no diff from main.
+
+## Preserved original pilot
+
+`results/pilot_manifest.json`: 6 train, 5 validation, 6 test complexes; 72 recorded
+exclusions. `results/pilot_results.json`: three epochs at seeds 7,17,27 for each
+of mean/GAT/GATv2. Plain ESM uses identical held-out masks. Nine best/last adapter
+checkpoints, optimizer state, configs and histories are committed under
+`results/pilot_checkpoints/`. Upstream ESM weights are not vendored.
+
+Executed command:
+
+```text
+python -m interface_esm.experiments --manifest results/pilot_manifest.json --output runs/mvp-pilot --epochs 3 --seeds 7 17 27
+```
+
+GATv2 mean paired family NLL difference versus ESM-2: +0.0000194046,
+95% family-bootstrap interval [-0.0000633670, +0.0001178185]. Top-1 and Top-5
+unchanged. **No demonstrated improvement**. Six test families and 29 masked
+residues are not a publication benchmark. This did not train or test a
+counterfactual objective.
+
+`results/proteinmpnn_pilot.json` contains actual official CA-ProteinMPNN inference,
+source/checkpoint hashes and conditioning caveats. NLL 1.641375, Top-1 0.597222,
+Top-5 0.826389 versus ESM NLL 2.908962, Top-1 0.083333, Top-5 0.458333. Different
+structural information and possible pretraining overlap prevent a clean causal
+architecture comparison. No ESMC/LM-Design results have been produced.
+
+`results/geometry_sources.json`: three usable apo/hybrid pairs and three usable
+predicted pairs, with three exclusions per source. Each was scored at three
+GATv2 seeds. Native-assisted monomer alignment, not blind docking, determines the
+pose. Raw source metadata and paired metrics are preserved. Controlled binder
+translations 0.5/2/5 Angstroms are stored per pilot run; these are not matched
+plausible wrong geometries. The source runner explicitly rejects frame checkpoints
+until that path is implemented, rather than silently using 16-feature graphs.
+
+## Expanded data and external comparison
+
+A second immutable manifest was curated from the same pinned PINDER mini-index,
+requesting up to 20 per split, length 20..512. It contains 20 train / 6 validation /
+10 test complexes, 92 exclusions. Training spans 9 PDBs and 14 target sequence
+families; validation/test have 6/10 PDBs respectively. This expansion is still a
+small development sample with previously inspected test examples.
+
+Official CA-ProteinMPNN ran on the expanded identical mask protocol and recorded
+NLL 1.888560, Top-1 0.475000, Top-5 0.862500 in
+`results/proteinmpnn_expanded.json`. Its source and checkpoint are pinned as in
+the original pilot. It sees all-chain CA structure; CIGAT sees interface features.
+
+## Historical checks below
+
+The following records describe earlier repository states. Their unimplemented
+status statements are historical and superseded by the current record above
+and the canonical ARCHITECTURE.md.
+
 # Validation record
 
 Standalone migration revalidation (2026-09-21): editable installation now resolves
