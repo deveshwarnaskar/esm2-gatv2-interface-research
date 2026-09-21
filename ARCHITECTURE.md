@@ -1,16 +1,16 @@
-# CIGAT-ESM2 Research Architecture v1.0
+# CIGAT-ESM2 Research Architecture and Non-de-novo MVP
 
 > **Canonical architecture document.**
 >
 > This file is the single source of truth for the research architecture. Do not create additional "final plan", "v2 architecture", or duplicate roadmap documents. If the architecture changes because an experiment falsifies an assumption, update this file and record the reason in git history.
 >
-> **Status on 2026-09-21:** reference model + real-complex vertical slice exist; real held-out training, counterfactual geometry training, strong external baselines, and de novo integration remain to be implemented.
+> **Status on 2026-09-21:** reference core, real-data trainer, reproducible pilots and real CA-ProteinMPNN evaluation exist. Optional N/CA/C frames have now been implemented for the expanded experiment. Matched plausible decoys and counterfactual training remain conditional research work. No first-ever claim or demonstrated scientific improvement is established.
 
 ---
 
 ## 1. Project in one sentence
 
-**CIGAT-ESM2 (Counterfactual Interface Graph-Attention Adaptation of ESM-2)** asks whether explicit target-binder 3-D interface geometry should be allowed to change ESM-2's amino-acid predictions, and trains the model to benefit from correct geometry more than from carefully matched plausible-but-wrong geometry.
+**CIGAT-ESM2 (Counterfactual Interface Graph-Attention Adaptation of ESM-2)** asks whether explicit target-binder 3-D interface geometry should be allowed to change ESM-2's amino-acid predictions, and proposes training the model to benefit from correct geometry more than from carefully matched plausible-but-wrong geometry.
 
 The core model is deliberately simple:
 
@@ -151,11 +151,11 @@ The core software tests verify:
 - missing graph neighbors produce identity updates
 - controlled GATv2 example can reverse neighbor ranking with query while matched GAT cannot
 
-### 4.2 Real-data branch
+### 4.2 Merged real-data slice
 
 Branch: `research/real-data-slice`
 
-Draft PR: **#1 - Add real PINDER complex path through unchanged CIGAT-ESM2**
+Merged PR: **#1 - Add real PINDER complex path through unchanged CIGAT-ESM2**
 
 Already added:
 
@@ -170,7 +170,7 @@ src/interface_esm/data/
 tests/test_data_slice.py
 ```
 
-The branch currently records a real opt-in PINDER fixture test using official ESM-2 8M. The PR reports:
+The merged slice records a real opt-in PINDER fixture test using official ESM-2 8M. The PR reports:
 
 - 223 target residues
 - 46 binder residues
@@ -186,42 +186,18 @@ This is **wiring evidence**, not yet evidence that the model is better.
 
 ---
 
-## 5. Current completion estimate
+## 5. Completion accounting and evidence boundary
 
-These percentages describe the project as of the branch above.
+The original pre-edit audit used 20 equally weighted work packages: 5 DONE
+(25%), 4 PARTIAL (20%), 11 NOT STARTED (55%). These are counts, not research
+quality, remaining time, acceptance probability or scientific novelty percentages.
+The current ledger and executed results are in section 28. Do not reuse older
+rough completion estimates from conversations or historical project documents.
 
-| Area | State | Rough completion |
-|---|---|---:|
-| Core ESM-2 internal intervention | DONE | 95% |
-| GAT/GATv2/mean reference adapter | DONE | 90% |
-| CA-distance graph + invariance tests | DONE for MVP | 85% |
-| Masked-residue objective | DONE | 90% |
-| Software/unit validation | DONE for MVP | 90% |
-| Real PDB/PINDER parsing/alignment slice | PARTIAL but working | 65% |
-| Leakage checks/split validation | PARTIAL | 50% |
-| Dataset curation for training | NOT STARTED | 10% |
-| Batching/dataloader | NOT STARTED | 0% |
-| Real training loop/checkpoints/configs | NOT STARTED | 5% |
-| Held-out real-complex benchmark | NOT STARTED | 0% |
-| Rich local-frame geometry | NOT STARTED | 0% |
-| Counterfactual matched-decoy generator | NOT STARTED | 0% |
-| Geometry-utility loss/metrics | NOT STARTED | 0% |
-| Holo/apo/predicted robustness benchmark | NOT STARTED | 0% |
-| Strong external baseline runners | NOT STARTED | 10% scaffold only |
-| ESM-2 35M/150M/650M scaling | NOT STARTED | 0% |
-| RFdiffusion integration | NOT STARTED | 0% |
-| ProteinMPNN runner integration | NOT STARTED | 0% |
-| CIGAT sequence-refinement loop | NOT STARTED | 0% |
-| Independent de novo validation | NOT STARTED | 0% |
-| Tubulin/longevity case study | NOT STARTED | 0% |
-
-**Software MVP:** roughly 70-80% complete.
-
-**Full scientific project:** roughly 25-30% complete.
-
-The next bottleneck is evidence, not another neural-network block.
-
----
+A passing zero-gate test proves identity to the base model at initialization.
+A graph-sensitive logit test proves an executable path. Neither proves that
+geometry improves held-out native residue prediction. A tiny benchmark also
+cannot prove that learned sequences bind or that a research paper is publishable.
 
 ## 6. End-to-end architecture: real-complex training phase
 
@@ -724,35 +700,42 @@ src/interface_esm/counterfactual/
 
 ---
 
-## 9. Richer geometry - after the MVP signal exists
+## 9. Richer geometry - controlled response to the distance-only pilot
 
-Current RBF distance features are deliberately minimal.
+The updated research decision allows testing richer geometry BEFORE a positive
+CA-only result: six training complexes cannot justify rejecting geometry.
+The reference graph/model/adapter remain unchanged. Optional `geometry.py`
+appends orientation features, selected by `TrainConfig.geometry="frames"`.
 
-Final edge features should be tested incrementally:
+For a residue, let x=C-CA, e1=x/||x||. Remove the component of N-CA along e1:
+y=(N-CA)-dot(N-CA,e1)e1, then e2=y/||y|| and e3=cross(e1,e2).
+F=[e1,e2,e3] has basis vectors as COLUMNS. Missing or nearly collinear
+N/CA/C coordinates invalidate that frame; output zeros plus validity bits.
+Never fabricate an orientation for an unresolved backbone.
 
-```text
-RBF(CA distance)
-+ local target-to-binder direction
-+ relative local-frame orientation
-+ edge-type indicators
-+ missing-frame mask
-```
-
-Construct local residue frames from N, CA, C so the representation remains invariant to global rigid-body rotation/translation.
-
-Do not feed raw global XYZ coordinates into vanilla GATv2 and claim invariance.
-
-Planned modules:
+For edge j(target) -> i(binder), u=(CA_i-CA_j)/||CA_i-CA_j||. Append:
 
 ```text
-src/interface_esm/geometry/
-    frames.py
-    features.py
+16 CA radial basis features
+ 3 target-frame displacement coordinates: F_t^T u
+ 3 binder-frame reverse displacement coordinates: F_b^T (-u)
+ 9 relative orientation entries: flatten(F_t^T F_b)
+ 2 frame-validity flags
+33 total edge features
 ```
 
-Richer geometry is an ablation/representation improvement, not the novelty headline.
+All contacts and mask eligibility remain the CA-based reference definition.
+Common proper rotations Q preserve (QF)^T(Qu)=F^T u and relative orientation.
+Unlike distances alone, cross-product frame features can distinguish mirror
+images. This is established geometric engineering, not our novelty claim.
+See [ProteinMPNN](https://github.com/dauparas/ProteinMPNN) and the
+[AlphaFold methods](https://doi.org/10.1038/s41586-021-03819-2).
 
----
+Use exactly the same expanded manifest, masks, three seeds and training budget
+for CA and frames; within each, run plain ESM-2/mean/GAT/GATv2. This is exploratory
+because the original test examples have already been inspected. A later genuinely
+untouched confirmation set is required even if this experiment becomes positive.
+Counterfactual learning remains conditional on reproducible useful geometry.
 
 ## 10. Data splits and leakage control
 
@@ -1213,7 +1196,7 @@ That is testable without building a foundation-scale generator.
 
 ### Phase 1 - finish the real-complex pilot
 
-1. Review and merge/fix PR #1 only after tests are understood.
+1. PR #1 is already merged; preserve its tested core.
 2. Build a small reproducible PINDER subset manifest.
 3. Add batching/dataloader.
 4. Lock train/val/test homology groups.
@@ -1230,7 +1213,7 @@ That is testable without building a foundation-scale generator.
 
 ### Phase 2 - richer geometry
 
-Only if Phase 1 works:
+Following the revised decision, test this representation even after an inconclusive tiny CA-only pilot:
 
 1. local N/CA/C frames
 2. direction/orientation features
@@ -1332,96 +1315,34 @@ Do not add extra planning documents for each phase.
 
 ## 23. Code-reading order for the student/researcher
 
-Learn from local project code first.
+Read the real executable path in this order. Open each module docstring first,
+then a function and its test together. All paths below are under `src/interface_esm`
+unless stated otherwise.
 
-### 1. `graph.py`
+1. `data/alignment.py`: residue IDs are not tensor positions. Track missing atoms.
+2. `data/pinder.py`: turn one source record and PDB pair into aligned chains.
+3. `data/interfaces.py`: retain full sequence indices when filtering CA atoms.
+4. `graph.py`: distances, cutoff edges and radial basis expansion.
+5. `adapter.py`: receiver-wise softmax, messages, residual and zero gate.
+6. `model.py`: internal layer hook, frozen parameters and live downstream gradients.
+7. `objectives.py`: hide true tokens before forward; labels enter only the loss.
+8. `tests/test_data_slice.py`: follow one real complex through the complete path.
+9. `data/curation.py` and `data/dataset.py`: immutable manifests, split checks,
+   deterministic masks and ragged batches. Explain why residues cannot be split randomly.
+10. `training/trainer.py`: optimizer steps, mask-count weighting, validation-selected
+    checkpoints and exact epoch-boundary resume.
+11. `evaluation/metrics.py`, `runner.py`, `robustness.py`, `sources.py`: probabilities,
+    family aggregation, paired intervals and source/pose caveats.
+12. `geometry.py`: optional oriented features; derive why common rotation cancels.
+13. Counterfactual modules: NOT IMPLEMENTED until the signal decision is satisfied.
+    Study sections 7-8 first; they describe a hypothesis, not working training code.
+14. `baselines.py`, `proteinmpnn.py`: interface contracts versus actually executed
+    official-source models. No external score may be invented or copied from a paper.
 
-Be able to answer:
-
-- What is a node?
-- What is an edge?
-- Why is edge direction target -> binder?
-- What does `torch.cdist` produce?
-- What is an RBF?
-- Why is global rotation/translation irrelevant?
-
-Only then inspect ProteinMPNN geometry features as reference:
-
-https://github.com/dauparas/ProteinMPNN/blob/main/protein_mpnn_utils.py
-
-### 2. `adapter.py`
-
-Be able to answer:
-
-- What are query/key/value in this graph setting?
-- Which dimension is `Nb`, `Nt`, `D`, `E`, `R`?
-- Over which neighbors is softmax normalized?
-- Why can GATv2 be query-dependent?
-- What does the residual gate do?
-
-Then read:
-
-https://arxiv.org/abs/2105.14491
-
-### 3. `model.py`
-
-Be able to draw:
-
-```text
-tokens -> embeddings -> Transformer layers -> LM head
-```
-
-and mark exactly where the graph intervention happens.
-
-Then read, in this order:
-
-1. https://github.com/facebookresearch/esm/blob/main/esm/model/esm2.py
-2. https://github.com/facebookresearch/esm/blob/main/esm/modules.py
-3. https://github.com/facebookresearch/esm/blob/main/esm/multihead_attention.py
-
-### 4. `objectives.py`
-
-Be able to explain:
-
-- why labels are masked before encoding
-- what cross-entropy is
-- why masked NLL is not binding energy
-
-### 5. Tests
-
-Read:
-
-- `tests/test_model.py`
-- `tests/test_attention.py`
-- `tests/test_graph_and_baselines.py`
-- `tests/test_data_slice.py`
-
-Before running each test, predict why it should pass.
-
-### 6. New data slice
-
-Read:
-
-```text
-data/alignment.py
-data/pinder.py
-data/interfaces.py
-data/splits.py
-```
-
-### 7. Trainer
-
-Only after understanding one real example end-to-end.
-
-### 8. Counterfactual decoys
-
-Only after clean-geometry training is real.
-
-### 9. RFdiffusion / ProteinMPNN integration
-
-Only after the core model has a result worth transferring.
-
----
+Learning checkpoints: explain the +1 BOS offset; calculate a two-neighbor softmax
+by hand; identify which parameters receive gradients at gate=0; explain why a
+frozen layer still transmits derivatives; recompute one NLL from saved true log
+probabilities; explain why a ranking margin does not guarantee positive utility.
 
 ## 24. The four-box rule for every module
 
@@ -1543,3 +1464,414 @@ Not allowed without evidence:
 - creating duplicate planning documents
 
 Update this file only when an experiment or verified prior art justifies a change.
+
+## 28. Executed implementation handbook and results
+
+This section supersedes historical status statements in older files. The
+architecture above describes both executable and future stages; a file-tree
+entry in section 22 is a proposed destination unless listed as implemented here.
+The frozen core on original main was `9d438070901d95b5bdc970de2e2d7f797b3f8836`.
+The first preserved pilot commit is `357b82e` on `research/non-de-novo-mvp`.
+Main has not been modified by this work.
+
+### 28.1 Exact data and tensor contract
+
+The model recovers native masked interface residues in existing complexes.
+The target is the conditioning partner; the binder is the chain being scored.
+These role names do not imply that every PINDER chain is an engineered binder.
+Lengths Nt and Nb vary by example. There is one unpadded complex per forward.
+
+| Object | Shape / type | Meaning |
+|---|---|---|
+| target.sequence | string of length Nt | observed canonical polymer sequence |
+| binder.sequence | string of length Nb | native sequence used to construct labels |
+| backbone per chain | [L,3,3] float32 | residue, atom N/CA/C, xyz in Angstroms |
+| atom_mask per chain | [L,3] bool | which coordinates are observed |
+| target_tokens | [1,Nt+2] int64 | BOS, target amino acids, EOS |
+| binder_tokens | [1,Nb+2] int64 | BOS, visible amino acids/MASK, EOS |
+| labels | [1,Nb+2] int64 | original native binder tokens, loss only |
+| residue mask | [Nb] bool | which binder positions are scored |
+| edge_index | [2,E] int64 | row 0 target source, row 1 binder receiver |
+| edge_features | [E,16] or [E,33] | CA RBFs or RBFs plus oriented features |
+| target hidden states | [Nt,320] float32 | frozen 8M representation at layer k |
+| binder hidden states | [Nb,320] float32 | masked representation at layer k |
+| attention/value space | [E,64] float32 | projected per-edge messages |
+| scalar residual gate | [] float32 | learned tanh gate, initialized to zero |
+| model logits | [1,Nb+2,33] float32 | original ESM vocabulary, not new head |
+| evaluation log probabilities | [M,20] float32 | renormalized canonical amino acids |
+
+M is the count of masked residues, not Nb. The adapter sees no native identity
+for a masked binder token. It can see backbone geometry, which naturally carries
+statistical information about residue identity; this is the intended structural
+conditioning task. It must not see side-chain atoms encoding the hidden answer.
+The target is encoded independently; a target identical to the binder could
+reveal answers, so the current pilots exclude detected homologous partners.
+
+BOS occupies token index 0. Residue index i therefore maps to token i+1.
+PDB residue numbers, insertion codes and full-sequence indices are different
+namespaces. `alignment.py` retains their mapping rather than assuming equality.
+No SEQRES reconstruction is claimed for the observed-chain pilot.
+
+### 28.2 Manifest and split construction
+
+`data/curation.py` pins the PINDER development mini-index to source commit
+`ebeb28a2f8411363cef722b7d293c978f7442672`; index SHA256 is
+`9767a4dddf24f872a13c8241ee876e265cc45a46418709da48e7b09e49ac6d57`.
+This index has 200 rows and is a development convenience sample, NOT the full
+PINDER benchmark. Structures come from the official 2024-02 release. Each
+manifest preserves source URLs, source hashes, original row metadata and exclusions.
+
+The curator rejects same-UniProt partners and within-pair detected sequence
+homology. Local BLOSUM62 alignment uses gap-open -10 and extension -0.5;
+links require >=30% identity and >=80% aligned coverage of BOTH chains.
+Transitive components join shared sequence groups, original chain/interface
+clusters, PDB identifiers and source hashes. Components touching different
+original splits are excluded, not reassigned to improve results.
+
+This detects specified overlap; it does not prove absence of remote structural
+homology, ESM pretraining overlap or upstream selection bias. Before publication,
+use full-index sampling, scalable sequence clustering and structural-family
+checks. Report rejected examples, not just the successful sample.
+
+Manifests are written exclusively once. Canonical sorted JSON has a content
+SHA256. Reading verifies both hash and split constraints before creating a
+DataLoader. Checkpoints store this hash and a digest of the actual ESM tensor
+bytes. Editing a manifest after training invalidates the checkpoint association.
+
+The original locked pilot is 6 train / 5 validation / 6 test, with 72 exclusions.
+Its payload hash is
+`b7c51ff7c09b3deeaeb53ebc1f7307ca0574216b0701a7c39b3379304d6e13d4`.
+The expanded development sample is 20 / 6 / 10 with 92 exclusions, hash
+`682004be25705049d2d416b408f617915cfa807a622bf0420088ab75b9d8b20c`.
+Its training examples span 9 PDBs and 14 target sequence families, so 20 complexes are not 20 independent biological families. Its test set overlaps the inspected first pilot. It is exploratory, not a fresh
+confirmatory test. The same immutable expanded manifest is used by both geometry
+representations; no sample is selected on its observed model score.
+
+### 28.3 Masking and minibatches
+
+For each native CA interface, select ceil(0.15*K) positions, at least one, from
+K eligible binder residues. A local Torch generator is seeded from the SHA256
+of [mask_seed, epoch, example_id]. Training changes masks by epoch; validation
+and test use epoch zero. Seed 2026 controls masks independently of model seeds
+7,17,27. Every attention/geometry comparison therefore hides identical residues.
+
+`ragged_collate` returns a list, not a padded tensor. For a minibatch with B
+complexes and M_b masks in item b, optimize sum_b M_b*CE_b / sum_b M_b.
+Each forward/backward is sequential, with gradients accumulated before one
+optimizer step. This is mathematically the masked-residue batch average; it
+reduces memory without claiming parallel GPU batching. A final short batch
+uses its own denominator. No graph edge ever crosses examples.
+
+### 28.4 Internal intervention and gradients
+
+The frozen 8M ESM has six Transformer layers, width 320, and 33 vocabulary
+entries. Intervene after layer 3. Independently encode the target through the
+same layer under no_grad; take residue states, excluding boundary tokens.
+Run the masked binder through the original ESM with a temporary layer hook;
+replace only binder residue states by the adapter result. Preserve BOS/EOS.
+The hook is removed even if a forward raises, preventing accidental later hooks.
+
+For each edge j->i, q_i=Wq*h_i, k_j=Wk*t_j and e_ji=We*r_ji.
+GATv2 score is a^T LeakyReLU(q_i+k_j+e_ji). The GAT comparator places
+LeakyReLU after scalar projection. Mean uses uniform incoming-edge weights.
+Normalize scores independently for each receiver i, then aggregate
+m_i=sum_j alpha_ji*(Wv*t_j+Wedgevalue*r_ji).
+The update is h'_i=h_i+tanh(g)*Wo*m_i. Isolated residues receive exactly zero.
+
+Edge-conditioned values matter: with only one neighbor, softmax equals one,
+so distance supplied only to attention scores cannot affect that message.
+All three variants use the same value construction. Mean has unused score
+parameters in the reference module; results report active and allocated counts.
+
+Frozen parameters have requires_grad=False; that does NOT imply wrapping all
+later ESM layers in no_grad. Their operations must retain derivatives with
+respect to the changed hidden states. Otherwise the adapter cannot learn.
+At g=0, tanh(g)=0: base logits are reproduced exactly. The first update can
+change g while message weights initially get zero loss gradient. Never also
+zero the output projection, which would block that first gate gradient.
+
+### 28.5 Training and checkpoint contract
+
+`TrainConfig` is a frozen dataclass. Defaults are 8M, layer 3, hidden width 64,
+AdamW learning rate 0.001, weight decay 0.01, gradient clipping 1.0, batch size
+2, mask fraction 0.15, cutoff 8 Angstroms and CPU. Model seeds are independent
+of masks. Python, NumPy and Torch are seeded; deterministic Torch algorithms
+are requested. Exact equality is tested for epoch-boundary CPU resume, not
+promised across hardware, PyTorch versions or future stochastic transforms.
+
+Only adapter parameters enter AdamW. Each epoch selects its score on validation
+family-mean canonical-20 NLL. `best.pt` stores the selected adapter and config;
+`last.pt` also stores optimizer state, epoch/history, RNG state and best adapter
+so far. Frozen upstream weights remain in the ESM cache. Resume rejects changed
+manifest, backbone or config (except an increased epoch budget). It restores
+Torch/Python state; current training has no NumPy random draws after initialization.
+
+Training CE uses the original 33-token vocabulary. Evaluation renormalizes
+canonical-20 logits to support comparisons with external models. These are
+explicitly different denominators; do not compare the training loss column
+numerically with the evaluation NLL as though they were identical objectives.
+
+### 28.6 Evaluation definitions and uncertainty
+
+At a masked position with true residue a, NLL=-log p(a), perplexity=exp(mean NLL).
+Top-1 and Top-5 check whether a appears in the highest one/five probabilities.
+Perplexity is conditional masked-token perplexity, not an autoregressive whole
+sequence likelihood. More accurate native recovery does not directly measure affinity.
+
+Metrics are stored per example, then averaged within a target sequence family
+and across families. Residue-micro metrics are separately available. Paired
+comparisons require identical example IDs, masks and family labels. Delta NLL
+is model minus plain ESM: negative is better, utility is its negative. The
+95% interval resamples family-level paired deltas 2,000 times with seed 2026.
+Six or ten families yield very uncertain intervals; residues are not independent
+replicates. Seed summaries average metrics, not logits or model ensembles.
+They report variability across training seeds separately from family intervals.
+
+The first pilot used 3 epochs: just 9 optimizer steps per run on six training
+complexes. Each of mean/GAT/GATv2 ran at seeds 7,17,27. All checkpoints and
+configurations are preserved in `results/pilot_checkpoints/`.
+
+| Original pilot model | Family NLL | Top-1 | Top-5 |
+|---|---:|---:|---:|
+| Plain ESM2-8M | 2.908962 | 0.083333 | 0.458333 |
+| Mean, three-seed average | 2.908982 | 0.083333 | 0.458333 |
+| GAT, three-seed average | 2.908981 | 0.083333 | 0.458333 |
+| GATv2, three-seed average | 2.908981 | 0.083333 | 0.458333 |
+| Official CA-ProteinMPNN | 1.641375 | 0.597222 | 0.826389 |
+
+GATv2 mean delta NLL is +0.000019405; family-bootstrap 95% interval is
+[-0.000063367,+0.000117819]. Top-1/Top-5 are unchanged. There is no demonstrated
+improvement. This is an underpowered precursor experiment, not a test of the
+counterfactual objective, and not proof the broader hypothesis is false.
+
+### 28.7 What the external baseline actually does
+
+`proteinmpnn.py` runs real official CA-ProteinMPNN source pinned to commit
+`8907e6671bfbfc92303b5f79c4b5e6ce47cdef57`, with `v_48_020.pt`.
+Read [the original repository](https://github.com/dauparas/ProteinMPNN) and its
+`protein_mpnn_utils.py` before interpreting this wrapper. It does not train a
+replacement network or fabricate a published benchmark result.
+
+Concatenate target and binder CA coordinates into X [1,Nt+Nb,3]; valid CA mask
+is [1,Nt+Nb]. Chain encodings are 1 and 2, and binder residue_idx receives an
+offset of 200. Sequence S [1,Nt+Nb] uses ProteinMPNN's alphabet of 20 amino
+acids plus X. ALL queried native binder labels are replaced by X before inference.
+For each queried residue, decoding order puts visible residues first, then that
+query, then other hidden residues. Take that query's 20 normalized amino-acid
+probabilities. The test changes hidden native labels and checks predictions
+remain identical. This costs one official forward per queried position.
+
+ProteinMPNN sees intrachain and cross-chain structure, richer information than
+CIGAT's interface graph. The above is a task-level comparison, not an equal-input
+architecture ablation. Training overlap with these PDBs is not excluded. This is
+CA-only scoring, not full-backbone ProteinMPNN, not a complete sequence likelihood,
+and not the later sequence-generation stage. ESMC and LM-Design/ByProt have not
+been executed. Their interface stubs are not measured baselines. The PST-like
+comparator in the reference repo is educational, not a faithful PST reproduction.
+
+### 28.8 Robustness that was really executed
+
+Controlled binder translations of 0.5,2,5 Angstroms rebuild graphs while keeping
+native masks and sequences fixed. They test sensitivity, not realistic negative
+pose discrimination. Easy disconnected or clashing graphs are not matched decoys.
+
+`evaluation/sources.py` also evaluates available apo/predicted monomers after
+sequence alignment and proper Kabsch superposition into the native pose. It
+rejects ambiguous alignments, low coverage/identity and degenerate fits. Source
+hashes, alignment coverage, fitted RMSD and exclusions are recorded. Missing
+alternate partners may explicitly retain a holo partner, producing a labeled
+hybrid. This native-assisted experiment tests conformational source shift;
+it is NOT blind docking or prospective robustness on unknown interfaces.
+The original pilot retained 3 apo/hybrid and 3 predicted cases, excluding 3 per source. All per-seed scores and exclusions are in `geometry_sources.json`.
+
+### 28.9 What could be distinctive, and what is not
+
+A frozen PLM, structural adapter, invariant frame, GATv2, residual gate or
+contrastive loss alone is not a defensible novelty claim. Read
+[the current audit](docs/NOVELTY_AUDIT.md) for primary sources and limits.
+LM-Design, PST, MULAN, SPURS, SurfDesign and EvoStruct are close structural
+conditioning precedents. [LOGICA](https://arxiv.org/abs/2606.18703) uses gated
+context adapters with native token heads and contrastive logit-space learning.
+[Refold](https://arxiv.org/abs/2603.14350) gates unreliable structural priors.
+RedNet, ContrastQA and other decoy/quality work further narrow the claim.
+
+The candidate contribution is an empirical formulation: hold target sequence,
+binder sequence and hidden residue fixed; vary ONLY plausible matched interface
+geometry; ask whether internal asymmetric graph messages provide positive
+native-residue utility and discriminate correct from matched wrong geometry,
+including source shifts. No exact full match was verified in our bounded audit.
+That is uncertainty, not proof of priority. A reviewer can still find earlier
+work, or judge the combination insufficiently important without strong experiments.
+
+Crucially, U(G+)-U(G-)=log p_theta(a|G+)-log p_theta(a|G-): the base ESM term
+CANCELS. Subtracting the baseline does not invent a new ranking loss. A model
+can improve that margin while BOTH geometries hurt base ESM. Report absolute
+U(G+), U(G-), paired discrimination and wrong-geometry harm, not just margin.
+The current global scalar gate cannot conditionally switch off bad individual
+geometries. A reliability claim would require separately tested behavior.
+
+### 28.10 Conditional counterfactual implementation contract
+
+This describes unimplemented work, not executed code or tested novelty. Proceed
+only after the strengthened base demonstrates credible held-out geometry use.
+
+A future decoy record must store parent example hash, seed, rigid binder transform,
+unchanged sequence/mask hashes, source split, native/decoy contact counts, degree
+profiles, CA clash proxies, interface size and pose-quality label. Generate
+candidates without using residue-recovery scores. Match nuisance statistics
+within predefined tolerances; reject near-native positives mislabeled negative,
+severe clashes, empty interfaces and failed matches. Report rejection rate and
+remaining matching imbalance. CA clashes are only proxies; use proper structural
+quality checks for publication. Never relabel an unmatched pose as a valid negative.
+
+A paired batch carries one Sample and G+/G- graphs for the SAME token tensors.
+Compute three forwards (base under no_grad, positive and negative with gradients),
+gather identical true labels, and calculate U per masked residue. Optimize
+L=CE(G+)+lambda*mean(relu(margin-Uplus+Uminus)). Tune margin/lambda on validation
+only; compare ordinary MLM against this objective with the same training budget.
+Unit tests must cover baseline cancellation, gradient direction, pair identity,
+matching tolerances, invariance, forbidden train/test parent overlap and zero gate.
+Do not claim this future loss has been tested because the underlying model tests pass.
+
+### 28.11 Compute and reproducibility
+
+Observed host: Windows, Python 3.12.14, PyTorch 2.14 CPU, fair-esm 2.0.0,
+about 7.52 GiB physical RAM; CUDA unavailable in installed Torch. The first nine
+training runs took 110.39 seconds summed, including loading and validation but
+excluding downloads. Maximum sampled CIGAT test-process RSS was 385,519,616 bytes
+(about 368 MiB). This is NOT training peak memory or a general minimum requirement.
+RSS is sampled every 10 ms and can miss peaks; CUDA peak allocation is null here.
+Concurrent new experiments invalidate timing comparisons with the original serial pilot.
+
+Approximate float32 weight storage alone is 4 bytes times parameter count:
+8M about 32 MB, 35M about 140 MB, 150M about 600 MB. Total memory is larger:
+activations, optimizer state, graph edges, attention matrices and framework caches
+also occupy memory. Frozen downstream layers still retain adapter gradients.
+Attention scales quadratically with sequence length. No 35M/150M training run
+has been executed. GPU/RAM capacity must be profiled at actual sequence lengths;
+8-16 GB GPU and 16 GB host RAM are untested planning estimates, not measured needs
+or a purchase recommendation. Full de novo generation has separate requirements.
+
+Install from `pyproject.toml` with `python -m pip install -e ".[test,research,pdf]"`.
+The research extras include BioPython, PyArrow, NumPy and psutil. PDF extras use
+ReportLab and pypdf. Avoid mixing a newer ESMC distribution into the same Python
+namespace without checking compatibility; use a separate environment if necessary.
+
+```text
+python -m interface_esm.data.curation --cache runs/pinder-expanded --output NEW_MANIFEST.json --per-split 20 --max-length 512
+python -m interface_esm.experiments --manifest results/expanded_manifest.json --output NEW_RUN --epochs 15 --seeds 7 17 27 --geometry frames
+python -m pytest -q
+```
+
+Use a NEW output path; manifests and run directories reject accidental overwrite.
+Set RUN_PRETRAINED=1 and RUN_REAL_DATA=1 to enable original integration tests;
+PROTEINMPNN_DIR points to separately downloaded pinned official source/weights.
+The exact executed commands and test counts belong in `docs/VALIDATION.md`.
+
+### 28.12 Future RFdiffusion boundary: documented, not implemented
+
+The later pipeline is target structure -> RFdiffusion binder backbone ->
+ProteinMPNN initial binder sequence -> CIGAT interface refinement -> independent
+refolding/interface validation. No RFdiffusion generation has been run here.
+Read [RFdiffusion](https://github.com/RosettaCommons/RFdiffusion), including
+`scripts/run_inference.py`, its configuration examples and checkpoint instructions.
+We would invoke its official program in its own environment rather than copy
+its neural network into `model.py`. Input is a target PDB with an explicit chain,
+residue/hotspot mapping, length/contig constraints, checkpoint and seed. Output
+is a designed complex backbone PDB plus retained target/binder mapping and metadata.
+Do not infer chain identity merely from output chain order.
+
+Next invoke official full-backbone ProteinMPNN with target sequence fixed and
+binder positions designable. Input is the complex N/CA/C/O backbone, chain map,
+fixed-position constraints, temperature and seed. Output is initial binder FASTA
+and score metadata. These become CIGAT's visible/masked tokens; the backbone
+stays fixed while local amino-acid proposals change. Feed each proposal to an
+independent refolding/complex validator. Record seeds and provenance at every
+boundary; do not treat native-assisted alignment as independent validation.
+
+For a generated candidate, the true amino acid is unknown. Native-residue utility
+used in this paper's recovery experiment is therefore unavailable as ground truth.
+Candidate likelihood differences can rank proposals but require independent
+validation; optimizing one's own model score alone invites self-confirming errors.
+Tubulin/longevity remains optional future work, never the primary proof.
+
+### 28.13 Completion ledger and what remains
+
+This ledger retains the original 20 equally weighted work packages. DONE means
+implemented and verified within the stated development scope, not that a full
+research claim is settled. PARTIAL means useful working coverage with material
+limits. It is not an estimate of time, effort or publication readiness.
+
+| Work package | Status | Evidence / remaining limit |
+|---|---|---|
+| 1 Internal frozen ESM intervention | DONE | reference core and pretrained tests |
+| 2 Invariant graph and adapter controls | DONE | mean/GAT/GATv2, zero gate |
+| 3 Masked-residue objective | DONE | hidden tokens excluded from input |
+| 4 Real-complex data path | DONE | official PINDER integration |
+| 5 Software verification | DONE | 36 executed tests |
+| 6 Dataset and leakage-safe splitting | PARTIAL | bounded checks; full structural audit missing |
+| 7 External baseline interfaces | PARTIAL | CA-MPNN connected; ESMC/LM-Design absent |
+| 8 Canonical architecture | DONE | this specification and reading order |
+| 9 Current novelty audit | DONE | bounded search; priority not proved |
+| 10 Batching/dataloading | DONE | deterministic ragged microbatches |
+| 11 Training/checkpoints | DONE | exact CPU epoch-boundary resume tested |
+| 12 Evaluation | DONE | family/micro metrics, paired intervals, timing/RSS |
+| 13 Identical-example experiments | DONE | measured development pilots |
+| 14 Multiple training seeds | DONE | 7,17,27; limited uncertainty precision |
+| 15 Geometry-source robustness | PARTIAL | native-assisted CA sources, no blind poses |
+| 16 Local-frame geometry | DONE | optional 33-feature path and invariance test |
+| 17 Matched plausible decoys | NOT STARTED | conditional on credible geometry signal |
+| 18 Counterfactual training | NOT STARTED | main hypothesis still untested |
+| 19 Serious external comparisons | PARTIAL | official CA-MPNN only |
+| 20 Architecture PDF | DONE | rendered from this canonical specification |
+
+Thus 14/20 DONE (70%), 4/20 PARTIAL (20%), 2/20 NOT STARTED (10%) by work-package
+count. The missing counterfactual study is scientifically central; 70% does not
+mean 70% of a publishable paper. De novo generation is deliberately outside this
+non-de-novo ledger and remains unimplemented.
+
+The next scientific work is obtaining a substantially larger and more diverse
+leakage-controlled training cohort, diagnosing generalization and confirming
+that correct interface geometry helps on genuinely untouched families. If that
+fails, investigate whether cross-interface-only information is sufficient and
+compare against simpler conditioning controls before extending the claim.
+If it succeeds, implement the decoy/utility contract in 28.10 and evaluate both
+clean recovery and wrong-geometry harm. Neither an unlimited coding model nor
+more documentation can replace these experiments.
+
+### 28.14 Expanded experiment: actual measured result
+
+Both geometries ran 15 epochs (150 optimizer steps per run), three attention variants and seeds 7,17,27: 18 additional runs. Epoch selection used validation only. The test table averages metrics across seeds, not a prediction ensemble. All evaluated test masks match exactly; there are 10 target families and 40 masked residues.
+
+| Geometry / model | NLL | Top-1 | Top-5 | Delta NLL vs ESM | 95% family interval |
+|---|---:|---:|---:|---:|---|
+| Plain ESM2-8M | 2.887138 | 0.083333 | 0.458333 | 0 | reference |
+| ca / mean | 2.889885 | 0.080556 | 0.452778 | +0.0027469 | [-0.0139162, +0.0206568] |
+| ca / gat | 2.891976 | 0.080556 | 0.452778 | +0.0048377 | [-0.0122908, +0.0232712] |
+| ca / gatv2 | 2.887593 | 0.083333 | 0.469444 | +0.0004547 | [-0.0003744, +0.0011905] |
+| frames / mean | 2.887202 | 0.083333 | 0.458333 | +0.0000640 | [-0.0001121, +0.0002427] |
+| frames / gat | 2.887205 | 0.083333 | 0.458333 | +0.0000660 | [-0.0001114, +0.0002453] |
+| frames / gatv2 | 2.887203 | 0.083333 | 0.458333 | +0.0000647 | [-0.0001135, +0.0002439] |
+| Official CA-ProteinMPNN | 1.888560 | 0.475000 | 0.862500 | task-level baseline | richer conditioning |
+
+No model demonstrates a test NLL gain. CA GATv2's small Top-5 increase is not
+accompanied by improved NLL or Top-1 and is insufficient evidence of superiority.
+Frame GATv2 validation delta NLL is +0.000173834, with family interval
+[+0.000061419,+0.000299401], i.e. a small worsening on this development set.
+All frame runs selected epoch one; extending training produced overfitting rather
+than an established benefit. These results do not test the proposed paired
+counterfactual objective, which is still absent. They also do not establish that
+a different data scale or optimization setup cannot work.
+
+The planned prerequisite for counterfactual learning is not satisfied. Do not
+advertise the candidate-novel stage as implemented, trained or validated. The
+valuable deliverable now is a reproducible negative result and a working research
+platform, not a successful new design method. Preserve both pilots before any
+future revised training or data-selection decision.
+
+Files: `results/expanded-ca_results.json`, `results/expanded-frames_results.json`,
+matching `results/expanded-*_checkpoints/`, and `results/expanded_diagnostics.json`.
+Diagnostics found 10/40 test masks with only one incoming target neighbor; their
+attention weight is necessarily one. The mean incoming degree over test masks is
+2.775. Edge-conditioned values still use geometry there, but a single-neighbor
+case cannot demonstrate an advantage from dynamic neighbor ranking.
