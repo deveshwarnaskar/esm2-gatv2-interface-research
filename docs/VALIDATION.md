@@ -1,5 +1,7 @@
 # Executed validation record
 
+PR #2 was merged externally at `7cc841c` while this task was running; its main merge is `1a50696`. Final reports/results are a follow-up in draft PR #3.
+
 ## Current branch: research/non-de-novo-mvp, 2026-09-21
 
 Original main: `9d438070901d95b5bdc970de2e2d7f797b3f8836` (PR #1 merged).
@@ -76,6 +78,28 @@ Official CA-ProteinMPNN ran on the expanded identical mask protocol and recorded
 NLL 1.888560, Top-1 0.475000, Top-5 0.862500 in
 `results/proteinmpnn_expanded.json`. Its source and checkpoint are pinned as in
 the original pilot. It sees all-chain CA structure; CIGAT sees interface features.
+
+## Completed expanded geometry ablation
+
+Executed both commands with the same immutable expanded manifest:
+
+```text
+python -m interface_esm.experiments --manifest results/expanded_manifest.json --output runs/expanded-ca --epochs 15 --seeds 7 17 27 --geometry ca
+python -m interface_esm.experiments --manifest results/expanded_manifest.json --output runs/expanded-frames --epochs 15 --seeds 7 17 27 --geometry frames
+```
+
+18 runs completed, 150 optimizer steps each, selecting by validation. The two
+plain-ESM baseline rows are numerically identical. The expanded CA GATv2 mean
+test delta NLL is +0.000454736 (95% family interval [-0.000374448,+0.001190471]);
+frame GATv2 is +0.000064699 ([-0.000113490,+0.000243915]). Frame validation delta
+is +0.000173834 ([+0.000061419,+0.000299401]). No demonstrated useful geometry
+signal; no matched-decoy or counterfactual training was executed. Complete
+results and all best/last configs/checkpoints are committed under `results/`.
+Runs executed concurrently on CPU, so their elapsed times are not directly
+comparable with the earlier serial pilot.
+
+The architecture PDF is generated from ARCHITECTURE.md. All 32 rendered pages were visually inspected via contact sheets, with dense result pages inspected at readable size. Extracted text was checked for empty pages and replacement/black-square glyphs. All 54 saved best/last checkpoint copies were verified byte-identical to their run originals. Core model files remain
+unchanged. No RFdiffusion/de novo or larger-backbone experiment was executed.
 
 ## Historical checks below
 
