@@ -138,6 +138,8 @@ def main():
             if run["config"]["attention"] != "gatv2" or not selected:
                 continue
             config = TrainConfig(**run["config"])
+            if config.geometry != "ca":
+                raise ValueError("This source-shift runner currently supports CA checkpoints only")
             checkpoint = torch.load(Path(args.runs)/f"gatv2-{config.seed}"/"best.pt", map_location="cpu", weights_only=True)
             model = make_model(config)
             if checkpoint["backbone_sha"] != backbone_digest(model.backbone):

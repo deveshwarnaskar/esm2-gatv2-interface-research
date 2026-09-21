@@ -26,5 +26,10 @@ def translation_transform(dataset, shift, *, cutoff=8.0):
         local = build_interface_graph(xyz_t, xyz_b, cutoff=cutoff)
         graph = InterfaceGraph(torch.stack((t[local.edge_index[0]], b[local.edge_index[1]])),
             local.edge_features, len(pair.target.sequence), len(pair.binder.sequence))
+        if getattr(dataset, "geometry", "ca") == "frames":
+            from ..geometry import with_local_frames
+            shifted = replace(pair.binder, backbone=pair.binder.backbone +
+                              torch.tensor([shift, 0., 0.]))
+            graph = with_local_frames(graph, pair.target, shifted)
         return replace(sample.example, graph=graph.to(sample.example.labels.device))
     return transform

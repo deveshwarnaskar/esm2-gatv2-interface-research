@@ -35,7 +35,7 @@ def source_fingerprint():
             for p in sorted(base.rglob('*.py'))}
 
 
-def run(manifest, output, *, epochs=3, seeds=(7, 17, 27), device="cpu"):
+def run(manifest, output, *, epochs=3, seeds=(7, 17, 27), device="cpu", geometry="ca"):
     output = Path(output)
     if output.exists() and any(output.iterdir()):
         raise FileExistsError("Experiment output exists; choose another directory")
@@ -44,8 +44,8 @@ def run(manifest, output, *, epochs=3, seeds=(7, 17, 27), device="cpu"):
     doc = read_manifest(manifest)
     backbone, alphabet = load_small_esm2()
     backbone.requires_grad_(False).eval().to(device)
-    data = ComplexDataset(manifest, "test", alphabet)
-    val = ComplexDataset(manifest, "val", alphabet)
+    data = ComplexDataset(manifest, "test", alphabet, geometry=geometry)
+    val = ComplexDataset(manifest, "val", alphabet, geometry=geometry)
     baseline = evaluate(backbone, make_loader(data), alphabet, device=device, plain=True)
     baseline_val = evaluate(backbone, make_loader(val), alphabet, device=device, plain=True)
     results = dict(manifest_sha256=doc["sha256"], purpose="bounded convenience-sample pilot",
@@ -56,7 +56,7 @@ def run(manifest, output, *, epochs=3, seeds=(7, 17, 27), device="cpu"):
     gc.collect()
     for attention in ("mean", "gat", "gatv2"):
         for seed in seeds:
-            config = TrainConfig(attention=attention, seed=seed, epochs=epochs, device=device)
+            config = TrainConfig(attention=attention, seed=seed, epochs=epochs, device=device, geometry=geometry)
             start = time.perf_counter()
             model, history = train(manifest, output/f"{attention}-{seed}", config)
             train_seconds = time.perf_counter()-start
@@ -102,8 +102,9 @@ def main():
     parser.add_argument("--epochs", type=int, default=3)
     parser.add_argument("--seeds", type=int, nargs='+', default=[7, 17, 27])
     parser.add_argument("--device", default="cpu")
+    parser.add_argument("--geometry", choices=["ca", "frames"], default="ca")
     args = parser.parse_args()
-    run(args.manifest, args.output, epochs=args.epochs, seeds=args.seeds, device=args.device)
+    run(args.manifest, args.output, epochs=args.epochs, seeds=args.seeds, device=args.device, geometry=args.geometry)
 
 
 if __name__ == "__main__":

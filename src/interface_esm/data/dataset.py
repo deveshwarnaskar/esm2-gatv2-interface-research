@@ -11,7 +11,7 @@ SOURCES: https://github.com/pinder-org/pinder ; original ESM tokenizer:
 https://github.com/facebookresearch/esm/blob/main/esm/data.py
 PyTorch data API: https://pytorch.org/docs/stable/data.html
 """
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import hashlib
 import json
 import math
@@ -102,7 +102,7 @@ class ComplexDataset(Dataset):
     sequential forwards and accumulates gradients; this is not padded parallel
     attention and is not advertised as GPU throughput optimization.
     """
-    def __init__(self, manifest, split, alphabet, *, mask_seed=2026, mask_fraction=0.15, cutoff=8.):
+    def __init__(self, manifest, split, alphabet, *, mask_seed=2026, mask_fraction=0.15, cutoff=8., geometry="ca"):
         if split not in {"train", "val", "test"} or not 0 < mask_fraction <= 1:
             raise ValueError("Valid split and masking fraction required")
         doc = read_manifest(manifest)
@@ -112,6 +112,13 @@ class ComplexDataset(Dataset):
             raise ValueError(f"Empty {split} split")
         self.pairs = [record_to_pair(r) for r in self.records]
         self.examples = [prepare_interface(p, alphabet, cutoff=cutoff) for p in self.pairs]
+        if geometry not in {"ca", "frames"}:
+            raise ValueError("Unknown geometry")
+        self.geometry = geometry
+        if geometry == "frames":
+            from ..geometry import with_local_frames
+            self.examples = [replace(x, graph=with_local_frames(x.graph, p.target, p.binder))
+                             for x, p in zip(self.examples, self.pairs)]
         self.alphabet, self.mask_seed, self.mask_fraction = alphabet, mask_seed, mask_fraction
         self.epoch = 0
 

@@ -1,6 +1,6 @@
 # ESM-2 + GATv2 interface research
 
-**Status: working research prototype. Not a finished, trained or improved model.**
+**Status: trained development prototype; improvement and counterfactual hypothesis not established.**
 
 This is the separate research repository. It contains none of the older numbered
 tutorials. Those remain in `deveshwarnaskar/esm2-gatv2-proj`.
@@ -11,18 +11,16 @@ that it can change amino-acid predictions correctly as a computation. They do
 
 ## Read only these first
 
-1. [STATUS.md](STATUS.md) — what exists and what has not been demonstrated.
-2. [Research decision](docs/RESEARCH_DECISION.md) — the reassessment and stronger question.
-3. [Learning path](docs/LEARNING_PATH.md) — learn the actual code step by step.
+1. [Canonical architecture](ARCHITECTURE.md) - inputs, outputs, mathematics, code-reading order and actual evidence.
+2. [Validation](docs/VALIDATION.md) - executed tests and experiments.
+3. [Novelty audit](docs/NOVELTY_AUDIT.md) - prior art and the bounded candidate contribution.
 
 ## The stronger research question
 
 **When should ESM-2 trust target-interface geometry, and can GATv2 improve
 predictions with useful geometry without harming them when geometry is wrong?**
 
-This is a proposed direction to test. The present code implements the simple
-reference adapter only. Reliability-aware gates, richer geometry and real-data
-experiments are not implemented yet. ESM-2 and GATv2 remain the core components.
+This is a proposed direction to test. The code includes deterministic real-data training, optional local frames and measured pilots. Matched counterfactual training remains conditional and unimplemented. ESM-2 and GATv2 remain the core components.
 Neither architectural novelty nor better biological performance is established.
 
 ## Simple layout

@@ -41,8 +41,11 @@ class TrainConfig:
     mask_seed: int = 2026
     cutoff: float = 8.0
     device: str = "cpu"
+    geometry: str = "ca"
 
     def validate(self):
+        if self.geometry not in {"ca", "frames"}:
+            raise ValueError("Unknown geometry")
         if self.attention not in {"mean", "gat", "gatv2"}:
             raise ValueError("Unknown attention")
         if min(self.epochs, self.batch_size, self.hidden_dim) < 1 or not 0 < self.mask_fraction <= 1:
@@ -84,7 +87,7 @@ def make_model(config, backbone=None):
     # Match initialization across attention variants even if loading consumes RNG.
     seed_everything(config.seed)
     adapter = CrossInterfaceAdapter(backbone.embed_dim, hidden_dim=config.hidden_dim,
-                                     attention=config.attention)
+                                     attention=config.attention, edge_dim=33 if config.geometry == "frames" else 16)
     return InterfaceESM(backbone, adapter, config.after_layer).to(config.device)
 
 
@@ -118,7 +121,7 @@ def train(manifest, output_dir, config, *, resume=None, backbone=None):
     model = make_model(config, backbone)
     alphabet = model.backbone.alphabet
     frozen_sha = backbone_digest(model.backbone)
-    kwargs = dict(mask_seed=config.mask_seed, mask_fraction=config.mask_fraction, cutoff=config.cutoff)
+    kwargs = dict(mask_seed=config.mask_seed, mask_fraction=config.mask_fraction, cutoff=config.cutoff, geometry=config.geometry)
     train_data = ComplexDataset(manifest, "train", alphabet, **kwargs)
     val_data = ComplexDataset(manifest, "val", alphabet, **kwargs)
     optimizer = torch.optim.AdamW(model.adapter.parameters(), lr=config.learning_rate,
@@ -127,6 +130,7 @@ def train(manifest, output_dir, config, *, resume=None, backbone=None):
     if resume:
         ckpt = torch.load(resume, map_location=config.device, weights_only=True)
         old, new = dict(ckpt["config"]), asdict(config)
+        old.setdefault("geometry", "ca")
         old.pop("epochs")
         new.pop("epochs")
         if old != new or ckpt["manifest_sha"] != train_data.manifest_sha or ckpt["backbone_sha"] != frozen_sha:

@@ -86,3 +86,11 @@ For now use: **We investigate geometry utility under controlled interface
 interventions in a frozen protein language model.** Do not use: first-ever ESM2
 GATv2, novel contrastive loss solely because of base subtraction, better than ESMC,
 proven binder design, or experimental affinity improvement.
+
+## Continuation recheck
+
+On 2026-09-21, repeated searches for counterfactual protein geometry/ESM work,
+LOGICA and Refold. Primary arXiv records reconfirm the close precedents above;
+no exact full matched-pose formulation was established by the bounded search.
+Optional N/CA/C frames are now executable engineering, but do not strengthen a
+novelty claim by themselves. The main paired-decoy hypothesis remains untested.

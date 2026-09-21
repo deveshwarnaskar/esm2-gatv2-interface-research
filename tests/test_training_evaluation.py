@@ -144,3 +144,14 @@ def test_official_proteinmpnn_cannot_read_masked_native_labels(setup):
         altered[i] = "A" if altered[i] != "A" else "C"
     changed = replace(pair, binder=replace(pair.binder, sequence="".join(altered)))
     torch.testing.assert_close(runner(pair, mask), runner(changed, mask), rtol=0, atol=0)
+
+
+def test_seed_summary_is_metric_average_not_ensemble():
+    from interface_esm.evaluation.metrics import summarize_seeds
+    base = [dict(example_id="a", family="f", positions=[0], n_masked=1,
+                 nll=2., top1=0., top5=1., true_log_probs=[-2.])]
+    runs = [{"rows": [dict(base[0], nll=n)]} for n in (1., 3.)]
+    summary = summarize_seeds(runs, base)
+    assert summary["metrics"]["family_macro"]["nll"] == 2.
+    assert summary["paired_vs_base"]["delta_nll"] == 0.
+    assert summary["seed_nll_std"] == pytest.approx(2**.5)

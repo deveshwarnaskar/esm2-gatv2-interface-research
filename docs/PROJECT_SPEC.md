@@ -1,3 +1,5 @@
+> Historical background: current implementation status, reading order and decisions are maintained in [the canonical architecture](../ARCHITECTURE.md). Earlier status estimates here are superseded.
+
 # Project specification: cross-interface ESM-2
 
 This specifies the **implemented reference prototype**. Read
