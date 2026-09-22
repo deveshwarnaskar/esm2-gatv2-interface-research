@@ -1,0 +1,32 @@
+[
+  {
+    "requested": [
+      280,
+      70,
+      70
+    ],
+    "retained": {
+      "train": 193,
+      "val": 50,
+      "test": 49
+    },
+    "result": "rejected: training minimum 200 not met",
+    "training_started": false,
+    "response": "expand candidate pool; preserve original thresholds and split/homology exclusions"
+  },
+  {
+    "requested": [
+      400,
+      70,
+      70
+    ],
+    "retained": {
+      "train": 181,
+      "val": 47,
+      "test": 45
+    },
+    "result": "rejected: training minimum 200 not met",
+    "training_started": false,
+    "response": "inspect linked components; no model scores used"
+  }
+]

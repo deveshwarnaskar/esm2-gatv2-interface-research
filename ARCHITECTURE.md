@@ -2009,8 +2009,7 @@ structure archive is not a dependency of this experiment.
 Before downloads, resolved chain lengths must be 30..256 each and sum to at
 most 384. Repeat those checks after strict parsing. Require at least five native
 8-Angstrom binder-interface residues. Candidate order is a fixed hash, not a
-model score. Select at most one complex per PDB to increase diversity. Request
-280 train, 70 validation and 70 test candidates before final component filtering.
+model score. Select at most one complex per PDB to increase diversity. Initially request 280 train, 70 validation and 70 test candidates before final component filtering. The first screen retained only 193 train / 50 validation / 49 test, below the 200-training minimum, so the candidate request was expanded to 400 / 70 / 70 without looking at any model scores.
 Curation fails rather than claiming a large cohort if fewer than 200 train or
 30 examples in either held-out split survive.
 
@@ -2108,3 +2107,51 @@ new measured comparisons can answer that. The main candidate contribution is
 still the matched same-sequence G+/G- geometry experiment, not these controls.
 Prior work already contains structural adapters, geometric features and GNNs.
 The novelty boundary in section 28.9 and the primary-source audit remains in force.
+
+### 29.8 Code map and a beginner's debugging walkthrough
+
+Read these after the original alignment -> PINDER -> interfaces -> graph ->
+adapter -> model -> objectives -> tests -> trainer -> evaluation sequence.
+
+| New file | Input | Output / responsibility |
+|---|---|---|
+| data/cohort.py | pinned full index/metadata, old manifests, PDB cache | separated immutable cohort and exclusions |
+| diagnostic_model.py | aligned pair, graph rule, CA/frames choice | cross/intra GraphPair and parallel residual adapter |
+| training/diagnostic.py | manifest plus DiagnosisConfig | measured learning history and best/last checkpoints |
+| diagnosis.py | manifest plus study output folder | frozen protocol, validation selection and replicated decision |
+| tests/test_diagnosis.py | synthetic controlled examples | software assertions, including holdout isolation |
+
+Example: start with a masked binder residue i. DiagnosticDataset selects its
+mask from the native 8-Angstrom interface before considering graph connectivity.
+At radius 8 it may have only one target neighbor; at radius 12 it may have five.
+Its true amino-acid label is identical in both runs. RBF centers stay fixed, so
+only the permitted neighbor set changes. The GATv2 score now has five incoming
+values to normalize, rather than an attention weight forced to one.
+
+Next inspect a training history step. At step one, gate_before_step=0 and
+all-residue mean gated_update_norm=0 are expected. gate_gradient_preclip should
+be finite; after AdamW, the next step can have a nonzero update. Later, compare
+fixed-probe delta NLL against validation delta. A negative probe delta with a
+positive validation delta means the adjustment helps sampled training tasks but
+does not generalize. Increasing the gate merely to enlarge updates cannot fix that.
+
+If intra helps and cross does not, the binder's own fold is the more useful
+conditioning here. If both improves further, target context may contribute,
+but contextual sequence information and extra parameters can also explain a gain.
+Controlled geometry tests remain necessary. If none helps, inspect the measured
+optimization/data limitations before adding a counterfactual loss. No branch is
+renamed a success merely because its hidden states changed.
+
+Reproduction after obtaining the pinned source files:
+
+```text
+python -m interface_esm.data.cohort --index runs/diagnosis-data/index.parquet --cache runs/diagnosis-data --output NEW_MANIFEST.json --historical results/pilot_manifest.json results/expanded_manifest.json
+python -m interface_esm.diagnosis --manifest results/diagnosis_manifest.json --output NEW_STUDY_DIRECTORY
+```
+
+The metadata.parquet file must sit next to index.parquet and match the recorded
+hash. Both are available under https://pinderdata.org/2024-02/.
+Resume an interrupted study using its existing output directory and unchanged
+source: completed results are reused and epoch checkpoints resume. Changed source
+or protocol requires a new directory. Best adapter and last optimizer state are
+separate files; neither contains copies of frozen ESM weights.

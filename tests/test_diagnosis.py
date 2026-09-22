@@ -215,3 +215,8 @@ def test_validation_gate_requires_three_consistent_seeds():
     assert validation_gate([good] * 3)
     assert not validation_gate([good] * 2)
     assert not validation_gate([good, good, uncertain])
+
+
+def test_no_positive_local_alignment_is_not_homology():
+    groups = sequence_components(["A" * 40, "W" * 40])
+    assert groups["A" * 40] != groups["W" * 40]

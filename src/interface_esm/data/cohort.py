@@ -89,7 +89,7 @@ def linked_components(pairs, rows, groups):
 
 
 def curate(
-    index, cache, output, historical, *, counts=(280, 70, 70), candidate_cap=12000
+    index, cache, output, historical, *, counts=(400, 70, 70), candidate_cap=12000
 ):
     """Reserve the official test split; do not inspect model scores or optimize it."""
     from esm.data import Alphabet
@@ -213,6 +213,8 @@ def curate(
         [c.sequence for p in pairs for c in (p.target, p.binder)]
     )
     components = linked_components(pairs, rows, groups)
+    snapshot = dict(records=[pair_to_record(p, (groups[p.target.sequence], groups[p.binder.sequence]), dict(official_row=r)) for p, r in zip(pairs, rows)], components=components, new_count=len(accepted), exclusions=excluded)
+    (cache / "screened_candidates.json").write_text(canonical_json(snapshot))
     split_sets = {}
     for p, c in zip(pairs, components):
         split_sets.setdefault(c, set()).add(p.split)
@@ -247,6 +249,16 @@ def curate(
             )
         )
     retained = Counter(r["split"] for r in records)
+    # Preserve exclusion evidence even if the minimum sample-size contract fails.
+    attempt = dict(
+        requested=list(counts),
+        retained=dict(retained),
+        exclusions=excluded,
+        index_sha256=INDEX_SHA,
+        metadata_sha256=METADATA_SHA,
+    )
+    attempt_path = cache / ("curation_attempt_" + digest(list(counts))[:12] + ".json")
+    attempt_path.write_text(canonical_json(attempt))
     if retained["train"] < 200 or min(retained["val"], retained["test"]) < 30:
         raise ValueError(f"Cohort too small after leakage filtering: {retained}")
     sha = write_manifest(

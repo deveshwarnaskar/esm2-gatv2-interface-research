@@ -67,7 +67,11 @@ def sequence_components(sequences, identity=0.30, coverage=0.80):
             b = unique[j]
             if min(len(a), len(b))/max(len(a), len(b)) < coverage:
                 continue
-            alignment = aligner.align(a, b)[0]
+            # Unrelated low-complexity chains can have no positive local alignment.
+            # Do not index an empty result or join them into a homology component.
+            alignment = next(iter(aligner.align(a, b)), None)
+            if alignment is None:
+                continue
             aligned = matches = 0
             for (a0, a1), (b0, b1) in zip(*alignment.aligned):
                 aligned += a1-a0
