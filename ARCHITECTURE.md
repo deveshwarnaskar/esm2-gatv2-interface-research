@@ -1875,3 +1875,236 @@ Diagnostics found 10/40 test masks with only one incoming target neighbor; their
 attention weight is necessarily one. The mean incoming degree over test masks is
 2.775. Edge-conditioned values still use geometry there, but a single-neighbor
 case cannot demonstrate an advantage from dynamic neighbor ranking.
+
+## 29. Geometry-signal diagnosis: subarchitectures and failure analysis
+
+This phase begins from main `3401804ef05e31a83681054950eeb62e1a907b39` on
+`research/geometry-signal-diagnosis` (draft PR #4). It continues the research
+rather than replacing ESM-2 or GATv2. Sections 28.6 and 28.14 are preserved
+historical experiments. Their manifests, predictions and checkpoints must not
+be overwritten or rerun to choose a more favorable result. Current diagnosis
+results are reported separately at the end of this section when executed.
+
+### 29.1 What "not working" means here
+
+There are three different questions. First, does the software compute the
+specified intervention? Zero-gate, gradient and invariance tests answer yes.
+Second, can optimization fit native residues in the training cohort? A fixed
+training probe compared with plain ESM-2 answers this. Third, does that gain
+transfer to unseen families? Validation and later untouched confirmation answer
+this. A passing test cannot substitute for the second or third answer.
+
+For example, suppose training delta NLL becomes -0.20 but validation delta is
++0.10. The adapter has learned something about training examples, yet those
+changes generalize poorly. That is overfitting, not a disconnected gradient.
+If both stay near zero, inspect the gate, its gradient, message gradients and
+actual hidden-state changes. If gradients are nonzero but updates remain tiny,
+optimization scale or information content may limit learning. These are diagnostic
+hypotheses; we do not identify a cause solely from a flat metric.
+
+Our historical frame runs selected epoch one and later validation loss worsened.
+That motivates more diverse data and explicit local-structure controls. It does
+not prove that the idea is impossible, or that adding a new module will fix it.
+ProteinMPNN's stronger task-level score is a clue that structure can be informative,
+but its richer inputs and different pretraining prevent attributing its advantage
+to one feature without a controlled experiment.
+
+### 29.2 Four computational paths, in one place
+
+The sequence-only control is the original frozen ESM2-8M with masked binder input.
+For all learned paths, ESM layer k receives the same masked binder tokens and
+produces h [Nb,320]. A separately encoded target produces t [Nt,320]. Native
+hidden binder labels never enter either embedding computation. Target tokens
+remain visible; homologous partner pairs are excluded by curation.
+
+```text
+S0: plain sequence control
+masked binder -> frozen ESM2 -> original LM head -> logits
+
+S1: target-interface context
+masked binder -> ESM2 layers 1..k -> h ---------------------------+
+target sequence -> same frozen layers -> t -> GATv2(h,t,Gcross) --+-> h'
+
+S2: binder local-structure context
+masked binder -> ESM2 layers 1..k -> h -> GATv2(h,h,Gintra) -------> h'
+
+S3: parallel local + interface context
+                                  +-> GATv2(h,t,Gcross) -> dt --+
+same pre-update masked h and t ----+                            +-> h'
+                                  +-> GATv2(h,h,Gintra) -> db --+
+
+For S1/S2/S3:
+h' -> remaining frozen ESM2 layers -> original LM head -> logits
+```
+
+The formulas are h'=h+tanh(gt)*Mt for cross only; h'=h+tanh(gb)*Mb for
+intra only; and h'=h+tanh(gt)*Mt+tanh(gb)*Mb for both. Mt and Mb include the
+existing adapter's output projection. Both branches in S3 read the SAME h;
+we do not feed one branch's output into the other. This removes branch-order
+asymmetry from this comparison. Each branch starts with its own zero gate.
+The target is never updated.
+
+S2 uses current masked binder states as both source and receiver. It does not
+encode the unmasked native binder a second time. Self-edges are removed so a
+node cannot simply send itself its own state as a supposed structural neighbor.
+Visible neighboring residues are legitimate context, just as in masked language
+modeling. N/CA/C coordinates are the intended structure conditioning; no side-chain
+identity features are introduced.
+
+S3 contains two adapters, so it has twice the branch parameters. Its performance
+cannot establish that target context is valuable merely because S3 beats S0.
+Compare S3 with S2, inspect each branch's update/gradient, and later use target
+geometry interventions. All these subarchitectures are diagnostic controls built
+from established methods, not independent novelty claims.
+
+Implementation: `diagnostic_model.py` reuses the unchanged `CrossInterfaceAdapter`.
+`GraphPair` holds two validated reference `InterfaceGraph` objects. `InterfaceESM`
+uses its existing target-context hook; the wrapper chooses the needed messages.
+Even the intra-only variant currently performs a target forward, whose output
+it ignores. This keeps the intervention wrapper simple; reported timings include
+that overhead and do not claim optimized intra-only inference.
+
+### 29.3 Graph connectivity without moving the evaluation target
+
+A cutoff controls which residues can exchange messages, not which amino acid is
+considered correct. Widening from 8 to 12 Angstroms should therefore change the
+graph while leaving the scored tasks fixed. Every diagnosis configuration uses
+the same native 8-Angstrom interface eligibility, mask fraction 0.15 and mask
+seed 49317. Training masks vary deterministically by epoch; validation masks
+remain fixed. The different mask seed defines a new experiment, not a rerun of
+historical pilots.
+
+| Connectivity | Edge inclusion | Important limitation |
+|---|---|---|
+| radius 8 | observed CA pairs <=8 A | may offer too few neighbors |
+| radius 10 | observed CA pairs <=10 A | more neighbors, possible irrelevant context |
+| radius 12 | observed CA pairs <=12 A | denser messages and higher cost |
+| bounded knn8 | nearest up to 8 observed sources, within 16 A | fewer than 8 allowed; no forced distant edges |
+
+Use the same rule for each active branch, excluding self-edges within the binder.
+For kNN, ties use ascending source index for determinism. Missing CA atoms cannot
+form edges. A chain moved far away produces an empty cross graph even in kNN.
+There is no automatic nearest-neighbor fallback that invents an interface.
+
+All diagnosis graphs use 16 RBF centers fixed over 0..16 Angstroms, with width
+16/15. The old graph scaled its RBF centers to its cutoff. Fixing the feature
+basis now isolates connectivity changes from changes in the distance encoding.
+This is a NEW protocol; its values must not be compared with old runs as though
+only the cutoff changed. CA uses [E,16]; frames append the established orientation
+features to give [E,33]. The original graph.py is unchanged.
+
+### 29.4 Larger cohort and an untouched final holdout
+
+`data/cohort.py` reads the full PINDER release index, not the 200-row development
+fixture. The release index contains 2,319,564 total records; only supported
+train/val/test rows enter candidate selection. The local index is 124,511,839
+bytes, pinned by SHA256
+`ced1936c4f36ea79161579df8d4b23bb4862b9c88f30af9defeeb85af99adac4`.
+The accompanying metadata is pinned by SHA256
+`3e3cfdc21d6c685891d6732edda13fea9d5566d056dfea56a2ae902ab80b4e6c`.
+Original data source: [PINDER release documentation](https://pinder-org.github.io/pinder/readme.html).
+Only selected individual structures are fetched; the complete terabyte-scale
+structure archive is not a dependency of this experiment.
+
+Before downloads, resolved chain lengths must be 30..256 each and sum to at
+most 384. Repeat those checks after strict parsing. Require at least five native
+8-Angstrom binder-interface residues. Candidate order is a fixed hash, not a
+model score. Select at most one complex per PDB to increase diversity. Request
+280 train, 70 validation and 70 test candidates before final component filtering.
+Curation fails rather than claiming a large cohort if fewer than 200 train or
+30 examples in either held-out split survive.
+
+Known historical PDB/chain/interface cluster links are excluded first. Then join
+new candidates AND all historical pilot examples into components using original
+cluster identifiers, source hashes and 30%-identity/80%-coverage sequence groups
+in either chain role. Exclude new components touching historical examples or
+crossing original split boundaries. Entire families, not residues, are the unit
+of separation. Aggregate diagnosis metrics by these joined components, not just
+the target sequence. This is more conservative than counting each complex as an
+independent replicate.
+
+The manifest stores aligned coordinate arrays, hashes, original index rows,
+exclusions and component identities. It is immutable after construction. The
+new official test subset is reserved for final confirmation: the diagnostic
+trainer and sweep script make no forward pass on it. Reading identifiers for
+split/leakage validation is allowed; computing model-selection scores is not.
+Remote structural homology and foundation-model pretraining overlap remain
+unresolved risks, so call this leakage-controlled, not a proof of zero leakage.
+
+### 29.5 What is measured during learning
+
+`training/diagnostic.py` records each optimizer step and each completed epoch.
+The reference masked loss remains unchanged. Gradients accumulate across ragged
+complexes and are weighted by mask count before one AdamW step.
+
+| Measurement | Definition | What it can diagnose |
+|---|---|---|
+| training full-vocabulary NLL | masked CE over all training batches | whether optimization reduces its actual objective |
+| fixed training-probe NLL | canonical-20 NLL on up to 64 hash-selected train complexes | comparable to base ESM at fixed masks |
+| validation NLL | canonical-20 family-macro NLL | transfer to held-out components |
+| gate value | raw scalar g per branch | whether the residual opens; tanh(g) is actual scale |
+| gate gradient | dL/dg before clipping | whether training can move the gate |
+| adapter gradient norm | global L2 norm before clipping | gradient scale and clipping pressure |
+| update norm | mean residue L2 norm of gated hidden-state change | how much each branch actually alters h |
+| graph degree | incoming source count at each scored residue | whether attention has a ranking choice |
+| masks | count per complex, batch and epoch | effective prediction sample size |
+
+The probe is fixed independently of losses; it is not all training data, and its
+metric is labeled accordingly. Training CE uses 33 vocabulary entries whereas
+probe/validation probabilities are renormalized over 20 amino acids. Do not
+interpret a numerical difference between those columns as overfitting without
+comparing the matched canonical-20 probe against its own ESM baseline.
+
+At gate zero, all gated update norms are zero and message-weight gradients from
+the task can be zero. That is expected initialization behavior. The gate gradient
+should still be able to move the scalar because the output projection is not
+also initialized to zero. Observe subsequent steps before diagnosing a dead
+adapter. Nonfinite losses/gradients raise an exception instead of being replaced
+with artificial good values.
+
+### 29.6 Predeclared selection and replication
+
+The study writes `protocol.json` before fitting. It includes the manifest hash,
+code hashes, masks, trial grid and decision rule. A resume rejects a changed
+protocol rather than silently combining experiments with different code.
+
+Stage A screens 8 combinations: CA/frames x radius 8/10/12/bounded knn8, at
+layer 3, learning rate 0.001, seed 7 and 2 epochs. Stage B holds the selected
+connectivity/geometry fixed and screens layers 1/3/5 x learning rates 0.001/0.003,
+also for 2 epochs. An identical configuration is reused, not rerun as another
+independent experiment. Rank only by family-macro validation NLL, breaking ties
+by stable configuration ID.
+
+Stage C fixes the selected graph/layer/learning rate and runs cross/intra/both
+x CA/frames x seeds 7/17/27 for 5 epochs. All six subarchitecture/geometry groups
+are reported, including failures. The combined variant's larger parameter count
+is recorded. Plain ESM uses identical examples/masks. Checkpoint selection uses
+validation only; no old test scores or new final holdout scores enter the search.
+
+A conservative validation gate requires all three replicated paired deltas to
+be negative AND each family-bootstrap 95% interval to have a negative upper
+bound. Validation selection itself creates optimism; this gate is a screen,
+not an unbiased confirmatory p-value. Only cross/both candidates can motivate
+target-interface counterfactual work; an intra-only gain cannot establish it.
+Freeze the candidate decision before independent final confirmation. If the
+screen fails, leave the new final holdout untouched and report that failure.
+
+### 29.7 Observed failures, corrections and unresolved questions
+
+| Observation | Interpretation | Action and current boundary |
+|---|---|---|
+| Earlier CA pilot had no detectable improvement | insufficient evidence of useful interface conditioning | preserved; added data/diagnostics rather than declaring success |
+| Richer frames also failed in earlier small experiment | orientations alone were not a demonstrated fix | compare local/cross/both context with wider graphs |
+| Many scored residues had one source neighbor | softmax is one; no neighbor ranking possible there | fixed-mask radius/kNN sweep; not proof that sparsity caused failure |
+| Full index exceeded initial 100 MB download bound | data-loading limit, not model error | bounded streaming download; retained checksum of the 124.5 MB index |
+| PDB parser raised invalid/missing B-factor error | malformed source record rejected by strict parsing | catch that named input exception, record exclusion; do not relax parser |
+| Many downloads failed length constraints | inefficient candidate filtering | prefilter released metadata, then recheck actual coordinates |
+| Resume test initially failed to simulate interruption | test harness checked the wrong argument position | corrected the harness; exact resumed learning then passed |
+| Desired held-out improvement not yet established | research hypothesis remains open | do not invent a positive result or claim uniqueness from working code |
+
+The code fixes address software/data-processing failures. They do not constitute
+scientific evidence that the geometry prerequisite has been overcome. Only the
+new measured comparisons can answer that. The main candidate contribution is
+still the matched same-sequence G+/G- geometry experiment, not these controls.
+Prior work already contains structural adapters, geometric features and GNNs.
+The novelty boundary in section 28.9 and the primary-source audit remains in force.
