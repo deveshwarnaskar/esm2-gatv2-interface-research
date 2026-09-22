@@ -19,7 +19,6 @@ from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import heapq
 from pathlib import Path
-import pyarrow.parquet as pq
 from Bio.PDB.PDBExceptions import PDBConstructionException
 import torch
 from .curation import download, sequence_components, PDB_BASE
@@ -94,6 +93,7 @@ def curate(
 ):
     """Reserve the official test split; do not inspect model scores or optimize it."""
     from esm.data import Alphabet
+    import pyarrow.parquet as pq
 
     torch.set_num_threads(1)
     if Path(output).exists():
