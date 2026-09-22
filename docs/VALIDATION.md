@@ -1,3 +1,30 @@
+# Geometry diagnosis continuation: 2026-09-22
+
+Branch `research/geometry-signal-diagnosis`, from main `3401804e`, draft PR #4.
+The old pilot/expanded experiments are preserved; they were not rerun for tuning.
+
+Executed software validation: **45 passed, 1 upstream warning in 8.90 seconds**
+with RUN_PRETRAINED=1, RUN_REAL_DATA=1 and PROTEINMPNN_DIR pointing to the cached
+pinned official implementation. This includes nine new diagnosis checks:
+CA/frame graph invariance, bounded kNN and missing-atom behavior, three zero-gated
+subarchitectures, intrachain prediction independence from target tokens, fixed
+masks across graph choices, linked components, exact interrupted/resumed learning
+and validation-gate logic. Tests explicitly track dataset requests and assert
+that the diagnostic trainer never requests the test split. No research gain is
+inferred from these tests.
+
+Curation initially stopped on a Bio.PDB PDBConstructionException: invalid/missing
+B factor at line 51. The new curator now catches that named input exception and
+records the rejected example; the reference parser remains strict and unchanged.
+The initial index download bound was too small for the full index; a bounded
+streaming download fetched 124,511,839 bytes and its hash is pinned. Released
+length metadata now filters candidates before structural downloads, followed by
+coordinate checks. Final cohort and empirical results are recorded only after
+completion.
+
+The canonical beginner explanation is ARCHITECTURE.md section 29. Historical
+validation records below describe earlier repository states.
+
 # Executed validation record
 
 PR #2 was merged externally at `7cc841c` while this task was running; its main merge is `1a50696`. Final reports/results are a follow-up in draft PR #3.

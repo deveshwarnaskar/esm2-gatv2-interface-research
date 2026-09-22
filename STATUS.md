@@ -1,3 +1,16 @@
+# Current diagnosis phase
+
+Current branch: `research/geometry-signal-diagnosis`, draft PR #4, based on main
+`3401804e`. The prior evidence is preserved. The new software has optional
+cross-only, intrachain-only and parallel-both GATv2 contexts; fixed-mask graph
+sweeps; and per-step training diagnostics. Full suite: 45 passing tests.
+
+Full-index cohort construction and new validation-only experiments are in progress.
+No new improvement or novelty claim is established. The final holdout is reserved;
+matched counterfactual training and de novo remain conditional/unimplemented.
+See canonical ARCHITECTURE.md section 29 for exact subarchitectures, failures,
+corrections and protocol. The earlier status below is historical.
+
 # What is actually finished?
 
 The canonical, detailed status and code-reading order are in [ARCHITECTURE.md](ARCHITECTURE.md), section 28. Current development is on `research/non-de-novo-mvp`, draft PR #3. PR #2 was merged externally during the session; no direct main commits were made.
