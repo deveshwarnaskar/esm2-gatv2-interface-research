@@ -17,7 +17,9 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
-from urllib.request import urlopen
+import threading
+import time
+import requests
 from Bio.Align import PairwiseAligner, substitution_matrices
 import torch
 from .pinder import load_pair
@@ -30,13 +32,55 @@ INDEX_SHA256 = "9767a4dddf24f872a13c8241ee876e265cc45a46418709da48e7b09e49ac6d57
 PDB_BASE = "https://pinderdata.org/2024-02/pdbs/"
 
 
+class SourceUnavailable(RuntimeError):
+    """Stop curation when transport fails; do not call a valid PDB an exclusion."""
+
+
+_source_sessions = threading.local()
+
+
+def _fetch_bounded(url):
+    """Reuse one HTTPS connection per curation worker to avoid proxy CONNECT bursts."""
+    session = getattr(_source_sessions, "session", None)
+    if session is None:
+        session = requests.Session()
+        _source_sessions.session = session
+    with session.get(url, timeout=30, stream=True) as response:
+        response.raise_for_status()
+        # iter_content decodes the CDN's gzip transfer encoding. raw.read would
+        # cache compressed wire bytes as a .pdb and fail strict parsing.
+        chunks = bytearray()
+        for chunk in response.iter_content(chunk_size=1024 * 1024):
+            chunks.extend(chunk)
+            if len(chunks) > 20_000_000:
+                raise ValueError("Individual download exceeds 20 MB limit")
+        return bytes(chunks)
+
+
 def download(url, path):
-    """Bounded individual download, atomic publication, reusable local cache."""
+    """Bounded download with transport retries, atomic publication and cache.
+
+    A proxy rejection or timeout is an infrastructure failure, not a biological
+    property of the complex. Four failed attempts stop the cohort rather than
+    silently altering which examples survive. A genuine 404/410 remains a
+    per-complex missing-file exclusion. The official bytes are never modified.
+    """
     path = Path(path)
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        with urlopen(url, timeout=30) as response:
-            raw = response.read(20_000_001)
+        for attempt in range(4):
+            try:
+                raw = _fetch_bounded(url)
+                break
+            except requests.exceptions.HTTPError as error:
+                if error.response is not None and error.response.status_code in (404, 410):
+                    raise
+                failure = error
+            except (requests.exceptions.RequestException, TimeoutError, OSError) as error:
+                failure = error
+            if attempt == 3:
+                raise SourceUnavailable(f"Official source unavailable: {url}") from failure
+            time.sleep(min(2 ** attempt, 4))
         if len(raw) > 20_000_000:
             raise ValueError("Individual download exceeds 20 MB limit")
         temporary = path.with_suffix(path.suffix + ".part")

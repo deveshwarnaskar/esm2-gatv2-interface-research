@@ -1,3 +1,29 @@
+# Official source and transport checkpoint: 2026-09-29
+
+Downloaded the official PINDER 2024-02 full index (124,511,839 bytes, SHA256
+`ced1936c4f36ea79161579df8d4b23bb4862b9c88f30af9defeeb85af99adac4`)
+and metadata (103,835,983 bytes, SHA256
+`3e3cfdc21d6c685891d6732edda13fea9d5566d056dfea56a2ae902ab80b4e6c`).
+Restored the two historical manifests directly from their GitHub blobs and
+verified the Git blob hashes and internal manifest checksums. The documented
+source preflight passed. The source files and PDB cache are gitignored.
+
+The first 640/120/120 attempt was interrupted after 64 train candidates were
+accepted because a transient proxy tunnel 403 accounted for 5,237 of 5,376
+logged exclusions. A previously rejected PDB subsequently downloaded. This was
+a **transport interruption**, not a leakage-screen cohort failure. No new
+manifest was frozen and no Stage A/B/C fit started. The raw progress, console
+log, hashes and summary are preserved under
+`results/diagnosis_transport_20260929_8ec22a0a7414/`.
+
+The downloader now reuses HTTPS sessions, retries transient failures, decodes
+CDN gzip transfers before caching PDB bytes, and aborts after persistent
+transport failure. The complete suite with all three opt-in integrations
+enabled passed: **54 passed, 1 upstream ProteinMPNN deprecation warning**.
+The official ProteinMPNN source and CA weight bytes match the SHA256 values in
+the earlier baseline provenance record. Test success validates software and
+input plumbing; it does not establish target-interface usefulness.
+
 # Runner continuation check: 2026-09-29
 
 `python -m pytest -q -rs` on the continuation snapshot reports **47 passed,

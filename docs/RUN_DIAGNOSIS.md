@@ -76,6 +76,14 @@ scores. If the validation gate fails, report that result and leave the new final
 holdout untouched. A passing cross/both screen still requires independent
 confirmation before the proposed matched G+/G- architecture starts.
 
+If the network proxy rejects a PDB or times out, the downloader retries over a
+persistent HTTPS session. Continued transport failure **aborts** curation; it
+must not be counted as a biological exclusion or used to freeze a biased cohort.
+Preserve the interrupted progress and console log in a new evidence directory,
+then resume under a new study name after repairing transport. Genuine missing
+official PDBs (404/410) remain input exclusions. The first transient-network
+attempt and its reason counts are preserved in `results/diagnosis_transport_20260929_8ec22a0a7414/`.
+
 ## 5. Beginner explanation
 
 A *candidate* is a downloaded complex before leak screening. A *component*
