@@ -1,4 +1,28 @@
-# Current diagnosis phase
+# Continuation status, 29 September 2026
+
+The latest remote main commit is `ab7760e` (PR #4 merged). This continuation
+adds component-level cohort screening, distinct immutable evidence files for
+failed curation attempts, and a portable missing-RSS-telemetry fallback. The
+local source snapshot passes **45 tests, with 3 integration tests skipped**.
+The earlier report of 47 uncommitted tests could not be recovered: this session
+received no Git checkout or previous uncommitted files.
+
+The two documented larger-cohort attempts remain negative: 280/70/70 candidates
+retained 193/50/49, then 400/70/70 retained 181/47/45 after leakage screening.
+Neither met the predeclared 200-training minimum. A 640/120/120 candidate budget
+is now declared in code; it has **not** been run or frozen. The pinned PINDER
+index, metadata and PDB cache are absent from this execution environment, and
+the PINDER data host was unreachable. The new official test subset has not
+been evaluated. Stage A, B and C results do not exist yet.
+
+After the data becomes available, run curation to a new manifest path, check
+its checksum/counts/exclusions, then run `interface_esm.diagnosis` in a new
+study directory. Keep all old result directories. Do not start the G+/G-
+architecture until a cross/both candidate passes the validation gate and the
+target-interface prerequisite is independently confirmed. See section 29.9 of
+`ARCHITECTURE.md` for the exact continuation gate and limitations.
+
+# Historical diagnosis phase
 
 Current branch: `research/geometry-signal-diagnosis`, draft PR #4, based on main
 `3401804e`. The prior evidence is preserved. The new software has optional

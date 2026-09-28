@@ -8,6 +8,10 @@ MATH: Select the smallest family-macro validation NLL, not the best old-test res
 Replicate selected graph/layer/LR across CA/frames and cross/intra/both at 3 seeds.
 PREREQUISITES: Nested experimental decisions, selection bias, matched masks,
 checkpoint resume, exploratory validation versus untouched final confirmation.
+STUDY LOOP: Read protocol() and write the eight A, six B and 18 C configurations
+on paper; predict which files can be read at each gate; run the synthetic
+holdout-isolation test; explain why validation selection is optimistic.
+STUDY SOURCE: docs/LEARNING_PATH.md and docs/EXPERIMENT_MATRIX.md.
 SOURCES: https://github.com/pinder-org/pinder ; https://arxiv.org/abs/2105.14491
 https://github.com/facebookresearch/esm ; structural adapter precedent:
 https://proceedings.mlr.press/v202/zheng23a.html

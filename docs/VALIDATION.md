@@ -1,3 +1,21 @@
+# Continuation check: 2026-09-29
+
+Recovered source from main `ab7760e`; the session's scratch directory had no
+Git checkout, no uncommitted component changes, and no PINDER source cache.
+Two documented candidate budgets remain unsuccessful: 280/70/70 -> 193/50/49,
+and 400/70/70 -> 181/47/45. No new manifest or Stage A/B/C result was made.
+The official final holdout was not scored.
+
+This continuation added whole-component screening and write-once failed-attempt
+evidence; two synthetic tests exercise transitive historical and cross-split
+links. A sandbox where the current PID is absent from psutil's process table
+now returns null RSS telemetry instead of failing scoring. Using Python 3.12,
+torch 2.2.2, NumPy 1.26.4, fair-esm 2.0.0, the complete locally available suite
+reported **45 passed, 3 skipped** with `python -m pytest -q`. The skipped
+integrations need pretrained weights, real PINDER files or ProteinMPNN assets;
+this is not the earlier all-opt-ins 45-test result or the reported uncommitted
+47-test state. No empirical improvement claim follows from these checks.
+
 # Geometry diagnosis continuation: 2026-09-22
 
 Branch `research/geometry-signal-diagnosis`, from main `3401804e`, draft PR #4.

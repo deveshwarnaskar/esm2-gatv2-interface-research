@@ -22,14 +22,25 @@ def evaluate(model, loader, alphabet, *, device="cpu", plain=False, transform=No
     reports allocator peak separately. Transforms keep native evaluation masks.
     """
     model.eval()
-    process = psutil.Process()
-    peak = [process.memory_info().rss]
+    # Some isolated PID namespaces expose no /proc entry for the current PID.
+    # Missing memory telemetry must not turn an otherwise valid model score
+    # into a failed experiment, and it must never be fabricated as zero.
+    try:
+        process = psutil.Process()
+        peak = [process.memory_info().rss]
+    except (psutil.Error, OSError):
+        process = None
+        peak = []
     stop = threading.Event()
     def monitor():
         while not stop.wait(.01):
-            peak[0] = max(peak[0], process.memory_info().rss)
-    thread = threading.Thread(target=monitor, daemon=True)
-    thread.start()
+            try:
+                peak[0] = max(peak[0], process.memory_info().rss)
+            except (psutil.Error, OSError):
+                break
+    thread = threading.Thread(target=monitor, daemon=True) if process else None
+    if thread:
+        thread.start()
     gpu = torch.device(device).type == "cuda"
     if gpu:
         torch.cuda.synchronize(device)
@@ -52,8 +63,14 @@ def evaluate(model, loader, alphabet, *, device="cpu", plain=False, transform=No
     finally:
         elapsed = time.perf_counter()-start
         stop.set()
-        thread.join()
+        if thread:
+            thread.join()
+    if process:
+        try:
+            peak.append(process.memory_info().rss)
+        except (psutil.Error, OSError):
+            pass
     return dict(rows=rows, **aggregate(rows), runtime_seconds=elapsed,
         examples_per_second=len(rows)/elapsed,
-        sampled_peak_rss_bytes=max(peak[0], process.memory_info().rss),
+        sampled_peak_rss_bytes=max(peak) if peak else None,
         peak_cuda_allocated_bytes=torch.cuda.max_memory_allocated(device) if gpu else None)

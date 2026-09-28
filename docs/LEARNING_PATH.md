@@ -36,6 +36,44 @@ gate? Why must frozen downstream layers retain autograd? Why does rotating only
 the binder differ from rotating the whole complex? Why can passing all tests
 still yield a model that performs worse than ESM-2?
 
+## Study rhythm for a new programmer
+
+Work five days per week for 60-90 minutes. On each day, spend about 20 minutes
+on one primary-source concept, 20 minutes tracing one real function and writing
+every tensor shape, 20 minutes predicting a test outcome before running it,
+and 10-30 minutes explaining the result in your own words. Keep a lab notebook:
+date, source URL, one equation, the command, what you expected, what happened,
+and one unresolved question. If the prediction was wrong, repeat the same tiny
+example the next day before moving on. A passing test is a software check, not
+evidence of a biological benefit.
+
+Weeks 1-2: Python functions/classes and PyTorch tensors, autograd and optimizers;
+use [the PyTorch beginner tutorials](https://pytorch.org/tutorials/beginner/basics/intro.html)
+and `tests/test_graph_and_baselines.py`. Week 3: ESM tokenization and frozen
+layers; read the [official ESM implementation](https://github.com/facebookresearch/esm)
+and trace one masked residue through `model.py`. Week 4: distances, rigid
+invariance, neighbor softmax and GATv2; read the attached GATv2 paper and
+`diagnostic_model.py`. Week 5: PDB alignment, PINDER splits, sequence homology
+and connected components; trace `data/cohort.py` and draw one historical
+bridge and one cross-split bridge by hand. Week 6: negative log likelihood,
+paired deltas, family bootstrap and validation selection; trace
+`training/diagnostic.py` and `diagnosis.py`. Weeks 7-8: reproduce the
+predeclared run only after the dataset freeze; write a one-page result including
+negative outcomes and compare it with the primary papers in `NOVELTY_AUDIT.md`.
+The weeks are learning checkpoints, not an experiment deadline.
+
+The other supplied PDF, *Evolutionary-scale prediction of atomic level protein
+structure with a language model* (Lin et al.), is ESMFold background. Read its
+introduction in week 3 to understand why protein language representations can
+carry structural information. Its structure-prediction result is a different
+task from this project's masked binder-residue likelihood test.
+
+Before changing the cohort code, explain why `--counts` is a *candidate* budget,
+why a whole connected component is excluded, and why a failed PDB parse should
+not consume the sole PDB slot. Before changing the model, explain why validation
+can choose a configuration while the untouched final holdout cannot. Start
+the next topic only after you can answer these without reading the code.
+
 ## When extending the code
 
 Also read [LM-Design's paper](https://proceedings.mlr.press/v202/zheng23a.html) and

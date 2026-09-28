@@ -2009,7 +2009,14 @@ structure archive is not a dependency of this experiment.
 Before downloads, resolved chain lengths must be 30..256 each and sum to at
 most 384. Repeat those checks after strict parsing. Require at least five native
 8-Angstrom binder-interface residues. Candidate order is a fixed hash, not a
-model score. Select at most one complex per PDB to increase diversity. Initially request 280 train, 70 validation and 70 test candidates before final component filtering. The first screen retained only 193 train / 50 validation / 49 test, below the 200-training minimum, so the candidate request was expanded to 400 / 70 / 70 without looking at any model scores.
+model score. Select at most one successfully parsed complex per PDB to increase
+diversity; a malformed first candidate does not consume that PDB's slot.
+Initially request 280 train, 70 validation and 70 test candidates before final
+component filtering. The first screen retained only 193 train / 50 validation /
+49 test, below the 200-training minimum, so the candidate request was expanded
+to 400 / 70 / 70 without looking at any model scores. The second screen
+retained 181 / 47 / 45 and also failed. The next declared pre-filter budget is
+640 / 120 / 120; this is not a claim that enough separated examples survive.
 Curation fails rather than claiming a large cohort if fewer than 200 train or
 30 examples in either held-out split survive.
 
@@ -2155,3 +2162,51 @@ Resume an interrupted study using its existing output directory and unchanged
 source: completed results are reused and epoch checkpoints resume. Changed source
 or protocol requires a new directory. Best adapter and last optimizer state are
 separate files; neither contains copies of frozen ESM weights.
+
+### 29.9 Continuation checkpoint, 29 September 2026
+
+The GitHub main branch already contains the diagnosis code and both failed
+curation reports. This execution workspace did not contain the prior Git checkout
+or the reported uncommitted 47-test/component changes. The continuation rebuilt
+the component-screening change from the repository's specification: linked
+components spanning either partner role are rejected in full if they touch a
+historical example or more than one original split. Undefined cluster labels
+do not create artificial links. Only successful PDB parses consume the one-PDB
+slot. A new curation attempt and its screened-candidate snapshot get content
+addressed, write-once names; older negative attempts stay untouched.
+
+The local source snapshot passed 45 tests, with three integration checks skipped
+because their external model/data assets were unavailable. This verifies
+software behavior including two added synthetic component tests. It is not a
+real-cohort freeze or a model performance result. The full 124,511,839-byte
+PINDER index, metadata, historical manifest bytes and selected structures are
+absent here; the PINDER host did not respond from this workspace. No new
+manifest checksum, final counts or Stage A/B/C scores can be reported. The
+new final holdout remains unscored.
+
+When the pinned files can be supplied in an execution environment with network
+and ESM weights, perform the following in order, recording each hash and failed
+attempt in a new location:
+
+1. Verify the full index and metadata SHA256 above. Make the 640/120/120
+   candidate attempt with `--counts 640 120 120` and both historical manifests.
+   Require at least 200 / 30 / 30 separated train/val/test examples. If it
+   fails, preserve the failure, predeclare another candidate budget without
+   inspecting model outcomes, and retry under a new path.
+2. Inspect the locked manifest's original splits, source hashes, joined
+   components and exclusion counts. Run the full tests and record package
+   versions and skipped opt-in checks. Never repair a locked manifest in place.
+3. Create a new study folder; run the existing `interface_esm.diagnosis` driver.
+   It writes `protocol.json` before Stage A, then screens graph geometry and
+   connectivity (A), layer/rate (B), and 18 scope/geometry/seed replications
+   (C). Read only validation and fixed training-probe scores for selection.
+4. Freeze the selected candidate or the negative decision. If no cross/both
+   group passes the predeclared three-seed family-bootstrap validation gate,
+   leave the final holdout untouched and report failure. A passing screen
+   still needs independent final confirmation before target-interface
+   usefulness is claimed. The matched G+/G- model is gated on that prerequisite.
+
+The prior CA/frames negative results remain part of the evidence and cannot be
+rebranded as success. Cohort leakage controls do not prove independence from
+remote structural homologs or ESM pretraining data. Publication and hiring
+outcomes cannot be guaranteed from a working implementation.

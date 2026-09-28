@@ -21,7 +21,10 @@ from interface_esm.diagnostic_model import (
 from interface_esm.model import InterfaceESM
 from interface_esm.training.diagnostic import DiagnosisConfig, DiagnosticDataset
 from interface_esm.data.dataset import pair_to_record, write_manifest
-from interface_esm.data.cohort import linked_components, sequence_components
+from interface_esm.data.cohort import (
+    linked_components, sequence_components, separated_components,
+    write_evidence_once,
+)
 
 
 def pair():
@@ -220,3 +223,65 @@ def test_validation_gate_requires_three_consistent_seeds():
 def test_no_positive_local_alignment_is_not_homology():
     groups = sequence_components(["A" * 40, "W" * 40])
     assert groups["A" * 40] != groups["W" * 40]
+
+
+def test_component_filter_excludes_transitive_historical_links_across_roles():
+    original = pair()
+    sequences = [
+        ("A" * 10, "C" * 10), ("D" * 10, "E" * 10),
+        ("F" * 10, "G" * 10), ("H" * 10, "I" * 10),
+    ]
+    pairs = [
+        replace(
+            original, example_id=str(i), pdb_id=f"p{i}", split="val" if i == 3 else "train",
+            target=replace(original.target, sequence=t),
+            binder=replace(original.binder, sequence=b),
+            source_hashes=(f"target{i}", f"binder{i}"),
+        )
+        for i, (t, b) in enumerate(sequences)
+    ]
+    rows = [
+        dict(pdb_id="p0", cluster_id="c0", cluster_id_R="link01", cluster_id_L="a"),
+        dict(pdb_id="p1", cluster_id="c1", cluster_id_R="b", cluster_id_L="link01",
+             ),
+        dict(pdb_id="p2", cluster_id="c2", cluster_id_R=None, cluster_id_L="UNDEFINED"),
+        dict(pdb_id="p3", cluster_id="c3", cluster_id_R="link13", cluster_id_L="b"),
+    ]
+    groups = {s: s for pair_ in pairs for s in (pair_.target.sequence, pair_.binder.sequence)}
+    kept, ids, rejected, _ = separated_components(pairs, rows, groups, new_count=3)
+    assert kept == [2]
+    assert {x["id"] for x in rejected} == {"0", "1"}
+    assert {x["reason"] for x in rejected} == {"Historical linked component"}
+    assert ids[0] == ids[1] == ids[3]
+    assert ids[2] != ids[0]
+
+
+def test_component_filter_excludes_whole_cross_split_family_and_evidence_is_immutable(tmp_path):
+    original = pair()
+    sequences = [("A" * 10, "C" * 10), ("D" * 10, "E" * 10), ("F" * 10, "G" * 10)]
+    pairs = [
+        replace(
+            original, example_id=str(i), pdb_id=f"p{i}",
+            split=("train", "val", "test")[i],
+            target=replace(original.target, sequence=t),
+            binder=replace(original.binder, sequence=b),
+            source_hashes=(f"target{i}", f"binder{i}"),
+        )
+        for i, (t, b) in enumerate(sequences)
+    ]
+    rows = [
+        dict(pdb_id="p0", cluster_id="c0", cluster_id_R="shared", cluster_id_L=None),
+        dict(pdb_id="p1", cluster_id="c1", cluster_id_R=None, cluster_id_L="shared"),
+        dict(pdb_id="p2", cluster_id="c2", cluster_id_R="UNDEFINED", cluster_id_L=None),
+    ]
+    groups = {s: s for pair_ in pairs for s in (pair_.target.sequence, pair_.binder.sequence)}
+    kept, ids, rejected, _ = separated_components(pairs, rows, groups, new_count=3)
+    assert kept == [2]
+    assert {x["id"] for x in rejected} == {"0", "1"}
+    assert {x["reason"] for x in rejected} == {"Cross-split linked component"}
+    assert ids[0] == ids[1] != ids[2]
+    path = tmp_path / "failed_attempt.json"
+    write_evidence_once(path, {"retained": 181})
+    write_evidence_once(path, {"retained": 181})
+    with pytest.raises(FileExistsError):
+        write_evidence_once(path, {"retained": 200})
