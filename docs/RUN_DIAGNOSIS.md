@@ -41,9 +41,10 @@ protocol.
 python -m interface_esm.continuation \
   --index runs/diagnosis-data/index.parquet \
   --cache runs/diagnosis-data \
-  --manifest runs/diagnosis-20260929/manifest.json \
-  --study runs/diagnosis-20260929 \
+  --manifest runs/diagnosis-20260929-budget2/manifest.json \
+  --study runs/diagnosis-20260929-budget2 \
   --historical results/pilot_manifest.json results/expanded_manifest.json \
+  --counts 640 90 90 \
   --preflight-only
 ```
 
@@ -57,8 +58,13 @@ Repeat the same command without `--preflight-only`, adding
 `--integration-tests` when the official ESM checkpoint and pinned PINDER
 fixture can be downloaded. Add `--proteinmpnn-dir PATH` when the official
 ProteinMPNN source and weight are present. The test report records which
-integrations were requested and which checks were skipped. The initial pre-filter
-budget is 640 train / 120 validation / 120 test candidates. The manifest is
+integrations were requested and which checks were skipped. The first pre-filter
+budget of 640/120/120 failed before leakage screening: only 94 validation
+candidates satisfied the fixed input rules. Its progress and log are preserved
+in `results/diagnosis_prefilter_20260929_5af4423554ca/`. **Before any new model
+fit**, the revised candidate budget was declared as 640 train / 90 validation /
+90 test. Keep `--counts 640 90 90` and the new study path above in the run command.
+The manifest is
 written only if at least 200 / 30 / 30 examples survive whole-component
 screening. Failed attempts get distinct write-once evidence files in the cache.
 

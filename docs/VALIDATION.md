@@ -1,3 +1,21 @@
+# Candidate-budget amendment: 2026-09-29
+
+The repaired, pinned-input 640/120/120 curation reached its training quota of
+640 but exhausted all fixed-eligibility validation candidates at 94/120. It
+stopped before test selection, component screening, cohort freeze or model
+training. The 640/120/120 record, reason counts and raw log are preserved in
+`results/diagnosis_prefilter_20260929_5af4423554ca/`; the earlier
+transport-interrupted attempt remains separately preserved below.
+
+Without inspecting any new model result, the next *candidate* budget was
+declared as 640/90/90. The 200/30/30 retained minimum, source SHA256 values,
+whole-component leakage rule, frozen masks, Stage A/B/C grid, validation gate
+and final-holdout reservation remain unchanged. The operator command now takes
+`--counts 640 90 90` and uses a new study directory. An early quota failure is
+now automatically written to a distinct immutable evidence file.
+After this code change, the complete suite with all three opt-in integrations
+enabled reported **56 passed, 1 upstream ProteinMPNN deprecation warning**.
+
 # Official source and transport checkpoint: 2026-09-29
 
 Downloaded the official PINDER 2024-02 full index (124,511,839 bytes, SHA256

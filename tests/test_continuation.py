@@ -37,3 +37,16 @@ def test_source_checksums_and_historical_identity_are_checked(tmp_path, monkeypa
             index, metadata, [historical],
             index_sha="wrong", metadata_sha=metadata_sha,
         )
+
+
+def test_reused_manifest_must_match_declared_amended_budget(monkeypatch):
+    hashes = {"index_sha256": "index", "metadata_sha256": "metadata",
+              "historical_manifest_hashes": ["pilot", "expanded"]}
+    document = {"payload": {"metadata": {
+        **hashes, "requested": [640, 90, 90],
+        "counts": {"train": 220, "val": 35, "test": 38},
+    }}}
+    monkeypatch.setattr(continuation, "read_manifest", lambda path: document)
+    assert continuation.locked_manifest("unused.json", hashes, (640, 90, 90)) is document
+    with pytest.raises(ValueError, match="different pre-filter budget"):
+        continuation.locked_manifest("unused.json", hashes, (640, 120, 120))

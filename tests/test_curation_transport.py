@@ -1,11 +1,14 @@
 """Network failures must not silently change the scientific cohort."""
 
 import hashlib
+import json
+from collections import Counter
+from types import SimpleNamespace
 
 import pytest
 import requests
 
-from interface_esm.data import curation
+from interface_esm.data import cohort, curation
 
 
 def test_transient_proxy_denials_are_retried(tmp_path, monkeypatch):
@@ -88,3 +91,21 @@ def test_cdn_encoded_transfer_is_decoded_before_pdb_cache(tmp_path, monkeypatch)
     path = tmp_path / "decoded.pdb"
     curation.download("https://example.org/decoded.pdb", path)
     assert path.read_bytes() == b"CRYST1  decoded PDB\n"
+
+
+def test_early_prefilter_shortfall_gets_write_once_evidence(tmp_path):
+    accepted = [(SimpleNamespace(split="train", example_id="accepted-1"), {})]
+    path = cohort.record_prefilter_failure(
+        tmp_path, (640, 90, 90), accepted,
+        [{"id": "excluded-1", "split": "val", "reason": "Homologous partners"}],
+        Counter(train=100, val=20), "val", 12000,
+    )
+    evidence = json.loads(path.read_text())
+    assert evidence["failed_split"] == "val"
+    assert evidence["accepted_ids"] == ["accepted-1"]
+    assert evidence["requested"] == [640, 90, 90]
+    assert cohort.record_prefilter_failure(
+        tmp_path, (640, 90, 90), accepted,
+        [{"id": "excluded-1", "split": "val", "reason": "Homologous partners"}],
+        Counter(train=100, val=20), "val", 12000,
+    ) == path

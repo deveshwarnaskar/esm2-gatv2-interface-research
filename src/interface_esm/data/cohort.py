@@ -95,6 +95,28 @@ def write_evidence_once(path, value):
         stream.write(content)
 
 
+def record_prefilter_failure(cache, counts, accepted, excluded, scanned, split, candidate_cap):
+    """Keep an immutable early quota failure before any component/model decision."""
+    attempt = dict(
+        status="insufficient_prefilter_candidates",
+        requested=list(counts),
+        failed_split=split,
+        accepted=dict(Counter(pair.split for pair, _ in accepted)),
+        accepted_ids=[pair.example_id for pair, _ in accepted],
+        exclusions=excluded,
+        scanned=dict(scanned),
+        candidate_cap=candidate_cap,
+        index_sha256=INDEX_SHA,
+        metadata_sha256=METADATA_SHA,
+    )
+    path = Path(cache) / (
+        "curation_prefilter_attempt_" + digest(list(counts))[:12] + "_"
+        + digest(attempt)[:12] + ".json"
+    )
+    write_evidence_once(path, attempt)
+    return path
+
+
 def linked_components(pairs, rows, groups):
     """Return component IDs joining sequence, structure-source and official keys."""
     parents = list(range(len(pairs)))
@@ -282,6 +304,9 @@ def curate(
                 if total >= quota:
                     break
         if total < quota:
+            record_prefilter_failure(
+                cache, counts, accepted, excluded, scanned, split, candidate_cap
+            )
             raise ValueError(f"Insufficient {split} candidates: {total}")
     historical_pairs = [record_to_pair(r) for r in old]
     pairs = [p for p, _ in accepted] + historical_pairs

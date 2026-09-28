@@ -54,40 +54,44 @@ def preflight(index, metadata, historical, *, index_sha=INDEX_SHA, metadata_sha=
     return observed
 
 
-def locked_manifest(path, hashes):
+def locked_manifest(path, hashes, requested=COUNTS):
     """Check a reused cohort without changing its records or computing test scores."""
     document = read_manifest(path)
     metadata = document["payload"]["metadata"]
     for key in ("index_sha256", "metadata_sha256", "historical_manifest_hashes"):
         if metadata.get(key) != hashes[key]:
             raise ValueError(f"Locked manifest has a different {key}")
-    if metadata.get("requested") != list(COUNTS):
+    if metadata.get("requested") != list(requested):
         raise ValueError("Locked manifest uses a different pre-filter budget")
-    counts = metadata.get("counts", {})
-    if any(counts.get(split, 0) < minimum for split, minimum in MINIMUM.items()):
+    retained = metadata.get("counts", {})
+    if any(retained.get(split, 0) < minimum for split, minimum in MINIMUM.items()):
         raise ValueError("Locked manifest does not meet the cohort minimum")
     return document
 
 
 def continue_study(index, cache, manifest, study, historical, *,
                    preflight_only=False, integration_tests=False,
-                   proteinmpnn_dir=None):
+                   proteinmpnn_dir=None, counts=COUNTS):
     """Resume exact protocol; keep old failures and results under their own names."""
+    counts = tuple(counts)
+    if (len(counts) != 3 or any(not isinstance(n, int) for n in counts)
+            or any(n < MINIMUM[split] for n, split in zip(counts, MINIMUM))):
+        raise ValueError("Candidate budget must meet 200/30/30 before filtering")
     index, cache, manifest, study = map(Path, (index, cache, manifest, study))
     hashes = preflight(index, index.with_name("metadata.parquet"), historical)
     if preflight_only:
-        print(canonical_json({"status": "source files verified", **hashes}))
+        print(canonical_json({"status": "source files verified", "requested": list(counts), **hashes}))
         return None
     study.mkdir(parents=True, exist_ok=True)
-    write_evidence_once(study / "source_preflight.json", hashes)
+    write_evidence_once(study / "source_preflight.json", {"requested": list(counts), **hashes})
     if not manifest.exists():
-        curate(index, cache, manifest, historical, counts=COUNTS)
-    document = locked_manifest(manifest, hashes)
+        curate(index, cache, manifest, historical, counts=counts)
+    document = locked_manifest(manifest, hashes, counts)
     write_evidence_once(
         study / "cohort_freeze.json",
         {"manifest_sha256": document["sha256"],
          "counts": document["payload"]["metadata"]["counts"],
-         "requested": list(COUNTS)},
+         "requested": list(counts)},
     )
     environment = os.environ.copy()
     if integration_tests:
@@ -126,6 +130,9 @@ def main():
     parser.add_argument("--manifest", required=True, type=Path)
     parser.add_argument("--study", required=True, type=Path)
     parser.add_argument("--historical", nargs="+", required=True, type=Path)
+    parser.add_argument("--counts", nargs=3, type=int, default=COUNTS,
+                        metavar=("TRAIN", "VAL", "TEST"),
+                        help="Recorded pre-filter budget; amend only after a preserved data failure")
     parser.add_argument("--preflight-only", action="store_true")
     parser.add_argument("--integration-tests", action="store_true",
                         help="Run the pretrained ESM and pinned network-backed PINDER checks")
@@ -138,6 +145,7 @@ def main():
             preflight_only=args.preflight_only,
             integration_tests=args.integration_tests,
             proteinmpnn_dir=args.proteinmpnn_dir,
+            counts=tuple(args.counts),
         )
     except (FileNotFoundError, ValueError) as error:
         parser.error(str(error))
