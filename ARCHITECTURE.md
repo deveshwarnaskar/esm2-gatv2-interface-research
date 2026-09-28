@@ -2234,3 +2234,7 @@ there is no new target-geometry effect to report. The old negative pilot and
 expanded-cohort attempts remain separate. The final holdout and matched G+/G-
 architecture are still gated by the independent target-interface validation
 prerequisite; no publication or hiring outcome follows from this checkpoint.
+The verified DR-GATv2 publisher article already combines ESM-2 features and
+GATv2 for interface-site classification. The present candidate question is
+different, but the names of the two components alone cannot establish novelty;
+see `docs/NOVELTY_AUDIT.md` for the prior-art boundaries.
