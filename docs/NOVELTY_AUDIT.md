@@ -1,6 +1,6 @@
 # CIGAT-ESM2 novelty audit
 
-Checked 2026-09-21. Canonical specification: [ARCHITECTURE.md](../ARCHITECTURE.md).
+Checked 2026-09-21; close prior art rechecked 2026-09-28. Canonical specification: [ARCHITECTURE.md](../ARCHITECTURE.md).
 This is a bounded primary-source search, not a proof of priority. No first-ever,
 publication-readiness, hiring or biological-improvement claim is supported.
 
@@ -12,6 +12,10 @@ folding and contrastive/decoy learning all have prior art. **LOGICA is an especi
 important additional comparison:** native-token-head-preserving context adapters
 and contrastive logit-space learning already exist. Refold also undermines any
 claim to invent a utility gate for unreliable structural information.
+DR-GATv2 combines ESM-2 features and GATv2 for a protein interface-site
+prediction task. Therefore even the *pair of named components* is established;
+the task, intervention location and controlled geometry question must be stated
+precisely to distinguish this project.
 
 The narrower candidate is a controlled empirical protocol: identical sequences
 and masked positions, explicit asymmetric target-to-binder invariant geometry,
@@ -52,7 +56,7 @@ nor a GATv2-specific advantage.
 | ContrastQA | [author repository](https://github.com/Cao-Labs/ContrastQA) | DockQ-label-guided contrastive graph learning for complex quality. Same-target decoy discrimination is established; CIGAT's endpoint is amino-acid prediction utility. |
 | DProQ | [paper](https://arxiv.org/abs/2205.10627) | Gated graph transformers for complex quality assessment. A geometry-quality classifier is not a new research task. |
 | ESM-GearNet | [paper](https://arxiv.org/abs/2303.06275), [code](https://github.com/DeepGraphLearning/ESM-GearNet) | Systematic sequence/structure fusion with ESM and structural encoders. Broad PLM+GNN novelty is untenable. |
-| DR-GATv2 | [publisher](https://www.iieta.org/journals/isi/paper/10.18280/isi.310615) | Previous audit recorded downstream ESM2/GATv2 interface classification. Publisher reopening failed in this pass; treat exact implementation/date details as unverified here. No official code was established. |
+| DR-GATv2 (2026) | [publisher article](https://iieta.org/journals/isi/paper/10.18280/isi.310615) | Uses ESM-2 residue embeddings, structural descriptors and residual GATv2 to classify protein interaction sites. This is substantial overlap in components, but predicts interface labels rather than masked binder amino acids from an intervened frozen ESM-2, and does not establish the same paired correct/wrong-pose test. No official code was established in this audit. |
 
 ## Search record and limits
 
@@ -68,8 +72,8 @@ A Life Sciences Literature PubMed search for `(protein language model) AND
 (structural adapter OR counterfactual OR contrastive geometry)` returned ten
 records; summaries included MULAN (PMID 40989496) and unrelated articles. This
 search is not comprehensive and metadata is not proof of technical overlap.
-Checked sources include the PubMed lookup and the failed DR-GATv2 publisher and
-ESM inverse-folding subpage opens. Search results and opaque model names were not
+The DR-GATv2 publisher article was reopened and inspected on 2026-09-28;
+the ESM inverse-folding subpage failed in the earlier pass. Search results and opaque model names were not
 used to invent an original repository. Private/unreleased work cannot be ruled out.
 
 ## What would make the contribution substantive
