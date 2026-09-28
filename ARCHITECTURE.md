@@ -2210,3 +2210,27 @@ The prior CA/frames negative results remain part of the evidence and cannot be
 rebranded as success. Cohort leakage controls do not prove independence from
 remote structural homologs or ESM pretraining data. Publication and hiring
 outcomes cannot be guaranteed from a working implementation.
+
+### 29.10 Resumable operator path and current evidence
+
+The new `interface_esm.continuation` entry point implements the ordered
+preflight -> cohort -> tests -> Stage A -> Stage B -> Stage C sequence. See
+`docs/RUN_DIAGNOSIS.md` for its exact command. Before creating a study, it checks
+the released full index and metadata SHA256 and validates both historical
+manifests. It uses the already declared 640/120/120 pre-filter candidate budget,
+requires at least 200/30/30 after component screening, and verifies the locked
+manifest's source hashes and counts. It writes evidence only once, saves each
+test report under a content-derived name, and passes the locked manifest to the
+validation-only diagnosis driver. The driver's protocol records source hashes,
+configuration, seeds, learning rates, graph choices, selection rule and final
+holdout isolation; each fit has its own result and checkpoint. Exact resume
+reuses matching records and a changed source requires a new study directory.
+
+The continuation code passed **47 local tests with three optional integrations
+skipped**. A documented CLI preflight rejected this workspace's missing pinned
+data and historical manifests before making a study. Consequently the larger
+cohort has not been frozen, all 8 A, 6 B and 18 C runs remain unexecuted, and
+there is no new target-geometry effect to report. The old negative pilot and
+expanded-cohort attempts remain separate. The final holdout and matched G+/G-
+architecture are still gated by the independent target-interface validation
+prerequisite; no publication or hiring outcome follows from this checkpoint.

@@ -1,3 +1,15 @@
+# Runner continuation check: 2026-09-29
+
+`python -m pytest -q -rs` on the continuation snapshot reports **47 passed,
+3 skipped**. The two added tests check fail-closed behavior before any study
+directory is created and verification of pinned source/historical manifest
+identity. The three skips are opt-in tests requiring the official ESM checkpoint,
+PINDER fixture, and ProteinMPNN source/weight. The CLI preflight was also run
+with the documented file paths: it rejected the absent index, metadata and two
+historical manifests and did not create a study. This is a software result, not
+a cohort freeze or a geometry-signal measurement. The previous 45-pass check
+below remains the historical component-screening checkpoint.
+
 # Continuation check: 2026-09-29
 
 Recovered source from main `ab7760e`; the session's scratch directory had no

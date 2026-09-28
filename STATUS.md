@@ -1,5 +1,18 @@
 # Continuation status, 29 September 2026
 
+The continuation branch `research/geometry-diagnosis-continuation-20260929`
+adds `python -m interface_esm.continuation` and the step-by-step operator guide
+at `docs/RUN_DIAGNOSIS.md`. Its preflight rejects absent or mismatched pinned
+sources before making a study directory; it then locks the larger cohort, saves
+test evidence, and runs the predeclared Stage A -> B -> C validation study. The
+local complete suite now reports **47 passed, 3 skipped** (two new runner
+preflight tests added). The optional external integration checks were skipped.
+No pinned data or PDB cache has become available here, so no larger cohort or
+new empirical result exists. The new final holdout remains unscored.
+
+The paragraph below records the earlier checkpoint on this branch; its 45-pass
+count is historical.
+
 The latest remote main commit is `ab7760e` (PR #4 merged). This continuation
 adds component-level cohort screening, distinct immutable evidence files for
 failed curation attempts, and a portable missing-RSS-telemetry fallback. The
