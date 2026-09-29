@@ -8,7 +8,6 @@ matched altered pose is explicit; callers must report exclusions.
 from dataclasses import dataclass, replace
 import hashlib
 import json
-import math
 import torch
 from .diagnostic_model import GraphPair, diagnostic_graph
 
@@ -61,15 +60,13 @@ def matched_wrong_pose(pair, connectivity="8", geometry="ca", *,
     native_degree, native_distance = _stats(native, len(pair.binder.sequence))
     observed = pair.target.atom_mask[:, 1]
     center = pair.target.backbone[observed, 1].mean(0)
-    binder_center = pair.binder.backbone[pair.binder.atom_mask[:, 1], 1].mean(0)
-    if not torch.isfinite(center).all() or not torch.isfinite(binder_center).all():
+    if not torch.isfinite(center).all():
         raise ValueError("No observed CA centroid")
     identifier = str(pair.example_id)
     digest = hashlib.sha256(json.dumps([seed, identifier]).encode()).digest()
     generator = torch.Generator().manual_seed(int.from_bytes(digest[:8], "big"))
     native_edges = set(map(tuple, native.edge_index.T.tolist()))
     n = native.edge_index.shape[1]
-    best = None
     for trial in range(attempts):
         rotation = _rotation(generator, pair.target.backbone.dtype, center.device)
         # Keep the target near the bound interface; test independent translations
@@ -85,11 +82,22 @@ def matched_wrong_pose(pair, connectivity="8", geometry="ca", *,
         distance_error = float((distances.sort().values -
                                 native_distance.sort().values).abs().max())
         overlap = len(native_edges & set(map(tuple, graph.edge_index.T.tolist()))) / n
-        if degree_error <= max_degree_error and distance_error <= max_distance_error and overlap <= max_edge_overlap:
+        # Source labels are invisible when target states are zero. Require a
+        # changed geometry feature multiset at a receiving binder residue.
+        def receiver_features(g):
+            return [g.edge_features[g.edge_index[1] == i].sort(dim=0).values
+                    for i in range(g.n_binder)]
+        changed = any(not torch.allclose(a, b, atol=1e-5)
+                      for a, b in zip(receiver_features(native), receiver_features(graph))
+                      if a.shape == b.shape)
+        if (degree_error <= max_degree_error and
+                distance_error <= max_distance_error and
+                overlap <= max_edge_overlap and changed):
             audit = dict(example_id=identifier, seed=seed, trial=trial,
                          edges=n, max_receiver_degree_error=degree_error,
                          max_sorted_distance_error=distance_error,
                          native_edge_overlap=overlap,
+                         receiver_geometry_changed=True,
                          target_observed_ca=int(observed.sum()),
                          binder_observed_ca=int(pair.binder.atom_mask[:, 1].sum()),
                          geometry=geometry, connectivity=connectivity)
