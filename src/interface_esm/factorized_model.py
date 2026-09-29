@@ -84,7 +84,8 @@ class FactorizedTargetAdapter(nn.Module):
             return self.branches["pose"].query
         if "intra" in self.branches:
             return self.branches["intra"].query
-        return self.branches["sequence"].message[0]
+        from types import SimpleNamespace
+        return SimpleNamespace(in_features=self.dim)
 
     @property
     def pose_message(self):
