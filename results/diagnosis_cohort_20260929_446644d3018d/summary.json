@@ -1,0 +1,82 @@
+{
+  "archive": {
+    "manifest": {
+      "archive": "manifest.json.gz",
+      "archive_sha256": "9aa5502ad3d7dcba55a34d292ad58e0f2078b2b8d203986c92a038023b1445d2",
+      "source": "runs/diagnosis-20260929-budget2-recovered/manifest.json",
+      "uncompressed_bytes": 21878593,
+      "uncompressed_sha256": "8a153f32ad2f3bab6d3cf11d4e6673533bec9e87cff57281e56702da57b59274"
+    },
+    "screened_candidates": {
+      "archive": "screened_candidates.json.gz",
+      "archive_sha256": "d326911ce13f6ce5d5033649be5ae48099cd8c91186017f21d7c6267bf4d3535",
+      "source": "runs/diagnosis-data/screened_candidates_3d0923f1e351_60588de954b1.json",
+      "uncompressed_bytes": 47360358,
+      "uncompressed_sha256": "08cc52026f80ebb2bc4903508698c4f011db187e35a4857a0982ddbb8c0b4711"
+    }
+  },
+  "candidate_budget": [
+    640,
+    90,
+    90
+  ],
+  "exclusions_by_split_and_reason": {
+    "test": {
+      "Cross-split linked component": 30,
+      "Historical linked component": 2,
+      "Homologous partners": 38
+    },
+    "train": {
+      "Blank altlocs in duplicate residue VAL (' ', 31, ' ') of chain 'R' at line 227.": 2,
+      "Cross-split linked component": 196,
+      "Fewer than five native interface residues": 177,
+      "Historical linked component": 152,
+      "Homologous partners": 131,
+      "No CA interface at selected cutoff": 5,
+      "PDB already selected": 182,
+      "Resolve noncanonical/disordered polymer residues first": 22
+    },
+    "val": {
+      "Cross-split linked component": 28,
+      "Fewer than five native interface residues": 2,
+      "Historical linked component": 4,
+      "Homologous partners": 33
+    }
+  },
+  "historical_manifest_hashes": [
+    "b7c51ff7c09b3deeaeb53ebc1f7307ca0574216b0701a7c39b3379304d6e13d4",
+    "682004be25705049d2d416b408f617915cfa807a622bf0420088ab75b9d8b20c"
+  ],
+  "manifest_content_sha256": "446644d3018ddb0089e04e7c32218625a8e8eec178d049b0316e9e2b8b4fe25f",
+  "retained": {
+    "test": 58,
+    "train": 292,
+    "val": 58
+  },
+  "runtime": {
+    "fair_esm": "2.0.0",
+    "numpy": "2.3.5",
+    "pyarrow": "25.0.1",
+    "python": "3.12.14",
+    "torch": "2.14.0"
+  },
+  "source_sha256": {
+    "index": "ced1936c4f36ea79161579df8d4b23bb4862b9c88f30af9defeeb85af99adac4",
+    "metadata": "3e3cfdc21d6c685891d6732edda13fea9d5566d056dfea56a2ae902ab80b4e6c"
+  },
+  "status": "frozen",
+  "tests": {
+    "integrations": [
+      "pretrained ESM-2 8M",
+      "official PINDER fixture",
+      "official CA-ProteinMPNN"
+    ],
+    "result": "56 passed, 1 upstream ProteinMPNN deprecation warning"
+  },
+  "verification": {
+    "cross_split_official_keys_homology_groups_source_hashes_and_components": 0,
+    "final_holdout_scored": false,
+    "historical_component_overlaps": 0,
+    "same_pdb_once": true
+  }
+}

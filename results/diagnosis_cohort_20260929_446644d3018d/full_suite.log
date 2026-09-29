@@ -1,0 +1,10 @@
+........................................................                 [100%]
+=============================== warnings summary ===============================
+tests/test_training_evaluation.py::test_official_proteinmpnn_cannot_read_masked_native_labels
+  /workspace/scratch/df5caf3ea0f2/cigat-esm2/runs/diagnosis-data/external/ProteinMPNN/protein_mpnn_utils.py:799: UserWarning: Using torch.cross without specifying the dim arg is deprecated.
+  Please either pass the dim explicitly or simply use torch.linalg.cross.
+  The default value of dim will change to agree with that of linalg.cross in a future release. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/Cross.cpp:63.)
+    n_2 = F.normalize(torch.cross(u_2, u_1), dim=-1)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+56 passed, 1 warning in 43.74s
