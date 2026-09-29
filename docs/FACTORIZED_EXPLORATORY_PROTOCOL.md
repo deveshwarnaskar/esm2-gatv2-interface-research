@@ -142,3 +142,11 @@ V3 is a second exploratory feasibility amendment prompted by a discovered
 control defect, not a preregistered confirmatory comparison. Check coverage and
 family representation before using a common paired subset. If the retained
 cohort is too small or biased, report failure and obtain independent structures.
+
+Before reviewing V3 coverage, require at least 200 matched training complexes,
+50 matched development complexes and 25 distinct development diagnostic
+components for exploratory model fitting. Use the same matched subset for every
+arm; report its relation to the full 228/64 split, every excluded complex and
+the family-level balance. These thresholds are engineering feasibility gates,
+not a confirmatory statistical power calculation. If any fail, stop the model
+comparison instead of weakening them after viewing outcomes.
