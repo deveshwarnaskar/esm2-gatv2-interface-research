@@ -1,0 +1,102 @@
+{
+  "all_test_evaluated": false,
+  "archive_bytes": 8441474,
+  "archive_sha256": "a3843b9063002979462172d8a4730842770932fdfb75c87e2ae3896d3576fb1e",
+  "configs": [
+    {
+      "key": "d5d7ae49224d7878",
+      "layer": 1,
+      "learning_rate": 0.001,
+      "paired_ci95": [
+        -0.0023809046230532905,
+        -0.0001315151561390275
+      ],
+      "paired_delta_nll": -0.001132932034405795,
+      "validation_nll": 2.726420224796642,
+      "wall_seconds": 96.65575902699993
+    },
+    {
+      "key": "ab13b08569387685",
+      "layer": 1,
+      "learning_rate": 0.003,
+      "paired_ci95": [
+        -0.010875226801091974,
+        0.0030580476197329415
+      ],
+      "paired_delta_nll": -0.0035123933445323596,
+      "validation_nll": 2.7240407634865154,
+      "wall_seconds": 95.63497693499994
+    },
+    {
+      "key": "8da06d9f936d41fe",
+      "layer": 3,
+      "learning_rate": 0.001,
+      "paired_ci95": [
+        -0.03554337272589857,
+        0.01631544359705661
+      ],
+      "paired_delta_nll": -0.00938115499236367,
+      "validation_nll": 2.718172001838684,
+      "wall_seconds": 88.2189343880002
+    },
+    {
+      "key": "3d4a9f35bfcb9a91",
+      "layer": 3,
+      "learning_rate": 0.003,
+      "paired_ci95": [
+        -0.01531770641153509,
+        0.001959532228383148
+      ],
+      "paired_delta_nll": -0.006617973067543723,
+      "validation_nll": 2.720935183763504,
+      "wall_seconds": 92.18217470200034
+    },
+    {
+      "key": "4cdb7ca090dbbe5c",
+      "layer": 5,
+      "learning_rate": 0.001,
+      "paired_ci95": [
+        -0.0014095654812726107,
+        0.0005087840557098379
+      ],
+      "paired_delta_nll": -0.00041814934123646127,
+      "validation_nll": 2.727135007489811,
+      "wall_seconds": 84.82774478400006
+    },
+    {
+      "key": "48795fe454d7be91",
+      "layer": 5,
+      "learning_rate": 0.003,
+      "paired_ci95": [
+        -0.016230286359786985,
+        0.010549601980231024
+      ],
+      "paired_delta_nll": -0.0028882151300256903,
+      "validation_nll": 2.7246649417010222,
+      "wall_seconds": 85.4959332630001
+    }
+  ],
+  "manifest_content_sha256": "446644d3018ddb0089e04e7c32218625a8e8eec178d049b0316e9e2b8b4fe25f",
+  "n_configurations": 6,
+  "reused_stage_a_keys": [
+    "8da06d9f936d41fe"
+  ],
+  "selected_shared_config": {
+    "after_layer": 3,
+    "batch_size": 4,
+    "clip_norm": 1.0,
+    "connectivity": "8",
+    "device": "cpu",
+    "epochs": 2,
+    "geometry": "frames",
+    "hidden_dim": 64,
+    "learning_rate": 0.001,
+    "mask_fraction": 0.15,
+    "mask_seed": 49317,
+    "scope": "cross",
+    "seed": 7,
+    "weight_decay": 0.01
+  },
+  "selection_scope": "validation only; Stage C still required",
+  "stage": "B"
+}
