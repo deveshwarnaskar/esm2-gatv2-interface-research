@@ -22,8 +22,8 @@ jobs:
           python -c 'from interface_esm.data.dataset import read_manifest; d=read_manifest("development_manifest.json"); assert len(d["payload"]["records"]) == 292'
       - name: Audit physical pose-control coverage on inner split
         run: |
-          python -m interface_esm.pose_control_audit \\
-            --manifest development_manifest.json \\
+          python -m interface_esm.pose_control_audit \
+            --manifest development_manifest.json \
             --output pose_control_audit.json --attempts 64
       - uses: actions/upload-artifact@v4
         with:
