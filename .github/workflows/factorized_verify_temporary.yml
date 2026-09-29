@@ -24,12 +24,12 @@ jobs:
         run: |
           python -m interface_esm.pose_control_audit \
             --manifest development_manifest.json \
-            --output pose_control_audit.json --attempts 64
+            --output pose_control_v2_audit.json --variant v2 --attempts 256
       - uses: actions/upload-artifact@v4
         with:
           name: train-derived-development
           path: |
             development_manifest.json
             development_audit.json
-            pose_control_audit.json
+            pose_control_v2_audit.json
           if-no-files-found: error
