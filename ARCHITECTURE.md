@@ -2278,3 +2278,10 @@ selection, and the matched G+/G- proposal remains unimplemented. The novelty
 audit's negative current-architecture verdict still applies: the cohort freeze
 is a necessary experimental control, not evidence that ESM-2 plus GATv2 is a
 new mechanism or that the model improves binder design.
+
+
+### 29.12 Completed Gate C and architecture gate, 29 September 2026
+
+The exact frozen manifest and A/B archives were hash-verified on GitHub Actions run 36583500981. The unchanged diagnosis driver completed 18 Stage C replications on three seeds for cross/intra/both × CA/frames, yielding 31 unique A/B/C runs. The registered `decision.json` is negative: no cross/both group met the criterion that every seed improve validation NLL and every family-bootstrap 95% upper bound be below zero. Each of the six group intervals crosses zero. The most favorable pooled family-macro validation NLL (both/frames) was 2.71606, with paired delta −0.01149 and interval [−0.04663, 0.02267]. This does not validate target geometry. Full score and checkpoint evidence is at `results/diagnosis_stage_c_20260929_446644d3018d/`.
+
+The final holdout is still reserved; it was not used for model selection. The precondition for the proposed matched G+/G− counterfactual architecture is **not met**. That proposal must not be reinterpreted as completed or as an automatic fix. Any successor is a new exploratory study on a separate branch: first determine whether target messages carry a pose-dependent signal beyond target sequence and graph-density artifacts, then compare a predeclared mechanism against capacity-matched mean, intra-only and structural-adapter controls and close primary prior art. Fresh train/validation splits or a nested selection scheme are needed before another architecture search; repeated tuning on these 58 validation examples would overfit the gate. The current implementation remains a diagnostic baseline without demonstrated original architecture or biological utility.
