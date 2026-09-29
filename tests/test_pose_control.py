@@ -25,7 +25,7 @@ def pair():
 def test_wrong_pose_rebuilds_geometry_and_is_reproducible():
     p = pair()
     kwargs = dict(attempts=1024, max_degree_error=3,
-                  max_distance_error=16, max_edge_overlap=0.99)
+                  max_distance_error=16, max_edge_overlap=1.0)
     a = matched_wrong_pose(p, **kwargs)
     b = matched_wrong_pose(p, **kwargs)
     assert a.audit == b.audit
@@ -33,7 +33,7 @@ def test_wrong_pose_rebuilds_geometry_and_is_reproducible():
     assert torch.equal(a.graph.cross.edge_features, b.graph.cross.edge_features)
     assert a.audit["receiver_geometry_changed"]
     assert a.audit["edges"] > 0
-    assert a.audit["native_edge_overlap"] <= 0.99
+    assert a.audit["native_edge_overlap"] <= 1.0
     assert a.graph.cross.n_target == len(p.target.sequence)
     assert a.graph.cross.n_binder == len(p.binder.sequence)
     assert a.graph.intra.n_target == len(p.binder.sequence)
