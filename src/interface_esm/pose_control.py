@@ -52,7 +52,7 @@ def matched_wrong_pose(pair, connectivity="8", geometry="ca", *,
     pair.binder.validate()
     if attempts < 1 or max_degree_error < 0 or max_distance_error < 0:
         raise ValueError("Invalid search budget or matching tolerance")
-    if not 0 <= max_edge_overlap < 1:
+    if not 0 <= max_edge_overlap <= 1:
         raise ValueError("Invalid native-overlap bound")
     native = diagnostic_graph(pair.target, pair.binder, connectivity, geometry)
     if native.edge_index.shape[1] == 0:
