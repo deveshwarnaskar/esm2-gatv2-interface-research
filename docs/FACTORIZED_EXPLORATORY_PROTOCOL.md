@@ -59,3 +59,33 @@ separate graph-feature-shuffle ablation, not proof of a realizable wrong pose.
 No pose-versus-wrong-pose performance conclusion is permitted until that control,
 the common training runner, and matching audit are implemented. The sealed
 original test is outside both the inner split and these exploratory comparisons.
+
+
+## Rigid-pose feasibility checkpoint, 29 September 2026
+
+The first physical control rotates and translates the complete observed target
+backbone as a rigid body, then rebuilds cross edges and optional local-frame
+features from coordinates. It never uses native binder labels or scores to choose
+a transform. Its default matching rule requires the exact edge count and exact
+per-receiver degree vector, maximum sorted RBF-derived distance difference 1 A,
+and a changed feature multiset at a receiving binder residue. Contact topology
+may remain identical because the geometry features still change. It fails
+explicitly when no candidate passes.
+
+Hosted [run 36609071143](https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/actions/runs/36609071143)
+passed 65 software tests with three optional skips, rebuilt the audited
+228/64 inner manifest (SHA256
+`1a12e6af4d1fb16ecafbb7d306f8baea51a8bcea1ce1e4eabb0c6c956bf6f0ae`),
+and tried 64 deterministic rigid motions per complex. **No complexes matched:
+228/228 training and 64/64 development failed.** The complete per-ID failure
+audit is in the `train-derived-development` artifact of that run.
+
+This is a negative *control-feasibility* result, not a model-performance result.
+The proposed preregistered equal-budget comparison cannot be run with this
+control: there is no paired training/development population. Do not silently
+replace it with source-index permutation (an exact null for the pose branch),
+feature shuffle (a distinct ablation), or unmatched random poses. A revised
+control search or matching tolerance is a new, explicitly amended exploratory
+protocol. Audit coverage, geometry change, distance/degree balance, and
+representation of development families before fitting any model. The original
+58 validation and 58 final-test complexes remain outside this work.
