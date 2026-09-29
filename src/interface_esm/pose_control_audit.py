@@ -19,8 +19,7 @@ def audit(manifest, *, connectivity="8", geometry="ca", attempts=128, variant="v
         pair = record_to_pair(record)
         try:
             match = generator(pair, connectivity, geometry, attempts=attempts)
-            rows.append(dict(split=record["split"], example_id=pair.example_id,
-                             matched=True, **match.audit))
+            rows.append(dict(split=record["split"], matched=True, **match.audit))
         except ValueError as exc:
             rows.append(dict(split=record["split"], example_id=pair.example_id,
                              matched=False, reason=str(exc)))
