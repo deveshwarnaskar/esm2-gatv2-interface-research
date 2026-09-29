@@ -14,6 +14,7 @@ that it can change amino-acid predictions correctly as a computation. They do
 1. [Canonical architecture](ARCHITECTURE.md) - inputs, outputs, mathematics, code-reading order and actual evidence.
 2. [Validation](docs/VALIDATION.md) - executed tests and experiments.
 3. [Novelty audit](docs/NOVELTY_AUDIT.md) - prior art and the bounded candidate contribution.
+4. [Continue the geometry diagnosis](docs/RUN_DIAGNOSIS.md) - pinned data preflight, cohort freeze, tests, and Stage A/B/C commands.
 
 ## The stronger research question
 

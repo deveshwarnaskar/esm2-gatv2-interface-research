@@ -1,4 +1,76 @@
-# Current diagnosis phase
+# Completed Gate C diagnosis, 29 September 2026
+
+The frozen 292/58/58 PINDER study completed all 18 Stage C replications on seeds 7/17/27 after the archived eight Stage A and six Stage B screens. The run index has 31 unique fits, with Stage B reusing one A configuration. The registered validation-only decision is **negative**: all six scope/geometry groups fail the three-seed family-bootstrap gate. Every cross/both replicate has a positive 95% upper bound; the best pooled family-macro NLL (both/frames, 2.71606) has a paired delta of −0.01149 with interval [−0.04663, 0.02267]. Small average gains do not establish reproducible target-interface utility. The reserved final test remains unscored. The matched G+/G− architecture is not started.
+
+Complete results, checkpoints, hashes and the decision are under `results/diagnosis_stage_c_20260929_446644d3018d/`. Hosted [run 36583500981](https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/actions/runs/36583500981) succeeded. Its suite recorded 53 passed, 3 optional integrations skipped; the earlier cohort archive separately records 56 integration-enabled passes. The novel architecture question is unresolved. A successor must be studied on a separate branch under new preregistered controls and fresh prior-art audit. PR #5 remains the draft diagnosis checkpoint.
+
+---
+
+# Current continuation checkpoint, 29 September 2026
+
+The larger leakage-controlled diagnosis cohort is **frozen** from the pinned
+official PINDER 2024-02 index and metadata. Their SHA256 values are
+`ced1936c4f36ea79161579df8d4b23bb4862b9c88f30af9defeeb85af99adac4`
+and `3e3cfdc21d6c685891d6732edda13fea9d5566d056dfea56a2ae902ab80b4e6c`.
+Both historical manifests passed their embedded hash checks. The amended,
+predeclared **640/90/90 candidate** attempt retained **292 train / 58
+validation / 58 reserved final-test** complexes after whole-component screening,
+above the fixed 200/30/30 minimum. Its immutable manifest content SHA256 is
+`446644d3018ddb0089e04e7c32218625a8e8eec178d049b0316e9e2b8b4fe25f`.
+The manifest, complete screened-candidate snapshot, exclusions, logs and
+checksums are preserved at `results/diagnosis_cohort_20260929_446644d3018d/`.
+The earlier failed 640/120/120 attempt remains at its original path.
+
+The full suite on this recovered machine passed **56 tests**, including the
+pretrained ESM-2, real PINDER fixture and official CA-ProteinMPNN integrations;
+one warning comes from upstream ProteinMPNN. A separate retained-record audit
+found 408 unique PDBs, no shared official/homology/source/component key across
+splits, and no component shared with the historical manifests. The predeclared
+Stage A -> Stage B -> Stage C runner has started on this frozen cohort. Until
+`decision.json` exists, there is **no new validated geometry-signal result**.
+The final holdout has not been scored, and the G+/G- architecture remains gated.
+Current implementation is not established as an original architecture; the
+primary-source comparison is in `docs/NOVELTY_AUDIT.md`. Publication and hiring
+outcomes cannot be promised.
+
+# Earlier continuation status, 29 September 2026
+
+The continuation branch `research/geometry-diagnosis-continuation-20260929`
+adds `python -m interface_esm.continuation` and the step-by-step operator guide
+at `docs/RUN_DIAGNOSIS.md`. Its preflight rejects absent or mismatched pinned
+sources before making a study directory; it then locks the larger cohort, saves
+test evidence, and runs the predeclared Stage A -> B -> C validation study. The
+local complete suite now reports **47 passed, 3 skipped** (two new runner
+preflight tests added). The optional external integration checks were skipped.
+No pinned data or PDB cache has become available here, so no larger cohort or
+new empirical result exists. The new final holdout remains unscored.
+
+The paragraph below records the earlier checkpoint on this branch; its 45-pass
+count is historical.
+
+The latest remote main commit is `ab7760e` (PR #4 merged). This continuation
+adds component-level cohort screening, distinct immutable evidence files for
+failed curation attempts, and a portable missing-RSS-telemetry fallback. The
+local source snapshot passes **45 tests, with 3 integration tests skipped**.
+The earlier report of 47 uncommitted tests could not be recovered: this session
+received no Git checkout or previous uncommitted files.
+
+The two documented larger-cohort attempts remain negative: 280/70/70 candidates
+retained 193/50/49, then 400/70/70 retained 181/47/45 after leakage screening.
+Neither met the predeclared 200-training minimum. A 640/120/120 candidate budget
+is now declared in code; it has **not** been run or frozen. The pinned PINDER
+index, metadata and PDB cache are absent from this execution environment, and
+the PINDER data host was unreachable. The new official test subset has not
+been evaluated. Stage A, B and C results do not exist yet.
+
+After the data becomes available, run curation to a new manifest path, check
+its checksum/counts/exclusions, then run `interface_esm.diagnosis` in a new
+study directory. Keep all old result directories. Do not start the G+/G-
+architecture until a cross/both candidate passes the validation gate and the
+target-interface prerequisite is independently confirmed. See section 29.9 of
+`ARCHITECTURE.md` for the exact continuation gate and limitations.
+
+# Historical diagnosis phase
 
 Current branch: `research/geometry-signal-diagnosis`, draft PR #4, based on main
 `3401804e`. The prior evidence is preserved. The new software has optional

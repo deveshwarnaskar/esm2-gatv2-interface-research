@@ -1,0 +1,5 @@
+# Frozen larger PINDER diagnosis cohort
+
+This is the first 640/90/90 input attempt after the preserved 640/120/120 quota failure. The official pinned PINDER source and both historical manifests passed SHA256 validation. The whole-component screen retained 292 train, 58 validation and 58 reserved final-test complexes, exceeding the fixed 200/30/30 minimum. The internal manifest content hash is `446644d3018ddb0089e04e7c32218625a8e8eec178d049b0316e9e2b8b4fe25f`. No final-test labels were scored.
+
+`manifest.json.gz` and `screened_candidates.json.gz` are deterministic gzip archives of the exact raw JSON files. `summary.json` records SHA256 hashes of both raw and compressed bytes. Decompress the manifest to a new `runs/` study directory before running the diagnosis. The raw files and selected PDB cache are execution inputs; these compressed copies are the durable evidence. `curation_attempt.json` keeps all exclusions. `console.log` and `full_suite.log` record execution and complete optional-integration tests. The older negative attempts remain at their prior paths.

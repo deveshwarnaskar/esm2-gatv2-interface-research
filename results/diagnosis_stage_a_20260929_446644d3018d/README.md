@@ -1,0 +1,3 @@
+# Stage A frozen-cohort checkpoint
+
+All eight predeclared graph/geometry screens have completed on the immutable 292/58/58 cohort. Concatenate `stage_a_files.tar.gz.part00` and `stage_a_files.tar.gz.part01` in that order to reconstruct the gzip tar; `summary.json` records every part hash and the complete archive hash. The tar contains every configuration, diagnostic graph, history, result and best/last adapter/optimizer checkpoint, plus source preflight, protocol and full integration-test report. Stage B/C remain required; Stage A alone cannot establish target-interface utility. No final-test score was computed. Extract only into a new study directory with the same source/protocol and manifest.

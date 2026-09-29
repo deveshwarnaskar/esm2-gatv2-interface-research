@@ -21,10 +21,20 @@ from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, PageBreak,
                                Preformatted, Table, TableStyle, KeepTogether)
 
 ROOT = Path(__file__).resolve().parents[1]
-FONT_ROOT = Path('C:/Windows/Fonts')
-for name, filename in [('Body', 'arial.ttf'), ('BodyBold', 'arialbd.ttf'),
-                       ('Mono', 'consola.ttf')]:
-    pdfmetrics.registerFont(TTFont(name, str(FONT_ROOT/filename)))
+FONT_SETS = [
+    (Path('C:/Windows/Fonts'), ('arial.ttf', 'arialbd.ttf', 'consola.ttf')),
+    (Path('/usr/share/fonts/truetype/dejavu'),
+     ('DejaVuSans.ttf', 'DejaVuSans-Bold.ttf', 'DejaVuSansMono.ttf')),
+]
+font_root, filenames = next(
+    ((root, files) for root, files in FONT_SETS
+     if all((root / name).exists() for name in files)),
+    (None, None),
+)
+if font_root is None:
+    raise FileNotFoundError('Arial or DejaVu fonts required for architecture PDF')
+for name, filename in zip(('Body', 'BodyBold', 'Mono'), filenames):
+    pdfmetrics.registerFont(TTFont(name, str(font_root / filename)))
 pdfmetrics.registerFontFamily('Body', normal='Body', bold='BodyBold', italic='Body', boldItalic='BodyBold')
 styles = getSampleStyleSheet()
 styles.add(ParagraphStyle('Text', fontName='Body', fontSize=9.5, leading=14,
@@ -56,7 +66,7 @@ def footer(canvas, doc):
     canvas.line(45, 39, A4[0]-45, 39)
     canvas.setFont('Body', 8)
     canvas.setFillColor(colors.HexColor('#607487'))
-    canvas.drawString(45, 26, 'CIGAT-ESM2 | Research implementation and evidence | 21 September 2026')
+    canvas.drawString(45, 26, 'CIGAT-ESM2 | Research implementation and evidence | 29 September 2026')
     canvas.drawRightString(A4[0]-45, 26, str(doc.page))
     canvas.restoreState()
 
@@ -68,12 +78,12 @@ def build():
              Paragraph('Complete architecture<br/>and non-de-novo MVP', styles['Chapter']), Spacer(1, 22),
              Paragraph('A beginner-readable technical specification, executable code map, actual experiments and the boundary of the proposed contribution.', styles['Text']),
              Spacer(1, 25), Paragraph('Evidence before claims', styles['Sub']),
-             Paragraph('The internal graph intervention works as software. The first real pilot showed no detectable improvement. Counterfactual geometry training is a proposed research stage, not an established result. This document distinguishes implementation, experiments and future work.', styles['Text']),
-             Spacer(1, 25), Paragraph('Canonical source: ARCHITECTURE.md<br/>Research branch: research/non-de-novo-mvp<br/>Repository: deveshwarnaskar/esm2-gatv2-interface-research', styles['Text']), PageBreak()]
+             Paragraph('The internal graph intervention works as software. The first real pilot showed no detectable improvement. A larger leakage-controlled cohort is frozen, and validation-only geometry diagnosis is underway. Counterfactual geometry training remains a proposed research stage.', styles['Text']),
+             Spacer(1, 25), Paragraph('Canonical source: ARCHITECTURE.md<br/>Continuation: frozen PINDER cohort and Stage A-C diagnosis, 29 September 2026<br/>Repository: deveshwarnaskar/esm2-gatv2-interface-research', styles['Text']), PageBreak()]
     lines = (ROOT/'ARCHITECTURE.md').read_text(encoding='utf-8').splitlines()
     headings = [l[3:] for l in lines if l.startswith('## ')]
     story.append(Paragraph('Reading map', styles['Chapter']))
-    story.append(Paragraph('Start with sections 4-6 for the mechanism; section 23 gives the code-reading order. Section 28 is the current implementation handbook and evidence record. Sections 14-20 describe the later, unimplemented de novo pipeline.', styles['Text']))
+    story.append(Paragraph('Start with sections 4-6 for the mechanism; section 23 gives the code-reading order. Sections 28-29 contain the implemented code, negative results, frozen diagnosis cohort, and validation-only continuation gate. Sections 14-20 describe the later, unimplemented de novo pipeline.', styles['Text']))
     for h in headings:
         story.append(Paragraph(inline(h), styles['Text']))
     story.append(PageBreak())
@@ -110,11 +120,21 @@ def build():
         if line.startswith('## '):
             story.append(Paragraph(inline(line[3:]), styles['Chapter'])); i += 1; continue
         if line.startswith('### '):
+            if line.startswith(('### 29.9 ', '### 29.11 ')):
+                story.append(PageBreak())
             story.append(Paragraph(inline(line[4:]), styles['Sub'])); i += 1; continue
         if line.startswith('- ') or re.match(r'^\d+\. ', line):
-            story.append(Paragraph(inline(line), styles['Text'])); i += 1; continue
+            item = [line]; i += 1
+            while (i < len(lines) and lines[i].strip()
+                   and not lines[i].strip().startswith(('#','```','|','- ','>'))
+                   and not re.match(r'^\d+\. ', lines[i].strip())):
+                item.append(lines[i].strip()); i += 1
+            story.append(Paragraph(inline(' '.join(item)), styles['Text']))
+            continue
         paragraph = [line.lstrip('> ')]; i += 1
-        while i < len(lines) and lines[i].strip() and not lines[i].strip().startswith(('#','```','|','- ','>')):
+        while (i < len(lines) and lines[i].strip()
+               and not lines[i].strip().startswith(('#','```','|','- ','>'))
+               and not re.match(r'^\d+\. ', lines[i].strip())):
             paragraph.append(lines[i].strip()); i += 1
         story.append(Paragraph(inline(' '.join(paragraph)), styles['Text']))
     SimpleDocTemplate(str(output), pagesize=A4, rightMargin=45,leftMargin=45,

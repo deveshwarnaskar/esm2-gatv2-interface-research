@@ -1,10 +1,17 @@
 # CIGAT-ESM2 novelty audit
 
-Checked 2026-09-21. Canonical specification: [ARCHITECTURE.md](../ARCHITECTURE.md).
+Checked 2026-09-21; close prior art rechecked 2026-09-29. Canonical specification: [ARCHITECTURE.md](../ARCHITECTURE.md).
 This is a bounded primary-source search, not a proof of priority. No first-ever,
 publication-readiness, hiring or biological-improvement claim is supported.
 
 ## Verdict
+
+**Current architectural verdict: no demonstrated original architecture.** The
+implemented method is a sensible, testable integration, but the zero-gated
+cross-chain GATv2 residual inside frozen ESM-2 is not presently defensible as a
+first-of-kind mechanism. The paired correct/wrong-geometry trust objective is a
+proposed later stage, not implemented or validated. We should not make this the
+sole paper claim before the Stage C result and a fresh exact-mechanism audit.
 
 The stack is substantially composed of existing ideas. Structural adapters,
 internal PLM interventions, gated residuals, cross-chain conditioning, inverse
@@ -12,6 +19,10 @@ folding and contrastive/decoy learning all have prior art. **LOGICA is an especi
 important additional comparison:** native-token-head-preserving context adapters
 and contrastive logit-space learning already exist. Refold also undermines any
 claim to invent a utility gate for unreliable structural information.
+DR-GATv2 combines ESM-2 features and GATv2 for a protein interface-site
+prediction task. Therefore even the *pair of named components* is established;
+the task, intervention location and controlled geometry question must be stated
+precisely to distinguish this project.
 
 The narrower candidate is a controlled empirical protocol: identical sequences
 and masked positions, explicit asymmetric target-to-binder invariant geometry,
@@ -37,7 +48,8 @@ nor a GATv2-specific advantage.
 | LM-Design (2023) | [paper](https://proceedings.mlr.press/v202/zheng23a.html), [ByProt](https://github.com/BytedProtein/ByProt) | Structural adapters turn PLMs into sequence designers, including complexes. Internal structure-conditioned design is established. Our matched geometry intervention protocol is narrower. |
 | PST (2024) | [paper](https://arxiv.org/abs/2401.14819), [code](https://github.com/BorgwardtLab/PST) | Structural GNN information alters ESM attention Q/K/V. Our between-block asymmetric residual differs in implementation, not in inventing internal structural fusion. |
 | MULAN (2025) | [paper](https://doi.org/10.1093/bioadv/vbaf117), [code](https://github.com/DFrolova/MULAN) | Angle-based structure adapter on ESM-2. Lightweight structural adaptation and invariant angles are prior art. |
-| SPURS (2025/2026 volume) | [paper](https://www.nature.com/articles/s41467-025-67609-4), [code](https://github.com/luo-group/SPURS) | Rewires generative sequence/structure models for stability. Our masked-interface endpoint differs; structural information changing later ESM computation is established. |
+| SPURS (2025/2026 volume) | [paper](https://www.nature.com/articles/s41467-025-67609-4), [code](https://github.com/luo-group/SPURS) | Inserts a structural adapter after an internal layer of frozen ESM-2, then uses later ESM-2 layers. Its stability endpoint differs, but internal frozen-ESM-2 structural injection is established. |
+| proseLM (2024 preprint) | [author preprint](https://www.biorxiv.org/content/10.1101/2024.08.03.606485v1), [author repository](https://github.com/Profluent-AI/proseLM-public) | Adapts protein language models for structure-conditioned sequence design, including native-residue recovery. The available abstract does not establish identical cross-interface GATv2 or paired wrong-geometry training; it is nonetheless close task-level prior art. |
 | ProSST (2024) | [paper](https://proceedings.neurips.cc/paper_files/paper/2024/file/3ed57b293db0aab7cc30c44f45262348-Paper-Conference.pdf), [code](https://github.com/openmedlab/ProSST) | Quantized structure tokens and disentangled sequence/structure attention. Our graph uses continuous pair geometry. |
 | MINT (2026) | [paper](https://www.nature.com/articles/s41467-025-67971-3), [code](https://github.com/VarunUllanat/mint) | Cross-chain protein language modeling. Interacting partners conditioning sequence representations is established. |
 | PepMLM (2025) | [paper](https://doi.org/10.1038/s41587-025-02761-2), [code](https://github.com/programmablebio/pepmlm) | Target-sequence-conditioned masked peptide generation. CIGAT adds explicit geometry; target-conditioned reconstruction itself is established. |
@@ -52,7 +64,7 @@ nor a GATv2-specific advantage.
 | ContrastQA | [author repository](https://github.com/Cao-Labs/ContrastQA) | DockQ-label-guided contrastive graph learning for complex quality. Same-target decoy discrimination is established; CIGAT's endpoint is amino-acid prediction utility. |
 | DProQ | [paper](https://arxiv.org/abs/2205.10627) | Gated graph transformers for complex quality assessment. A geometry-quality classifier is not a new research task. |
 | ESM-GearNet | [paper](https://arxiv.org/abs/2303.06275), [code](https://github.com/DeepGraphLearning/ESM-GearNet) | Systematic sequence/structure fusion with ESM and structural encoders. Broad PLM+GNN novelty is untenable. |
-| DR-GATv2 | [publisher](https://www.iieta.org/journals/isi/paper/10.18280/isi.310615) | Previous audit recorded downstream ESM2/GATv2 interface classification. Publisher reopening failed in this pass; treat exact implementation/date details as unverified here. No official code was established. |
+| DR-GATv2 (2026) | [publisher article](https://iieta.org/journals/isi/paper/10.18280/isi.310615) | Uses ESM-2 residue embeddings, structural descriptors and residual GATv2 to classify protein interaction sites. This is substantial overlap in components, but predicts interface labels rather than masked binder amino acids from an intervened frozen ESM-2, and does not establish the same paired correct/wrong-pose test. No official code was established in this audit. |
 
 ## Search record and limits
 
@@ -68,9 +80,13 @@ A Life Sciences Literature PubMed search for `(protein language model) AND
 (structural adapter OR counterfactual OR contrastive geometry)` returned ten
 records; summaries included MULAN (PMID 40989496) and unrelated articles. This
 search is not comprehensive and metadata is not proof of technical overlap.
-Checked sources include the PubMed lookup and the failed DR-GATv2 publisher and
-ESM inverse-folding subpage opens. Search results and opaque model names were not
-used to invent an original repository. Private/unreleased work cannot be ruled out.
+The DR-GATv2 publisher article was reopened and inspected on 2026-09-28;
+SPURS methods and the proseLM author abstract/repository were rechecked on
+2026-09-29. These are preliminary mechanism comparisons; the predeclared Stage C
+diagnosis and subsequent exact-mechanism search remain outstanding.
+The ESM inverse-folding subpage failed in the earlier pass. Search results and
+opaque model names were not used to invent an original repository.
+Private or unreleased work cannot be ruled out.
 
 ## What would make the contribution substantive
 

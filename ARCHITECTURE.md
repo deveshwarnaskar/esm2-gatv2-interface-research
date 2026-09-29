@@ -2009,7 +2009,14 @@ structure archive is not a dependency of this experiment.
 Before downloads, resolved chain lengths must be 30..256 each and sum to at
 most 384. Repeat those checks after strict parsing. Require at least five native
 8-Angstrom binder-interface residues. Candidate order is a fixed hash, not a
-model score. Select at most one complex per PDB to increase diversity. Initially request 280 train, 70 validation and 70 test candidates before final component filtering. The first screen retained only 193 train / 50 validation / 49 test, below the 200-training minimum, so the candidate request was expanded to 400 / 70 / 70 without looking at any model scores.
+model score. Select at most one successfully parsed complex per PDB to increase
+diversity; a malformed first candidate does not consume that PDB's slot.
+Initially request 280 train, 70 validation and 70 test candidates before final
+component filtering. The first screen retained only 193 train / 50 validation /
+49 test, below the 200-training minimum, so the candidate request was expanded
+to 400 / 70 / 70 without looking at any model scores. The second screen
+retained 181 / 47 / 45 and also failed. The next declared pre-filter budget is
+640 / 120 / 120; this is not a claim that enough separated examples survive.
 Curation fails rather than claiming a large cohort if fewer than 200 train or
 30 examples in either held-out split survive.
 
@@ -2155,3 +2162,126 @@ Resume an interrupted study using its existing output directory and unchanged
 source: completed results are reused and epoch checkpoints resume. Changed source
 or protocol requires a new directory. Best adapter and last optimizer state are
 separate files; neither contains copies of frozen ESM weights.
+
+### 29.9 Continuation checkpoint, 29 September 2026
+
+The GitHub main branch already contains the diagnosis code and both failed
+curation reports. This execution workspace did not contain the prior Git checkout
+or the reported uncommitted 47-test/component changes. The continuation rebuilt
+the component-screening change from the repository's specification: linked
+components spanning either partner role are rejected in full if they touch a
+historical example or more than one original split. Undefined cluster labels
+do not create artificial links. Only successful PDB parses consume the one-PDB
+slot. A new curation attempt and its screened-candidate snapshot get content
+addressed, write-once names; older negative attempts stay untouched.
+
+The local source snapshot passed 45 tests, with three integration checks skipped
+because their external model/data assets were unavailable. This verifies
+software behavior including two added synthetic component tests. It is not a
+real-cohort freeze or a model performance result. The full 124,511,839-byte
+PINDER index, metadata, historical manifest bytes and selected structures are
+absent here; the PINDER host did not respond from this workspace. No new
+manifest checksum, final counts or Stage A/B/C scores can be reported. The
+new final holdout remains unscored.
+
+When the pinned files can be supplied in an execution environment with network
+and ESM weights, perform the following in order, recording each hash and failed
+attempt in a new location:
+
+1. Verify the full index and metadata SHA256 above. Make the 640/120/120
+   candidate attempt with `--counts 640 120 120` and both historical manifests.
+   Require at least 200 / 30 / 30 separated train/val/test examples. If it
+   fails, preserve the failure, predeclare another candidate budget without
+   inspecting model outcomes, and retry under a new path.
+2. Inspect the locked manifest's original splits, source hashes, joined
+   components and exclusion counts. Run the full tests and record package
+   versions and skipped opt-in checks. Never repair a locked manifest in place.
+3. Create a new study folder; run the existing `interface_esm.diagnosis` driver.
+   It writes `protocol.json` before Stage A, then screens graph geometry and
+   connectivity (A), layer/rate (B), and 18 scope/geometry/seed replications
+   (C). Read only validation and fixed training-probe scores for selection.
+4. Freeze the selected candidate or the negative decision. If no cross/both
+   group passes the predeclared three-seed family-bootstrap validation gate,
+   leave the final holdout untouched and report failure. A passing screen
+   still needs independent final confirmation before target-interface
+   usefulness is claimed. The matched G+/G- model is gated on that prerequisite.
+
+The prior CA/frames negative results remain part of the evidence and cannot be
+rebranded as success. Cohort leakage controls do not prove independence from
+remote structural homologs or ESM pretraining data. Publication and hiring
+outcomes cannot be guaranteed from a working implementation.
+
+### 29.10 Resumable operator path and current evidence
+
+The new `interface_esm.continuation` entry point implements the ordered
+preflight -> cohort -> tests -> Stage A -> Stage B -> Stage C sequence. See
+`docs/RUN_DIAGNOSIS.md` for its exact command. Before creating a study, it checks
+the released full index and metadata SHA256 and validates both historical
+manifests. It uses the already declared 640/120/120 pre-filter candidate budget,
+requires at least 200/30/30 after component screening, and verifies the locked
+manifest's source hashes and counts. It writes evidence only once, saves each
+test report under a content-derived name, and passes the locked manifest to the
+validation-only diagnosis driver. The driver's protocol records source hashes,
+configuration, seeds, learning rates, graph choices, selection rule and final
+holdout isolation; each fit has its own result and checkpoint. Exact resume
+reuses matching records and a changed source requires a new study directory.
+
+The continuation code passed **47 local tests with three optional integrations
+skipped**. A documented CLI preflight rejected this workspace's missing pinned
+data and historical manifests before making a study. Consequently the larger
+cohort has not been frozen, all 8 A, 6 B and 18 C runs remain unexecuted, and
+there is no new target-geometry effect to report. The old negative pilot and
+expanded-cohort attempts remain separate. The final holdout and matched G+/G-
+architecture are still gated by the independent target-interface validation
+prerequisite; no publication or hiring outcome follows from this checkpoint.
+The verified DR-GATv2 publisher article already combines ESM-2 features and
+GATv2 for interface-site classification. The present candidate question is
+different, but the names of the two components alone cannot establish novelty;
+see `docs/NOVELTY_AUDIT.md` for the prior-art boundaries.
+
+### 29.11 Frozen larger cohort and live diagnosis, 29 September 2026
+
+The earlier paragraphs in 29.9-29.10 describe their own historical checkpoints.
+The official 2024-02 PINDER index and metadata were subsequently obtained and
+verified against the exact SHA256 constants in `data/cohort.py`. Both historical
+manifests were recovered byte-for-byte from GitHub and passed their internal
+content-hash checks. A transient proxy failure was preserved separately as
+transport evidence. The repaired 640/120/120 candidate attempt then reached
+640 training candidates but only 94 of the required 120 validation candidates.
+It stopped before component screening or model fitting and remains an immutable
+negative input result at `results/diagnosis_prefilter_20260929_5af4423554ca/`.
+
+Before viewing any new model score, the candidate budget was amended to
+640/90/90. The identity screen, 200/30/30 retained minimum, masks, Stage A/B/C
+grid, validation selection rule and final-holdout reservation did not change.
+The recovered attempt accepted all 640/90/90 pre-filter quotas and screened
+856 total complexes, including historical records. Whole-component exclusion
+retained **292 train, 58 validation and 58 reserved final-test** complexes.
+The immutable manifest content SHA256 is
+`446644d3018ddb0089e04e7c32218625a8e8eec178d049b0316e9e2b8b4fe25f`.
+The manifest, full screened-candidate snapshot, all exclusions, source checksums
+and logs are preserved as deterministic gzip or text files at
+`results/diagnosis_cohort_20260929_446644d3018d/`; the `summary.json` there
+records both compressed and uncompressed file hashes. An independent audit of
+the retained records found 408 unique PDBs, no cross-split official key,
+homology-group, source-hash or component overlap, and no historical component
+overlap. This does not rule out remote structural homology or ESM pretraining
+overlap.
+
+The complete suite on the frozen input passed **56 tests**, including opt-in
+pretrained ESM-2, pinned PINDER fixture and official CA-ProteinMPNN checks.
+The sole warning is an upstream ProteinMPNN `torch.cross` deprecation. The
+predeclared diagnosis driver has begun its validation-only Stage A fits on the
+frozen cohort. There is not yet a Stage C decision or independently confirmed
+target-interface effect. The final holdout has not been scored for model
+selection, and the matched G+/G- proposal remains unimplemented. The novelty
+audit's negative current-architecture verdict still applies: the cohort freeze
+is a necessary experimental control, not evidence that ESM-2 plus GATv2 is a
+new mechanism or that the model improves binder design.
+
+
+### 29.12 Completed Gate C and architecture gate, 29 September 2026
+
+The exact frozen manifest and A/B archives were hash-verified on GitHub Actions run 36583500981. The unchanged diagnosis driver completed 18 Stage C replications on three seeds for cross/intra/both × CA/frames, yielding 31 unique A/B/C runs. The registered `decision.json` is negative: no cross/both group met the criterion that every seed improve validation NLL and every family-bootstrap 95% upper bound be below zero. Each of the six group intervals crosses zero. The most favorable pooled family-macro validation NLL (both/frames) was 2.71606, with paired delta −0.01149 and interval [−0.04663, 0.02267]. This does not validate target geometry. Full score and checkpoint evidence is at `results/diagnosis_stage_c_20260929_446644d3018d/`.
+
+The final holdout is still reserved; it was not used for model selection. The precondition for the proposed matched G+/G− counterfactual architecture is **not met**. That proposal must not be reinterpreted as completed or as an automatic fix. Any successor is a new exploratory study on a separate branch: first determine whether target messages carry a pose-dependent signal beyond target sequence and graph-density artifacts, then compare a predeclared mechanism against capacity-matched mean, intra-only and structural-adapter controls and close primary prior art. Fresh train/validation splits or a nested selection scheme are needed before another architecture search; repeated tuning on these 58 validation examples would overfit the gate. The current implementation remains a diagnostic baseline without demonstrated original architecture or biological utility.

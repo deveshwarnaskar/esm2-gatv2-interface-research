@@ -14,7 +14,7 @@ or foundation-model pretraining overlap. Final test is reserved, never scored he
 """
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import heapq
@@ -51,10 +51,28 @@ COLUMNS = [
 
 
 def row_keys(row):
-    """Original clustering identifiers use one namespace across partner roles."""
-    return {("pdb", row["pdb_id"].lower()), ("interface", row["cluster_id"])} | {
-        ("chain", row[k]) for k in ("cluster_id_R", "cluster_id_L") if row.get(k)
-    }
+    """Original cluster IDs share a namespace across chain roles.
+
+    Missing/undefined IDs are not families: joining all such rows would create
+    an artificial giant component. PDB IDs and real cluster IDs still connect
+    rows transitively, even when a chain switches receptor/ligand role.
+    """
+    def known(value):
+        return isinstance(value, str) and value.strip() and value.strip().upper() not in {
+            "UNDEFINED", "UNKNOWN", "NA", "N/A", "NONE",
+        }
+
+    keys = set()
+    if known(row.get("pdb_id")):
+        keys.add(("pdb", row["pdb_id"].lower()))
+    if known(row.get("cluster_id")):
+        keys.add(("interface", row["cluster_id"]))
+    keys.update(
+        ("chain", row[k])
+        for k in ("cluster_id_R", "cluster_id_L")
+        if known(row.get(k))
+    )
+    return keys
 
 
 def file_sha(path):
@@ -63,6 +81,40 @@ def file_sha(path):
         while chunk := f.read(1024 * 1024):
             h.update(chunk)
     return h.hexdigest()
+
+
+def write_evidence_once(path, value):
+    """An attempted cohort is evidence too; never replace an earlier failure."""
+    path = Path(path)
+    content = canonical_json(value) + "\n"
+    if path.exists():
+        if path.read_text(encoding="utf-8") != content:
+            raise FileExistsError(f"Different evidence already exists: {path}")
+        return
+    with path.open("x", encoding="utf-8") as stream:
+        stream.write(content)
+
+
+def record_prefilter_failure(cache, counts, accepted, excluded, scanned, split, candidate_cap):
+    """Keep an immutable early quota failure before any component/model decision."""
+    attempt = dict(
+        status="insufficient_prefilter_candidates",
+        requested=list(counts),
+        failed_split=split,
+        accepted=dict(Counter(pair.split for pair, _ in accepted)),
+        accepted_ids=[pair.example_id for pair, _ in accepted],
+        exclusions=excluded,
+        scanned=dict(scanned),
+        candidate_cap=candidate_cap,
+        index_sha256=INDEX_SHA,
+        metadata_sha256=METADATA_SHA,
+    )
+    path = Path(cache) / (
+        "curation_prefilter_attempt_" + digest(list(counts))[:12] + "_"
+        + digest(attempt)[:12] + ".json"
+    )
+    write_evidence_once(path, attempt)
+    return path
 
 
 def linked_components(pairs, rows, groups):
@@ -88,16 +140,62 @@ def linked_components(pairs, rows, groups):
     return [find(i) for i in range(len(pairs))]
 
 
+def separated_components(pairs, rows, groups, new_count):
+    """Keep whole components only when they touch one official split and no past run.
+
+    A component is the statistical unit. Filtering records one by one can leave
+    a related partner in another split, or assign distinct family IDs to linked
+    examples. This function makes the decision before the manifest is written.
+    Historical records are appended after the new records and can only exclude.
+    """
+    if len(pairs) != len(rows) or not 0 <= new_count <= len(pairs):
+        raise ValueError("Invalid component inputs")
+    labels = linked_components(pairs, rows, groups)
+    members = defaultdict(list)
+    for index, label in enumerate(labels):
+        members[label].append(index)
+    keep, rejected, component_ids = [], [], {}
+    for indices in members.values():
+        id_ = digest(sorted(pairs[i].example_id for i in indices))
+        splits = {pairs[i].split for i in indices}
+        reason = (
+            "Historical linked component" if any(i >= new_count for i in indices)
+            else "Cross-split linked component" if len(splits) != 1
+            else None
+        )
+        for i in indices:
+            component_ids[i] = id_
+            if i >= new_count:
+                continue
+            if reason:
+                rejected.append(dict(id=pairs[i].example_id, split=pairs[i].split,
+                                     component=id_, reason=reason))
+            else:
+                keep.append(i)
+    return keep, component_ids, rejected, labels
+
+
 def curate(
-    index, cache, output, historical, *, counts=(400, 70, 70), candidate_cap=12000
+    index, cache, output, historical, *, counts=(640, 120, 120), candidate_cap=12000
 ):
-    """Reserve the official test split; do not inspect model scores or optimize it."""
+    """Build a larger separated cohort without scoring the reserved test split.
+
+    Learn: the candidate quota is a *pre-filter* budget, not the final sample
+    size. Components are formed from both partners across the new and historical
+    cohorts. A failed input or a contaminated component never turns into a
+    smaller, misleadingly frozen manifest. Read the PINDER index and the split
+    validator before changing thresholds; do not tune them using model scores.
+    """
     from esm.data import Alphabet
     import pyarrow.parquet as pq
 
     torch.set_num_threads(1)
     if Path(output).exists():
         raise FileExistsError("Manifest already locked")
+    if len(counts) != 3 or min(counts) < 1 or candidate_cap < max(counts):
+        raise ValueError("Need three positive candidate quotas within the cap")
+    cache = Path(cache)
+    cache.mkdir(parents=True, exist_ok=True)
     if file_sha(index) != INDEX_SHA:
         raise ValueError("Full release index checksum mismatch")
     old = {}
@@ -134,7 +232,10 @@ def curate(
             scanned[split] += 1
             if row["id"] not in eligible_ids:
                 continue
-            if row_keys(row) & blocked:
+            keys = row_keys(row)
+            if (not any(kind == "pdb" for kind, _ in keys)
+                    or not any(kind == "interface" for kind, _ in keys)
+                    or keys & blocked):
                 continue
             if row["uniprot_R"] == row["uniprot_L"] and row["uniprot_R"] not in {
                 "",
@@ -150,7 +251,6 @@ def curate(
             elif entry > h[0]:
                 heapq.heapreplace(h, entry)
     print("index screened", dict(scanned), flush=True)
-    cache = Path(cache)
     alphabet = Alphabet.from_architecture("ESM-1b")
 
     def load(row):
@@ -178,22 +278,22 @@ def curate(
     excluded = []
     seen_pdb = set()
     for split, quota in zip(heaps, counts):
-        candidates = []
-        for _, _, r in sorted(heaps[split], reverse=True):
-            if r["pdb_id"] in seen_pdb:
-                continue
-            seen_pdb.add(r["pdb_id"])
-            candidates.append(r)
+        candidates = [r for _, _, r in sorted(heaps[split], reverse=True)]
         total = 0
         with ThreadPoolExecutor(max_workers=4) as pool:
             for start in range(0, len(candidates), 16):
                 chunk = candidates[start : start + 16]
                 for row, (pair, error) in zip(chunk, pool.map(load, chunk)):
+                    if row["pdb_id"].lower() in seen_pdb:
+                        excluded.append(dict(id=row["id"], split=split,
+                                             reason="PDB already selected"))
+                        continue
                     if pair is None:
-                        excluded.append(dict(id=row["id"], reason=error))
+                        excluded.append(dict(id=row["id"], split=split, reason=error))
                         continue
                     if total < quota:
                         accepted.append((pair, row))
+                        seen_pdb.add(row["pdb_id"].lower())
                         total += 1
                 (cache / "curation_progress.json").write_text(
                     canonical_json(
@@ -204,6 +304,9 @@ def curate(
                 if total >= quota:
                     break
         if total < quota:
+            record_prefilter_failure(
+                cache, counts, accepted, excluded, scanned, split, candidate_cap
+            )
             raise ValueError(f"Insufficient {split} candidates: {total}")
     historical_pairs = [record_to_pair(r) for r in old]
     pairs = [p for p, _ in accepted] + historical_pairs
@@ -212,22 +315,18 @@ def curate(
     groups = sequence_components(
         [c.sequence for p in pairs for c in (p.target, p.binder)]
     )
-    components = linked_components(pairs, rows, groups)
+    keep, component_ids, component_exclusions, components = separated_components(
+        pairs, rows, groups, len(accepted)
+    )
+    excluded.extend(component_exclusions)
     snapshot = dict(records=[pair_to_record(p, (groups[p.target.sequence], groups[p.binder.sequence]), dict(official_row=r)) for p, r in zip(pairs, rows)], components=components, new_count=len(accepted), exclusions=excluded)
-    (cache / "screened_candidates.json").write_text(canonical_json(snapshot))
-    split_sets = {}
-    for p, c in zip(pairs, components):
-        split_sets.setdefault(c, set()).add(p.split)
-    old_components = set(components[len(accepted) :])
+    write_evidence_once(
+        cache / ("screened_candidates_" + digest(list(counts))[:12]
+                 + "_" + digest(snapshot)[:12] + ".json"), snapshot
+    )
     records = []
-    for (p, row), c in zip(accepted, components):
-        if c in old_components or len(split_sets[c]) > 1:
-            excluded.append(
-                dict(
-                    id=p.example_id, reason="Historical or cross-split linked component"
-                )
-            )
-            continue
+    for i in keep:
+        p, row = accepted[i]
         records.append(
             pair_to_record(
                 p,
@@ -238,13 +337,7 @@ def curate(
                     index_sha256=INDEX_SHA,
                     pdb_urls=[PDB_BASE + row[k] for k in ("holo_R_pdb", "holo_L_pdb")],
                     official_row=row,
-                    diagnostic_component=digest(
-                        sorted(
-                            pairs[i].example_id
-                            for i, x in enumerate(components)
-                            if x == c
-                        )
-                    ),
+                    diagnostic_component=component_ids[i],
                 ),
             )
         )
@@ -257,8 +350,9 @@ def curate(
         index_sha256=INDEX_SHA,
         metadata_sha256=METADATA_SHA,
     )
-    attempt_path = cache / ("curation_attempt_" + digest(list(counts))[:12] + ".json")
-    attempt_path.write_text(canonical_json(attempt))
+    attempt_path = cache / ("curation_attempt_" + digest(list(counts))[:12]
+                            + "_" + digest(attempt)[:12] + ".json")
+    write_evidence_once(attempt_path, attempt)
     if retained["train"] < 200 or min(retained["val"], retained["test"]) < 30:
         raise ValueError(f"Cohort too small after leakage filtering: {retained}")
     sha = write_manifest(
@@ -294,5 +388,8 @@ if __name__ == "__main__":
     p.add_argument("--cache", required=True)
     p.add_argument("--output", required=True)
     p.add_argument("--historical", nargs="+", required=True)
+    p.add_argument("--counts", nargs=3, type=int, default=(640, 120, 120),
+                   metavar=("TRAIN", "VAL", "TEST"),
+                   help="Pre-filter candidate quotas; components are screened afterward")
     a = p.parse_args()
-    curate(a.index, a.cache, a.output, a.historical)
+    curate(a.index, a.cache, a.output, a.historical, counts=tuple(a.counts))

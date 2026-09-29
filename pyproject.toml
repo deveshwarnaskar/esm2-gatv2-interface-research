@@ -10,9 +10,9 @@ requires-python = ">=3.10"
 dependencies = ["torch>=2.2", "fair-esm==2.0.0"]
 
 [project.optional-dependencies]
-test = ["pytest>=8", "numpy>=1.26", "biopython>=1.84", "psutil>=5.9"]
-data = ["biopython>=1.84", "pyarrow>=14"]
-research = ["biopython>=1.84", "pyarrow>=14", "psutil>=5.9", "numpy>=1.26"]
+test = ["pytest>=8", "numpy>=1.26", "biopython>=1.84", "psutil>=5.9", "requests>=2.31,<3"]
+data = ["biopython>=1.84", "pyarrow>=14", "requests>=2.31,<3"]
+research = ["biopython>=1.84", "pyarrow>=14", "psutil>=5.9", "numpy>=1.26", "requests>=2.31,<3"]
 pdf = ["reportlab>=4", "pypdf>=5"]
 
 [tool.setuptools.packages.find]
