@@ -20,6 +20,7 @@ import torch
 from ..model import InterfaceESM, load_small_esm2
 from ..diagnostic_model import DiagnosticAdapter, graphs_for_pair
 from ..factorized_model import FactorizedTargetAdapter
+from ..pose_control_v3 import matched_wrong_pose_v3
 from ..data.dataset import ComplexDataset, make_loader, canonical_json, digest
 from ..evaluation.runner import evaluate
 from ..evaluation.metrics import paired_difference
@@ -44,8 +45,12 @@ class DiagnosisConfig:
     mask_fraction: float = 0.15
     device: str = "cpu"
     factorized_mode: str | None = None
+    wrong_pose_v3: bool = False
 
     def validate(self):
+        if self.wrong_pose_v3 and (self.factorized_mode != "pose" or
+                                   self.connectivity != "8" or self.geometry != "ca"):
+            raise ValueError("V3 control requires pose-only, CA, 8 A graph")
         if self.factorized_mode is not None and self.factorized_mode not in FactorizedTargetAdapter.MODES:
             raise ValueError("Invalid factorized mode")
         if self.scope not in {"cross", "intra", "both"} or self.geometry not in {
@@ -85,9 +90,17 @@ class DiagnosticDataset(ComplexDataset):
             cutoff=8.0,
             geometry="ca",
         )
-        self.graphs = [
-            graphs_for_pair(p, config.connectivity, config.geometry) for p in self.pairs
-        ]
+        self.pose_audits = []
+        if config.wrong_pose_v3:
+            controls = [matched_wrong_pose_v3(p, config.connectivity,
+                                              config.geometry, attempts=256)
+                        for p in self.pairs]
+            self.graphs = [x.graph for x in controls]
+            self.pose_audits = [x.audit for x in controls]
+        else:
+            self.graphs = [
+                graphs_for_pair(p, config.connectivity, config.geometry) for p in self.pairs
+            ]
 
     def __getitem__(self, index):
         sample = super().__getitem__(index)
@@ -193,6 +206,9 @@ def fit(manifest, output, config, *, resume=None):
     (output / "config.json").write_text(canonical_json(asdict(config)))
     graphs = dict(train=graph_summary(train_data), val=graph_summary(val))
     (output / "graphs.json").write_text(canonical_json(graphs))
+    if config.wrong_pose_v3:
+        (output / "pose_audit.json").write_text(canonical_json(dict(
+            train=train_data.pose_audits, val=val.pose_audits)))
     for epoch in range(start, config.epochs):
         model.train()
         train_data.epoch = epoch
