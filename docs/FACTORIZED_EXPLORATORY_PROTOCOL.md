@@ -116,3 +116,29 @@ Coverage and family counts must be reviewed before fitting. If no usable common
 paired cohort results, report that negative feasibility result. Any subsequent
 change to these rules requires another explicit amendment and new feasibility
 audit, and cannot be described as the original preregistered comparison.
+
+
+## Explicit amendment V3: interface receiver balance
+
+Hosted [V2 run 36610118998](https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/actions/runs/36610118998)
+passed 67 tests (three optional skips) and found V2 matches for 223/228
+training and 61/64 development complexes. Among matched development complexes,
+median edge-count fractional error was 0.106, median all-binder receiver-degree
+error 0.327, median distance-quantile error 0.859 A, and median target-interface
+RMSD 4.25 A. Eight per-ID failures and every match are archived in that run.
+These are feasibility metrics, not model outcomes.
+
+Inspection identified that averaging degree error over *all* binder residues
+can hide large changes at the native interface. Before fitting any model, V3
+retains V2's rigid-motion search, seed, 256-attempt budget, 2.5 A minimum
+interface displacement, 20% edge-count bound and 1.5 A distance-quantile bound,
+but additionally requires the wrong pose to preserve exactly which binder
+residues receive any cross edge. Its mean absolute degree error at these
+native interface receiving residues must be at most 1.0 edge. V3 records that
+receiver count and the achieved balance. The original native 8 A mask is never
+computed from the decoy. V2 and its archived audit remain unchanged.
+
+V3 is a second exploratory feasibility amendment prompted by a discovered
+control defect, not a preregistered confirmatory comparison. Check coverage and
+family representation before using a common paired subset. If the retained
+cohort is too small or biased, report failure and obtain independent structures.
