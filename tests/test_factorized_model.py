@@ -77,3 +77,25 @@ def test_wrong_shape_fails_before_information_mix():
     model = FactorizedTargetAdapter(4)
     with pytest.raises(ValueError, match="Target states"):
         model(binder, target[:1], pair())
+
+
+def test_pose_source_relabel_alone_is_a_null_control():
+    """Zero target states make source-label permutations observationally equal."""
+    binder, target = states()
+    model = FactorizedTargetAdapter(4, mode="pose")
+    with torch.no_grad():
+        model.pose_message.gate.fill_(0.6)
+    original = pair()
+    altered = GraphPair(
+        InterfaceGraph(
+            1 - original.cross.edge_index.clone(),
+            original.cross.edge_features.clone(),
+            original.cross.n_target,
+            original.cross.n_binder,
+        ),
+        original.intra,
+    )
+    # Swap only source indices. Receiver indices and each edge feature stay fixed.
+    altered.cross.edge_index[1] = original.cross.edge_index[1]
+    assert torch.allclose(model(binder, target, original),
+                          model(binder, target, altered))
