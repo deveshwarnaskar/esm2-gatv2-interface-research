@@ -89,3 +89,30 @@ control search or matching tolerance is a new, explicitly amended exploratory
 protocol. Audit coverage, geometry change, distance/degree balance, and
 representation of development families before fitting any model. The original
 58 validation and 58 final-test complexes remain outside this work.
+
+
+## Explicit amendment V2: label-blind feasibility search
+
+The strict V1 audit above is preserved. The amended V2 control is exploratory and
+was specified after observing V1's zero coverage, before any successor model
+NLL was computed. V2 rigidly rotates the *entire target backbone* about the
+native contacting target CA centroid by a seeded 20–70 degree rotation and
+applies a seeded translation of up to 1.5 A. It rebuilds the 8 A cross graph
+and, where requested, N/CA/C frame features. Within 256 candidates per complex,
+take the first satisfying all of these fixed conditions:
+
+- RMSD of the native contacting target CA positions after the rigid motion at
+  least 2.5 A; target and binder CA observation masks stay unchanged.
+- Absolute total edge-count difference at most 20% of native.
+- Mean absolute receiver-degree difference at most 1 edge per binder residue.
+- Maximum difference across eleven 0–100% quantiles of RBF-derived cross-edge
+  distances at most 1.5 A.
+- The per-binder sum of the first 16 distance-RBF features changes, so the
+  zero-target-state pose branch can in principle distinguish native from decoy.
+
+No binder amino-acid identity, masked label, training loss, or development score
+selects a motion. Both failures and attained balance values must be archived.
+Coverage and family counts must be reviewed before fitting. If no usable common
+paired cohort results, report that negative feasibility result. Any subsequent
+change to these rules requires another explicit amendment and new feasibility
+audit, and cannot be described as the original preregistered comparison.
