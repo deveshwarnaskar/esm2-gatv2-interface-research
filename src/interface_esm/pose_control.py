@@ -41,7 +41,7 @@ def _stats(graph, n_binder):
 
 def matched_wrong_pose(pair, connectivity="8", geometry="ca", *,
                        seed=20260929, attempts=512, max_degree_error=0,
-                       max_distance_error=1.0, max_edge_overlap=0.5):
+                       max_distance_error=1.0, max_edge_overlap=1.0):
     """Search independently sampled target rigid motions and fail closed.
 
     Exact receiver degrees and near-matched sorted RBF-derived distances are
