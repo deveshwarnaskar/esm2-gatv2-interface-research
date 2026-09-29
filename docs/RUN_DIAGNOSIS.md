@@ -5,6 +5,22 @@ This page is an operator recipe. The scientific decision rule is frozen in
 curates a whole-component-separated cohort, runs all available tests, and then
 executes Stage A, B and C. It never scores the final holdout for model selection.
 
+The 640/90/90 cohort is now frozen at 292/58/58; see
+`results/diagnosis_cohort_20260929_446644d3018d/`. On a fresh machine,
+verify and decompress its committed `manifest.json.gz` into the study path
+below. Keep the archived gzip byte-for-byte. The checksum of the decompressed
+file is recorded in `summary.json`. The runner reuses an existing exact
+manifest, so this avoids recreating completed curation. The full
+screened-candidate archive and all prior failures remain separate.
+
+```bash
+mkdir -p runs/diagnosis-20260929-budget2-recovered
+gzip -dc results/diagnosis_cohort_20260929_446644d3018d/manifest.json.gz \
+  > runs/diagnosis-20260929-budget2-recovered/manifest.json
+sha256sum runs/diagnosis-20260929-budget2-recovered/manifest.json
+# Expected: 8a153f32ad2f3bab6d3cf11d4e6673533bec9e87cff57281e56702da57b59274
+```
+
 ## 1. Use a checkout and install the research dependencies
 
 Use the `research/geometry-diagnosis-continuation-20260929` branch in a fresh
@@ -41,8 +57,8 @@ protocol.
 python -m interface_esm.continuation \
   --index runs/diagnosis-data/index.parquet \
   --cache runs/diagnosis-data \
-  --manifest runs/diagnosis-20260929-budget2/manifest.json \
-  --study runs/diagnosis-20260929-budget2 \
+  --manifest runs/diagnosis-20260929-budget2-recovered/manifest.json \
+  --study runs/diagnosis-20260929-budget2-recovered \
   --historical results/pilot_manifest.json results/expanded_manifest.json \
   --counts 640 90 90 \
   --preflight-only
@@ -63,7 +79,7 @@ budget of 640/120/120 failed before leakage screening: only 94 validation
 candidates satisfied the fixed input rules. Its progress and log are preserved
 in `results/diagnosis_prefilter_20260929_5af4423554ca/`. **Before any new model
 fit**, the revised candidate budget was declared as 640 train / 90 validation /
-90 test. Keep `--counts 640 90 90` and the new study path above in the run command.
+90 test. Keep `--counts 640 90 90` and the frozen study path above in the run command.
 The manifest is
 written only if at least 200 / 30 / 30 examples survive whole-component
 screening. Failed attempts get distinct write-once evidence files in the cache.

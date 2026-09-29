@@ -78,12 +78,12 @@ def build():
              Paragraph('Complete architecture<br/>and non-de-novo MVP', styles['Chapter']), Spacer(1, 22),
              Paragraph('A beginner-readable technical specification, executable code map, actual experiments and the boundary of the proposed contribution.', styles['Text']),
              Spacer(1, 25), Paragraph('Evidence before claims', styles['Sub']),
-             Paragraph('The internal graph intervention works as software. The first real pilot showed no detectable improvement. Counterfactual geometry training is a proposed research stage, not an established result. This document distinguishes implementation, experiments and future work.', styles['Text']),
-             Spacer(1, 25), Paragraph('Canonical source: ARCHITECTURE.md<br/>Continuation: component-level diagnosis preparation, 29 September 2026<br/>Repository: deveshwarnaskar/esm2-gatv2-interface-research', styles['Text']), PageBreak()]
+             Paragraph('The internal graph intervention works as software. The first real pilot showed no detectable improvement. A larger leakage-controlled cohort is frozen, and validation-only geometry diagnosis is underway. Counterfactual geometry training remains a proposed research stage.', styles['Text']),
+             Spacer(1, 25), Paragraph('Canonical source: ARCHITECTURE.md<br/>Continuation: frozen PINDER cohort and Stage A-C diagnosis, 29 September 2026<br/>Repository: deveshwarnaskar/esm2-gatv2-interface-research', styles['Text']), PageBreak()]
     lines = (ROOT/'ARCHITECTURE.md').read_text(encoding='utf-8').splitlines()
     headings = [l[3:] for l in lines if l.startswith('## ')]
     story.append(Paragraph('Reading map', styles['Chapter']))
-    story.append(Paragraph('Start with sections 4-6 for the mechanism; section 23 gives the code-reading order. Sections 28-29 contain the implemented code, negative results, diagnosis protocol, and the unrun continuation gate. Sections 14-20 describe the later, unimplemented de novo pipeline.', styles['Text']))
+    story.append(Paragraph('Start with sections 4-6 for the mechanism; section 23 gives the code-reading order. Sections 28-29 contain the implemented code, negative results, frozen diagnosis cohort, and validation-only continuation gate. Sections 14-20 describe the later, unimplemented de novo pipeline.', styles['Text']))
     for h in headings:
         story.append(Paragraph(inline(h), styles['Text']))
     story.append(PageBreak())
@@ -120,7 +120,7 @@ def build():
         if line.startswith('## '):
             story.append(Paragraph(inline(line[3:]), styles['Chapter'])); i += 1; continue
         if line.startswith('### '):
-            if line.startswith('### 29.9 '):
+            if line.startswith(('### 29.9 ', '### 29.11 ')):
                 story.append(PageBreak())
             story.append(Paragraph(inline(line[4:]), styles['Sub'])); i += 1; continue
         if line.startswith('- ') or re.match(r'^\d+\. ', line):

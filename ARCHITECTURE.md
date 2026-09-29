@@ -2238,3 +2238,43 @@ The verified DR-GATv2 publisher article already combines ESM-2 features and
 GATv2 for interface-site classification. The present candidate question is
 different, but the names of the two components alone cannot establish novelty;
 see `docs/NOVELTY_AUDIT.md` for the prior-art boundaries.
+
+### 29.11 Frozen larger cohort and live diagnosis, 29 September 2026
+
+The earlier paragraphs in 29.9-29.10 describe their own historical checkpoints.
+The official 2024-02 PINDER index and metadata were subsequently obtained and
+verified against the exact SHA256 constants in `data/cohort.py`. Both historical
+manifests were recovered byte-for-byte from GitHub and passed their internal
+content-hash checks. A transient proxy failure was preserved separately as
+transport evidence. The repaired 640/120/120 candidate attempt then reached
+640 training candidates but only 94 of the required 120 validation candidates.
+It stopped before component screening or model fitting and remains an immutable
+negative input result at `results/diagnosis_prefilter_20260929_5af4423554ca/`.
+
+Before viewing any new model score, the candidate budget was amended to
+640/90/90. The identity screen, 200/30/30 retained minimum, masks, Stage A/B/C
+grid, validation selection rule and final-holdout reservation did not change.
+The recovered attempt accepted all 640/90/90 pre-filter quotas and screened
+856 total complexes, including historical records. Whole-component exclusion
+retained **292 train, 58 validation and 58 reserved final-test** complexes.
+The immutable manifest content SHA256 is
+`446644d3018ddb0089e04e7c32218625a8e8eec178d049b0316e9e2b8b4fe25f`.
+The manifest, full screened-candidate snapshot, all exclusions, source checksums
+and logs are preserved as deterministic gzip or text files at
+`results/diagnosis_cohort_20260929_446644d3018d/`; the `summary.json` there
+records both compressed and uncompressed file hashes. An independent audit of
+the retained records found 408 unique PDBs, no cross-split official key,
+homology-group, source-hash or component overlap, and no historical component
+overlap. This does not rule out remote structural homology or ESM pretraining
+overlap.
+
+The complete suite on the frozen input passed **56 tests**, including opt-in
+pretrained ESM-2, pinned PINDER fixture and official CA-ProteinMPNN checks.
+The sole warning is an upstream ProteinMPNN `torch.cross` deprecation. The
+predeclared diagnosis driver has begun its validation-only Stage A fits on the
+frozen cohort. There is not yet a Stage C decision or independently confirmed
+target-interface effect. The final holdout has not been scored for model
+selection, and the matched G+/G- proposal remains unimplemented. The novelty
+audit's negative current-architecture verdict still applies: the cohort freeze
+is a necessary experimental control, not evidence that ESM-2 plus GATv2 is a
+new mechanism or that the model improves binder design.

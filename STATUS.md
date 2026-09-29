@@ -1,4 +1,31 @@
-# Continuation status, 29 September 2026
+# Current continuation checkpoint, 29 September 2026
+
+The larger leakage-controlled diagnosis cohort is **frozen** from the pinned
+official PINDER 2024-02 index and metadata. Their SHA256 values are
+`ced1936c4f36ea79161579df8d4b23bb4862b9c88f30af9defeeb85af99adac4`
+and `3e3cfdc21d6c685891d6732edda13fea9d5566d056dfea56a2ae902ab80b4e6c`.
+Both historical manifests passed their embedded hash checks. The amended,
+predeclared **640/90/90 candidate** attempt retained **292 train / 58
+validation / 58 reserved final-test** complexes after whole-component screening,
+above the fixed 200/30/30 minimum. Its immutable manifest content SHA256 is
+`446644d3018ddb0089e04e7c32218625a8e8eec178d049b0316e9e2b8b4fe25f`.
+The manifest, complete screened-candidate snapshot, exclusions, logs and
+checksums are preserved at `results/diagnosis_cohort_20260929_446644d3018d/`.
+The earlier failed 640/120/120 attempt remains at its original path.
+
+The full suite on this recovered machine passed **56 tests**, including the
+pretrained ESM-2, real PINDER fixture and official CA-ProteinMPNN integrations;
+one warning comes from upstream ProteinMPNN. A separate retained-record audit
+found 408 unique PDBs, no shared official/homology/source/component key across
+splits, and no component shared with the historical manifests. The predeclared
+Stage A -> Stage B -> Stage C runner has started on this frozen cohort. Until
+`decision.json` exists, there is **no new validated geometry-signal result**.
+The final holdout has not been scored, and the G+/G- architecture remains gated.
+Current implementation is not established as an original architecture; the
+primary-source comparison is in `docs/NOVELTY_AUDIT.md`. Publication and hiring
+outcomes cannot be promised.
+
+# Earlier continuation status, 29 September 2026
 
 The continuation branch `research/geometry-diagnosis-continuation-20260929`
 adds `python -m interface_esm.continuation` and the step-by-step operator guide

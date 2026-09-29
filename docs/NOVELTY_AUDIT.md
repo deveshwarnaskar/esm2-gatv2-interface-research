@@ -84,8 +84,9 @@ The DR-GATv2 publisher article was reopened and inspected on 2026-09-28;
 SPURS methods and the proseLM author abstract/repository were rechecked on
 2026-09-29. These are preliminary mechanism comparisons; the predeclared Stage C
 diagnosis and subsequent exact-mechanism search remain outstanding.
-the ESM inverse-folding subpage failed in the earlier pass. Search results and opaque model names were not
-used to invent an original repository. Private/unreleased work cannot be ruled out.
+The ESM inverse-folding subpage failed in the earlier pass. Search results and
+opaque model names were not used to invent an original repository.
+Private or unreleased work cannot be ruled out.
 
 ## What would make the contribution substantive
 

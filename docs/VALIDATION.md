@@ -1,3 +1,22 @@
+# Frozen larger-cohort checkpoint: 2026-09-29
+
+The separate recovered 640/90/90 candidate attempt passed the fixed whole-
+component screen and froze 292 train / 58 validation / 58 reserved final-test
+complexes. The manifest content SHA256 is
+`446644d3018ddb0089e04e7c32218625a8e8eec178d049b0316e9e2b8b4fe25f`.
+All 408 retained examples have distinct PDB IDs. A second record audit found
+no cross-split official/homology/source/component key overlap and no historical
+component overlap. The complete suite passed **56 tests** with all three opt-in
+integrations, plus one warning from the unchanged upstream ProteinMPNN source.
+
+The exact raw manifest and full screened-candidate snapshot are committed as
+deterministic gzip files in `results/diagnosis_cohort_20260929_446644d3018d/`.
+Its `summary.json` records raw and archive hashes; `curation_attempt.json` keeps
+all 1,004 exclusions. The original 640/120/120 quota failure and transport
+failure remain at their earlier paths. The predeclared Stage A -> Stage B ->
+Stage C study is running on this manifest; no Stage C decision exists yet.
+The new final holdout has not been scored.
+
 # Candidate-budget amendment: 2026-09-29
 
 The repaired, pinned-input 640/120/120 curation reached its training quota of
