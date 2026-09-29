@@ -34,3 +34,28 @@ Primary exploratory outcome: family-macro canonical-20 masked NLL paired against
 5. Keep the original final holdout untouched until every architecture, threshold and statistical analysis is fixed.
 
 Gate C's failure is a valid result. This candidate is a hypothesis to test, not a replacement that is already demonstrated superior.
+
+
+## Control validity and current execution status
+
+The inner split implementation is `interface_esm.data.development`. It reads the
+content-checked frozen manifest, discards every original validation and test
+record, joins original training records through diagnostic component, homology,
+official cluster, PDB, source hash and exact sequence, then writes a deterministic
+train/development manifest plus ID audit. This split is exploratory; its
+development families are drawn from the same original training cohort.
+
+A source-index permutation alone is **not** a meaningful wrong-pose control for
+the present pose branch. That branch zeroes all target hidden states; with the
+same receiving binder indices and edge-feature multisets, its attention and
+aggregation are invariant to merely relabeling source endpoints. The synthetic
+test documents this null comparison. A real negative control must reassign the
+geometry received at binder positions while matching graph density and distance
+distribution and preserving observed masks; it must be generated within each
+training fold, independently of labels, and audited for retained interface
+eligibility and accidental native-pose recovery. Feature permutation is a
+separate graph-feature-shuffle ablation, not proof of a realizable wrong pose.
+
+No pose-versus-wrong-pose performance conclusion is permitted until that control,
+the common training runner, and matching audit are implemented. The sealed
+original test is outside both the inner split and these exploratory comparisons.
