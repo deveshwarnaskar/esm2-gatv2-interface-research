@@ -150,3 +150,25 @@ arm; report its relation to the full 228/64 split, every excluded complex and
 the family-level balance. These thresholds are engineering feasibility gates,
 not a confirmatory statistical power calculation. If any fail, stop the model
 comparison instead of weakening them after viewing outcomes.
+
+
+## Explicit amendment V4: bounded tangential rigid slide
+
+Hosted [V3 run 36610666814](https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/actions/runs/36610666814)
+passed 68 software tests with three optional skips, but retained only **25/228
+training and 11/64 development** complexes. The prespecified 200/50/25
+feasibility gate failed; V3 model fitting did not begin.
+
+Before any successor model fit, V4 changes the geometry-only proposal: instead
+of sampling arbitrary 20–70 degree target rotations, derive two tangents from
+the native contacting binder CA patch and rigidly slide the whole target in
+that plane by 2.5, 2.75, 3.0 or 3.5 A with bounded 0/±5/±10 degree rotations
+about the normal. The deterministic phase/angle schedule tries 256 motions.
+No native amino-acid label or model score enters this search. V4 retains V3's
+exact receiver-contact mask, at least 2.5 A target-interface RMSD, at most 20%
+edge-count error, at most 1.0 mean degree error on native receiving interface
+residues, at most 1.5 A maximum distance-quantile error, and a demonstrable
+change in the pose branch's receiver feature sums. The 200 training / 50
+development / 25 development-component feasibility gate remains unchanged.
+Archive failures and per-example balance. This is a new exploratory feasibility
+amendment, not a successful preregistered control or independent confirmation.
