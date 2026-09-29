@@ -46,7 +46,7 @@ def matched_wrong_pose_v3(pair, connectivity="8", geometry="ca", *,
     pair.binder.validate()
     if (attempts < 1 or min_interface_rmsd <= 0 or
             not 0 <= max_edge_fraction_error < 1 or
-            max_mean_receiver_degree_error < 0 or max_distance_quantile_error < 0):
+            max_mean_interface_receiver_degree_error < 0 or max_distance_quantile_error < 0):
         raise ValueError("Invalid v3 search or matching rule")
     native = diagnostic_graph(pair.target, pair.binder, connectivity, geometry)
     if native.edge_index.shape[1] == 0:
@@ -100,7 +100,7 @@ def matched_wrong_pose_v3(pair, connectivity="8", geometry="ca", *,
         if best is None or imbalance < best:
             best = imbalance
         if (changed and contact_mask_match and edge_fraction_error <= max_edge_fraction_error and
-                degree_error <= max_mean_receiver_degree_error and
+                degree_error <= max_mean_interface_receiver_degree_error and
                 distance_error <= max_distance_quantile_error):
             audit = dict(example_id=ident, seed=seed, trial=trial,
                          native_edges=native_edges, wrong_pose_edges=graph.edge_index.shape[1],
