@@ -37,13 +37,7 @@ def test_zero_gates_are_exact_esm_identity_and_receive_gradient(mode):
     output = model(binder, target, pair())
     assert torch.equal(output, binder)
     output.square().sum().backward()
-    active = {
-        "sequence": [model.sequence_gate],
-        "pose": [model.pose_message.gate],
-        "intra": [model.intra_message.gate],
-        "joint": [model.sequence_gate, model.pose_message.gate,
-                  model.intra_message.gate],
-    }[mode]
+    active = [branch.gate for branch in model.branches.values()]
     assert all(p.grad is not None and torch.isfinite(p.grad) for p in active)
 
 
