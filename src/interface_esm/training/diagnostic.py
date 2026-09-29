@@ -19,6 +19,7 @@ import time
 import torch
 from ..model import InterfaceESM, load_small_esm2
 from ..diagnostic_model import DiagnosticAdapter, graphs_for_pair
+from ..factorized_model import FactorizedTargetAdapter
 from ..data.dataset import ComplexDataset, make_loader, canonical_json, digest
 from ..evaluation.runner import evaluate
 from ..evaluation.metrics import paired_difference
@@ -42,8 +43,11 @@ class DiagnosisConfig:
     mask_seed: int = 49317
     mask_fraction: float = 0.15
     device: str = "cpu"
+    factorized_mode: str | None = None
 
     def validate(self):
+        if self.factorized_mode is not None and self.factorized_mode not in FactorizedTargetAdapter.MODES:
+            raise ValueError("Invalid factorized mode")
         if self.scope not in {"cross", "intra", "both"} or self.geometry not in {
             "ca",
             "frames",
@@ -102,8 +106,12 @@ def make_model(config):
     seed_everything(config.seed)
     backbone, _ = load_small_esm2()
     seed_everything(config.seed)
-    adapter = DiagnosticAdapter(
-        backbone.embed_dim, config.scope, config.geometry, config.hidden_dim
+    adapter = (
+        DiagnosticAdapter(backbone.embed_dim, config.scope, config.geometry,
+                          config.hidden_dim)
+        if config.factorized_mode is None else
+        FactorizedTargetAdapter(backbone.embed_dim, config.geometry,
+                                config.hidden_dim, config.factorized_mode)
     )
     return InterfaceESM(backbone, adapter, config.after_layer).to(config.device)
 
