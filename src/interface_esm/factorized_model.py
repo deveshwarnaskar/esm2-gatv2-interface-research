@@ -22,6 +22,25 @@ from .adapter import CrossInterfaceAdapter
 from .diagnostic_model import GraphPair
 
 
+class SequenceMessage(nn.Module):
+    """Graph-free target sequence context with a zero-initialized residual gate."""
+
+    def __init__(self, dim: int, hidden_dim: int):
+        super().__init__()
+        self.message = nn.Sequential(
+            nn.Linear(dim * 2, hidden_dim, bias=False),
+            nn.GELU(),
+            nn.Linear(hidden_dim, dim, bias=False),
+        )
+        self.gate = nn.Parameter(torch.zeros(()))
+
+    def forward(self, binder: Tensor, target: Tensor) -> Tensor:
+        if target.shape[0] == 0:
+            raise ValueError("Sequence channel requires a target residue")
+        pooled = target.mean(dim=0).expand_as(binder)
+        return binder + self.gate.tanh() * self.message(torch.cat((binder, pooled), dim=-1))
+
+
 class FactorizedTargetAdapter(nn.Module):
     """Research-only information-factorized residual with explicit ablations.
 
@@ -44,21 +63,40 @@ class FactorizedTargetAdapter(nn.Module):
             raise ValueError("Dimensions must be positive")
         self.mode = mode
         self.dim = dim
-        self.sequence_message = nn.Sequential(
-            nn.Linear(dim * 2, hidden_dim, bias=False),
-            nn.GELU(),
-            nn.Linear(hidden_dim, dim, bias=False),
-        )
-        self.sequence_gate = nn.Parameter(torch.zeros(()))
         edge_dim = 33 if geometry == "frames" else 16
-        self.pose_message = CrossInterfaceAdapter(
-            dim, edge_dim=edge_dim, hidden_dim=hidden_dim, attention="gatv2"
-        )
-        self.intra_message = CrossInterfaceAdapter(
-            dim, edge_dim=edge_dim, hidden_dim=hidden_dim, attention="gatv2"
-        )
-        # The InterfaceESM wrapper checks this contract before the forward.
-        self.query = self.pose_message.query
+        self.branches = nn.ModuleDict()
+        if mode in {"sequence", "joint"}:
+            self.branches["sequence"] = SequenceMessage(dim, hidden_dim)
+        if mode in {"pose", "joint"}:
+            self.branches["pose"] = CrossInterfaceAdapter(
+                dim, edge_dim=edge_dim, hidden_dim=hidden_dim, attention="gatv2"
+            )
+        if mode in {"intra", "joint"}:
+            self.branches["intra"] = CrossInterfaceAdapter(
+                dim, edge_dim=edge_dim, hidden_dim=hidden_dim, attention="gatv2"
+            )
+        self.last_updates = {}
+
+    @property
+    def query(self):
+        # InterfaceESM checks only the input width. Avoid registering an alias.
+        if "pose" in self.branches:
+            return self.branches["pose"].query
+        if "intra" in self.branches:
+            return self.branches["intra"].query
+        return self.branches["sequence"].message[0]
+
+    @property
+    def pose_message(self):
+        return self.branches["pose"]
+
+    @property
+    def intra_message(self):
+        return self.branches["intra"]
+
+    @property
+    def sequence_gate(self):
+        return self.branches["sequence"].gate
 
     def forward(self, binder: Tensor, target: Tensor, graphs: GraphPair) -> Tensor:
         graphs.validate()
@@ -69,21 +107,15 @@ class FactorizedTargetAdapter(nn.Module):
         if binder.device != target.device:
             raise ValueError("Target and binder must share a device")
         result = binder
-        if self.mode in {"sequence", "joint"}:
-            # Empty target chains have no sensible pooled sequence context.
-            if target.shape[0] == 0:
-                raise ValueError("Sequence channel requires a target residue")
-            pooled = target.mean(dim=0).expand_as(binder)
-            message = self.sequence_message(torch.cat((binder, pooled), dim=-1))
-            result = result + self.sequence_gate.tanh() * message
-        if self.mode in {"pose", "joint"}:
-            # Remove target sequence values; coordinates live only in the graph.
-            no_target_sequence = torch.zeros_like(target)
-            result = result + (
-                self.pose_message(binder, no_target_sequence, graphs.cross) - binder
-            )
-        if self.mode in {"intra", "joint"}:
-            result = result + (
-                self.intra_message(binder, binder, graphs.intra) - binder
-            )
+        self.last_updates = {}
+        for name, branch in self.branches.items():
+            if name == "sequence":
+                update = branch(binder, target) - binder
+            elif name == "pose":
+                # Pose can read graph geometry, never target sequence states.
+                update = branch(binder, torch.zeros_like(target), graphs.cross) - binder
+            else:
+                update = branch(binder, binder, graphs.intra) - binder
+            result = result + update
+            self.last_updates[name] = float(update.detach().norm(dim=-1).mean())
         return result
