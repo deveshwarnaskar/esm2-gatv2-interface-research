@@ -1,103 +1,35 @@
-name: Complete frozen Gate C diagnosis
+name: Render closed diagnosis architecture PDF
 on:
   push:
     branches: [research/geometry-diagnosis-continuation-20260929]
     paths: [.github/workflows/complete-gate-c.yml]
 jobs:
-  gate-c:
+  render:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: true
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install pinned study dependencies
-        run: python -m pip install -e ".[test,research,pdf]"
-      - name: Restore and verify frozen study
-        shell: bash
+      - run: python -m pip install 'reportlab>=4' 'pypdf>=5'
+      - name: Render and inspect Gate C section
         run: |
-          set -euo pipefail
+          python scripts/render_architecture.py
           python - <<'PY'
-          from pathlib import Path
-          import hashlib
-          import gzip
-          root=Path("results")
-          study=Path("runs/diagnosis-20260929-budget2-recovered")
-          study.mkdir(parents=True,exist_ok=True)
-          cohort=root/"diagnosis_cohort_20260929_446644d3018d"
-          manifest=gzip.decompress((cohort/"manifest.json.gz").read_bytes())
-          assert hashlib.sha256(manifest).hexdigest()=="8a153f32ad2f3bab6d3cf11d4e6673533bec9e87cff57281e56702da57b59274"
-          (study/"manifest.json").write_bytes(manifest)
-          a=root/"diagnosis_stage_a_20260929_446644d3018d"
-          a_bytes=b"".join((a/f"stage_a_files.tar.gz.part{i:02d}").read_bytes() for i in range(2))
-          assert hashlib.sha256(a_bytes).hexdigest()=="18b4e010a7e0a56d14757eb7ce2d8e461816f1b870941a201032b3d391f925a3"
-          (study/"stage_a_files.tar.gz").write_bytes(a_bytes)
-          b_bytes=(root/"diagnosis_stage_b_20260929_446644d3018d"/"stage_b_files.tar.gz").read_bytes()
-          assert hashlib.sha256(b_bytes).hexdigest()=="a3843b9063002979462172d8a4730842770932fdfb75c87e2ae3896d3576fb1e"
-          (study/"stage_b_files.tar.gz").write_bytes(b_bytes)
+          from pypdf import PdfReader
+          p='output/pdf/CIGAT_ESM2_COMPLETE_ARCHITECTURE_AND_MVP.pdf'
+          reader=PdfReader(p)
+          content=' '.join(page.extract_text() or '' for page in reader.pages)
+          assert '29.12 Completed Gate C' in content
+          assert 'No cross/both' in content or 'no cross/both' in content
+          print('pages',len(reader.pages),'bytes',__import__('os').path.getsize(p))
           PY
-          tar -xzf runs/diagnosis-20260929-budget2-recovered/stage_a_files.tar.gz -C runs/diagnosis-20260929-budget2-recovered
-          tar -xzf runs/diagnosis-20260929-budget2-recovered/stage_b_files.tar.gz -C runs/diagnosis-20260929-budget2-recovered
-          rm runs/diagnosis-20260929-budget2-recovered/stage_a_files.tar.gz runs/diagnosis-20260929-budget2-recovered/stage_b_files.tar.gz
-      - name: Verify source and complete exact protocol
-        shell: bash
+      - name: Commit rendered PDF
         run: |
-          set -euo pipefail
-          python -m pytest -q -rs | tee gate_c_suite.log
-          python -m interface_esm.diagnosis \
-            --manifest runs/diagnosis-20260929-budget2-recovered/manifest.json \
-            --output runs/diagnosis-20260929-budget2-recovered | tee gate_c_console.log
-      - name: Archive complete Gate C evidence and commit
-        shell: bash
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          import hashlib,json,tarfile
-          from pathlib import Path
-          study=Path("runs/diagnosis-20260929-budget2-recovered")
-          decision=json.loads((study/"decision.json").read_text())
-          protocol=json.loads((study/"protocol.json").read_text())
-          index=json.loads((study/"run_index.json").read_text())
-          assert decision["holdout_evaluated"] is False
-          assert decision["manifest_sha"]=="446644d3018ddb0089e04e7c32218625a8e8eec178d049b0316e9e2b8b4fe25f"
-          assert len(index)==31, f"expected 8 A + 5 new B + 18 C = 31 unique runs, got {len(index)}"
-          assert len(protocol["replicate_seeds"])==3
-          out=Path("results/diagnosis_stage_c_20260929_446644d3018d")
-          out.mkdir(parents=True,exist_ok=True)
-          for name in ("decision.json","validation_summary.json","run_index.json","protocol.json","screen_selection.json"):
-              (out/name).write_bytes((study/name).read_bytes())
-          for name in ("gate_c_suite.log","gate_c_console.log"):
-              (out/name).write_bytes(Path(name).read_bytes())
-          with tarfile.open(out/"stage_c_files.tar.gz","w:gz") as archive:
-              for p in sorted((study/"runs").rglob("*")):
-                  if p.is_file() and p.parent.name not in {""}:
-                      key=p.parent.name
-                      report=study/"runs"/key/"result.json"
-                      if report.exists():
-                          c=json.loads(report.read_text())["config"]
-                          if c["epochs"]==5:
-                              archive.add(p,arcname=str(p.relative_to(study)))
-          data=(out/"stage_c_files.tar.gz").read_bytes()
-          (out/"stage_c_files.tar.gz").unlink()
-          parts=[]
-          for i,pos in enumerate(range(0,len(data),7000000)):
-              p=out/f"stage_c_files.tar.gz.part{i:02d}"
-              chunk=data[pos:pos+7000000]
-              p.write_bytes(chunk)
-              parts.append(dict(name=p.name,bytes=len(chunk),sha256=hashlib.sha256(chunk).hexdigest()))
-          (out/"summary.json").write_text(json.dumps(dict(
-              n_unique_runs=len(index), stage_c_replications=18,
-              manifest_sha=decision["manifest_sha"], decision=decision,
-              archive_sha256=hashlib.sha256(data).hexdigest(),parts=parts,
-              holdout_evaluated=False),indent=2,sort_keys=True)+"\n")
-          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results/diagnosis_stage_c_20260929_446644d3018d
-          git commit -m "Archive complete frozen Gate C results and decision"
+          git add output/pdf/CIGAT_ESM2_COMPLETE_ARCHITECTURE_AND_MVP.pdf
+          git commit -m "Regenerate architecture PDF after Gate C"
           git push
