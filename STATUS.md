@@ -1,3 +1,9 @@
+# Exploratory successor after negative Gate C, 29 September 2026
+
+The separate successor branch contains a conservative prior-art comparison, a factorized target-sequence/pose/intrachain adapter candidate and a proposed exploratory comparison protocol. Its model performance and scientific novelty are **unvalidated**. The original final holdout remains sealed. The earlier Gate C diagnosis below is the frozen result on PR #5.
+
+---
+
 # Completed Gate C diagnosis, 29 September 2026
 
 The frozen 292/58/58 PINDER study completed all 18 Stage C replications on seeds 7/17/27 after the archived eight Stage A and six Stage B screens. The run index has 31 unique fits, with Stage B reusing one A configuration. The registered validation-only decision is **negative**: all six scope/geometry groups fail the three-seed family-bootstrap gate. Every cross/both replicate has a positive 95% upper bound; the best pooled family-macro NLL (both/frames, 2.71606) has a paired delta of −0.01149 with interval [−0.04663, 0.02267]. Small average gains do not establish reproducible target-interface utility. The reserved final test remains unscored. The matched G+/G− architecture is not started.
