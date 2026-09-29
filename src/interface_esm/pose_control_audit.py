@@ -5,12 +5,14 @@ from pathlib import Path
 from .data.dataset import canonical_json, read_manifest, record_to_pair
 from .pose_control import matched_wrong_pose
 from .pose_control_v2 import matched_wrong_pose_v2
+from .pose_control_v3 import matched_wrong_pose_v3
 
 
 def audit(manifest, *, connectivity="8", geometry="ca", attempts=128, variant="v1"):
-    if variant not in {"v1", "v2"}:
+    if variant not in {"v1", "v2", "v3"}:
         raise ValueError("Unknown control variant")
-    generator = matched_wrong_pose if variant == "v1" else matched_wrong_pose_v2
+    generator = {"v1": matched_wrong_pose, "v2": matched_wrong_pose_v2,
+                 "v3": matched_wrong_pose_v3}[variant]
     document = read_manifest(manifest)
     rows = []
     for record in document["payload"]["records"]:
@@ -38,7 +40,7 @@ def main():
     parser.add_argument("--connectivity", default="8")
     parser.add_argument("--geometry", default="ca", choices=["ca", "frames"])
     parser.add_argument("--attempts", type=int, default=128)
-    parser.add_argument("--variant", choices=["v1", "v2"], default="v1")
+    parser.add_argument("--variant", choices=["v1", "v2", "v3"], default="v1")
     args = parser.parse_args()
     report = audit(args.manifest, connectivity=args.connectivity,
                    geometry=args.geometry, attempts=args.attempts, variant=args.variant)
