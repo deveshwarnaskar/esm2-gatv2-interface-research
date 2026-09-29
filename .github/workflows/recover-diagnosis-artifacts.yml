@@ -1,0 +1,51 @@
+name: Recover pinned diagnosis artifacts
+on:
+  push:
+    branches:
+      - research/geometry-diagnosis-continuation-20260929
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export immutable compressed checkpoint
+        shell: bash
+        run: |
+          python - <<'PY'
+          import base64
+          import hashlib
+          import io
+          from pathlib import Path
+          import tarfile
+
+          root = Path("results")
+          manifest = (root / "diagnosis_cohort_20260929_446644d3018d" / "manifest.json.gz").read_bytes()
+          def emit(label, data):
+              print("CIGAT_BEGIN:" + label + ":" + hashlib.sha256(data).hexdigest(), flush=True)
+              encoded = base64.b64encode(data).decode("ascii")
+              for pos in range(0, len(encoded), 4096):
+                  print("CIGAT_DATA:" + encoded[pos:pos + 4096], flush=True)
+              print("CIGAT_END:" + label, flush=True)
+
+          emit("manifest", manifest)
+          stage_a = root / "diagnosis_stage_a_20260929_446644d3018d"
+          stage_b = root / "diagnosis_stage_b_20260929_446644d3018d"
+          a_data = b"".join(p.read_bytes() for p in sorted(stage_a.glob("stage_a_files.tar.gz.part*")))
+          b_data = (stage_b / "stage_b_files.tar.gz").read_bytes()
+          selected = io.BytesIO()
+          names = []
+          with tarfile.open(fileobj=selected, mode="w:gz") as out:
+              for stage, content in (("A", a_data), ("B", b_data)):
+                  with tarfile.open(fileobj=io.BytesIO(content), mode="r:gz") as source:
+                      for member in source:
+                          if member.isfile() and member.name.endswith("/result.json"):
+                              stream = source.extractfile(member)
+                              out.addfile(member, stream)
+                              names.append(stage + ":" + member.name)
+          print("CIGAT_SELECTED_RESULTS:" + str(len(names)), flush=True)
+          for name in names:
+              print("CIGAT_FILE:" + name, flush=True)
+          emit("ab_results", selected.getvalue())
+          PY
