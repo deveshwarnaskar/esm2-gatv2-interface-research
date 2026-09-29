@@ -14,3 +14,16 @@ jobs:
       - run: python -m pip install --upgrade pip
       - run: python -m pip install '.[test,research]'
       - run: pytest -q -rs
+      - name: Derive and validate inner development manifest
+        run: |
+          python -m interface_esm.data.development \
+            --manifest results/diagnosis_cohort_20260929_446644d3018d/manifest.json.gz \
+            --output development_manifest.json --audit development_audit.json
+          python -c 'from interface_esm.data.dataset import read_manifest; d=read_manifest("development_manifest.json"); assert len(d["payload"]["records"]) == 292'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: train-derived-development
+          path: |
+            development_manifest.json
+            development_audit.json
+          if-no-files-found: error
