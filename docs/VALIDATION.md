@@ -283,3 +283,12 @@ PST reproduction, real-structure alignment/splits, multi-seed training and biolo
 evaluation are not covered. The MVP explicitly supports one unpadded complex per
 forward and eager execution. Literature/repository claims were inspected but not
 independently reproduced.
+
+
+## Frozen Stage C completion, 29 September 2026
+
+GitHub Actions [run 36583500981](https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/actions/runs/36583500981) completed the unchanged 18-replication diagnosis and committed `results/diagnosis_stage_c_20260929_446644d3018d/`. The workflow verified the decompressed manifest SHA256 `8a153f32ad2f3bab6d3cf11d4e6673533bec9e87cff57281e56702da57b59274` and both A/B archive hashes before fitting. The run index has 31 unique A/B/C fits, of which 18 have five-epoch Stage C configurations. Three seeds are present in each of six scope/geometry groups. The archive's summary records the six chunk hashes and full tar SHA256 `ae200e9857fe0befbb7e65b1d84f74ad2f320541e03b8d7ff3f81a35a5eb7efb`.
+
+Independent reading of every C run's `paired_validation` entry found a positive bootstrap 95% upper bound for every seed, although every mean delta was negative. Hence no cross/both group passed the predeclared replicated criterion. The saved decision has no selected candidate, marks validation gate false, final holdout false and counterfactual implementation false. The per-group values and limitations are in the Stage C README. This is a negative empirical result.
+
+The hosted source suite reports **53 passed, 3 skipped**; the skipped optional PINDER/ESM and ProteinMPNN integrations are not counted as successes in that run. The earlier cohort archive's separate integration-enabled report is **56 passed**, one upstream warning. No final-test confirmation, matched-pose G+/G− training, or biological binding experiment was conducted.
