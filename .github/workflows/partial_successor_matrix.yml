@@ -1,0 +1,43 @@
+name: Bounded partial successor matrix
+on:
+  push:
+    branches: [research/pose-utility-redesign-20260929]
+    paths: ['.github/workflows/partial_successor_matrix.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        arm: [sequence, pose, intra, joint, sequence_wide, pose_wide, intra_wide, pose_mean]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install '.[test,research]'
+      - name: Derive verified 228/64 inner manifest
+        run: |
+          python -m interface_esm.data.development \
+            --manifest results/diagnosis_cohort_20260929_446644d3018d/manifest.json.gz \
+            --output inner.json --audit inner_audit.json
+      - name: Five epochs per seed with identical split and masks
+        run: |
+          for seed in 7 17 27; do
+            python -m interface_esm.successor --manifest inner.json \
+              --output runs/${{ matrix.arm }}/seed_${seed} \
+              --arm ${{ matrix.arm }} --seed ${seed} --epochs 5
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: successor-${{ matrix.arm }}
+          path: |
+            inner_audit.json
+            runs/${{ matrix.arm }}/
+          if-no-files-found: warn
