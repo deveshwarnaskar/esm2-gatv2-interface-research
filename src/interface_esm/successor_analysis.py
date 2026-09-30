@@ -32,6 +32,7 @@ def analyze(root):
     root = Path(root)
     runs = {}
     baseline = None
+    max_baseline_nll_drift = 0.0
     for arm in ARMS:
         reports = []
         for seed in SEEDS:
@@ -47,13 +48,25 @@ def analyze(root):
             rows = report["base_validation"]["rows"]
             if baseline is None:
                 baseline = rows
-            elif rows != baseline:
-                raise ValueError("Baseline masks/scores differ between arms")
+            else:
+                if len(rows) != len(baseline):
+                    raise ValueError("Baseline example count differs")
+                for a, b in zip(baseline, rows):
+                    if (a["example_id"] != b["example_id"] or
+                            a["family"] != b["family"] or
+                            a["positions"] != b["positions"] or
+                            a["n_masked"] != b["n_masked"]):
+                        raise ValueError("Baseline IDs/families/masks differ")
+                    drift = abs(a["nll"] - b["nll"])
+                    max_baseline_nll_drift = max(max_baseline_nll_drift, drift)
+                    if drift > 1e-5:
+                        raise ValueError("Baseline numerical drift exceeds 1e-5")
             reports.append(report)
         runs[arm] = reports
     summary, averaged = {}, {}
     for arm, reports in runs.items():
-        values = summarize_seeds([r["validation"] for r in reports], baseline)
+        values = summarize_seeds([r["validation"] for r in reports],
+                                 reports[0]["base_validation"]["rows"])
         averaged[arm] = averaged_rows(reports)
         deltas = [r["paired_validation"] for r in reports]
         family = values["paired_vs_base"]["per_family"]
@@ -78,6 +91,7 @@ def analyze(root):
                 original_validation_or_final_test_evaluated=False,
                 matched_wrong_pose_completed=False,
                 arms=summary, paired_arm_comparisons=comparisons,
+                max_baseline_example_nll_drift=max_baseline_nll_drift,
                 interpretation="Exploratory family bootstrap after averaging three seeds; no physical pose utility or architectural novelty claim")
 
 
