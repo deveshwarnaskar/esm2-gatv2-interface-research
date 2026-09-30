@@ -172,3 +172,28 @@ change in the pose branch's receiver feature sums. The 200 training / 50
 development / 25 development-component feasibility gate remains unchanged.
 Archive failures and per-example balance. This is a new exploratory feasibility
 amendment, not a successful preregistered control or independent confirmation.
+
+
+## V4 feasibility result and bounded partial study
+
+Hosted [run 36611262549](https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/actions/runs/36611262549)
+passed **69 tests with 3 optional skips**. Its deterministic, label-blind V4
+audit retained only **63/228 inner training** and **17/64 development**
+complexes. The 200/50/25 gate failed, so no common V4 paired cohort and no
+native-versus-wrong-pose model comparison exist.
+
+Stop serial decoy-rule search on this same cohort. A stronger future control
+needs independently provided alternative physical poses or a separately
+developed docking/decoy dataset with a frozen matching method, followed by
+independent family-level testing. Keep V1–V4 negative feasibility evidence.
+
+A bounded partial exploratory study may fit sequence-only, pose-only,
+intra-only and joint adapters against the same frozen ESM-2 baseline on the
+full 228/64 train-derived split, using seeds 7/17/27, five epochs, CA 8 A
+graphs, after layer 3, hidden width 64, AdamW learning rate 0.001, batch 4,
+mask seed 49317 and the existing canonical-20 family-macro evaluator.
+All trainable arms get the same epochs and optimizer budget. Record parameter
+counts, per-family deltas and family-block intervals. This study is incomplete
+with respect to the originally planned matched wrong-pose and capacity controls;
+a favorable pose result cannot establish physical pose utility or novelty.
+The original 58 validation and 58 final-test records remain excluded.
