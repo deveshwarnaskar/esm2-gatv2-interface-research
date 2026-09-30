@@ -2,7 +2,7 @@ name: Aggregate frozen partial successor matrix
 on:
   push:
     branches: [research/pose-utility-redesign-20260929]
-    paths: ['.github/workflows/successor_aggregate.yml']
+    paths: ['.github/workflows/successor_aggregate.yml', 'src/interface_esm/successor_analysis.py']
   workflow_dispatch:
 permissions:
   contents: read
