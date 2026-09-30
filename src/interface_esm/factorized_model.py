@@ -53,12 +53,14 @@ class FactorizedTargetAdapter(nn.Module):
     MODES = {"sequence", "pose", "intra", "joint"}
 
     def __init__(self, dim: int, geometry: str = "ca", hidden_dim: int = 64,
-                 mode: str = "joint"):
+                 mode: str = "joint", attention: str = "gatv2"):
         super().__init__()
         if mode not in self.MODES:
             raise ValueError("Unknown factorized mode")
         if geometry not in {"ca", "frames"}:
             raise ValueError("Unknown geometry")
+        if attention not in {"gatv2", "mean"}:
+            raise ValueError("Unsupported factorized attention")
         if dim <= 0 or hidden_dim <= 0:
             raise ValueError("Dimensions must be positive")
         self.mode = mode
@@ -69,7 +71,7 @@ class FactorizedTargetAdapter(nn.Module):
             self.branches["sequence"] = SequenceMessage(dim, hidden_dim)
         if mode in {"pose", "joint"}:
             self.branches["pose"] = CrossInterfaceAdapter(
-                dim, edge_dim=edge_dim, hidden_dim=hidden_dim, attention="gatv2"
+                dim, edge_dim=edge_dim, hidden_dim=hidden_dim, attention=attention
             )
         if mode in {"intra", "joint"}:
             self.branches["intra"] = CrossInterfaceAdapter(
