@@ -1,0 +1,45 @@
+name: Adaptive fold plus sequence successor
+on:
+  push:
+    branches: [research/pose-utility-redesign-20260929]
+    paths: ['.github/workflows/fold_sequence_successor.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  train-and-compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install '.[test,research]'
+      - name: Verify model invariants and suite
+        run: python -m pytest -q
+      - name: Derive verified inner manifest from original training only
+        run: |
+          python -m interface_esm.data.development \
+            --manifest results/diagnosis_cohort_20260929_446644d3018d/manifest.json.gz \
+            --output inner.json --audit inner_audit.json
+      - name: Equal-budget three-seed exploratory fit
+        run: |
+          for seed in 7 17 27; do
+            python -m interface_esm.fold_sequence_successor --manifest inner.json \
+              --output runs/fold_sequence_101/seed_${seed} --seed ${seed}
+          done
+      - name: Paired family comparisons with archived controls
+        run: |
+          python -m interface_esm.fold_sequence_analysis --runs runs \
+            --reference-root results/successor_factorized_20260930_1a12e6af/runs \
+            --output fold_sequence_summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fold-sequence-three-seeds
+          path: |
+            inner_audit.json
+            fold_sequence_summary.json
+            runs/fold_sequence_101/
+          if-no-files-found: warn

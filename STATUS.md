@@ -1,3 +1,11 @@
+# 30 September 2026: complete successor comparison and narrower experiment
+
+The PR #6 branch now archives all **24** five-epoch fits (8 arms × seeds 7/17/27), their 4.87 MB of complete per-seed JSON, SHA256 index, and family-paired aggregate at [results/successor_factorized_20260930_1a12e6af/](results/successor_factorized_20260930_1a12e6af/). The 228/64 train-derived split had 35 development families. Intra-only reached family-macro NLL 2.890125; joint reached 2.890447; joint minus sequence-wide was −0.000976 [−0.015367, 0.012265] and joint minus intra-wide −0.002427 [−0.012352, 0.006607]. Pose-only was weaker on average. The physical V1–V4 wrong-pose feasibility gate failed, so there is no matched native-versus-wrong-pose performance result. The original 58 validation and 58 final holdout were not evaluated. These are exploratory residue-reconstruction results, not binding or novelty evidence.
+
+A new [exact-mechanism prior-art audit](docs/EXACT_MECHANISM_PRIOR_ART_20260930.md) found extensive structural PLM and target-conditioned binder design precedents; no architecture novelty is claimed. The evidence motivates a narrow **target-sequence plus binder-intrachain** ablation without the pose branch, at 229,575 parameters, ESM-2 8M, with the equal-budget [frozen exploratory protocol](docs/FOLD_SEQUENCE_PROTOCOL.md). Its reused inner development set cannot provide independent confirmation. PR #5 stays unchanged.
+
+---
+
 # Exploratory successor after negative Gate C, 29 September 2026
 
 The separate successor branch contains a conservative prior-art comparison, a factorized target-sequence/pose/intrachain adapter candidate and a proposed exploratory comparison protocol. Its model performance and scientific novelty are **unvalidated**. The original final holdout remains sealed. The earlier Gate C diagnosis below is the frozen result on PR #5.

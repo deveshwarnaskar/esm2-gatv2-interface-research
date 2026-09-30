@@ -206,3 +206,8 @@ run). Use the same 3 seeds and five epochs. The wider single-channel arms
 check whether the joint arm benefits merely from greater trainable capacity.
 A pose-only mean-aggregation arm at width 64 is a separate operator control.
 These controls still cannot replace the missing physical wrong-pose comparison.
+
+
+## Completed bounded partial matrix, 30 September 2026
+
+The [complete 24-run archive](../results/successor_factorized_20260930_1a12e6af/README.md) contains each per-seed result, the provenance/checksum index, full per-family summary, and direct paired comparisons. All eight arms × seeds 7/17/27 completed on the registered 228/64 training-derived split, with the original validation and final holdout unscored. The aggregate run validated example IDs/families/masks, allowing at most 1e-5 independent-host ESM baseline NLL drift (observed maximum 2.15e-6). Joint is statistically unresolved against the capacity-matched sequence and intrachain controls. The pose branch lacks a physically matched wrong-pose comparison. The next adaptive, not independently confirmatory, target-sequence plus binder-fold ablation is frozen in [FOLD_SEQUENCE_PROTOCOL.md](FOLD_SEQUENCE_PROTOCOL.md) after the [exact-mechanism audit](EXACT_MECHANISM_PRIOR_ART_20260930.md).

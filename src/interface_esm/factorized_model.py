@@ -50,7 +50,7 @@ class FactorizedTargetAdapter(nn.Module):
     deliberately simple so a pose gain must beat a useful target-only control.
     """
 
-    MODES = {"sequence", "pose", "intra", "joint"}
+    MODES = {"sequence", "pose", "intra", "joint", "fold_sequence"}
 
     def __init__(self, dim: int, geometry: str = "ca", hidden_dim: int = 64,
                  mode: str = "joint", attention: str = "gatv2"):
@@ -67,13 +67,13 @@ class FactorizedTargetAdapter(nn.Module):
         self.dim = dim
         edge_dim = 33 if geometry == "frames" else 16
         self.branches = nn.ModuleDict()
-        if mode in {"sequence", "joint"}:
+        if mode in {"sequence", "joint", "fold_sequence"}:
             self.branches["sequence"] = SequenceMessage(dim, hidden_dim)
         if mode in {"pose", "joint"}:
             self.branches["pose"] = CrossInterfaceAdapter(
                 dim, edge_dim=edge_dim, hidden_dim=hidden_dim, attention=attention
             )
-        if mode in {"intra", "joint"}:
+        if mode in {"intra", "joint", "fold_sequence"}:
             self.branches["intra"] = CrossInterfaceAdapter(
                 dim, edge_dim=edge_dim, hidden_dim=hidden_dim, attention="gatv2"
             )

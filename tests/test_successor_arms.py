@@ -25,3 +25,10 @@ def test_mean_pose_is_identity_at_zero_gate_and_accepts_cross_graph():
                            torch.ones(2, 16), 2, 2)
     binder, target = torch.randn(2, 4), torch.randn(2, 4)
     assert torch.equal(model(binder, target, GraphPair(cross, intra)), binder)
+
+
+def test_fold_sequence_capacity_matches_registered_joint_budget():
+    model = FactorizedTargetAdapter(320, hidden_dim=101, mode="fold_sequence")
+    assert set(model.branches) == {"sequence", "intra"}
+    assert sum(p.numel() for p in model.parameters()) == 229575
+    assert abs(229575 - 229507) == 68

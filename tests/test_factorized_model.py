@@ -30,7 +30,7 @@ def states():
                           [-0.1, 0.6, 0.4, -0.7]]))
 
 
-@pytest.mark.parametrize("mode", ["sequence", "pose", "intra", "joint"])
+@pytest.mark.parametrize("mode", ["sequence", "pose", "intra", "joint", "fold_sequence"])
 def test_zero_gates_are_exact_esm_identity_and_receive_gradient(mode):
     binder, target = states()
     model = FactorizedTargetAdapter(4, mode=mode)
@@ -99,3 +99,19 @@ def test_pose_source_relabel_alone_is_a_null_control():
     altered.cross.edge_index[1] = original.cross.edge_index[1]
     assert torch.allclose(model(binder, target, original),
                           model(binder, target, altered))
+
+
+def test_fold_sequence_uses_target_and_intra_but_ignores_cross_pose():
+    binder, target = states()
+    model = FactorizedTargetAdapter(4, mode="fold_sequence")
+    with torch.no_grad():
+        model.sequence_gate.fill_(0.6)
+        model.intra_message.gate.fill_(0.6)
+    native = pair()
+    reference = model(binder, target, native)
+    assert torch.equal(reference, model(binder, target, pair(empty_cross=True)))
+    assert not torch.allclose(reference, model(binder, target + 2, native))
+    empty_intra = InterfaceGraph(torch.empty((2, 0), dtype=torch.long),
+                                 torch.empty((0, 16)), 2, 2)
+    no_fold = GraphPair(native.cross, empty_intra)
+    assert not torch.allclose(reference, model(binder, target, no_fold))
