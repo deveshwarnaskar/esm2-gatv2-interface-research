@@ -58,6 +58,16 @@ met by only 64 representatives, extend the **release-date upper bound** to
 target before any independent model score. The earlier attempt is retained as
 selection-feasibility evidence; do not turn it into a model comparison.
 
+The strict raw-assembly parse retained 31/64 families; 30/33 exclusions were
+reported as missing canonical mapped chains, largely because alternate atom
+locations were rejected wholesale. A pre-score refinement accepts the
+highest-occupancy backbone atom only when all alternative coordinates are
+within 1 Å and occupancy ties differ by <=0.2 Å, retaining a per-complex
+alternate-atom audit. Alternate residue identities and unresolved alternatives
+remain excluded. This raised the first-window count to 48/64; both attempts
+and their rejected IDs are retained. The extended date-window query is still
+required to meet the locked 64-family gate.
+
 The matched training control is a three-seed, five-epoch 229,776-parameter
 intrachain adapter trained on the original 228/64 train-derived split with a
 deterministic cyclic reassignment of graph **source** residue indices. It keeps
