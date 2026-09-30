@@ -46,8 +46,11 @@ class DiagnosisConfig:
     device: str = "cpu"
     factorized_mode: str | None = None
     wrong_pose_v3: bool = False
+    factorized_attention: str = "gatv2"
 
     def validate(self):
+        if self.factorized_attention not in {"gatv2", "mean"}:
+            raise ValueError("Invalid factorized attention")
         if self.wrong_pose_v3 and (self.factorized_mode != "pose" or
                                    self.connectivity != "8" or self.geometry != "ca"):
             raise ValueError("V3 control requires pose-only, CA, 8 A graph")
@@ -124,7 +127,8 @@ def make_model(config):
                           config.hidden_dim)
         if config.factorized_mode is None else
         FactorizedTargetAdapter(backbone.embed_dim, config.geometry,
-                                config.hidden_dim, config.factorized_mode)
+                                config.hidden_dim, config.factorized_mode,
+                                attention=config.factorized_attention)
     )
     return InterfaceESM(backbone, adapter, config.after_layer).to(config.device)
 
