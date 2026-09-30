@@ -13,7 +13,18 @@ from .training.diagnostic import DiagnosisConfig, fit
 
 EXPECTED_PARENT = "446644d3018ddb0089e04e7c32218625a8e8eec178d049b0316e9e2b8b4fe25f"
 EXPECTED_INNER = "1a12e6af4d1fb16ecafbb7d306f8baea51a8bcea1ce1e4eabb0c6c956bf6f0ae"
-ARMS = ("sequence", "pose", "intra", "joint")
+ARMS = ("sequence", "pose", "intra", "joint",
+        "sequence_wide", "pose_wide", "intra_wide", "pose_mean")
+ARM_SETTINGS = {
+    "sequence": ("sequence", 64, "gatv2"),
+    "pose": ("pose", 64, "gatv2"),
+    "intra": ("intra", 64, "gatv2"),
+    "joint": ("joint", 64, "gatv2"),
+    "sequence_wide": ("sequence", 239, "gatv2"),
+    "pose_wide": ("pose", 175, "gatv2"),
+    "intra_wide": ("intra", 175, "gatv2"),
+    "pose_mean": ("pose", 64, "mean"),
+}
 SEEDS = (7, 17, 27)
 
 
@@ -28,9 +39,11 @@ def run(manifest, output, arm, seed, epochs=5):
             metadata.get("parent_manifest_sha256") != EXPECTED_PARENT or
             counts != {"train": 228, "val": 64, "test": 0}):
         raise ValueError("Train-derived manifest is not the registered 228/64 input")
-    config = DiagnosisConfig(factorized_mode=arm, geometry="ca",
+    mode, width, attention = ARM_SETTINGS[arm]
+    config = DiagnosisConfig(factorized_mode=mode, factorized_attention=attention,
+                             geometry="ca",
                              connectivity="8", after_layer=3,
-                             learning_rate=0.001, hidden_dim=64,
+                             learning_rate=0.001, hidden_dim=width,
                              batch_size=4, epochs=epochs, seed=seed,
                              mask_seed=49317, device="cpu")
     out = Path(output)
