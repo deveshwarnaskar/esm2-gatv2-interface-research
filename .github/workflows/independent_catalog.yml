@@ -1,0 +1,23 @@
+name: Historical exclusion catalog
+on:
+  push:
+    branches: [research/pose-utility-redesign-20260929]
+    paths:
+      - scripts/export_historical_catalog.py
+      - .github/workflows/independent_catalog.yml
+  workflow_dispatch:
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Export only family exclusion keys
+        run: python scripts/export_historical_catalog.py --output historical_exclusion_catalog.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-exclusion-catalog
+          path: historical_exclusion_catalog.json
+          retention-days: 30
