@@ -197,3 +197,12 @@ counts, per-family deltas and family-block intervals. This study is incomplete
 with respect to the originally planned matched wrong-pose and capacity controls;
 a favorable pose result cannot establish physical pose utility or novelty.
 The original 58 validation and 58 final-test records remain excluded.
+
+For a capacity check, additionally fit sequence-only at hidden width 239 and
+pose-only and intra-only at hidden width 175. Their approximate trainable
+parameter counts are respectively 229,441 and 229,776, versus 229,507 for
+joint at width 64 (ESM width 320; verified counts must be taken from each
+run). Use the same 3 seeds and five epochs. The wider single-channel arms
+check whether the joint arm benefits merely from greater trainable capacity.
+A pose-only mean-aggregation arm at width 64 is a separate operator control.
+These controls still cannot replace the missing physical wrong-pose comparison.
