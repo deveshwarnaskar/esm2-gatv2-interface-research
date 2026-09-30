@@ -1,0 +1,42 @@
+name: Intrachain matched graph control
+on:
+  push:
+    branches: [research/pose-utility-redesign-20260929]
+    paths:
+      - src/interface_esm/training/diagnostic.py
+      - src/interface_esm/intra_graph_control.py
+      - tests/test_intra_graph_control.py
+      - .github/workflows/intra_graph_control.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install '.[test,research]'
+      - run: python -m pytest -q tests/test_intra_graph_control.py tests/test_successor_arms.py
+      - name: Derive the frozen old train-derived split
+        run: |
+          python -m interface_esm.data.development \
+            --manifest results/diagnosis_cohort_20260929_446644d3018d/manifest.json.gz \
+            --output inner.json --audit inner_audit.json
+      - name: Fit equal-budget three-seed graph-identity control
+        run: |
+          for seed in 7 17 27; do
+            python -m interface_esm.intra_graph_control --manifest inner.json \
+              --output runs/intra_source_cycle_175/seed_${seed} --seed ${seed}
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: intra-source-cycle-three-seeds
+          path: |
+            inner_audit.json
+            runs/intra_source_cycle_175/
+          retention-days: 90

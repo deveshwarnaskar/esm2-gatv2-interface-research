@@ -45,3 +45,23 @@ unavailable, explicitly report pose utility untested. Before any novelty claim,
 refresh the exact-mechanism audit against primary implementations/papers.
 
 RCSB API docs: https://search.rcsb.org/ and https://data.rcsb.org/ .
+
+## Data-feasibility amendment before any independent model scores
+
+The initial 2024-06-01 through 2025-06-01 query returned 1,342 entries; 321
+passed the metadata sequence/length screen and 64 independent family
+representatives survived historical and between-candidate sequence checks.
+Coordinate validation of every representative is being archived, including
+failed examples. Because the target of 64 coordinate-valid families cannot be
+met by only 64 representatives, extend the **release-date upper bound** to
+2026-06-01 with every other metadata and homology rule unchanged. Fix a 64-family
+target before any independent model score. The earlier attempt is retained as
+selection-feasibility evidence; do not turn it into a model comparison.
+
+The matched training control is a three-seed, five-epoch 229,776-parameter
+intrachain adapter trained on the original 228/64 train-derived split with a
+deterministic cyclic reassignment of graph **source** residue indices. It keeps
+every receiver's edge count, each RBF edge feature, and the multiset of source
+degrees. It may make self edges and is explicitly nonphysical. Compare it to
+the archived 229,776-parameter native intra-wide and 229,441-parameter
+sequence-wide controls, plus the small native intra arm and frozen ESM-2.

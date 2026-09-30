@@ -28,6 +28,28 @@ from ..objectives import masked_loss
 from .trainer import seed_everything, backbone_digest, save_checkpoint
 
 
+def cycle_intra_sources(graphs, example_id):
+    """Nonphysical fold-identity control with matched edges and edge features.
+
+    A bijective source-index cycle keeps every receiver degree, every source
+    degree up to relabeling, and every original RBF value. It breaks the
+    correspondence between source ESM states and actual nearby residues.
+    Self-edges can result; this is an information ablation, never a pose decoy.
+    """
+    from ..diagnostic_model import GraphPair
+    from ..graph import InterfaceGraph
+    g = graphs.intra
+    if g.n_target != g.n_binder or g.n_target < 2:
+        raise ValueError("Intra cycle needs at least two binder residues")
+    offset = 1 + int(digest(["intra-source-cycle-v1", example_id])[:12], 16) % (g.n_target - 1)
+    edges = g.edge_index.clone()
+    edges[0] = (edges[0] + offset) % g.n_target
+    result = GraphPair(graphs.cross, InterfaceGraph(edges, g.edge_features,
+                                                    g.n_target, g.n_binder))
+    result.validate()
+    return result
+
+
 @dataclass(frozen=True)
 class DiagnosisConfig:
     scope: str = "cross"
@@ -47,8 +69,16 @@ class DiagnosisConfig:
     factorized_mode: str | None = None
     wrong_pose_v3: bool = False
     factorized_attention: str = "gatv2"
+    intra_graph_control: str | None = None
 
     def validate(self):
+        if self.intra_graph_control not in {None, "source_cycle"}:
+            raise ValueError("Invalid intrachain control")
+        if self.intra_graph_control and (
+            self.factorized_mode != "intra" or self.geometry != "ca" or
+            self.connectivity != "8" or self.wrong_pose_v3
+        ):
+            raise ValueError("Intrachain control requires native CA 8 A eligibility")
         if self.factorized_attention not in {"gatv2", "mean"}:
             raise ValueError("Invalid factorized attention")
         if self.wrong_pose_v3 and (self.factorized_mode != "pose" or
@@ -104,6 +134,9 @@ class DiagnosticDataset(ComplexDataset):
             self.graphs = [
                 graphs_for_pair(p, config.connectivity, config.geometry) for p in self.pairs
             ]
+        if config.intra_graph_control == "source_cycle":
+            self.graphs = [cycle_intra_sources(g, r["example_id"])
+                           for g, r in zip(self.graphs, self.records)]
 
     def __getitem__(self, index):
         sample = super().__getitem__(index)
