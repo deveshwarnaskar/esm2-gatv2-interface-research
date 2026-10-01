@@ -1,0 +1,47 @@
+name: Domain-aware future family cohort curation
+on:
+  push:
+    branches: [research/pose-utility-redesign-20260929]
+    paths:
+      - .github/workflows/post_release_future_cohort.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  curate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install biopython numpy
+      - name: Rebuild original curation sources and extend exclusion history
+        run: |
+          cat results/post_release_independent_20261001/curation_sources.tar.gz.part* > curation_sources.tar.gz
+          echo 'c0e19a81bc5489a842f73ecb91707a73fca7f3dd2ca3098af7e9dc318ff9b32a  curation_sources.tar.gz' | sha256sum -c
+          mkdir -p template_sources future_sources
+          tar -xzf curation_sources.tar.gz -C template_sources
+          python scripts/post_release/prepare_future.py initial
+      - name: Fetch post-release through 1 October 2026
+        run: |
+          python future_sources/query_rcsb_future.py
+          python future_sources/fetch_catalog_future.py
+          python scripts/post_release/prepare_future.py catalog
+      - name: Whole-family domain and UniProt screens
+        run: |
+          python future_sources/screen_families_future.py
+          python scripts/post_release/prepare_future.py families
+          python future_sources/screen_uniprot_future.py
+      - name: Lock 24 coordinate-qualified new families
+        run: python future_sources/curate_assemblies_future.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: domain-aware-future-cohort-attempt
+          path: |
+            future_sources/*.json
+            future_sources/*future.py
+          retention-days: 90
+          if-no-files-found: warn
