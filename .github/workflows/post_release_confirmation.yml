@@ -47,6 +47,11 @@ jobs:
           mkdir -p archived/intra_source_cycle_175
           for seed in 7 17 27; do
             mkdir -p "archived/intra_source_cycle_175/seed_${seed}"
+            cat "results/intra_source_cycle_20260930_1a12e6af/seed_${seed}/best.pt.part"* > \
+              "results/intra_source_cycle_20260930_1a12e6af/seed_${seed}/best.pt"
+          done
+          sha256sum -c results/intra_source_cycle_20260930_1a12e6af/SHA256SUMS
+          for seed in 7 17 27; do
             cp "results/intra_source_cycle_20260930_1a12e6af/seed_${seed}/best.pt" \
               "archived/intra_source_cycle_175/seed_${seed}/best.pt"
           done
