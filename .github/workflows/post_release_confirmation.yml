@@ -40,7 +40,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p archived
-          for arm in intra intra_wide sequence_wide; do
+          for arm in intra intra_wide sequence_wide pose_wide joint; do
             gh run download 36671217139 --repo "$GITHUB_REPOSITORY" -n "successor-${arm}" -D "download_${arm}"
             mv "download_${arm}/runs/${arm}" "archived/${arm}"
           done

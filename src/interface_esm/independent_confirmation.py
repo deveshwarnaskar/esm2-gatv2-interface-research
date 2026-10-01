@@ -19,6 +19,8 @@ ARMS={
     'intra':('intra',84033,None),
     'intra_wide':('intra',229776,None),
     'sequence_wide':('sequence',229441,None),
+    'pose_wide':('pose',229776,None),
+    'joint':('joint',229507,None),
     'intra_source_cycle_175':('intra',229776,'source_cycle'),
 }
 
@@ -72,7 +74,9 @@ def confirm(manifest, artifacts, output, manifest_sha):
     comparisons={}
     for a,b in [('intra_wide','sequence_wide'),('intra_wide','intra_source_cycle_175'),
                 ('intra_wide','intra_wide_acute_cycle'),('intra','sequence_wide'),
-                ('intra','intra_wide')]:
+                ('intra','intra_wide'),('pose_wide','sequence_wide'),
+                ('pose_wide','intra_wide'),('joint','intra_wide'),
+                ('joint','sequence_wide'),('joint','pose_wide')]:
         # Paired seed-averaged rows in `summarize_seeds` are not returned, so
         # reproduce them using the aligned per-example rows.
         def averaged(arm):
