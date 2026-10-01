@@ -23,3 +23,7 @@ failure ledger is in `results/rigid_pose_v5_v6_20261001/`. No physical
 native-versus-wrong-pose score is available. Further pose testing requires
 independently generated docking/relaxed alternatives, not a threshold change
 to make this failed control pass.
+
+## Established 8M structural baseline
+
+The [official PST `pst_t6_so` external baseline](https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/actions/runs/36846963531) was scored with exactly the same masks and a native intrachain 8 Å graph. It gives NLL **2.700833** versus ESM-2 **2.701985** across 64 families (paired delta −0.001152 [−0.109943, +0.106868]), and **2.682186** versus **2.669586** on the 59-family homology sensitivity (delta +0.012600 [−0.095234, +0.123678]). This established model has vastly more structural pretraining and a different architecture, so it is a descriptive baseline, not an equal-budget arm. Even here the small diverse sample does not establish a stable structural masked-reconstruction gain. Raw scores, checkpoint hash and the full caveats are in `results/post_release_independent_20261001/PST_EXTERNAL_FINDINGS.md`.
