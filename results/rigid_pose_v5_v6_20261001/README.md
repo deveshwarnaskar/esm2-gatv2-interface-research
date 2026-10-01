@@ -22,15 +22,20 @@ The first eight eligible Cα candidates per family are archived. This relaxed
 control changes some unscored interface residues and must be described as
 such when interpreting a future model contrast.
 
-The 32 are **not yet physically qualified**. The next Actions job fetches
+The 32 were **not physically qualified**. [Actions run 36846226098](https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/actions/runs/36846226098) fetched
 the original biological-assembly mmCIF bytes and verifies their hashes. It
 then checks all heavy atoms (including side-chain alternates) in up to eight
 fixed Cα candidates per family, requiring minimum interchain heavy-atom
 distance >=2.2 Å and the number of <5 Å heavy-atom contacts within 70–130%
 of native. It retains only the first passing pose and reports every failure.
 These gates screen major clashes and contact-density mismatch; they do not
-prove an energetically stable alternative binding mode. **No model NLL is
-scored until this audit is reviewed.**
+prove an energetically stable alternative binding mode. **Zero of 32** pass:
+67 fixed Cα candidates have heavy-atom clashes (median nearest-atom distance
+0.78 Å, maximum 1.86 Å), and the sole clash-free candidate has only 49.8% of
+the native <5 Å heavy-atom contacts. The raw per-example and per-candidate
+failure ledger is `all_atom_audit.json`. No native-versus-decoy model NLL was
+scored; relaxing the clash threshold after seeing this result would invalidate
+the control.
 
 Reproduce Cα audits with `rigid_pose_feasibility.py` and the committed exact
 manifest and masked positions. The V5 JSON is the initial run with only the

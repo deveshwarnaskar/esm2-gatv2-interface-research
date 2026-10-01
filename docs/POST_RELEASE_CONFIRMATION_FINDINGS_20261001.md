@@ -9,3 +9,17 @@ A score-blind shorter-domain alignment audit then found five credible historical
 This is **masked native-sequence reconstruction**, not binding or pose discrimination. No credible physically matched wrong-pose decoy has been evaluated, and the earlier V1–V4 feasibility failures remain negative evidence. The native-pose point estimate is a reason to investigate pose-conditioned learning with a valid decoy and larger family-diverse training data, not evidence for binding benefit. None of the current comparisons shows that ESM-2 model size or runtime is the bottleneck; subsequent mechanism work remains on 8M. The fresh exact-mechanism audit identifies PST and LM-Design as close structural adapter prior art, so no architectural novelty is claimed.
 
 Next decisions: retain all old and new failed arms; construct a stricter domain-aware, family-separated future cohort before further confirmation; assess physical docking-pose controls with clash and interface matching; and benchmark any new pose-conditioned design against frozen ESM-2, trained source-cycle, sequence-wide, pose-wide and an established structural inverse-folding method under the same masks. Architecture training/tuning must use development data, never this cohort or the untouched original final holdout.
+
+## Physical-pose feasibility follow-up
+
+The new deterministic V5 rigid-body rule matched **0/64** at the Cα level
+when every native receiving-interface residue had to be preserved. V6
+retained the same scored residues and constrained total receiver count and
+edge/distance profiles, matching **32/64** at the Cα level. The [source-hash
+and all-heavy-atom audit](https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/actions/runs/36846226098)
+qualified **0/32**: 67 individual candidates clashed and the sole clash-free
+candidate lost half of its native heavy-atom contact density. The complete
+failure ledger is in `results/rigid_pose_v5_v6_20261001/`. No physical
+native-versus-wrong-pose score is available. Further pose testing requires
+independently generated docking/relaxed alternatives, not a threshold change
+to make this failed control pass.
