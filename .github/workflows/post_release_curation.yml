@@ -1,0 +1,47 @@
+name: Post-release independent cohort curation
+on:
+  push:
+    branches: [research/pose-utility-redesign-20260929]
+    paths:
+      - scripts/post_release/prepare_extended.py
+      - scripts/post_release/screen_uniprot.py
+      - .github/workflows/post_release_curation.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  curate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install biopython numpy
+      - name: Rehydrate historical exclusion catalog and render fixed rules
+        run: |
+          mkdir -p independent_sources
+          gzip -dc results/post_release_initial_20260930/historical_exclusion_catalog.json.gz > independent_sources/historical_exclusion_catalog.json
+          python scripts/post_release/prepare_extended.py initial
+      - name: Fetch RCSB post-release metadata
+        run: |
+          python independent_sources/query_rcsb_extended.py
+          python independent_sources/fetch_catalog_extended.py
+          python scripts/post_release/prepare_extended.py catalog
+      - name: Freeze homology and UniProt family exclusions
+        run: |
+          python independent_sources/screen_families_extended.py
+          python scripts/post_release/screen_uniprot.py
+          python scripts/post_release/prepare_extended.py families
+      - name: Coordinate eligibility and 64-family lock
+        run: python independent_sources/curate_assemblies_extended.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: post-release-cohort-attempt
+          path: |
+            independent_sources/*.json
+            independent_sources/*extended.py
+          retention-days: 90
+          if-no-files-found: warn
