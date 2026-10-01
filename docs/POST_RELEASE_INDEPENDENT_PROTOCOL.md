@@ -68,6 +68,15 @@ remain excluded. This raised the first-window count to 48/64; both attempts
 and their rejected IDs are retained. The extended date-window query is still
 required to meet the locked 64-family gate.
 
+The extended search returned 2,439 entries; 536 passed the same metadata
+sequence/length screen and 104 sequence-separated representatives remained.
+An added pre-score accession audit uses RCSB UniProt mappings: reject both
+partners sharing one accession, any accession seen in the historical 444
+complexes, and all but one representative of any newly accession-linked
+component. This leaves 96 candidates for the 64-family coordinate gate.
+Unknown accession mappings remain an explicitly reported limitation. The
+RCSB response and all accession exclusions are snapshotted before scoring.
+
 The matched training control is a three-seed, five-epoch 229,776-parameter
 intrachain adapter trained on the original 228/64 train-derived split with a
 deterministic cyclic reassignment of graph **source** residue indices. It keeps
@@ -75,3 +84,11 @@ every receiver's edge count, each RBF edge feature, and the multiset of source
 degrees. It may make self edges and is explicitly nonphysical. Compare it to
 the archived 229,776-parameter native intra-wide and 229,441-parameter
 sequence-wide controls, plus the small native intra arm and frozen ESM-2.
+
+The matched three-seed graph-control run completed successfully on the reused
+35-family development set. Family-macro NLL was 2.894626 for source-cycle,
+2.892874 for native intra-wide, and 2.891423 for sequence-wide. The paired
+native-minus-source-cycle delta was −0.001752 (95% family-bootstrap interval
+[−0.015342, 0.015059]). This does not establish residue-specific intrachain
+information; independent confirmation is still required. Raw runs and their
+checkpoints are archived under `results/intra_source_cycle_20260930_1a12e6af/`.
