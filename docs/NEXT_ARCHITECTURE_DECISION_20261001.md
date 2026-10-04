@@ -21,9 +21,15 @@ The domain-aware future curation requested 24 families and returned **18**
 coordinate-qualified new families from 36 screened candidates. The failed
 target and all rejection records are archived in
 `results/post_release_future_20261001/`; its exploratory 18-family score
-pass was specified only after the score-blind manifest was locked. It cannot
-replace a powered independent confirmation. The 64-family score and its
-shorter-domain sensitivity remain the main evidence for this decision.
+pass was specified only after the score-blind manifest was locked. The full
+18-family table is in `results/post_release_future_20261001/analysis.md`:
+intra-wide minus frozen ESM-2 was +0.008665 [−0.044312, +0.055533]; native
+intra-wide minus trained source-cycle was −0.005203 [−0.016309, +0.005968];
+pose-wide minus sequence-wide was −0.008490 [−0.050882, +0.033733]. The
+post hoc 77-family sensitivity also includes zero for the native-cycle and
+pose-sequence contrasts. This small sample cannot replace a powered
+independent confirmation. The 64-family score and its shorter-domain
+sensitivity remain the main evidence for this decision.
 
 The paired per-family standard deviation was 0.086 NLL for intra-wide versus
 frozen ESM-2 and 0.079 for pose-wide versus frozen ESM-2 on the 64 families.
