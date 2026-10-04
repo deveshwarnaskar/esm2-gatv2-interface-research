@@ -1,0 +1,35 @@
+name: Screen broad family-prefiltered Train candidates by observed sequence
+on:
+  push:
+    branches: [research/pose-utility-redesign-20260929]
+    paths: [.github/workflows/screen_broad_train_sequences.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install '.[test,research]'
+      - name: Recover exclusion anchors and screen the 145 metadata-prefiltered Train rows without model scores
+        run: |
+          cat results/post_release_future_20261001/curation_attempt.zip.part* > future_attempt.zip
+          echo '81530af9a3044f4bacbfb85795b0d27b31165bd237fe9050d889dde712f0d8c9  future_attempt.zip' | sha256sum -c
+          unzip -q future_attempt.zip -d future_source_snapshot
+          gzip -dc results/post_release_future_20261001/manifest.json.gz > future_18.json
+          python scripts/post_release/screen_unused_train_sequences.py \
+            results/train_source_audit_20261004/full_index_train_prefilter.json \
+            future_source_snapshot/historical_exclusion_catalog.json future_18.json \
+            broad_train_family_sequence_screen.json --limit 400
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: broad-train-family-sequence-screen
+          path: broad_train_family_sequence_screen.json
+          retention-days: 90
+          if-no-files-found: warn
