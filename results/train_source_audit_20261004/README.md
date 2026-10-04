@@ -20,3 +20,5 @@ The per-chain full-index alias audit leaves one atom-viable, metadata-unblocked 
 The full fixed-400 source screen is in `TRAIN_FULL400_SEQUENCE_SCREEN.md` and `train_family_sequence_screen_full400.json` (56 provisional components). The all-atom 2FYL docking pilot's 0/30 clash failure and complete generated poses are in `EXPERIMENTAL_LIGHTDOCK_FINDINGS.md`, `experimental_lightdock_audit.json` and the reconstructable `experimental_lightdock_pilot.zip.part00`–`part04` archive (concatenate in order; ZIP SHA256 `b9ad77552e2fd3b2690b8fc6139adb05f7115d0c1491c81815cac6b46537c23b`).
 
 The explicitly exploratory bounded translation of those 30 poses also yielded 0/30: see `EXPERIMENTAL_LIGHTDOCK_TRANSLATION.md` and `experimental_lightdock_translation.json`. All 300 clash-free shifts lost too many heavy contacts. The original docking failure remains unchanged.
+
+The fixed-400 deposited-atom screen found 48/56 all-atom viable provisional representatives before the full-index family-alias gate. See `TRAIN_FULL400_EXPERIMENTAL_ATOMS.md` and `train_experimental_atom_screen_full400.json`.
