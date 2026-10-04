@@ -66,6 +66,7 @@ def run(manifest,out_dir):
           'selection':'lexicographically first of 228 train-derived examples; geometry-only interface restraints',
           'original_validation_or_final_used':False}
     (out/'metadata.json').write_text(json.dumps(meta,sort_keys=True,indent=2)+'\n')
+    (out/'source_record.json').write_text(json.dumps(record,sort_keys=True,separators=(',',':'))+'\n')
     print(record['example_id'],restraints,flush=True)
 
 if __name__=='__main__':
