@@ -62,7 +62,7 @@ def record_chain(residues, sequence):
             "backbone": xyz.tolist(), "atom_mask": valid.tolist()}
 
 
-def run(screen_path, atom_path, component_path, out_dir):
+def run(screen_path, atom_path, component_path, out_dir, selected_id=None):
     screen = json.loads(Path(screen_path).read_text())
     atom = json.loads(Path(atom_path).read_text())
     components = json.loads(Path(component_path).read_text())
@@ -71,7 +71,11 @@ def run(screen_path, atom_path, component_path, out_dir):
     survivors = set(components["surviving_atom_viable_ids"])
     if not survivors:
         raise ValueError("no full-index-unblocked atom-viable candidate")
-    chosen = next(e for e in screen["representatives"] if e["official_row"]["id"] in survivors)
+    if selected_id is not None and selected_id not in survivors:
+        raise ValueError("requested pair is not full-index-unblocked and atom-viable")
+    chosen = next(e for e in screen["representatives"]
+                  if e["official_row"]["id"] == selected_id) if selected_id else next(
+                      e for e in screen["representatives"] if e["official_row"]["id"] in survivors)
     official = chosen["official_row"]
     evidence = next(r for r in atom["rows"] if r["id"] == official["id"])
     assert evidence["status"] == "viable_experimental_atoms"
@@ -122,7 +126,9 @@ def run(screen_path, atom_path, component_path, out_dir):
               "target": record_chain(target[1], target[2]),
               "binder": record_chain(binder[1], binder[2])}
     (out / "source_record.json").write_text(json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n")
-    metadata = {"schema": 1, "example_id": official["id"], "selection": "first in fixed sequence-screen rank among full-index-unblocked atom-viable Train representatives",
+    selection = ("explicit fixed full400 unblocked atom-viable Train ID" if selected_id else
+                 "first in fixed sequence-screen rank among full-index-unblocked atom-viable Train representatives")
+    metadata = {"schema": 1, "example_id": official["id"], "selection": selection,
                 "component_audit_sha256": components["sha256"], "atom_screen_sha256": atom["sha256"],
                 "deposition_url": evidence["deposition_url"],
                 "deposition_gz_sha256": evidence["deposition_gz_sha256"],
@@ -142,5 +148,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     for name in ("screen", "atom", "components", "output"):
         p.add_argument(name)
+    p.add_argument("--id")
     a = p.parse_args()
-    run(a.screen, a.atom, a.components, a.output)
+    run(a.screen, a.atom, a.components, a.output, a.id)
