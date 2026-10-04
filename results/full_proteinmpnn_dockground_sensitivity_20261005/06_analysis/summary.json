@@ -1,0 +1,19 @@
+{
+  "analysis_csv_sha256": "d1a699c53b4782197a6ee66cac7c4bc8ac71934665dfc7777d625ea758504da5",
+  "baseline_collision_gate": {
+    "criterion": "bootstrap 95% lower bound > 0 and at least 75% of complex-level mean Delta_pose values > 0",
+    "met": false
+  },
+  "bootstrap_95_interval": [
+    -0.4880139008164406,
+    -0.03399789799004793
+  ],
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 20261004,
+  "decision_status": "NO_BASELINE_COLLISION_ESTABLISHED_IN_PILOT",
+  "mean_delta_pose": -0.2572709987871349,
+  "median_delta_pose": -0.19210974872112274,
+  "model_label": "full-backbone ProteinMPNN v_48_020",
+  "n_complexes": 8,
+  "positive_complex_fraction": 0.25
+}

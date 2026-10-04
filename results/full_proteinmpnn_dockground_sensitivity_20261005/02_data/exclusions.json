@@ -1,0 +1,40 @@
+{
+  "archive_sha256": "aae9fcd72a6b27b907dca630d148e68622bceef1154326acdc1535bd4596087d",
+  "exclusions": [
+    {
+      "bound_pdb": "1he1",
+      "queue_rank": 5,
+      "reason": "ValueError: no wrong pose passed frozen geometry gates"
+    },
+    {
+      "bound_pdb": "1jk9",
+      "queue_rank": 7,
+      "reason": "ValueError: symmetric N/CA/C/O plausibility failed: G+=0.555512, G-=1.788636, threshold=1.500000"
+    }
+  ],
+  "git_sha": "7b3bb74cd4fe415f44fdea6fc40bcaacea3cf3bd",
+  "protocol": {
+    "cohort_extension_rule": "first hash-ranked queue entries passing original Dockground gates and the symmetric N/CA/C/O G+/G- minimum-distance gate; no model probabilities used",
+    "dataset": "Dockground X-ray Unbound Docking Decoys Set 2",
+    "design_mask": "binder residues with any target CA within 8A in G+ only",
+    "interface_count_fraction_high": 1.5,
+    "interface_count_fraction_low": 0.5,
+    "interface_cutoff_angstrom": 8.0,
+    "minimum_interchain_heavy_distance_angstrom": 1.5,
+    "minimum_interface_residues_each_partner": 5,
+    "minimum_wrong_ligand_rmsd_angstrom": 10.0,
+    "near_native_model_index_1based": 1,
+    "proteinmpnn_kind": "full",
+    "scoring": "strict binder-only vs G+ vs matched G- with identical binder labels/mask",
+    "symmetric_ncco_minimum_interchain_distance_angstrom": 1.5,
+    "wrong_ligand_rigid_fit_tolerance_angstrom": 0.01,
+    "wrong_pose_selection": "minimum normalized mismatch in target interface count, binder interface count, and CA contact-pair count; tie by lowest model index"
+  },
+  "protocol_sha256": "1cea13b44934661de0c6aaefcf35ee2e00078690cef9006d575b8a6253954477",
+  "queue_sha256": "054987188f5fa52f6df4f82a6b6530ee85c2d0c7999d5433f4562164a130f8f5",
+  "requested_max_successful": 8,
+  "schema_version": 1,
+  "source_html_sha256": "739454b1b4ce61578b7bf699d459b8ea6ae8c3e43b72e6b102a41407fe63767b",
+  "status": "pilot paired-pose manifest frozen before ProteinMPNN scoring",
+  "successful_count": 8
+}

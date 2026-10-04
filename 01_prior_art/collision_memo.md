@@ -81,3 +81,13 @@ See `capability_matrix.csv` and `source_ledger.json` for the auditable source-by
 The first prospective eight-complex Dockground A/B/C pilot is now frozen under GitHub Actions run `37224644116`. Official CA-ProteinMPNN did **not** meet the predeclared baseline-collision gate: across-complex mean `Delta_pose = -0.218441`, deterministic complex-bootstrap 95% interval `[-0.440068, -0.043551]`, with 2/8 complex means positive. This means the pilot did not establish that this CA-ProteinMPNN configuration already assigns greater native-residue sequence contribution to the near-native pose than to the matched wrong pose.
 
 This is not a novelty pass. A post-run physical audit found an asymmetry in raw all-heavy-atom preparation: all eight Dockground near-native G+ poses have sub-1.5 Å heavy-atom contacts, whereas G- selection imposed a >=1.5 Å threshold. CA-ProteinMPNN does not observe side-chain atoms and the C-alpha separations remain non-overlapping, so the result is preserved as a CA-geometry pilot, but it is not the final physically matched control. The training/claim-freeze gate therefore remains **closed** pending symmetric physical treatment and at least one stronger matched inverse-folding comparator.
+
+## Empirical baseline update — 5 October 2026
+
+The literature gate remains a provisional pass only. The required empirical collision test has now been run with two official ProteinMPNN variants under matched A/B/C interventions.
+
+The frozen CA-ProteinMPNN eight-complex pilot returned mean complex `Delta_pose = -0.218441`, bootstrap 95% interval `[-0.440068, -0.043551]`, with 2/8 complex means positive. A stronger predeclared full-backbone ProteinMPNN v_48_020 sensitivity then used a score-blind cohort with symmetric N/CA/C/O minimum-distance plausibility and returned mean `Delta_pose = -0.257271`, bootstrap 95% interval `[-0.488014, -0.033998]`, again with 2/8 positive complexes. Neither met the registered collision criterion.
+
+These results mean **no ProteinMPNN baseline collision was established in the current pilots**. They do not prove absence of the capability in ProteinMPNN, PeptideMPNN, RedNet-like systems, or other data regimes, and they do not convert the bounded literature search into a novelty proof. The candidate mechanism may proceed only as a bounded experiment under the frozen narrow claim boundary in `docs/SUCCESSOR_CLAIM_BOUNDARY_20261004.md`.
+
+Because Dockground Set 2 poses are unrefined, the next experiment must describe its geometry endpoint as supplied backbone-level interface geometry. Any all-atom physical-binding or affinity claim remains out of scope until symmetrically prepared physical alternatives and independent confirmation exist.

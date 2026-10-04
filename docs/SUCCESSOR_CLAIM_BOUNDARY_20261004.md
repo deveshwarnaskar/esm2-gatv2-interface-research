@@ -52,3 +52,19 @@ A two-family descriptive CA-ProteinMPNN pilot on the active PR #6 branch already
 The frozen eight-complex Dockground CA-ProteinMPNN pilot did not reproduce the candidate correct-pose contribution endpoint: mean complex-level `Delta_pose` was `-0.218441`, with deterministic complex-bootstrap 95% interval `[-0.440068, -0.043551]`, and only 2/8 complexes were positive. Under the predeclared pilot rule this is `NO_BASELINE_COLLISION_ESTABLISHED_IN_PILOT`, not evidence that the capability is absent.
 
 The claim boundary is **not frozen**. A post-run audit found asymmetric raw all-heavy-atom plausibility treatment between G+ and G-; CA-ProteinMPNN itself sees only C-alpha coordinates, but this still prevents the pilot from serving as the final physically matched control. At least one stronger matched inverse-folding comparator and symmetric physical-pose preparation remain required before successor training or any novelty wording can advance.
+
+## Stronger matched baseline checkpoint — 5 October 2026
+
+The predeclared full-backbone ProteinMPNN v_48_020 sensitivity also did not reproduce a robust positive correct-pose contribution. On eight score-blind Dockground complexes passing the original wrong-pose gates plus a symmetric N/CA/C/O minimum inter-chain distance of 1.5 Angstrom for both G+ and G-, the across-complex mean `Delta_pose` was `-0.257271`, the deterministic complex-bootstrap 95% interval was `[-0.488014, -0.033998]`, and 2/8 complex means were positive. The registered collision criterion was not met. Hosted run `37231871419` succeeded and the complete evidence is preserved under `results/full_proteinmpnn_dockground_sensitivity_20261005/`.
+
+This narrows the baseline-collision concern: neither the CA-only nor the full N/CA/C/O ProteinMPNN pilot established the exact controlled positive `G+ > G-` residue-level sequence contribution. It still does not prove the capability is absent from ProteinMPNN or other systems, and it is not a novelty result.
+
+### Claim-boundary freeze for the next experiment
+
+For the next successor experiment, freeze the **research question**, not a novelty claim, to the following:
+
+> Can an explicit target-interface amino-acid logit residual over a strict target-free binder-only inverse-folding distribution learn a reproducible residue-specific sequence contribution of the supplied **backbone-level target-binder interface geometry**, such that matched near-native `G+` contributes more than a credible wrong `G-`, while target-identity and non-interface nulls rule out anonymous contact-density shortcuts?
+
+Do not broaden this to affinity, physical binding free energy, docking success, general target-conditioned inverse folding, or all-atom interface correctness. Dockground's unrefined side chains prevent the current pilot from certifying a final all-atom physical control. A later claim about physically realistic binding utility requires symmetrically prepared all-atom alternatives and independent confirmation.
+
+The next training phase may only be a bounded mechanism pilot on newly frozen train/development data. It must retain the explicit binder-only isolation, matched-pose counterfactual objective, target-identity intervention, family separation, decoy-source controls, and a prospective stopping rule. The original PR #5 validation and final holdout remain sealed.
