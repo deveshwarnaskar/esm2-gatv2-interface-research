@@ -2,7 +2,7 @@ name: Bounded all-atom rigid-pose rescue feasibility
 on:
   push:
     branches: [research/pose-utility-redesign-20260929]
-    paths: [.github/workflows/relax_v6_pose_control.yml]
+    paths: [.github/workflows/relax_v6_pose_control.yml, scripts/post_release/relax_v6_pose_control.py]
   workflow_dispatch:
 permissions:
   contents: read

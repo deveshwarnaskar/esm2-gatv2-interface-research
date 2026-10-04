@@ -49,7 +49,8 @@ def eligible_ca(t,b,moved,native,masked_indices):
 
 def one(record,row,cache):
     result={'example_id':record['example_id'],'candidate_count':len(row['candidates']),
-            'all_atom_matched':False,'grid_checks':0}
+            'all_atom_matched':False,'grid_checks':0,'clash_free_checks':0,
+            'heavy_balanced_checks':0}
     if not row['candidates']:
         result['reason']='no original CA candidate';return result
     path=cache/(record['pdb_id']+'-assembly1.cif')
@@ -91,9 +92,11 @@ def one(record,row,cache):
             heavy=moved_heavy+shift
             minimum=float(tree.query(heavy,k=1)[0].min())
             if minimum<2.2:continue
+            result['clash_free_checks']+=1
             contacts=contact_count(tree,heavy)
             ratio=contacts/max(1,native_contacts)
             if not .7<=ratio<=1.3:continue
+            result['heavy_balanced_checks']+=1
             metrics=eligible_ca(t,b,moved_ca+shift,native,masked)
             if metrics is None:continue
             result.update(all_atom_matched=True,trial=candidate['trial'],
