@@ -39,28 +39,42 @@ class ProteinMPNNConditional:
             model="CA-ProteinMPNN v_48_020", decoding="visible-first, query-next, remaining-masked-last",
             geometry="both partners CA coordinates, including intra-chain geometry")
 
-    def tensors(self, pair, binder_mask):
-        """Build official inputs, replacing EVERY hidden native token by X=20."""
+    def tensors(self, pair, binder_mask, *, include_target=True):
+        """Build official inputs, replacing EVERY hidden native token by X=20.
+
+        ``include_target=False`` is the strict binder-only intervention: target
+        coordinates, target sequence and target chain labels are absent rather than
+        merely zeroed or moved far away.
+        """
         nt, nb = len(pair.target.sequence), len(pair.binder.sequence)
         if binder_mask.dtype != torch.bool or binder_mask.shape != (nb,) or not binder_mask.any():
             raise ValueError("Nonempty boolean binder mask required")
-        x = torch.cat((pair.target.backbone[:, 1], pair.binder.backbone[:, 1]))[None].to(self.device)
-        valid = torch.cat((pair.target.atom_mask[:, 1], pair.binder.atom_mask[:, 1]))[None].to(self.device).float()
-        seq = torch.tensor([[AA_ORDER.index(a) for a in pair.target.sequence+pair.binder.sequence]],
-                           device=self.device)
-        hidden = torch.cat((torch.zeros(nt, dtype=torch.bool), binder_mask.cpu())).to(self.device)
+        if include_target:
+            x = torch.cat((pair.target.backbone[:, 1], pair.binder.backbone[:, 1]))[None].to(self.device)
+            valid = torch.cat((pair.target.atom_mask[:, 1], pair.binder.atom_mask[:, 1]))[None].to(self.device).float()
+            seq_text = pair.target.sequence + pair.binder.sequence
+            hidden = torch.cat((torch.zeros(nt, dtype=torch.bool), binder_mask.cpu())).to(self.device)
+            residue_idx = torch.arange(nt+nb, device=self.device)[None]
+            residue_idx[:, nt:] += 200
+            chain = torch.ones((1, nt+nb), dtype=torch.long, device=self.device)
+            chain[:, nt:] = 2
+        else:
+            x = pair.binder.backbone[:, 1][None].to(self.device)
+            valid = pair.binder.atom_mask[:, 1][None].to(self.device).float()
+            seq_text = pair.binder.sequence
+            hidden = binder_mask.to(self.device)
+            residue_idx = torch.arange(nb, device=self.device)[None]
+            chain = torch.ones((1, nb), dtype=torch.long, device=self.device)
+        seq = torch.tensor([[AA_ORDER.index(a) for a in seq_text]], device=self.device)
         seq[0, hidden] = 20
         if not valid[0, hidden].all():
             raise ValueError("All queried positions require CA coordinates")
-        residue_idx = torch.arange(nt+nb, device=self.device)[None]
-        residue_idx[:, nt:] += 200
-        chain = torch.ones_like(seq)
-        chain[:, nt:] = 2
         return x, seq, valid, hidden, residue_idx, chain
 
     @torch.no_grad()
-    def __call__(self, pair, binder_mask):
-        x, seq, valid, hidden, indices, chain = self.tensors(pair, binder_mask)
+    def __call__(self, pair, binder_mask, *, include_target=True):
+        x, seq, valid, hidden, indices, chain = self.tensors(
+            pair, binder_mask, include_target=include_target)
         positions = hidden.nonzero().flatten()
         visible = (~hidden).nonzero().flatten()
         rows = []
