@@ -16,7 +16,6 @@ from Bio.PDB import MMCIFParser
 import numpy as np
 from scipy.spatial import cKDTree
 from scipy.spatial.distance import cdist
-import torch
 
 from audit_train_lightdock import align, parsed
 from relax_v6_pose_control import eligible_ca
@@ -30,14 +29,23 @@ def deposited_chain(model, record):
     ca_native = np.asarray(record["backbone"], dtype=float)[:, 1, :]
     matches = []
     for chain in model:
-        residues = []
+        by_id = []
         for number, insertion in ids:
             key = (" ", number, insertion or " ")
             if key not in chain:
                 break
-            residues.append(chain[key])
-        if len(residues) != len(ids):
-            continue
+            by_id.append(chain[key])
+        residues = by_id
+        mode = "residue_ids"
+        if len(residues) != len(ids) or any(r.resname not in protein_letters_3to1 or "CA" not in r for r in residues) or "".join(protein_letters_3to1[r.resname] for r in residues) != record["sequence"]:
+            observed = [r for r in chain if r.id[0] == " " and r.resname in protein_letters_3to1 and "CA" in r]
+            sequence = "".join(protein_letters_3to1[r.resname] for r in observed)
+            starts = [i for i in range(len(sequence) - len(ids) + 1)
+                      if sequence.startswith(record["sequence"], i)]
+            if len(starts) != 1:
+                continue
+            residues = observed[starts[0]:starts[0] + len(ids)]
+            mode = "exact_sequence_coordinate_fallback"
         if any(r.resname not in protein_letters_3to1 or "CA" not in r for r in residues):
             continue
         seq = "".join(protein_letters_3to1[r.resname] for r in residues)
@@ -47,7 +55,7 @@ def deposited_chain(model, record):
         _, _, fitted = align(ca, ca_native)
         raw = float(np.sqrt(np.mean(np.sum((ca - ca_native) ** 2, axis=1))))
         heavy = np.asarray([a.coord for r in residues for a in r if a.element.upper() not in {"H", "D"}], dtype=float)
-        q = {"chain": chain.id, "residues": len(residues), "heavy_atoms": len(heavy),
+        q = {"chain": chain.id, "mapping_mode": mode, "residues": len(residues), "heavy_atoms": len(heavy),
              "backbone_complete_fraction": sum(all(x in r for x in ("N", "CA", "C")) for r in residues) / len(residues),
              "median_heavy_atoms_per_residue": float(np.median([sum(a.element.upper() not in {"H", "D"} for a in r) for r in residues])),
              "raw_ca_rmsd": raw, "aligned_ca_rmsd": fitted}
@@ -61,8 +69,6 @@ def deposited_chain(model, record):
         raise ValueError("ambiguous experimental chain mapping")
     selected = matches[0]
     q = selected[4]
-    if q["backbone_complete_fraction"] < .95 or q["median_heavy_atoms_per_residue"] < 4:
-        raise ValueError(f"experimental chain is incomplete: {q}")
     return selected[2], selected[3], q
 
 
@@ -93,6 +99,15 @@ def run(root, output):
         if tq["chain"] == bq["chain"]:
             raise ValueError("target and binder mapped to same chain")
         result["experimental_mapping"] = {"target": tq, "binder": bq}
+        if any(q["backbone_complete_fraction"] < .95 or q["median_heavy_atoms_per_residue"] < 4
+               for q in (tq, bq)):
+            result.update(status="invalid_all_atom_deposition", candidate_count=len(paths),
+                          qualified_count=0,
+                          reason="deposited matched chains lack complete N/CA/C and heavy side-chain atoms")
+            Path(output).write_text(json.dumps(result, sort_keys=True, separators=(",", ":")) + "\n")
+            print(result["status"], result["experimental_mapping"], flush=True)
+            return
+        import torch
         native_ca = cdist(tc, bc) <= 8
         receiver = np.flatnonzero(native_ca.any(axis=0))
         seed_digest = hashlib.sha256(json.dumps([49317, 0, record["example_id"]], sort_keys=True, separators=(",", ":")).encode()).hexdigest()

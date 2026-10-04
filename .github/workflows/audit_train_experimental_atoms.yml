@@ -2,7 +2,7 @@ name: Experimental all-atom audit of train docking poses
 on:
   push:
     branches: [research/pose-utility-redesign-20260929]
-    paths: [.github/workflows/audit_train_experimental_atoms.yml]
+    paths: [.github/workflows/audit_train_experimental_atoms.yml, scripts/post_release/audit_train_experimental_atoms.py]
   workflow_dispatch:
 permissions:
   contents: read
