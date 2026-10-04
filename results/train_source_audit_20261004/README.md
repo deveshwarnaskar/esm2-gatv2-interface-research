@@ -12,3 +12,5 @@ The deposited 1NKW atom check is archived in `experimental_atom_audit.json` (ini
 See `TRAIN_DOMAIN_SENSITIVITY.md` for the 30% identity sensitivity and shuffled null calibration; the extra gate flags nearly all shuffled controls and does not certify family independence.
 
 See `TRAIN_EXPERIMENTAL_ATOMS.md` and `train_experimental_atom_screen.json` for the 27-component deposited atom screen (22 atom-viable, still provisional pending full-index transitive family exclusions).
+
+The first full-index pair-component screen overconnected unrelated partners: see `FULL_INDEX_OVERCONNECTION.md` and `train_full_index_components.json`. It is preserved as a negative control and is not used to label all 27 as homologs.
