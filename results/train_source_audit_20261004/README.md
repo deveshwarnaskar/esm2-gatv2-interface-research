@@ -28,3 +28,5 @@ The fixed-400 full-index per-chain alias audit collapses 56 representatives to f
 The broad full-index prefilter produced 145 metadata/alias-disjoint Train pairs before observed-sequence and atom gates. Its unusually large transitive same-family collapse needs a diagnostic before biological interpretation: see `BROAD_TRAIN_PREFILTER_FINDINGS.md` and `full_index_train_prefilter.json`.
 
 The equal-budget all-atom pilots on the two additional unblocked groups found one fixed-gate 6RIE pose and no 7OBR pose; total 1/90 across three Train groups. See `SECONDARY_EXPERIMENTAL_DOCKING_FINDINGS.md`, both audit JSONs, and both reconstructable `experimental_lightdock_{6rie,7obr}.zip.part*` archives.
+
+The one passing 6RIE pose is marginal at the 2.2 Å heavy-atom cutoff. Its atom-type and distance sensitivity, which preserves the fixed 1/90 count, is in `EXPERIMENTAL_6RIE_CONTACT_SENSITIVITY.md` and `experimental_lightdock_6rie_contact_sensitivity.json`.
