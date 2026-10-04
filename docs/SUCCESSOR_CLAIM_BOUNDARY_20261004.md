@@ -46,3 +46,9 @@ A negative answer is acceptable and must be preserved. The original final holdou
 ## Current ProteinMPNN warning
 
 A two-family descriptive CA-ProteinMPNN pilot on the active PR #6 branch already shows that supplying the full complex can improve native-sequence likelihood relative to binder-only scoring on those two examples (family-macro complex-minus-binder mean about -0.57 NLL; this is tiny-sample descriptive evidence only). Therefore the successor must not claim novelty for "target context improves sequence design." The unresolved question is narrower: whether the correct relative target pose contributes a reproducible residue-level sequence effect beyond binder-only prediction and beyond what standard complex inverse folders already produce under matched wrong-pose interventions.
+
+## Matched-pose baseline checkpoint — 4 October 2026
+
+The frozen eight-complex Dockground CA-ProteinMPNN pilot did not reproduce the candidate correct-pose contribution endpoint: mean complex-level `Delta_pose` was `-0.218441`, with deterministic complex-bootstrap 95% interval `[-0.440068, -0.043551]`, and only 2/8 complexes were positive. Under the predeclared pilot rule this is `NO_BASELINE_COLLISION_ESTABLISHED_IN_PILOT`, not evidence that the capability is absent.
+
+The claim boundary is **not frozen**. A post-run audit found asymmetric raw all-heavy-atom plausibility treatment between G+ and G-; CA-ProteinMPNN itself sees only C-alpha coordinates, but this still prevents the pilot from serving as the final physically matched control. At least one stronger matched inverse-folding comparator and symmetric physical-pose preparation remain required before successor training or any novelty wording can advance.

@@ -75,3 +75,9 @@ No architecture training should be scaled before that result. The original PR #5
 **Next action:** review and integrate the bounded ProteinMPNN intervention harness only after validating that the intervention changes relative pose rather than internal target conformation, rerun focused/full software tests, then freeze a physically credible paired-pose pilot cohort. Do not fall back to synthetic rigid transforms that previously failed plausibility/coverage gates.
 
 See `capability_matrix.csv` and `source_ledger.json` for the auditable source-by-source record.
+
+## Matched CA-ProteinMPNN pilot update — 2026-10-04
+
+The first prospective eight-complex Dockground A/B/C pilot is now frozen under GitHub Actions run `37224644116`. Official CA-ProteinMPNN did **not** meet the predeclared baseline-collision gate: across-complex mean `Delta_pose = -0.218441`, deterministic complex-bootstrap 95% interval `[-0.440068, -0.043551]`, with 2/8 complex means positive. This means the pilot did not establish that this CA-ProteinMPNN configuration already assigns greater native-residue sequence contribution to the near-native pose than to the matched wrong pose.
+
+This is not a novelty pass. A post-run physical audit found an asymmetry in raw all-heavy-atom preparation: all eight Dockground near-native G+ poses have sub-1.5 Å heavy-atom contacts, whereas G- selection imposed a >=1.5 Å threshold. CA-ProteinMPNN does not observe side-chain atoms and the C-alpha separations remain non-overlapping, so the result is preserved as a CA-geometry pilot, but it is not the final physically matched control. The training/claim-freeze gate therefore remains **closed** pending symmetric physical treatment and at least one stronger matched inverse-folding comparator.

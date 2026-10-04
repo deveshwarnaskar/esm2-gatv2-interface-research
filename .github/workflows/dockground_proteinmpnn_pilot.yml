@@ -1,9 +1,6 @@
 name: Frozen Dockground matched-pose ProteinMPNN pilot
 
 on:
-  push:
-    branches: [research/counterfactual-interface-contribution-20261004]
-    paths: [.github/workflows/dockground_proteinmpnn_pilot.yml]
   workflow_dispatch:
 
 permissions:
@@ -32,6 +29,7 @@ jobs:
           pytest -q \
             tests/test_dockground_curation.py \
             tests/test_dockground_pose.py \
+            tests/test_dockground_analysis.py \
             tests/test_intervention.py \
             tests/test_counterfactual_residual.py
 
@@ -96,10 +94,17 @@ jobs:
             --git-sha "$GITHUB_SHA" \
             | tee pilot_console.json
 
+      - name: Apply predeclared complex-bootstrap collision gate
+        run: |
+          python scripts/analyze_dockground_intervention.py \
+            week1_dockground_pilot/06_analysis/intervention_analysis.csv \
+            week1_dockground_pilot/06_analysis \
+            | tee intervention_summary.json
+
       - name: Preserve provenance checksums
         if: always()
         run: |
-          sha256sum queue/* dockground_archive.sha256 pilot_console.json 2>/dev/null \
+          sha256sum queue/* dockground_archive.sha256 pilot_console.json intervention_summary.json 2>/dev/null \
             > pilot_artifact.sha256 || true
           find week1_dockground_pilot -type f -print0 2>/dev/null \
             | sort -z | xargs -0 -r sha256sum >> pilot_artifact.sha256
@@ -112,6 +117,7 @@ jobs:
             queue/
             dockground_archive.sha256
             pilot_console.json
+            intervention_summary.json
             pilot_artifact.sha256
             week1_dockground_pilot/
           retention-days: 90
