@@ -61,14 +61,16 @@ def homolog(a, b, aligner):
                                   and aligned / max(len(a), len(b)) >= .4 and matches / aligned >= .4)))
 
 
-def run(inventory_path, history_path, future_path, output):
+def run(inventory_path, history_path, future_path, output, limit=N):
     inventory = json.loads(Path(inventory_path).read_text())
     history = json.loads(Path(history_path).read_text())
     future = json.loads(Path(future_path).read_text())
     assert inventory["sha256"] == "9e65acc102372e132156d76757af3178a129ebc3f393fe890a39d8eb70862968"
     assert history["sha256"] == inventory["historical_sha256"]
     assert future["sha256"] == inventory["future_manifest_sha256"]
-    selected = inventory["candidate_rows"][:N]
+    if limit not in (120, 400):
+        raise ValueError("only frozen first-120 pilot or full-400 rank is allowed")
+    selected = inventory["candidate_rows"][:limit]
     cache = Path("train_sequence_sources")
     cache.mkdir(exist_ok=True)
     names = sorted({r[k] for r in selected for k in ("holo_R_pdb", "holo_L_pdb")})
@@ -162,12 +164,12 @@ def run(inventory_path, history_path, future_path, output):
     reps.sort(key=lambda e: digest(["unused-pinder-train-family-v1", e["official_row"]["id"]]))
     result = {"schema": 1, "score_blind": True, "source_inventory_sha256": inventory["sha256"],
               "historical_sha256": history["sha256"], "future_manifest_sha256": future["sha256"],
-              "source_url_base": URL, "sampled_first": N, "source_count": len(sources),
+              "source_url_base": URL, "sampled_first": limit, "source_count": len(sources),
               "source_errors": errors, "eligibility_rejections": dict(reasons),
               "observed_eligible": len(eligible), "homology_comparisons": comparisons,
               "unblocked_rows": len(survivors), "family_components": len(reps),
               "representatives": reps,
-              "limitations": ["bounded first 120 of 400 metadata candidates", "remote/structural homology remains unexcluded",
+              "limitations": [f"fixed first {limit} of 400 metadata candidates", "remote/structural homology remains unexcluded",
                               "deposited all-atom chain mapping and interface not yet certified"]}
     result["sha256"] = digest(result)
     Path(output).write_text(canonical_json(result) + "\n")
@@ -179,5 +181,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     for field in ("inventory", "history", "future", "output"):
         p.add_argument(field)
+    p.add_argument("--limit", type=int, default=N)
     args = p.parse_args()
-    run(args.inventory, args.history, args.future, args.output)
+    run(args.inventory, args.history, args.future, args.output, args.limit)
