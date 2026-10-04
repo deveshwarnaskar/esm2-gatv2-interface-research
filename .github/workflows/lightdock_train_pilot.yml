@@ -29,11 +29,13 @@ jobs:
       - name: Dock under fixed modest budget
         run: |
           cd lightdock_pilot
-          lgd_setup.py target.pdb binder.pdb 10 30 --seed_points 49317 --noxt --noh -rst restraints.list
+          lgd_setup.py target.pdb binder.pdb -s 10 -g 30 --seed_points 49317 --noxt --noh -r restraints.list
           lgd_run.py setup.json 20 -s fastdfire -c 2 -sg 49317
           cd swarm_0
           lgd_generate_conformations.py ../target.pdb ../binder.pdb gso_20.out 30
           ls -lh *.pdb | head -15
+          cd ../..
+          python scripts/post_release/audit_train_lightdock.py lightdock_pilot lightdock_audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -47,5 +49,6 @@ jobs:
             lightdock_pilot/setup.json
             lightdock_pilot/swarm_0/gso_20.out
             lightdock_pilot/swarm_0/*.pdb
+            lightdock_audit.json
           retention-days: 90
           if-no-files-found: warn
