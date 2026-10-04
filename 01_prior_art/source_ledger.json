@@ -1,0 +1,147 @@
+{
+  "audit_date": "2026-10-04",
+  "candidate_status": "not_a_novelty_claim",
+  "scope": "Exact-mechanism collision audit for strict binder-only P0 plus explicit target-interface amino-acid logit residual supervised by matched same-complex physical pose interventions.",
+  "search_limits": "Bounded review of primary papers, publisher/preprint full text where accessible, and official repositories. Absence of a hit does not prove absence of prior art.",
+  "queries": [
+    "2026 protein binder design inverse folding target conditioned pose decoy amino acid logits counterfactual",
+    "2026 protein binder sequence design wrong pose decoy inverse folding target pose",
+    "target-conditioned inverse folding peptide binder",
+    "contrastive decoding selective protein binder inverse folding",
+    "context-conditioned protein language model logit-space contrastive alignment",
+    "binder-alone target-complex ProteinMPNN objective",
+    "2026 binder inverse folding target conditioned complex ProteinMPNN"
+  ],
+  "sources": [
+    {
+      "key": "proteinmpnn",
+      "title": "Robust deep learning-based protein sequence design using ProteinMPNN",
+      "year": 2022,
+      "url": "https://doi.org/10.1126/science.add2187",
+      "source_type": "peer_reviewed_primary",
+      "audit_note": "Strong fixed-backbone inverse-folding baseline; complex context is established."
+    },
+    {
+      "key": "peptidempnn",
+      "title": "Improved De Novo Peptide Binder Design with Target-Conditioned Inverse Folding",
+      "year": 2025,
+      "url": "https://www.mlsb.io/papers_2025/42.pdf",
+      "source_type": "primary_workshop_preprint",
+      "audit_note": "ProteinMPNN finetuned for peptide binders conditioned on a fixed target; target-contacting peptide residues can be decoded first. High-adjacency collision for broad target-conditioned/interface-aware inverse folding."
+    },
+    {
+      "key": "ligandmpnn",
+      "title": "Atomic context-conditioned protein sequence design using LigandMPNN",
+      "year": 2025,
+      "url": "https://doi.org/10.1038/s41592-025-02626-1",
+      "source_type": "peer_reviewed_primary",
+      "audit_note": "Establishes atomic-context-conditioned inverse folding; different context type from a protein target pose."
+    },
+    {
+      "key": "lm_design",
+      "title": "Structure-informed Language Models Are Protein Designers",
+      "year": 2023,
+      "url": "https://proceedings.mlr.press/v202/zheng23a.html",
+      "source_type": "peer_reviewed_primary",
+      "audit_note": "Structural adapter into a protein language model for sequence design, including complexes."
+    },
+    {
+      "key": "pst",
+      "title": "Protein Structure Transformer",
+      "year": 2025,
+      "url": "https://doi.org/10.1093/bioinformatics/btaf582",
+      "source_type": "peer_reviewed_primary",
+      "audit_note": "Especially close to the retired CIGAT class: ESM-2 plus an 8A residue graph, including frozen-backbone structural modules."
+    },
+    {
+      "key": "logica",
+      "title": "Contextualizing Biological Language Models across Modalities via Logit-Space Contrastive Alignment",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2606.18703",
+      "source_type": "primary_preprint",
+      "audit_note": "High-adjacency collision for context-conditioned native token logits and contrastive likelihoods; no matched same-complex physical pose residual found."
+    },
+    {
+      "key": "rednet",
+      "title": "Redesign selective protein binders using contrastive decoding",
+      "year": 2026,
+      "url": "https://doi.org/10.64898/2026.05.09.722041",
+      "code": "https://github.com/zw2x/rednet_public",
+      "source_type": "primary_preprint_and_official_code",
+      "audit_note": "Target side-chain-aware binder redesign with contrastive decoding for affinity/stability and on/off-target specificity. High adjacency, but intervention changes target/off-target context rather than only relative pose of the same complex."
+    },
+    {
+      "key": "refold",
+      "title": "Refold",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2603.14350",
+      "source_type": "primary_preprint",
+      "audit_note": "Dynamic utility/trust gating for structural prior injection; a gate alone is not novel."
+    },
+    {
+      "key": "surfdesign",
+      "title": "SurfDesign: Effective Protein Design on Molecular Surfaces",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2606.07567",
+      "source_type": "primary_preprint",
+      "audit_note": "Surface-equivariant structural conditioning plus pretrained protein language model for binder/enzyme design."
+    },
+    {
+      "key": "evostruct",
+      "title": "EvoStruct",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2605.21485",
+      "source_type": "primary_preprint",
+      "audit_note": "Equivariant structural GNN plus protein language model cross-attention adapter for antibody CDR design."
+    },
+    {
+      "key": "spurs",
+      "title": "SPURS",
+      "year": 2026,
+      "url": "https://www.nature.com/articles/s41467-025-67609-4",
+      "source_type": "peer_reviewed_primary",
+      "audit_note": "ProteinMPNN structural features integrated with frozen ESM-2; endpoint differs but structural PLM fusion is established."
+    },
+    {
+      "key": "odin_multi",
+      "title": "Specificity-driven protein binder design with Odin-Multi",
+      "year": 2026,
+      "url": "https://doi.org/10.64898/2026.09.08.749745",
+      "code": "https://github.com/DigBioLab/odin_multi",
+      "source_type": "primary_preprint_and_official_code",
+      "audit_note": "Shared binder optimized across on/off-target complexes; methods include frozen LigandMPNN/ProteinMPNN sequence-distribution regularization. High adjacency for multi-context sequence objectives, but not same-target G+/G- pose intervention."
+    },
+    {
+      "key": "mosaic",
+      "title": "Mosaic composite-objective protein design framework",
+      "year": 2026,
+      "url": "https://github.com/escalante-bio/mosaic",
+      "source_type": "official_code",
+      "audit_note": "Exposes binder-target and binder-alone feature/objective construction plus inverse-folding losses. Adjacent to P0 versus complex objective comparison, but no explicit learned target logit residual under matched pose supervision found."
+    },
+    {
+      "key": "proteina_complexa",
+      "title": "Scaling Atomistic Protein Binder Design with Generative Pretraining and Test-Time Compute",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2603.27950",
+      "source_type": "primary_preprint",
+      "audit_note": "Broad fully atomistic target-conditioned binder generation; different task from fixed-backbone residual inverse folding."
+    },
+    {
+      "key": "riga_fold",
+      "title": "RIGA-Fold",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2602.04637",
+      "source_type": "primary_preprint",
+      "audit_note": "Geometry attention, frozen ESM priors and gating for inverse folding; these components are prior art."
+    },
+    {
+      "key": "pepmlm",
+      "title": "PepMLM",
+      "year": 2025,
+      "url": "https://doi.org/10.1038/s41587-025-02761-2",
+      "source_type": "peer_reviewed_primary",
+      "audit_note": "Target-sequence-conditioned masked peptide prediction; broad target-conditioned binder reconstruction is established."
+    }
+  ]
+}
