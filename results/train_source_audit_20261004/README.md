@@ -6,3 +6,5 @@
 See `UNUSED_TRAIN_INVENTORY.md` and `unused_train_inventory.json` for the repaired score-blind PINDER Train candidate inventory. The 400 sampled rows are not yet certified as independent families or all-atom structures.
 
 The fixed first-120 observed-sequence pilot is in `TRAIN_SEQUENCE_SCREEN.md` and `train_family_sequence_screen.json`; 27 provisional components remain before domain and experimental-coordinate gates.
+
+See `TRAIN_DOMAIN_SENSITIVITY.md` for the 30% identity sensitivity and shuffled null calibration; the extra gate flags nearly all shuffled controls and does not certify family independence.

@@ -1,0 +1,5 @@
+# Extra domain-overlap sensitivity and null calibration
+
+On the fixed 27 provisional Train representatives, an additional **more permissive identity threshold** of 30% (≥40 aligned residues, ≥80% shorter-chain and ≥40% longer-chain coverage) flagged 27/27 against historical or future observed chains. This does **not** show 27 confirmed homologs: under two fixed, whole-chain composition-preserving shuffles per representative, the same gate flagged **48/54 null trials**. The gate is poorly discriminating across the large historical anchor bank. Exact pairs and alignment metrics are in `train_domain_overlap.json`; the shuffled results are in `train_domain_null.json`. Both were computed without model outputs.
+
+The primary sequence-component screen used the predeclared 40% domain identity criterion in addition to bilateral 30%/80% coverage. Its 27 representatives remain provisional; the permissive 30% sensitivity cannot certify or categorically reject them. Remote or structural homology is unresolved. Do not score these rows as an independent evaluation cohort on this basis.
