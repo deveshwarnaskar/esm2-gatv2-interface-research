@@ -1,6 +1,9 @@
 name: Frozen Dockground matched-pose ProteinMPNN pilot
 
 on:
+  push:
+    branches: [research/counterfactual-interface-contribution-20261004]
+    paths: [.github/workflows/dockground_proteinmpnn_pilot.yml]
   workflow_dispatch:
 
 permissions:
