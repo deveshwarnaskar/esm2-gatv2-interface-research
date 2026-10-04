@@ -4,6 +4,7 @@ on:
     branches: [research/pose-utility-redesign-20260929]
     paths:
       - .github/workflows/proteinmpnn_external_pilot.yml
+      - scripts/post_release/proteinmpnn_external_baseline.py
   workflow_dispatch:
     inputs:
       limit:
