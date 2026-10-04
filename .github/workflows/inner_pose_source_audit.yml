@@ -1,0 +1,47 @@
+name: Inspect train-derived pose source availability
+on:
+  push:
+    branches: [research/pose-utility-redesign-20260929]
+    paths: [.github/workflows/inner_pose_source_audit.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install '.[test,research]'
+      - name: Derive locked inner data and inspect source fields only
+        run: |
+          python -m interface_esm.data.development \
+            --manifest results/diagnosis_cohort_20260929_446644d3018d/manifest.json.gz \
+            --output inner.json --audit inner_audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          x=json.load(open('inner.json'))
+          rows=x['payload']['records']
+          assert len(rows)==292 and x['sha256']=='1a12e6af4d1fb16ecafbb7d306f8baea51a8bcea1ce1e4eabb0c6c956bf6f0ae'
+          out={'manifest_sha256':x['sha256'],'split_counts':{},'example_sources':[]}
+          for r in rows:out['split_counts'][r['split']]=out['split_counts'].get(r['split'],0)+1
+          for r in rows[:12]:
+              out['example_sources'].append({'id':r['example_id'],'pdb_id':r.get('pdb_id'),
+                  'source_hashes':r.get('source_hashes'),
+                  'provenance':r.get('provenance'),
+                  'target_length':len(r['target']['sequence']),
+                  'binder_length':len(r['binder']['sequence'])})
+          Path('inner_source_audit.json').write_text(json.dumps(out,indent=2,sort_keys=True)+'\n')
+          print('split counts',out['split_counts'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inner-pose-source-audit
+          path: inner_source_audit.json
+          retention-days: 90
+          if-no-files-found: warn
