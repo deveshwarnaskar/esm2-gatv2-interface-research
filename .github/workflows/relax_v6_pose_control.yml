@@ -1,0 +1,39 @@
+name: Bounded all-atom rigid-pose rescue feasibility
+on:
+  push:
+    branches: [research/pose-utility-redesign-20260929]
+    paths: [.github/workflows/relax_v6_pose_control.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install biopython numpy scipy
+      - name: Verify fixed source and CA candidates
+        run: |
+          cat results/post_release_independent_20261001/manifest.json.gz.part* > manifest.json.gz
+          echo '51b14f98741718b25c4e6aac10f6e13206f673e4045c1183888becf7699bb81f  manifest.json.gz' | sha256sum -c
+          gzip -dc manifest.json.gz > locked_independent.json
+          python - <<'PY'
+          import json
+          m=json.load(open('locked_independent.json'))
+          a=json.load(open('results/rigid_pose_v5_v6_20261001/ca_v6_masked_receiver.json'))
+          assert m['sha256']=='6ea050c2526f925a793e0f11b9262b41ab5c8c2cba6bbfe455c848cb5640fe3b'
+          assert a['manifest_sha256']==m['sha256'] and a['ca_matched_count']==32
+          PY
+      - name: Bounded translation and all-atom audit without model scores
+        run: python scripts/post_release/relax_v6_pose_control.py locked_independent.json results/rigid_pose_v5_v6_20261001/ca_v6_masked_receiver.json v7_feasibility.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v7-pose-feasibility
+          path: v7_feasibility.json
+          retention-days: 90
+          if-no-files-found: warn
