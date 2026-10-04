@@ -1,0 +1,153 @@
+﻿name: Full-backbone ProteinMPNN matched-pose sensitivity
+
+on:
+  push:
+    branches: [research/counterfactual-interface-contribution-20261004]
+    paths:
+      - .github/workflows/full_proteinmpnn_dockground_sensitivity.yml
+      - docs/FULL_PROTEINMPNN_MATCHED_POSE_SENSITIVITY_20261005.md
+      - scripts/run_dockground_proteinmpnn_pilot.py
+      - scripts/analyze_dockground_intervention.py
+      - src/interface_esm/proteinmpnn.py
+      - src/interface_esm/intervention.py
+      - src/interface_esm/dockground.py
+      - tests/test_proteinmpnn_full.py
+      - tests/test_dockground_frozen_manifest.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  full-backbone-sensitivity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install pinned CPU runtime
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install 'torch==2.5.1+cpu' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'numpy==1.26.4' 'biopython==1.85' 'pytest==8.3.5' 'fair-esm==2.0.0'
+          python -m pip install -e . --no-deps
+
+      - name: Verify full-backbone intervention implementation
+        run: |
+          pytest -q \
+            tests/test_dockground_pose.py \
+            tests/test_dockground_frozen_manifest.py \
+            tests/test_intervention.py \
+            tests/test_proteinmpnn_full.py \
+            tests/test_dockground_analysis.py
+
+      - name: Verify frozen queue
+        run: |
+          echo '054987188f5fa52f6df4f82a6b6530ee85c2d0c7999d5433f4562164a130f8f5  02_data/dockground_set2_pilot_queue.json' | sha256sum -c
+
+      - name: Download and verify Dockground Set 2 archive
+        run: |
+          curl -fL --retry 8 --retry-delay 5 \
+            https://dockground.compbio.ku.edu/downloads/unbound/decoy/decoys-set2-1.0.tgz \
+            -o decoys-set2-1.0.tgz
+          echo 'aae9fcd72a6b27b907dca630d148e68622bceef1154326acdc1535bd4596087d  decoys-set2-1.0.tgz' | sha256sum -c
+
+      - name: Extract only the frozen 20 queue members
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows = json.loads(Path('02_data/dockground_set2_pilot_queue.json').read_text())
+          Path('wanted.txt').write_text(''.join(
+              f"finalpdb/{row['bound_pdb'].lower()}.tar.gz\n" for row in rows))
+          PY
+          mkdir -p selected nested
+          tar -xzf decoys-set2-1.0.tgz -C selected -T wanted.txt
+          mv selected/finalpdb/*.tar.gz nested/
+          test "$(find nested -maxdepth 1 -name '*.tar.gz' | wc -l)" -eq 20
+
+      - name: Freeze symmetric N-CA-C-O cohort before model construction
+        run: |
+          python scripts/run_dockground_proteinmpnn_pilot.py \
+            --queue 02_data/dockground_set2_pilot_queue.json \
+            --nested-tar-dir nested \
+            --proteinmpnn-kind full \
+            --minimum-ncco-distance 1.5 \
+            --curate-only \
+            --out-root full_proteinmpnn_sensitivity \
+            --max-successful 8 \
+            --archive-sha256 aae9fcd72a6b27b907dca630d148e68622bceef1154326acdc1535bd4596087d \
+            --source-html-sha256 739454b1b4ce61578b7bf699d459b8ea6ae8c3e43b72e6b102a41407fe63767b \
+            --git-sha "$GITHUB_SHA" \
+            | tee curation_console.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path('full_proteinmpnn_sensitivity/02_data/paired_pose_manifest.json').read_text())
+          got = [r['bound_pdb'] for r in manifest['records']]
+          expected = ['4pj2','1wrd','1ycs','4gmj','4j4l','2a5d','3f1p','2gwf']
+          if got != expected:
+              raise SystemExit(f'frozen cohort changed: {got}')
+          print('frozen cohort', got)
+          PY
+
+      - name: Pin official full-backbone ProteinMPNN
+        run: |
+          mkdir -p upstream_proteinmpnn
+          curl -fL --retry 5 \
+            https://raw.githubusercontent.com/dauparas/ProteinMPNN/8907e6671bfbfc92303b5f79c4b5e6ce47cdef57/protein_mpnn_utils.py \
+            -o upstream_proteinmpnn/protein_mpnn_utils.py
+          curl -fL --retry 5 \
+            https://raw.githubusercontent.com/dauparas/ProteinMPNN/8907e6671bfbfc92303b5f79c4b5e6ce47cdef57/vanilla_model_weights/v_48_020.pt \
+            -o upstream_proteinmpnn/v_48_020.pt
+          echo '74c8f9b7553422a7a0bbd705874844ee103c8926c2c96f154a87e0b824071e1b  upstream_proteinmpnn/protein_mpnn_utils.py' | sha256sum -c
+          echo 'c9cb4a671d79604111231f8dbfc7c590e06f1197453b7a6854ac6661a642f5bd  upstream_proteinmpnn/v_48_020.pt' | sha256sum -c
+
+      - name: Score frozen eight-complex full-backbone sensitivity
+        run: |
+          python scripts/run_dockground_proteinmpnn_pilot.py \
+            --queue 02_data/dockground_set2_pilot_queue.json \
+            --nested-tar-dir nested \
+            --proteinmpnn-source upstream_proteinmpnn/protein_mpnn_utils.py \
+            --proteinmpnn-checkpoint upstream_proteinmpnn/v_48_020.pt \
+            --proteinmpnn-kind full \
+            --minimum-ncco-distance 1.5 \
+            --frozen-manifest full_proteinmpnn_sensitivity/02_data/paired_pose_manifest.json \
+            --out-root full_proteinmpnn_sensitivity \
+            --max-successful 8 \
+            --archive-sha256 aae9fcd72a6b27b907dca630d148e68622bceef1154326acdc1535bd4596087d \
+            --source-html-sha256 739454b1b4ce61578b7bf699d459b8ea6ae8c3e43b72e6b102a41407fe63767b \
+            --git-sha "$GITHUB_SHA" \
+            | tee score_console.json
+
+      - name: Apply predeclared collision analysis
+        run: |
+          python scripts/analyze_dockground_intervention.py \
+            full_proteinmpnn_sensitivity/06_analysis/intervention_analysis.csv \
+            full_proteinmpnn_sensitivity/06_analysis \
+            --model-label 'full-backbone ProteinMPNN v_48_020'
+          cat full_proteinmpnn_sensitivity/06_analysis/summary.json
+          cat full_proteinmpnn_sensitivity/06_analysis/GO_NO_GO.md
+
+      - name: Preserve provenance checksums
+        if: always()
+        run: |
+          sha256sum curation_console.json score_console.json 2>/dev/null > full_sensitivity_artifact.sha256 || true
+          find full_proteinmpnn_sensitivity -type f -print0 2>/dev/null \
+            | sort -z | xargs -0 -r sha256sum >> full_sensitivity_artifact.sha256
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-proteinmpnn-dockground-sensitivity
+          path: |
+            curation_console.json
+            score_console.json
+            full_sensitivity_artifact.sha256
+            full_proteinmpnn_sensitivity/
+          retention-days: 90
+          if-no-files-found: warn

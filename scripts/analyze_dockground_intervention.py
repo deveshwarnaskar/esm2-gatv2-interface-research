@@ -57,7 +57,7 @@ def analyze(values: np.ndarray) -> dict:
     }
 
 
-def render_decision(summary: dict, source_sha: str) -> str:
+def render_decision(summary: dict, source_sha: str, model_label: str = "CA-ProteinMPNN") -> str:
     lo, hi = summary["bootstrap_95_interval"]
     complete = summary["n_complexes"] == EXPECTED_COMPLEXES
     collision = summary["baseline_collision_gate"]["met"]
@@ -67,13 +67,14 @@ def render_decision(summary: dict, source_sha: str) -> str:
         decision = "BASELINE_COLLISION_SIGNAL"
     else:
         decision = "NO_BASELINE_COLLISION_ESTABLISHED_IN_PILOT"
-    return f"""# Dockground CA-ProteinMPNN intervention pilot — GO/NO-GO\n\nStatus: **{decision}**\n\nThis decision concerns one established inverse-folding baseline under the frozen matched-pose endpoint. It is **not a novelty decision** and is not evidence of affinity or experimental binder success.\n\n- Complexes scored: {summary['n_complexes']} (predeclared target {EXPECTED_COMPLEXES})\n- Across-complex mean `Delta_pose`: {summary['mean_delta_pose']:.6f}\n- Median `Delta_pose`: {summary['median_delta_pose']:.6f}\n- Positive-complex fraction: {summary['positive_complex_fraction']:.3f}\n- Deterministic complex-bootstrap 95% interval: [{lo:.6f}, {hi:.6f}]\n- Collision gate: {summary['baseline_collision_gate']['criterion']}\n- Collision gate met: **{str(collision).lower()}**\n- Input analysis CSV SHA256: `{source_sha}`\n\n## Interpretation rule\n\nA positive lower confidence bound together with >=75% positive complexes is treated as a **baseline collision signal**: standard CA-ProteinMPNN already expresses the controlled correct-pose contribution strongly enough that the successor claim must be weakened or reformulated before training.\n\nIf that gate is not met, the result means only that this pilot did **not establish** the effect in CA-ProteinMPNN. It does not prove the effect is absent in ProteinMPNN, other inverse-folding systems, LOGICA/RedNet-like methods, or larger cohorts. The exact-mechanism literature audit and other matched baselines remain required.\n\nThe original reserved final holdout remains outside this pilot and must not be scored for architecture selection.\n"""
+    return f"""# Dockground {model_label} intervention pilot — GO/NO-GO\n\nStatus: **{decision}**\n\nThis decision concerns one established inverse-folding baseline under the frozen matched-pose endpoint. It is **not a novelty decision** and is not evidence of affinity or experimental binder success.\n\n- Complexes scored: {summary['n_complexes']} (predeclared target {EXPECTED_COMPLEXES})\n- Across-complex mean `Delta_pose`: {summary['mean_delta_pose']:.6f}\n- Median `Delta_pose`: {summary['median_delta_pose']:.6f}\n- Positive-complex fraction: {summary['positive_complex_fraction']:.3f}\n- Deterministic complex-bootstrap 95% interval: [{lo:.6f}, {hi:.6f}]\n- Collision gate: {summary['baseline_collision_gate']['criterion']}\n- Collision gate met: **{str(collision).lower()}**\n- Input analysis CSV SHA256: `{source_sha}`\n\n## Interpretation rule\n\nA positive lower confidence bound together with >=75% positive complexes is treated as a **baseline collision signal**: {model_label} already expresses the controlled correct-pose contribution strongly enough that the successor claim must be weakened or reformulated before training.\n\nIf that gate is not met, the result means only that this pilot did **not establish** the effect in {model_label}. It does not prove the effect is absent in ProteinMPNN, other inverse-folding systems, LOGICA/RedNet-like methods, or larger cohorts. The exact-mechanism literature audit and other matched baselines remain required.\n\nThe original reserved final holdout remains outside this pilot and must not be scored for architecture selection.\n"""
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("analysis_csv", type=Path)
     parser.add_argument("out_dir", type=Path)
+    parser.add_argument("--model-label", default="CA-ProteinMPNN")
     args = parser.parse_args()
     with args.analysis_csv.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
@@ -81,6 +82,7 @@ def main() -> None:
     summary = analyze(values)
     source_sha = sha256_file(args.analysis_csv)
     summary["analysis_csv_sha256"] = source_sha
+    summary["model_label"] = args.model_label
     summary["decision_status"] = (
         "INCOMPLETE_PILOT" if len(values) != EXPECTED_COMPLEXES
         else "BASELINE_COLLISION_SIGNAL" if summary["baseline_collision_gate"]["met"]
@@ -90,7 +92,7 @@ def main() -> None:
     (args.out_dir / "summary.json").write_text(
         json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     (args.out_dir / "GO_NO_GO.md").write_text(
-        render_decision(summary, source_sha), encoding="utf-8")
+        render_decision(summary, source_sha, args.model_label), encoding="utf-8")
     print(json.dumps(summary, sort_keys=True))
 
 

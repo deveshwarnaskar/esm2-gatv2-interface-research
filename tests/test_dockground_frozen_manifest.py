@@ -45,3 +45,18 @@ def test_frozen_manifest_rejects_wrong_pose_change(tmp_path):
     path.write_text(json.dumps({"records": [_row()]}) + "\n")
     with pytest.raises(ValueError, match="wrong-pose model"):
         mod["_assert_matches_frozen"]([SimpleNamespace(manifest_row=_row(8))], path)
+
+def test_frozen_manifest_checks_ncco_plausibility_fields(tmp_path):
+    row = _row()
+    row["input_backbone_plausibility"] = {
+        "minimum_ncco_distance_angstrom": 1.5,
+        "gplus_minimum_ncco_distance_angstrom": 2.1,
+        "gminus_minimum_ncco_distance_angstrom": 2.4,
+    }
+    path = tmp_path / "manifest.json"
+    path.write_text(json.dumps({"records": [row]}) + "\n")
+    observed = json.loads(json.dumps(row))
+    mod["_assert_matches_frozen"]([SimpleNamespace(manifest_row=observed)], path)
+    observed["input_backbone_plausibility"]["gplus_minimum_ncco_distance_angstrom"] = 2.2
+    with pytest.raises(ValueError, match="N/CA/C/O plausibility mismatch"):
+        mod["_assert_matches_frozen"]([SimpleNamespace(manifest_row=observed)], path)

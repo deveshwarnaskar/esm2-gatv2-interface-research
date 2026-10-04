@@ -26,6 +26,7 @@ from interface_esm.data.pinder import PinderPair
 from interface_esm.dockground import (
     canonicalize_wrong_target,
     interface_stats,
+    minimum_pair_distance,
     select_wrong_pose,
 )
 from interface_esm.intervention import score_target_pose_intervention
@@ -173,6 +174,23 @@ def _design_mask(target, binder) -> torch.Tensor:
     return mask
 
 
+def _ncco_pair_minima(pair: PinderPair, wrong_pair: PinderPair) -> tuple[float, float]:
+    """Minimum inter-chain N/CA/C/O distances for G+ and G-.
+
+    This is a score-blind model-input plausibility check for full-backbone
+    ProteinMPNN. Missing backbone atoms are excluded rather than invented.
+    """
+    for chain in (pair.target, pair.binder, wrong_pair.target, wrong_pair.binder):
+        if not hasattr(chain, "backbone4") or not hasattr(chain, "atom4_mask"):
+            raise TypeError("N/CA/C/O plausibility requires full-backbone chains")
+        chain.validate()
+    binder = pair.binder.backbone4[pair.binder.atom4_mask]
+    native_target = pair.target.backbone4[pair.target.atom4_mask]
+    wrong_target = wrong_pair.target.backbone4[wrong_pair.target.atom4_mask]
+    return (minimum_pair_distance(native_target, binder),
+            minimum_pair_distance(wrong_target, binder))
+
+
 def prepare_complex(nested_tar: Path, queue_row: dict) -> Prepared:
     pdb_id = queue_row["bound_pdb"].lower()
     receptor_bytes, decoy_bytes = _extract_nested_pdbs(nested_tar, pdb_id)
@@ -288,6 +306,15 @@ def _assert_matches_frozen(prepared, frozen_path: Path) -> str:
                       "ca_contact_pairs"):
             if observed["wrong_pose"][field] != expected["wrong_pose"][field]:
                 raise ValueError(f"frozen wrong-pose interface mismatch for {field}: {expected['bound_pdb']}")
+        if "input_backbone_plausibility" in expected:
+            got = observed.get("input_backbone_plausibility")
+            if got is None:
+                raise ValueError(f"frozen N/CA/C/O plausibility missing: {expected['bound_pdb']}")
+            for field in ("minimum_ncco_distance_angstrom",
+                          "gplus_minimum_ncco_distance_angstrom",
+                          "gminus_minimum_ncco_distance_angstrom"):
+                if abs(float(got[field]) - float(expected["input_backbone_plausibility"][field])) > 1e-5:
+                    raise ValueError(f"frozen N/CA/C/O plausibility mismatch for {field}: {expected['bound_pdb']}")
     return sha256_bytes(raw)
 
 
@@ -296,9 +323,13 @@ def main() -> None:
     parser.add_argument("--queue", type=Path, required=True)
     parser.add_argument("--nested-tar-dir", type=Path, required=True,
                         help="Directory containing <pdb>.tar.gz selected from the outer archive")
-    parser.add_argument("--proteinmpnn-source", type=Path, required=True)
-    parser.add_argument("--proteinmpnn-checkpoint", type=Path, required=True)
+    parser.add_argument("--proteinmpnn-source", type=Path)
+    parser.add_argument("--proteinmpnn-checkpoint", type=Path)
     parser.add_argument("--proteinmpnn-kind", choices=("ca", "full"), default="ca")
+    parser.add_argument("--minimum-ncco-distance", type=float,
+                        help="Score-blind symmetric N/CA/C/O G+/G- minimum distance gate")
+    parser.add_argument("--curate-only", action="store_true",
+                        help="Write/freeze cohort artifacts and exit before model construction")
     parser.add_argument("--out-root", type=Path, required=True)
     parser.add_argument("--max-successful", type=int, default=8)
     parser.add_argument("--archive-sha256", required=True)
@@ -308,6 +339,13 @@ def main() -> None:
     args = parser.parse_args()
     if args.max_successful <= 0:
         raise ValueError("max_successful must be positive")
+    if args.minimum_ncco_distance is not None:
+        if args.proteinmpnn_kind != "full":
+            raise ValueError("N/CA/C/O plausibility gate is only defined for full ProteinMPNN")
+        if args.minimum_ncco_distance <= 0:
+            raise ValueError("minimum_ncco_distance must be positive")
+    if not args.curate_only and (args.proteinmpnn_source is None or args.proteinmpnn_checkpoint is None):
+        raise ValueError("ProteinMPNN source and checkpoint are required for scoring")
 
     queue_bytes = args.queue.read_bytes()
     queue = json.loads(queue_bytes)
@@ -324,6 +362,18 @@ def main() -> None:
             if not nested.exists():
                 raise FileNotFoundError("selected nested tar is absent from archive extraction")
             item = prepare_complex(nested, row)
+            if args.minimum_ncco_distance is not None:
+                gplus_min, gminus_min = _ncco_pair_minima(item.pair, item.wrong_pair)
+                threshold = float(args.minimum_ncco_distance)
+                if gplus_min < threshold or gminus_min < threshold:
+                    raise ValueError(
+                        f"symmetric N/CA/C/O plausibility failed: G+={gplus_min:.6f}, "
+                        f"G-={gminus_min:.6f}, threshold={threshold:.6f}")
+                item.manifest_row["input_backbone_plausibility"] = {
+                    "minimum_ncco_distance_angstrom": threshold,
+                    "gplus_minimum_ncco_distance_angstrom": gplus_min,
+                    "gminus_minimum_ncco_distance_angstrom": gminus_min,
+                }
             prepared.append(item)
             if len(prepared) >= args.max_successful:
                 break
@@ -339,7 +389,15 @@ def main() -> None:
     if args.frozen_manifest is not None:
         frozen_manifest_sha = _assert_matches_frozen(prepared, args.frozen_manifest)
 
-    config_sha = sha256_bytes(canonical_json(PROTOCOL).encode())
+    effective_protocol = dict(PROTOCOL)
+    effective_protocol["proteinmpnn_kind"] = args.proteinmpnn_kind
+    if args.minimum_ncco_distance is not None:
+        effective_protocol["symmetric_ncco_minimum_interchain_distance_angstrom"] = float(args.minimum_ncco_distance)
+        effective_protocol["cohort_extension_rule"] = (
+            "first hash-ranked queue entries passing original Dockground gates and the symmetric "
+            "N/CA/C/O G+/G- minimum-distance gate; no model probabilities used"
+        )
+    config_sha = sha256_bytes(canonical_json(effective_protocol).encode())
     data_header = {
         "schema_version": 1,
         "status": "pilot paired-pose manifest frozen before ProteinMPNN scoring",
@@ -348,7 +406,7 @@ def main() -> None:
         "source_html_sha256": args.source_html_sha256,
         "queue_sha256": sha256_bytes(queue_bytes),
         "protocol_sha256": config_sha,
-        "protocol": PROTOCOL,
+        "protocol": effective_protocol,
         "requested_max_successful": args.max_successful,
         "successful_count": len(prepared),
     }
@@ -365,6 +423,16 @@ def main() -> None:
         "clusters": [{"example_id": p.pair.example_id, "cluster_id": p.pair.cluster_id}
                      for p in prepared],
     })
+
+    if args.curate_only:
+        print(canonical_json({
+            "status": "CURATION_ONLY_NO_MODEL_CONSTRUCTED",
+            "successful_count": len(prepared),
+            "exclusion_count_before_stop": len(exclusions),
+            "examples": [p.pair.example_id for p in prepared],
+            "protocol_sha256": config_sha,
+        }))
+        return
 
     # Phase 2: matched inverse-folding scoring after the data manifest is frozen.
     torch.set_num_threads(1)
