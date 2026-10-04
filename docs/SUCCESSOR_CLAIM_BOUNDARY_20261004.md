@@ -42,3 +42,7 @@ No publication/CV claim may call the architecture novel until both conditions ho
 2. strong existing complex inverse-folding baselines fail to reproduce the same controlled residue-level target-interface effect under matched inputs.
 
 A negative answer is acceptable and must be preserved. The original final holdout stays sealed until the mechanism and evaluation protocol are frozen.
+
+## Current ProteinMPNN warning
+
+A two-family descriptive CA-ProteinMPNN pilot on the active PR #6 branch already shows that supplying the full complex can improve native-sequence likelihood relative to binder-only scoring on those two examples (family-macro complex-minus-binder mean about -0.57 NLL; this is tiny-sample descriptive evidence only). Therefore the successor must not claim novelty for "target context improves sequence design." The unresolved question is narrower: whether the correct relative target pose contributes a reproducible residue-level sequence effect beyond binder-only prediction and beyond what standard complex inverse folders already produce under matched wrong-pose interventions.
