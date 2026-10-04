@@ -5,7 +5,6 @@ import json
 import math
 from pathlib import Path
 import numpy as np
-import torch
 from Bio.PDB import PDBParser
 from Bio.Data.PDBData import protein_letters_3to1
 from scipy.spatial import cKDTree
@@ -23,7 +22,12 @@ def parsed(path):
         seq=''.join(protein_letters_3to1[r.resname] for r in residues)
         ca=np.asarray([r['CA'].coord for r in residues],dtype=float)
         heavy=np.asarray([a.coord for r in residues for a in r if a.element.upper() not in {'H','D'}],dtype=float)
-        result.append((chain.id,seq,ca,heavy))
+        complete=sum(all(atom in r for atom in ('N','CA','C')) for r in residues)/len(residues)
+        atoms_per_residue=float(np.median([sum(a.element.upper() not in {'H','D'} for a in r)
+                                           for r in residues]))
+        result.append((chain.id,seq,ca,heavy,
+                       {'backbone_complete_fraction':complete,
+                        'median_heavy_atoms_per_residue':atoms_per_residue}))
     return result
 
 def align(moving,fixed):
@@ -41,6 +45,19 @@ def audit(root,output):
     assert record['split']=='train' and meta['example_id']==record['example_id']
     native_t=next(c for c in parsed(root/'target.pdb') if c[1]==record['target']['sequence'])
     native_b=next(c for c in parsed(root/'binder.pdb') if c[1]==record['binder']['sequence'])
+    paths=sorted((root/'swarm_0').glob('lightdock_*.pdb'))
+    source_quality={'target':native_t[4],'binder':native_b[4]}
+    if any(q['backbone_complete_fraction']<.95 or q['median_heavy_atoms_per_residue']<4
+           for q in source_quality.values()):
+        result={'schema':2,'train_example_id':record['example_id'],
+                'status':'invalid_all_atom_source','model_scores_used':False,
+                'source_quality':source_quality,'generated_model_count':len(paths),
+                'generated_model_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},
+                'qualified_count':0,'reason':'PINDER monomers lack the heavy atoms needed for a physical pose audit'}
+        Path(output).write_text(json.dumps(result,sort_keys=True,separators=(',',':'))+'\n')
+        print(result['status'],source_quality,flush=True)
+        return
+    import torch
     ta=np.asarray(record['target']['backbone'],dtype=float)[:,1,:]
     ba=np.asarray(record['binder']['backbone'],dtype=float)[:,1,:]
     tm=np.asarray(record['target']['atom_mask'],dtype=bool)[:,1]
@@ -53,7 +70,6 @@ def audit(root,output):
     perm=torch.randperm(len(candidates),generator=torch.Generator().manual_seed(seed))
     masked=candidates[perm[:max(1,math.ceil(len(candidates)*.15))].numpy()].tolist()
     tree=cKDTree(native_t[3]);native_contacts=sum(map(len,tree.query_ball_point(native_b[3],r=5)))
-    paths=sorted((root/'swarm_0').glob('lightdock_*.pdb'))
     rows=[]
     for path in paths:
         row={'file':path.name,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
@@ -64,6 +80,9 @@ def audit(root,output):
             matches_b=[c for c in chains if c[1]==record['binder']['sequence']]
             if len(matches_t)!=1 or len(matches_b)!=1:raise ValueError('cannot map both docked sequences')
             pred_t,pred_b=matches_t[0],matches_b[0]
+            if any(q[4]['backbone_complete_fraction']<.95 or q[4]['median_heavy_atoms_per_residue']<4
+                   for q in (pred_t,pred_b)):
+                raise ValueError('docked model lacks all-atom coordinates')
             rot,trans,rms=align(pred_t[2],ta)
             row['target_alignment_rmsd']=rms
             if rms>.5:raise ValueError('target monomer is not a rigid source copy')
@@ -81,7 +100,8 @@ def audit(root,output):
             row.update(qualified=True,**metrics)
         except Exception as ex:row['reason']=str(ex)[:160]
         rows.append(row)
-    result={'schema':1,'train_example_id':record['example_id'],'model_scores_used':False,
+    result={'schema':2,'train_example_id':record['example_id'],'status':'audited_all_atom',
+            'source_quality':source_quality,'model_scores_used':False,
             'mask_seed':49317,'masked_binder_ca_indices':masked,
             'candidate_count':len(rows),'qualified_count':sum(r['qualified'] for r in rows),
             'rows':rows}
