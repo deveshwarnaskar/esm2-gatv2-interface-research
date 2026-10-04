@@ -4,6 +4,7 @@ on:
     branches: [research/pose-utility-redesign-20260929]
     paths:
       - .github/workflows/future_mapping_diagnosis.yml
+      - scripts/post_release/diagnose_future_mapping.py
   workflow_dispatch:
 permissions:
   contents: read

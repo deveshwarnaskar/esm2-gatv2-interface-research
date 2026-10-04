@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.request import urlopen
 from Bio.PDB import FastMMCIFParser
 from Bio.Data.PDBData import protein_letters_3to1
+import numpy as np
 
 AA=set('ACDEFGHIKLMNPQRSTVWY')
 
@@ -33,6 +34,23 @@ def diagnose(entry):
                          length_ok=30<=len(seq)<=256,
                          subsequence=subsequence(seq,entry['sequences'][i]),
                          observed_prefix=seq[:40],expected_prefix=entry['sequences'][i][:40])
+                c['disordered_residue_ids']=[str(r.id) for r in residues if r.is_disordered()==2][:10]
+                backbone_errors=[]
+                for r in residues:
+                    for atom_name in ('N','CA','C'):
+                        if atom_name not in r:continue
+                        atom=r[atom_name]
+                        if not atom.is_disordered():continue
+                        options=list(atom.child_dict.values())
+                        if any(a.occupancy is None for a in options):
+                            backbone_errors.append([str(r.id),atom_name,'missing occupancy']);continue
+                        selected=atom.selected_child
+                        spread=max(float(np.linalg.norm(selected.coord-a.coord)) for a in options)
+                        tied=[a for a in options if a is not selected and a.occupancy==selected.occupancy]
+                        if (selected.occupancy<max(a.occupancy for a in options) or spread>1 or
+                            any(np.linalg.norm(selected.coord-a.coord)>.2 for a in tied)):
+                            backbone_errors.append([str(r.id),atom_name,'ambiguous',round(spread,3)])
+                c['backbone_alternate_errors']=backbone_errors[:10]
             choices.append(c)
         groups.append(choices)
     return {'id':ident,'source_sha256':hashlib.sha256(raw).hexdigest(),
