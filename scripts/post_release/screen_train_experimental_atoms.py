@@ -79,8 +79,13 @@ def run(screen_path, output):
     body = json.dumps({k: v for k, v in screen.items() if k != "sha256"},
                       sort_keys=True, separators=(",", ":"), allow_nan=False)
     assert hashlib.sha256(body.encode()).hexdigest() == screen["sha256"]
-    assert screen["source_inventory_sha256"] == "9e65acc102372e132156d76757af3178a129ebc3f393fe890a39d8eb70862968"
-    assert screen["sampled_first"] in (120, 400)
+    old_sha = "9e65acc102372e132156d76757af3178a129ebc3f393fe890a39d8eb70862968"
+    broad_sha = "a6eb9cc96da488e002eb3497df20be62d43399370da78017843463516632e760"
+    if screen["source_inventory_sha256"] == broad_sha:
+        assert screen["sampled_first"] == 145 and screen["sample_bound"] == 400
+    else:
+        assert screen["source_inventory_sha256"] == old_sha
+        assert screen["sampled_first"] in (120, 400)
     rows = []
     for index, e in enumerate(screen["representatives"]):
         official = e["official_row"]

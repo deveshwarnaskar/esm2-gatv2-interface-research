@@ -65,7 +65,14 @@ def run(inventory_path, history_path, future_path, output, limit=N):
     inventory = json.loads(Path(inventory_path).read_text())
     history = json.loads(Path(history_path).read_text())
     future = json.loads(Path(future_path).read_text())
-    assert inventory["sha256"] == "9e65acc102372e132156d76757af3178a129ebc3f393fe890a39d8eb70862968"
+    old_sha = "9e65acc102372e132156d76757af3178a129ebc3f393fe890a39d8eb70862968"
+    broad_sha = "a6eb9cc96da488e002eb3497df20be62d43399370da78017843463516632e760"
+    if inventory["sha256"] == broad_sha:
+        assert inventory["old_inventory_sha256"] == old_sha
+        assert inventory["full400_alias_sha256"] == "fe212a9d4d7e1cbde8409a475db3189de692a33e192288b66b2767628acab2bb"
+        assert len(inventory["candidate_rows"]) == 145
+    else:
+        assert inventory["sha256"] == old_sha
     assert history["sha256"] == inventory["historical_sha256"]
     assert future["sha256"] == inventory["future_manifest_sha256"]
     if limit not in (120, 400):
@@ -162,15 +169,20 @@ def run(inventory_path, history_path, future_path, output, limit=N):
         chosen["component_member_ids"] = sorted(e["official_row"]["id"] for e in group)
         reps.append(chosen)
     reps.sort(key=lambda e: digest(["unused-pinder-train-family-v1", e["official_row"]["id"]]))
+    broad = inventory["sha256"] == broad_sha
     result = {"schema": 1, "score_blind": True, "source_inventory_sha256": inventory["sha256"],
               "historical_sha256": history["sha256"], "future_manifest_sha256": future["sha256"],
-              "source_url_base": URL, "sampled_first": limit, "source_count": len(sources),
+              "source_url_base": URL, "sampled_first": len(selected) if broad else limit,
+              "source_count": len(sources),
               "source_errors": errors, "eligibility_rejections": dict(reasons),
               "observed_eligible": len(eligible), "homology_comparisons": comparisons,
               "unblocked_rows": len(survivors), "family_components": len(reps),
               "representatives": reps,
-              "limitations": [f"fixed first {limit} of 400 metadata candidates", "remote/structural homology remains unexcluded",
+              "limitations": [(f"fixed first {len(selected)} of {len(inventory['candidate_rows'])} metadata candidates" if broad
+                               else f"fixed first {limit} of 400 metadata candidates"), "remote/structural homology remains unexcluded",
                               "deposited all-atom chain mapping and interface not yet certified"]}
+    if broad:
+        result["sample_bound"] = limit
     result["sha256"] = digest(result)
     Path(output).write_text(canonical_json(result) + "\n")
     print("screened", len(eligible), len(survivors), len(reps), result["sha256"], flush=True)
