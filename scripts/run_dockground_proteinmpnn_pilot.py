@@ -29,7 +29,11 @@ from interface_esm.dockground import (
     select_wrong_pose,
 )
 from interface_esm.intervention import score_target_pose_intervention
-from interface_esm.proteinmpnn import ProteinMPNNConditional
+from interface_esm.proteinmpnn import (
+    ProteinMPNNBackboneChain,
+    ProteinMPNNBackboneConditional,
+    ProteinMPNNConditional,
+)
 
 
 PROTOCOL = {
@@ -136,23 +140,26 @@ def _ca(model) -> torch.Tensor:
     return torch.as_tensor([r["CA"].coord.copy() for r in rows], dtype=torch.float64)
 
 
-def _aligned(model) -> AlignedChain:
+def _aligned(model) -> ProteinMPNNBackboneChain:
     rows = _residues(model)
     sequence = "".join(protein_letters_3to1[r.resname] for r in rows)
     residue_ids = tuple((int(r.id[1]), r.id[2].strip()) for r in rows)
-    xyz = torch.zeros(len(rows), 3, 3, dtype=torch.float32)
-    mask = torch.zeros(len(rows), 3, dtype=torch.bool)
+    xyz4 = torch.zeros(len(rows), 4, 3, dtype=torch.float32)
+    mask4 = torch.zeros(len(rows), 4, dtype=torch.bool)
     for i, residue in enumerate(rows):
-        for j, name in enumerate(("N", "CA", "C")):
+        for j, name in enumerate(("N", "CA", "C", "O")):
             if name in residue:
-                xyz[i, j] = torch.as_tensor(residue[name].coord.copy())
-                mask[i, j] = True
-    result = AlignedChain(sequence, residue_ids, xyz, mask)
+                xyz4[i, j] = torch.as_tensor(residue[name].coord.copy())
+                mask4[i, j] = True
+    result = ProteinMPNNBackboneChain(
+        sequence, residue_ids, xyz4[:, :3].clone(), mask4[:, :3].clone(),
+        xyz4, mask4,
+    )
     result.validate()
     return result
 
 
-def _design_mask(target: AlignedChain, binder: AlignedChain) -> torch.Tensor:
+def _design_mask(target, binder) -> torch.Tensor:
     valid_t = target.atom_mask[:, 1]
     valid_b = binder.atom_mask[:, 1]
     if not valid_t.any() or not valid_b.any():
@@ -260,6 +267,30 @@ def _write_jsonl(path: Path, rows) -> None:
             handle.write(canonical_json(row) + "\n")
 
 
+def _assert_matches_frozen(prepared, frozen_path: Path) -> str:
+    raw = frozen_path.read_bytes()
+    frozen = json.loads(raw)
+    records = frozen.get("records")
+    if not isinstance(records, list) or len(records) != len(prepared):
+        raise ValueError("frozen manifest record count does not match curated cohort")
+    for item, expected in zip(prepared, records):
+        observed = item.manifest_row
+        exact_fields = ("queue_rank", "bound_pdb", "selection_sha256",
+                        "nested_tar_sha256", "receptor_pdb_sha256",
+                        "decoy_pdb_sha256", "target_length", "binder_length",
+                        "design_positions_zero_based", "reference_ca_interface")
+        for field in exact_fields:
+            if observed[field] != expected[field]:
+                raise ValueError(f"frozen manifest mismatch for {field}: {expected['bound_pdb']}")
+        if observed["wrong_pose"]["model_index_1based"] != expected["wrong_pose"]["model_index_1based"]:
+            raise ValueError(f"frozen wrong-pose model mismatch: {expected['bound_pdb']}")
+        for field in ("target_interface_residues", "binder_interface_residues",
+                      "ca_contact_pairs"):
+            if observed["wrong_pose"][field] != expected["wrong_pose"][field]:
+                raise ValueError(f"frozen wrong-pose interface mismatch for {field}: {expected['bound_pdb']}")
+    return sha256_bytes(raw)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--queue", type=Path, required=True)
@@ -267,11 +298,13 @@ def main() -> None:
                         help="Directory containing <pdb>.tar.gz selected from the outer archive")
     parser.add_argument("--proteinmpnn-source", type=Path, required=True)
     parser.add_argument("--proteinmpnn-checkpoint", type=Path, required=True)
+    parser.add_argument("--proteinmpnn-kind", choices=("ca", "full"), default="ca")
     parser.add_argument("--out-root", type=Path, required=True)
     parser.add_argument("--max-successful", type=int, default=8)
     parser.add_argument("--archive-sha256", required=True)
     parser.add_argument("--source-html-sha256", required=True)
     parser.add_argument("--git-sha", required=True)
+    parser.add_argument("--frozen-manifest", type=Path)
     args = parser.parse_args()
     if args.max_successful <= 0:
         raise ValueError("max_successful must be positive")
@@ -302,6 +335,10 @@ def main() -> None:
     if not prepared:
         raise RuntimeError("no score-blind Dockground complexes passed physical curation")
 
+    frozen_manifest_sha = None
+    if args.frozen_manifest is not None:
+        frozen_manifest_sha = _assert_matches_frozen(prepared, args.frozen_manifest)
+
     config_sha = sha256_bytes(canonical_json(PROTOCOL).encode())
     data_header = {
         "schema_version": 1,
@@ -331,8 +368,11 @@ def main() -> None:
 
     # Phase 2: matched inverse-folding scoring after the data manifest is frozen.
     torch.set_num_threads(1)
-    runner = ProteinMPNNConditional(
+    runner_class = (ProteinMPNNConditional if args.proteinmpnn_kind == "ca"
+                    else ProteinMPNNBackboneConditional)
+    runner = runner_class(
         args.proteinmpnn_source, args.proteinmpnn_checkpoint, device="cpu")
+    output_prefix = "proteinmpnn" if args.proteinmpnn_kind == "ca" else "proteinmpnn_full"
     condition_rows = {"binder_only": [], "native_pose": [], "wrong_pose": []}
     residue_rows = []
     analysis_rows = []
@@ -383,13 +423,15 @@ def main() -> None:
         })
 
     baseline_dir = args.out_root / "03_baselines"
-    _write_jsonl(baseline_dir / "proteinmpnn_binder_only.jsonl", condition_rows["binder_only"])
-    _write_jsonl(baseline_dir / "proteinmpnn_native_pose.jsonl", condition_rows["native_pose"])
-    _write_jsonl(baseline_dir / "proteinmpnn_wrong_pose.jsonl", condition_rows["wrong_pose"])
-    _write_json(baseline_dir / "proteinmpnn_provenance.json", {
+    _write_jsonl(baseline_dir / f"{output_prefix}_binder_only.jsonl", condition_rows["binder_only"])
+    _write_jsonl(baseline_dir / f"{output_prefix}_native_pose.jsonl", condition_rows["native_pose"])
+    _write_jsonl(baseline_dir / f"{output_prefix}_wrong_pose.jsonl", condition_rows["wrong_pose"])
+    _write_json(baseline_dir / f"{output_prefix}_provenance.json", {
         "git_sha": args.git_sha,
         "protocol_sha256": config_sha,
-        "data_manifest_sha256": sha256_file(args.out_root / "02_data" / "paired_pose_manifest.json"),
+        "data_manifest_sha256": (frozen_manifest_sha or
+                                 sha256_file(args.out_root / "02_data" / "paired_pose_manifest.json")),
+        "frozen_manifest_path": str(args.frozen_manifest) if args.frozen_manifest else None,
         "proteinmpnn": runner.provenance,
         "seed": None,
         "determinism_note": "conditional scoring uses fixed decoding order and no sampling",

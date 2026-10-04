@@ -53,6 +53,31 @@ def _validate_pair(native_pair, wrong_pair, binder_mask):
     if not torch.equal(native_pair.target.atom_mask, wrong_pair.target.atom_mask):
         raise ValueError("Target atom mask changed across intervention")
 
+    has_full_native = hasattr(native_pair.target, "backbone4") and hasattr(native_pair.target, "atom4_mask")
+    has_full_wrong = hasattr(wrong_pair.target, "backbone4") and hasattr(wrong_pair.target, "atom4_mask")
+    if has_full_native != has_full_wrong:
+        raise ValueError("Full target backbone availability changed across intervention")
+    if has_full_native:
+        if not torch.equal(native_pair.target.atom4_mask, wrong_pair.target.atom4_mask):
+            raise ValueError("Full target atom mask changed across intervention")
+        valid4 = native_pair.target.atom4_mask
+        native4 = native_pair.target.backbone4[valid4].double()
+        wrong4 = wrong_pair.target.backbone4[valid4].double()
+        if native4.shape[0] >= 2 and not torch.allclose(
+                torch.pdist(native4), torch.pdist(wrong4), atol=5e-3, rtol=2e-5):
+            raise ValueError("Full target internal geometry changed across intervention")
+
+    has_full_binder_native = hasattr(native_pair.binder, "backbone4") and hasattr(native_pair.binder, "atom4_mask")
+    has_full_binder_wrong = hasattr(wrong_pair.binder, "backbone4") and hasattr(wrong_pair.binder, "atom4_mask")
+    if has_full_binder_native != has_full_binder_wrong:
+        raise ValueError("Full binder backbone availability changed across intervention")
+    if has_full_binder_native:
+        if not torch.equal(native_pair.binder.atom4_mask, wrong_pair.binder.atom4_mask):
+            raise ValueError("Full binder atom mask changed across intervention")
+        if not torch.allclose(native_pair.binder.backbone4, wrong_pair.binder.backbone4,
+                              atol=1e-5, rtol=0):
+            raise ValueError("Full binder backbone changed across intervention")
+
     # The scientific intervention changes relative pose, not target conformation.
     # Compare every available target backbone atom through rotation/translation-
     # invariant pairwise distances. A few milliangstroms of text-file rounding

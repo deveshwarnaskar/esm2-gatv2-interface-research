@@ -131,6 +131,13 @@ def canonicalize_wrong_target(target_chain, wrong_ligand_heavy: Tensor,
     valid = target_chain.atom_mask
     moved = xyz[valid].to(torch.float64) @ rotation + translation
     xyz[valid] = moved.to(xyz.dtype)
-    result = replace(target_chain, backbone=xyz)
+    updates = {"backbone": xyz}
+    if hasattr(target_chain, "backbone4") and hasattr(target_chain, "atom4_mask"):
+        xyz4 = target_chain.backbone4.clone()
+        valid4 = target_chain.atom4_mask
+        moved4 = xyz4[valid4].to(torch.float64) @ rotation + translation
+        xyz4[valid4] = moved4.to(xyz4.dtype)
+        updates["backbone4"] = xyz4
+    result = replace(target_chain, **updates)
     result.validate()
     return result, float(rmsd), rotation, translation
