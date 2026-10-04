@@ -22,14 +22,7 @@ jobs:
           echo '81530af9a3044f4bacbfb85795b0d27b31165bd237fe9050d889dde712f0d8c9  future_attempt.zip' | sha256sum -c
           unzip -q future_attempt.zip -d future_source_snapshot
           gzip -dc results/post_release_future_20261001/manifest.json.gz > future_18.json
-          python - <<'PY'
-          from interface_esm.data.curation import download
-          from interface_esm.data.cohort import INDEX_URL,INDEX_SHA,METADATA_SHA
-          from pathlib import Path
-          p=Path('pinder_index');p.mkdir(exist_ok=True)
-          assert download(INDEX_URL,p/'index.parquet')==INDEX_SHA
-          assert download('https://pinderdata.org/2024-02/metadata.parquet',p/'metadata.parquet')==METADATA_SHA
-          PY
+          python scripts/post_release/download_pinder_inventory_sources.py pinder_index
       - name: Inventory metadata-disjoint train candidates without model scores
         run: |
           python scripts/post_release/inventory_unused_pinder_train.py \
