@@ -1,0 +1,170 @@
+"""Counterfactual target-interface residual scaffold.
+
+This module implements the minimum identifiable mechanism from the novelty-first
+successor specification. It is a research scaffold, not a novelty claim.
+
+The binder-only model owns the base amino-acid logits. This module can only
+produce an explicit target/interface logit correction. It never predicts a
+backbone and it is not a docking-quality classifier.
+"""
+
+from dataclasses import dataclass
+
+import torch
+from torch import Tensor, nn
+from torch.nn import functional as F
+
+from .graph import InterfaceGraph
+
+
+N_AA = 20
+
+
+@dataclass(frozen=True)
+class ResidualOutput:
+    """Conditioned logits plus the explicit target-interface correction."""
+
+    conditioned_logits: Tensor
+    residual_logits: Tensor
+    neighbor_mask: Tensor
+
+
+def center_amino_acid_residual(delta: Tensor) -> Tensor:
+    """Remove the per-residue all-amino-acid offset from a logit correction."""
+    if delta.ndim != 2 or delta.shape[-1] != N_AA:
+        raise ValueError("delta must have shape [N_binder, 20]")
+    return delta - delta.mean(dim=-1, keepdim=True)
+
+
+class GeometricInterfaceResidual(nn.Module):
+    """Predict a target-conditioned amino-acid logit residual.
+
+    The interaction operator is deliberately ordinary geometry-conditioned
+    cross attention. The research hypothesis lives in the explicit P0-versus-PG
+    decomposition and counterfactual objective, not in claiming a new attention
+    layer.
+
+    Empty-neighborhood residues receive an exact zero correction. By default the
+    supplied base logits are detached when forming the conditioned logits so the
+    interface branch cannot silently rewrite the binder-only foundation through
+    the target-conditioned loss.
+    """
+
+    def __init__(self, binder_dim: int, target_dim: int, edge_dim: int,
+                 hidden_dim: int = 96, detach_base: bool = True):
+        super().__init__()
+        if min(binder_dim, target_dim, edge_dim, hidden_dim) <= 0:
+            raise ValueError("all dimensions must be positive")
+        self.binder_dim = binder_dim
+        self.target_dim = target_dim
+        self.edge_dim = edge_dim
+        self.detach_base = detach_base
+
+        self.query = nn.Linear(binder_dim, hidden_dim, bias=False)
+        self.key = nn.Linear(target_dim, hidden_dim, bias=False)
+        self.edge_score = nn.Linear(edge_dim, hidden_dim, bias=False)
+        self.score = nn.Linear(hidden_dim, 1, bias=False)
+
+        self.target_value = nn.Linear(target_dim, hidden_dim, bias=False)
+        self.edge_value = nn.Linear(edge_dim, hidden_dim, bias=False)
+        self.residual_head = nn.Sequential(
+            nn.Linear(binder_dim + hidden_dim, hidden_dim),
+            nn.GELU(),
+            nn.Linear(hidden_dim, N_AA),
+        )
+
+    def forward(self, binder_hidden: Tensor, target_hidden: Tensor,
+                base_logits: Tensor, graph: InterfaceGraph) -> ResidualOutput:
+        graph.validate()
+        if binder_hidden.shape != (graph.n_binder, self.binder_dim):
+            raise ValueError("binder_hidden shape does not match graph/model")
+        if target_hidden.shape != (graph.n_target, self.target_dim):
+            raise ValueError("target_hidden shape does not match graph/model")
+        if base_logits.shape != (graph.n_binder, N_AA):
+            raise ValueError("base_logits must have shape [N_binder, 20]")
+        if graph.edge_features.shape[1] != self.edge_dim:
+            raise ValueError("graph edge feature width does not match model")
+        if not (binder_hidden.device == target_hidden.device == base_logits.device
+                == graph.edge_features.device):
+            raise ValueError("states, logits and graph must share a device")
+
+        src, dst = graph.edge_index
+        neighbor_mask = torch.zeros(graph.n_binder, dtype=torch.bool,
+                                    device=binder_hidden.device)
+        if src.numel() == 0:
+            residual = base_logits.new_zeros(base_logits.shape)
+            base = base_logits.detach() if self.detach_base else base_logits
+            return ResidualOutput(base, residual, neighbor_mask)
+
+        edges = graph.edge_features.to(binder_hidden.dtype)
+        joint = (self.query(binder_hidden)[dst]
+                 + self.key(target_hidden)[src]
+                 + self.edge_score(edges))
+        scores = self.score(F.silu(joint)).squeeze(-1)
+        values = self.target_value(target_hidden)[src] + self.edge_value(edges)
+
+        messages = []
+        for i in range(graph.n_binder):
+            incoming = dst == i
+            if incoming.any():
+                neighbor_mask[i] = True
+                weights = scores[incoming].softmax(dim=0)
+                messages.append((weights[:, None] * values[incoming]).sum(dim=0))
+            else:
+                messages.append(binder_hidden.new_zeros(self.target_value.out_features))
+
+        messages = torch.stack(messages)
+        raw_delta = self.residual_head(torch.cat((binder_hidden, messages), dim=-1))
+        residual = center_amino_acid_residual(raw_delta)
+        residual = residual * neighbor_mask[:, None].to(residual.dtype)
+        base = base_logits.detach() if self.detach_base else base_logits
+        return ResidualOutput(base + residual, residual, neighbor_mask)
+
+
+def native_log_utility(base_logits: Tensor, conditioned_logits: Tensor,
+                       native_tokens: Tensor) -> Tensor:
+    """Realized residue-wise target contribution U_i(G) for native labels."""
+    if base_logits.shape != conditioned_logits.shape:
+        raise ValueError("base and conditioned logits must have identical shapes")
+    if base_logits.ndim != 2 or base_logits.shape[-1] != N_AA:
+        raise ValueError("logits must have shape [N, 20]")
+    if native_tokens.dtype != torch.long or native_tokens.shape != base_logits.shape[:1]:
+        raise ValueError("native_tokens must be a long tensor [N]")
+    if native_tokens.numel() and (native_tokens.min() < 0 or native_tokens.max() >= N_AA):
+        raise ValueError("native token is outside the 20-amino-acid alphabet")
+    rows = torch.arange(base_logits.shape[0], device=base_logits.device)
+    log_p0 = base_logits.log_softmax(-1)[rows, native_tokens]
+    log_pg = conditioned_logits.log_softmax(-1)[rows, native_tokens]
+    return log_pg - log_p0
+
+
+def counterfactual_margin_loss(native_utility: Tensor, wrong_utility: Tensor,
+                               interface_mask: Tensor, margin: float = 0.2) -> Tensor:
+    """Require U(G+) to exceed U(G-) on interface residues by a margin."""
+    if native_utility.shape != wrong_utility.shape or native_utility.ndim != 1:
+        raise ValueError("utility tensors must have the same shape [N]")
+    if interface_mask.dtype != torch.bool or interface_mask.shape != native_utility.shape:
+        raise ValueError("interface_mask must be boolean [N]")
+    if margin < 0:
+        raise ValueError("margin must be nonnegative")
+    if not interface_mask.any():
+        return native_utility.sum() * 0.0
+    return F.relu(margin - native_utility[interface_mask]
+                  + wrong_utility[interface_mask]).mean()
+
+
+def noninterface_invariance_loss(base_logits: Tensor, conditioned_logits: Tensor,
+                                 noninterface_mask: Tensor) -> Tensor:
+    """KL(P_G || P_0) on residues that should ignore the target interface."""
+    if base_logits.shape != conditioned_logits.shape or base_logits.ndim != 2:
+        raise ValueError("logit tensors must have identical shape [N,20]")
+    if base_logits.shape[-1] != N_AA:
+        raise ValueError("logits must have 20 amino-acid columns")
+    if noninterface_mask.dtype != torch.bool or noninterface_mask.shape != base_logits.shape[:1]:
+        raise ValueError("noninterface_mask must be boolean [N]")
+    if not noninterface_mask.any():
+        return base_logits.sum() * 0.0
+    log_pg = conditioned_logits[noninterface_mask].log_softmax(-1)
+    log_p0 = base_logits[noninterface_mask].log_softmax(-1)
+    p_g = log_pg.exp()
+    return (p_g * (log_pg - log_p0)).sum(dim=-1).mean()
