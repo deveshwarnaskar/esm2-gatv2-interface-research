@@ -24,3 +24,5 @@ The explicitly exploratory bounded translation of those 30 poses also yielded 0/
 The fixed-400 deposited-atom screen found 48/56 all-atom viable provisional representatives before the full-index family-alias gate. See `TRAIN_FULL400_EXPERIMENTAL_ATOMS.md` and `train_experimental_atom_screen_full400.json`.
 
 The fixed-400 full-index per-chain alias audit collapses 56 representatives to four groups; only three atom-viable singleton groups are unblocked. See `TRAIN_FULL400_CHAIN_ALIASES.md` and `train_chain_family_aliases_full400.json`. This is not a coverage-qualified cohort.
+
+The broad full-index prefilter produced 145 metadata/alias-disjoint Train pairs before observed-sequence and atom gates. Its unusually large transitive same-family collapse needs a diagnostic before biological interpretation: see `BROAD_TRAIN_PREFILTER_FINDINGS.md` and `full_index_train_prefilter.json`.
