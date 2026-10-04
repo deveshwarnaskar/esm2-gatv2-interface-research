@@ -86,9 +86,13 @@ def score_target_pose_intervention(runner, native_pair, wrong_pair, binder_mask)
     base = runner(native_pair, binder_mask, include_target=False)
     native = runner(native_pair, binder_mask, include_target=True)
     wrong = runner(wrong_pair, binder_mask, include_target=True)
-    if base.shape != native.shape or base.shape != wrong.shape or base.ndim != 2 or base.shape[1] != 20:
-        raise ValueError("Intervention runner must return matched [M,20] log probabilities")
-    if not (torch.isfinite(base).all() and torch.isfinite(native).all() and torch.isfinite(wrong).all()):
+    expected_rows = int(binder_mask.sum().item())
+    if (base.shape != native.shape or base.shape != wrong.shape or base.ndim != 2
+            or base.shape != (expected_rows, 20)):
+        raise ValueError(
+            "Intervention runner must return exactly M matched [M,20] log probabilities")
+    if not (torch.isfinite(base).all() and torch.isfinite(native).all()
+            and torch.isfinite(wrong).all()):
         raise ValueError("Non-finite intervention probabilities")
     device = base.device
     native_index = _native_indices(native_pair, binder_mask, device)

@@ -97,3 +97,15 @@ def test_intervention_rejects_pair_identity_change():
     with pytest.raises(ValueError, match="example_id"):
         score_target_pose_intervention(lambda *args, **kwargs: None,
                                        native, wrong, torch.tensor([True, False, False]))
+
+
+def test_intervention_rejects_extra_probability_rows():
+    native = _pair()
+    wrong = replace(native, target=_chain(native.target.sequence, 8.0))
+    mask = torch.tensor([True, False, False])
+
+    def bad_runner(pair, binder_mask, *, include_target=True):
+        return torch.zeros(2, 20).log_softmax(-1)
+
+    with pytest.raises(ValueError, match="exactly M matched"):
+        score_target_pose_intervention(bad_runner, native, wrong, mask)
