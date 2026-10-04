@@ -76,6 +76,11 @@ and
 
 `PG_i = softmax(zG_i)`.
 
+For V0, stop-gradient applies to both `z0_i` and the binder-only representation
+`b_i` when they are consumed by target-conditioned losses. If the base is
+learnable, `L_base` is the path allowed to update it. Joint base/residual
+back-propagation is an explicitly named ablation, not the default mechanism.
+
 V0 deliberately has no mandatory sigmoid trust gate. A gate is an ablation/engineering option because generic utility gating already exists in prior work. The core mechanism is the identifiable binder-only distribution plus a counterfactually supervised target-interface residual.
 
 ### 5. Null-intervention constraints

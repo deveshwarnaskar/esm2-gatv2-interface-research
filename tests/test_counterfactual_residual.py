@@ -78,7 +78,7 @@ def test_noninterface_invariance_is_zero_for_identical_distributions():
     assert torch.allclose(loss, torch.tensor(0.0), atol=1e-7)
 
 
-def test_base_logits_are_detached_from_conditioned_target_loss_by_default():
+def test_base_foundation_is_detached_from_conditioned_target_loss_by_default():
     torch.manual_seed(2)
     graph = InterfaceGraph(
         edge_index=torch.tensor([[0, 1], [0, 1]], dtype=torch.long),
@@ -95,5 +95,47 @@ def test_base_logits_are_detached_from_conditioned_target_loss_by_default():
     out.conditioned_logits.square().mean().backward()
 
     assert base.grad is None
+    assert binder.grad is None
+    assert target.grad is not None
+
+
+def test_native_utility_detaches_base_reference_by_default():
+    base = torch.randn(3, 20, requires_grad=True)
+    conditioned = torch.randn(3, 20, requires_grad=True)
+    tokens = torch.tensor([1, 4, 8], dtype=torch.long)
+
+    native_log_utility(base, conditioned, tokens).sum().backward()
+
+    assert base.grad is None
+    assert conditioned.grad is not None
+
+
+def test_noninterface_loss_detaches_base_reference_by_default():
+    base = torch.randn(3, 20, requires_grad=True)
+    conditioned = torch.randn(3, 20, requires_grad=True)
+    mask = torch.tensor([True, False, True])
+
+    noninterface_invariance_loss(base, conditioned, mask).backward()
+
+    assert base.grad is None
+    assert conditioned.grad is not None
+
+
+def test_detach_base_false_allows_joint_training_ablation():
+    torch.manual_seed(3)
+    graph = InterfaceGraph(
+        edge_index=torch.tensor([[0, 1], [0, 1]], dtype=torch.long),
+        edge_features=torch.randn(2, 4),
+        n_target=2,
+        n_binder=2,
+    )
+    model = GeometricInterfaceResidual(5, 6, 4, hidden_dim=7, detach_base=False)
+    binder = torch.randn(2, 5, requires_grad=True)
+    target = torch.randn(2, 6, requires_grad=True)
+    base = torch.randn(2, 20, requires_grad=True)
+
+    model(binder, target, base, graph).conditioned_logits.square().mean().backward()
+
+    assert base.grad is not None
     assert binder.grad is not None
     assert target.grad is not None
