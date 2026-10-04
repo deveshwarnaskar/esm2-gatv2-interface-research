@@ -22,3 +22,5 @@ The full fixed-400 source screen is in `TRAIN_FULL400_SEQUENCE_SCREEN.md` and `t
 The explicitly exploratory bounded translation of those 30 poses also yielded 0/30: see `EXPERIMENTAL_LIGHTDOCK_TRANSLATION.md` and `experimental_lightdock_translation.json`. All 300 clash-free shifts lost too many heavy contacts. The original docking failure remains unchanged.
 
 The fixed-400 deposited-atom screen found 48/56 all-atom viable provisional representatives before the full-index family-alias gate. See `TRAIN_FULL400_EXPERIMENTAL_ATOMS.md` and `train_experimental_atom_screen_full400.json`.
+
+The fixed-400 full-index per-chain alias audit collapses 56 representatives to four groups; only three atom-viable singleton groups are unblocked. See `TRAIN_FULL400_CHAIN_ALIASES.md` and `train_chain_family_aliases_full400.json`. This is not a coverage-qualified cohort.
