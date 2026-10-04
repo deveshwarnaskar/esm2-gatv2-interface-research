@@ -118,7 +118,7 @@ def main():
         key = record["example_id"]
         old = fixed_rows[key]
         positions = old["positions"]
-        if record["cluster_id"] != old["family"]:
+        if record["provenance"]["diagnostic_component"] != old["family"]:
             raise ValueError("family identity mismatch")
         binder_nll, binder_logp = score_one(model, record, positions, False, "cpu", utils)
         complex_nll, complex_logp = score_one(model, record, positions, True, "cpu", utils)
