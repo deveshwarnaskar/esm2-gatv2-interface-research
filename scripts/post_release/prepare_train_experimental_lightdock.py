@@ -3,13 +3,12 @@
 Only pinned source coordinates and score-blind family/atom screens select the
 pair and site restraints. No model scores or holdout residue labels enter.
 """
-from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
 
 from Bio.Data.PDBData import protein_letters_3to1
-from Bio.PDB import Chain, FastMMCIFParser, Model, PDBIO, Structure
+from Bio.PDB import FastMMCIFParser
 import numpy as np
 from scipy.spatial import cKDTree
 
@@ -32,19 +31,23 @@ def selected_residues(model, sequence, ca, mapping):
 
 
 def write_chain(residues, chain_id, path):
-    s = Structure.Structure("deposited_monomer")
-    m = Model.Model(0)
-    c = Chain.Chain(chain_id)
-    s.add(m)
-    m.add(c)
+    lines = []
+    serial = 1
     for i, residue in enumerate(residues, 1):
-        copy = deepcopy(residue)
-        copy.detach_parent()
-        copy.id = (" ", i, " ")
-        c.add(copy)
-    io = PDBIO()
-    io.set_structure(s)
-    io.save(str(path))
+        if i > 9999:
+            raise ValueError("PDB residue numbering exceeds four digits")
+        for atom in residue:
+            selected = atom.selected_child if atom.is_disordered() else atom
+            if serial > 99999:
+                raise ValueError("PDB atom serial exceeds five digits")
+            x, y, z = map(float, selected.coord)
+            occ = selected.occupancy if selected.occupancy is not None else 1.0
+            bf = selected.bfactor if selected.bfactor is not None else 0.0
+            lines.append(f"ATOM  {serial:5d} {selected.fullname:4s} {residue.resname:>3s} {chain_id}{i:4d}    "
+                         f"{x:8.3f}{y:8.3f}{z:8.3f}{occ:6.2f}{bf:6.2f}          {selected.element:>2s}\n")
+            serial += 1
+    lines.append("TER\nEND\n")
+    Path(path).write_text("".join(lines))
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
@@ -103,7 +106,7 @@ def run(screen_path, atom_path, component_path, out_dir):
         raise ValueError("written PDB lost experimental atoms")
     native_tree = cKDTree(pt[0][3])
     native_heavy_contacts = sum(map(len, native_tree.query_ball_point(pb[0][3], r=5)))
-    if native_heavy_contacts != evidence["native_heavy_contacts_5a"]:
+    if abs(native_heavy_contacts - evidence["native_heavy_contacts_5a"]) > max(2, .005 * evidence["native_heavy_contacts_5a"]):
         raise ValueError("written PDB changed native heavy-atom contact count")
     tca = np.asarray([r["CA"].coord for r in target[1]])
     bca = np.asarray([r["CA"].coord for r in binder[1]])

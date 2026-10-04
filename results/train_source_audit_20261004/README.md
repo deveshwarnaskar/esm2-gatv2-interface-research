@@ -14,3 +14,5 @@ See `TRAIN_DOMAIN_SENSITIVITY.md` for the 30% identity sensitivity and shuffled 
 See `TRAIN_EXPERIMENTAL_ATOMS.md` and `train_experimental_atom_screen.json` for the 27-component deposited atom screen (22 atom-viable, still provisional pending full-index transitive family exclusions).
 
 The first full-index pair-component screen overconnected unrelated partners: see `FULL_INDEX_OVERCONNECTION.md` and `train_full_index_components.json`. It is preserved as a negative control and is not used to label all 27 as homologs.
+
+The per-chain full-index alias audit leaves one atom-viable, metadata-unblocked Train pair for physical-control method development; see `TRAIN_CHAIN_FAMILY_ALIASES.md` and `train_chain_family_aliases.json`.
