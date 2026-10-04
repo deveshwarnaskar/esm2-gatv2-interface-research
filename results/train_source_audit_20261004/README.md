@@ -30,3 +30,5 @@ The broad full-index prefilter produced 145 metadata/alias-disjoint Train pairs 
 The equal-budget all-atom pilots on the two additional unblocked groups found one fixed-gate 6RIE pose and no 7OBR pose; total 1/90 across three Train groups. See `SECONDARY_EXPERIMENTAL_DOCKING_FINDINGS.md`, both audit JSONs, and both reconstructable `experimental_lightdock_{6rie,7obr}.zip.part*` archives.
 
 The one passing 6RIE pose is marginal at the 2.2 Å heavy-atom cutoff. Its atom-type and distance sensitivity, which preserves the fixed 1/90 count, is in `EXPERIMENTAL_6RIE_CONTACT_SENSITIVITY.md` and `experimental_lightdock_6rie_contact_sensitivity.json`.
+
+The broad prefilter's sequence screen yielded 107 provisional components; see `BROAD_TRAIN_SEQUENCE_FINDINGS.md` and `broad_train_family_sequence_screen.json`. An exact replay diagnosed the giant alias root as largely transitive across distinct cluster IDs, so the 145-pair prefilter is conservative metadata evidence and its rejected rows are not verified homologs. See `TRAIN_ALIAS_TRANSITIVITY_DIAGNOSTIC.md` and `train_alias_transitivity.json`.
