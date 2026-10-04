@@ -1,0 +1,558 @@
+{
+  "archive_sha256": "aae9fcd72a6b27b907dca630d148e68622bceef1154326acdc1535bd4596087d",
+  "git_sha": "dd498b73f2ca64f575f6f7f434c07b188f5292db",
+  "protocol": {
+    "dataset": "Dockground X-ray Unbound Docking Decoys Set 2",
+    "design_mask": "binder residues with any target CA within 8A in G+ only",
+    "interface_count_fraction_high": 1.5,
+    "interface_count_fraction_low": 0.5,
+    "interface_cutoff_angstrom": 8.0,
+    "minimum_interchain_heavy_distance_angstrom": 1.5,
+    "minimum_interface_residues_each_partner": 5,
+    "minimum_wrong_ligand_rmsd_angstrom": 10.0,
+    "near_native_model_index_1based": 1,
+    "scoring": "strict binder-only vs G+ vs matched G- with identical binder labels/mask",
+    "wrong_ligand_rigid_fit_tolerance_angstrom": 0.01,
+    "wrong_pose_selection": "minimum normalized mismatch in target interface count, binder interface count, and CA contact-pair count; tie by lowest model index"
+  },
+  "protocol_sha256": "73caf198059e0278717a7881b86117aca80899e7944c0c0a8642bf0662195bf4",
+  "queue_sha256": "054987188f5fa52f6df4f82a6b6530ee85c2d0c7999d5433f4562164a130f8f5",
+  "records": [
+    {
+      "binder_length": 122,
+      "bound_pdb": "4pj2",
+      "decoy_pdb_sha256": "3b54a403e3f69a28ce3c41ec5e9933a432ce56672a151e529e353932ab7ea842",
+      "design_positions_zero_based": [
+        28,
+        29,
+        30,
+        31,
+        33,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        98
+      ],
+      "nested_tar_sha256": "f72d6a56c550787add21cdddfd7561cc6316ef51d6412e9eda41c7dcde7ede1a",
+      "queue_rank": 1,
+      "receptor_pdb_sha256": "def8e62c42b52715ba72cbecb50c81bbf8e9f79e14192df1cdd8866780de9025",
+      "reference_ca_interface": {
+        "binder_residues": 23,
+        "contact_pairs": 64,
+        "target_residues": 16
+      },
+      "selection_sha256": "0045332e90c076931b721640b5768a2c57ece1250b2c7755f1feb46522bd3dcb",
+      "target_length": 120,
+      "wrong_pose": {
+        "binder_interface_residues": 15,
+        "ca_contact_pairs": 52,
+        "canonical_target_rotation": [
+          [
+            0.983623374803206,
+            0.02236552274427378,
+            0.1788430595050503
+          ],
+          [
+            0.0868083657548932,
+            0.8108097288788563,
+            -0.5788366705646426
+          ],
+          [
+            -0.15795367730988796,
+            0.5848823530828842,
+            0.7955898873644087
+          ]
+        ],
+        "canonical_target_translation": [
+          58.614253192456424,
+          -22.805339276971292,
+          12.274917271396596
+        ],
+        "ligand_ca_rmsd": 53.0155143737793,
+        "minimum_heavy_distance": 1.8502269983291626,
+        "model_index_1based": 36,
+        "normalized_interface_mismatch": 0.7228260869565217,
+        "rigid_fit_rmsd": 0.0007052989388428006,
+        "target_interface_residues": 19
+      }
+    },
+    {
+      "binder_length": 76,
+      "bound_pdb": "1wrd",
+      "decoy_pdb_sha256": "7de63d9e2eec696ce21d4f3a8f7084b1afd44fcac7029e39edb25e283f019f20",
+      "design_positions_zero_based": [
+        6,
+        7,
+        8,
+        9,
+        45,
+        46,
+        47,
+        48,
+        67,
+        69,
+        75
+      ],
+      "nested_tar_sha256": "eb6e30359cb069697b86eaa9705f222c99cac5c1b64588d396b14b3a352ad9bd",
+      "queue_rank": 2,
+      "receptor_pdb_sha256": "6c4fd1340e0224decf2fe01f9265c406093259ac1f717133fb5e67921086f695",
+      "reference_ca_interface": {
+        "binder_residues": 11,
+        "contact_pairs": 37,
+        "target_residues": 21
+      },
+      "selection_sha256": "0054e20c4e2ee74ba9847325f900d78c0da639515f2f4483bb479c2b2facd2af",
+      "target_length": 95,
+      "wrong_pose": {
+        "binder_interface_residues": 10,
+        "ca_contact_pairs": 38,
+        "canonical_target_rotation": [
+          [
+            -0.7788795988667297,
+            -0.6150487011091735,
+            0.12272597823248467
+          ],
+          [
+            -0.6118049718262882,
+            0.7881585197459384,
+            0.06708818227173613
+          ],
+          [
+            -0.13799002470409416,
+            -0.02283074715837108,
+            -0.9901704449570053
+          ]
+        ],
+        "canonical_target_translation": [
+          202.91853548841016,
+          74.57045469350521,
+          9.78030085671875
+        ],
+        "ligand_ca_rmsd": 16.986133575439453,
+        "minimum_heavy_distance": 1.604437232017517,
+        "model_index_1based": 92,
+        "normalized_interface_mismatch": 0.2607932607932608,
+        "rigid_fit_rmsd": 0.0007072607278067918,
+        "target_interface_residues": 18
+      }
+    },
+    {
+      "binder_length": 196,
+      "bound_pdb": "1ycs",
+      "decoy_pdb_sha256": "e7ad84f5af39a92a85a6511dcd1009ccf5b5d169d00530bcbf6c595e0bf96015",
+      "design_positions_zero_based": [
+        65,
+        66,
+        67,
+        98,
+        99,
+        100,
+        101,
+        146,
+        167,
+        168,
+        169,
+        170
+      ],
+      "nested_tar_sha256": "1354275ea05af42c71c0e172fc705b0dddfba955b48ed6dd71b305d76f8bda75",
+      "queue_rank": 3,
+      "receptor_pdb_sha256": "8a7087d35b4956b2ffb350881a25f70a40af9636155fd26eb439c0cf66579b14",
+      "reference_ca_interface": {
+        "binder_residues": 12,
+        "contact_pairs": 27,
+        "target_residues": 16
+      },
+      "selection_sha256": "01ffa7e3b5e9199d6c8a9a65d65d4f6eea055a5d4e87c0068b7ac6ef2545c1e4",
+      "target_length": 194,
+      "wrong_pose": {
+        "binder_interface_residues": 15,
+        "ca_contact_pairs": 29,
+        "canonical_target_rotation": [
+          [
+            0.8435353384878564,
+            0.5358014785382166,
+            0.03694466562898813
+          ],
+          [
+            0.23590413333064325,
+            -0.3078388301512447,
+            -0.921729078704058
+          ],
+          [
+            -0.4824908005337459,
+            0.7862264497251245,
+            -0.38607071522317093
+          ]
+        ],
+        "canonical_target_translation": [
+          24.78378155445952,
+          -77.86844490959763,
+          142.3201142218994
+        ],
+        "ligand_ca_rmsd": 48.22871017456055,
+        "minimum_heavy_distance": 1.6109670400619507,
+        "model_index_1based": 50,
+        "normalized_interface_mismatch": 0.38657407407407407,
+        "rigid_fit_rmsd": 0.0007055696373920173,
+        "target_interface_residues": 15
+      }
+    },
+    {
+      "binder_length": 252,
+      "bound_pdb": "4gmj",
+      "decoy_pdb_sha256": "5c5926d1fc1455cc2c46b8329aae88ffad0b1daa8c14bebb62256fd653fd233c",
+      "design_positions_zero_based": [
+        131,
+        133,
+        136,
+        137,
+        138,
+        157,
+        158,
+        159,
+        160,
+        161,
+        169,
+        172,
+        173,
+        176
+      ],
+      "nested_tar_sha256": "4cdb57fae5d6b7b460d41fc12e83ec541f1544ed85c503d8dad723b6afe22201",
+      "queue_rank": 4,
+      "receptor_pdb_sha256": "ace887753a220c00c303a9ff57d1b15db23651af654893a7d2a3e72b08dad857",
+      "reference_ca_interface": {
+        "binder_residues": 14,
+        "contact_pairs": 27,
+        "target_residues": 11
+      },
+      "selection_sha256": "03b54d83170f8b556f94155108e26a9c959805e10b6f0cdbc7ea03feecdb499e",
+      "target_length": 235,
+      "wrong_pose": {
+        "binder_interface_residues": 14,
+        "ca_contact_pairs": 21,
+        "canonical_target_rotation": [
+          [
+            0.6952025014174283,
+            0.49546248815073424,
+            0.5207786524603639
+          ],
+          [
+            -0.7166619922087017,
+            0.5337719218180765,
+            0.44886871622122476
+          ],
+          [
+            -0.0555794111736026,
+            -0.6852769208970335,
+            0.7261587090571003
+          ]
+        ],
+        "canonical_target_translation": [
+          -40.642611144768765,
+          107.65229284330252,
+          73.56245004959766
+        ],
+        "ligand_ca_rmsd": 37.47348403930664,
+        "minimum_heavy_distance": 1.580212116241455,
+        "model_index_1based": 37,
+        "normalized_interface_mismatch": 0.2222222222222222,
+        "rigid_fit_rmsd": 0.0007083293543151997,
+        "target_interface_residues": 11
+      }
+    },
+    {
+      "binder_length": 157,
+      "bound_pdb": "4j4l",
+      "decoy_pdb_sha256": "677e8aabeec530b038c2f34d3c600c0bbced8cb5bdf5e6b3276bf84f7b6001ed",
+      "design_positions_zero_based": [
+        0,
+        1,
+        4,
+        5,
+        8,
+        12,
+        67,
+        68,
+        70,
+        71,
+        82,
+        85,
+        86,
+        88,
+        89,
+        91,
+        92,
+        93
+      ],
+      "nested_tar_sha256": "86576584e1f775f4c14ce6d3e77b2274d81108f4d161597190f1ea6ef475ab31",
+      "queue_rank": 6,
+      "receptor_pdb_sha256": "6c015d72402bd957a56507a24b4341cf777e621bf4a36bc682b407ba91a49a21",
+      "reference_ca_interface": {
+        "binder_residues": 18,
+        "contact_pairs": 39,
+        "target_residues": 18
+      },
+      "selection_sha256": "080cfdad15e3615ada439360c281f1b5054dce7626099b828e99a8e248a8f275",
+      "target_length": 263,
+      "wrong_pose": {
+        "binder_interface_residues": 14,
+        "ca_contact_pairs": 31,
+        "canonical_target_rotation": [
+          [
+            0.7994285779716922,
+            0.5993718318046024,
+            0.04083327027503439
+          ],
+          [
+            0.24520405412834734,
+            -0.2634867687819977,
+            -0.9329789357299793
+          ],
+          [
+            -0.5484422673000157,
+            0.7558625072829164,
+            -0.3576072559705711
+          ]
+        ],
+        "canonical_target_translation": [
+          -2.7779009142558237,
+          -22.915540314111787,
+          -19.951778570034254
+        ],
+        "ligand_ca_rmsd": 26.77862548828125,
+        "minimum_heavy_distance": 1.5053006410598755,
+        "model_index_1based": 63,
+        "normalized_interface_mismatch": 0.6495726495726495,
+        "rigid_fit_rmsd": 0.0007023240074811489,
+        "target_interface_residues": 14
+      }
+    },
+    {
+      "binder_length": 217,
+      "bound_pdb": "1jk9",
+      "decoy_pdb_sha256": "34fe66a91c96c00a53d1e2e8d2fcab3601510f2c6fefb26363245b6438326bd9",
+      "design_positions_zero_based": [
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        90,
+        91,
+        93,
+        94,
+        95,
+        96,
+        130,
+        179,
+        180,
+        181,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215
+      ],
+      "nested_tar_sha256": "c025875992978e74a51e4a877481677c5b8b3eec04bd9374835e723d4d915bfa",
+      "queue_rank": 7,
+      "receptor_pdb_sha256": "4f0be3654a9de8304d6877f25a78341cba1f62d4df439b7cd139adac35ffe94d",
+      "reference_ca_interface": {
+        "binder_residues": 29,
+        "contact_pairs": 85,
+        "target_residues": 25
+      },
+      "selection_sha256": "0b0afff5ea8dacdee171d989385836a5413cfd0cc9f1c65c0590e0d3cda7d7e6",
+      "target_length": 153,
+      "wrong_pose": {
+        "binder_interface_residues": 22,
+        "ca_contact_pairs": 60,
+        "canonical_target_rotation": [
+          [
+            0.13523733630378562,
+            -0.8750184460992598,
+            -0.46481564286875554
+          ],
+          [
+            -0.8940177772752477,
+            -0.3100017645349853,
+            0.3234673397748554
+          ],
+          [
+            -0.42713355848643253,
+            0.3718085864678668,
+            -0.8242058591416858
+          ]
+        ],
+        "canonical_target_translation": [
+          150.93771269346286,
+          19.456253981876607,
+          339.675723039039
+        ],
+        "ligand_ca_rmsd": 48.916114807128906,
+        "minimum_heavy_distance": 1.787543773651123,
+        "model_index_1based": 82,
+        "normalized_interface_mismatch": 0.7754969574036512,
+        "rigid_fit_rmsd": 0.0007125311880443187,
+        "target_interface_residues": 19
+      }
+    },
+    {
+      "binder_length": 224,
+      "bound_pdb": "2a5d",
+      "decoy_pdb_sha256": "dcea3aea5da3022da23eae3d96cd90c4e65f2ca16082b5af13863a2814770ede",
+      "design_positions_zero_based": [
+        88,
+        89,
+        156,
+        197,
+        198,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        208,
+        209,
+        211,
+        212,
+        215,
+        216
+      ],
+      "nested_tar_sha256": "8c9639d7f49fb044877fa02e63b6ee8c51947a4744d7a4efa29205153644847b",
+      "queue_rank": 8,
+      "receptor_pdb_sha256": "649f07f761324076cabf1203faab4340785948fb2706d053919eece77f1b15d0",
+      "reference_ca_interface": {
+        "binder_residues": 18,
+        "contact_pairs": 58,
+        "target_residues": 19
+      },
+      "selection_sha256": "0b3ca8d5723fe669a76f9feb81c4515894baf6e548b859f2fb39a45c237b1dbe",
+      "target_length": 164,
+      "wrong_pose": {
+        "binder_interface_residues": 13,
+        "ca_contact_pairs": 42,
+        "canonical_target_rotation": [
+          [
+            0.7909242851346027,
+            -0.14267120993282423,
+            0.5950493265609338
+          ],
+          [
+            0.5975184312612811,
+            0.38976018087180153,
+            -0.7007558245992949
+          ],
+          [
+            -0.13194885178497792,
+            0.9097977397548775,
+            0.3935194699751736
+          ]
+        ],
+        "canonical_target_translation": [
+          15.657903008256246,
+          20.967112944035737,
+          26.81043220696029
+        ],
+        "ligand_ca_rmsd": 54.022525787353516,
+        "minimum_heavy_distance": 1.782585859298706,
+        "model_index_1based": 75,
+        "normalized_interface_mismatch": 0.6062714256906634,
+        "rigid_fit_rmsd": 0.0006997783403199675,
+        "target_interface_residues": 20
+      }
+    },
+    {
+      "binder_length": 119,
+      "bound_pdb": "3f1p",
+      "decoy_pdb_sha256": "73e3678cca1b0a6a117abc05e7d95d02886c901e1cb0b44a839155d302d0fe6d",
+      "design_positions_zero_based": [
+        12,
+        14,
+        68,
+        69,
+        70,
+        71,
+        72,
+        92,
+        94,
+        95,
+        96,
+        97,
+        106,
+        108
+      ],
+      "nested_tar_sha256": "8eaeae4bc80143f652c6e8d4b76fc6afefd06a4ddf2484cd15b32645806b6096",
+      "queue_rank": 9,
+      "receptor_pdb_sha256": "b9887c238281c3877e5e3f0e4dcb56defc19f4e1ce3b0e9f22b9aef3ed8ba365",
+      "reference_ca_interface": {
+        "binder_residues": 14,
+        "contact_pairs": 36,
+        "target_residues": 18
+      },
+      "selection_sha256": "0b6b7791928a1944161c0fed3d139ae14e3b9bdeb7074732e246200e9ae69fde",
+      "target_length": 114,
+      "wrong_pose": {
+        "binder_interface_residues": 14,
+        "ca_contact_pairs": 24,
+        "canonical_target_rotation": [
+          [
+            -0.0034432400834348564,
+            -0.3696328597869624,
+            -0.9291715089602355
+          ],
+          [
+            0.9980962235961331,
+            -0.058489206637060365,
+            0.019568882188459848
+          ],
+          [
+            -0.061579806274999066,
+            -0.9273351938067916,
+            0.3691305538511468
+          ]
+        ],
+        "canonical_target_translation": [
+          55.36862981150237,
+          -21.31515691280952,
+          31.33577654219743
+        ],
+        "ligand_ca_rmsd": 26.959274291992188,
+        "minimum_heavy_distance": 1.856549859046936,
+        "model_index_1based": 77,
+        "normalized_interface_mismatch": 0.6111111111111112,
+        "rigid_fit_rmsd": 0.0007022967453163111,
+        "target_interface_residues": 13
+      }
+    }
+  ],
+  "requested_max_successful": 8,
+  "schema_version": 1,
+  "source_html_sha256": "739454b1b4ce61578b7bf699d459b8ea6ae8c3e43b72e6b102a41407fe63767b",
+  "status": "pilot paired-pose manifest frozen before ProteinMPNN scoring",
+  "successful_count": 8
+}

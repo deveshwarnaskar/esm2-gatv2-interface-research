@@ -1,0 +1,18 @@
+{
+  "analysis_csv_sha256": "f88833b273d8ece2069c0eca56d122035dca66ed6264e079d31021d563e07cd1",
+  "baseline_collision_gate": {
+    "criterion": "bootstrap 95% lower bound > 0 and at least 75% of complex-level mean Delta_pose values > 0",
+    "met": false
+  },
+  "bootstrap_95_interval": [
+    -0.44006846589036286,
+    -0.04355107946321368
+  ],
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 20261004,
+  "decision_status": "NO_BASELINE_COLLISION_ESTABLISHED_IN_PILOT",
+  "mean_delta_pose": -0.21844125934876502,
+  "median_delta_pose": -0.1276898868381977,
+  "n_complexes": 8,
+  "positive_complex_fraction": 0.25
+}
