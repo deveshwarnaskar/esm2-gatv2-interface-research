@@ -1,3 +1,6 @@
 # Source availability for train-derived physical controls
 
 [Hosted source audit 37186917609](https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/actions/runs/37186917609) derived the exact locked inner manifest (SHA256 `1a12e6af4d1fb16ecafbb7d306f8baea51a8bcea1ce1e4eabb0c6c956bf6f0ae`) from the archived full cohort and confirmed 228 train and 64 development records. The first 12 records' source fields are archived in `inner_source_audit.json`. Their public PINDER 2024-02 holo monomer PDB URLs and expected SHA256 hashes are present. The train-only pilot retrieved and verified the exact bytes, then found that these PDBs are **Cα-only**. Their all-atom utility was incorrectly assumed in the initial source audit. Experimental all-atom structures require a separate verified retrieval and residue/pose mapping. The original validation and final holdout were not read or scored.
+# Follow-on metadata inventory
+
+See `UNUSED_TRAIN_INVENTORY.md` and `unused_train_inventory.json` for the repaired score-blind PINDER Train candidate inventory. The 400 sampled rows are not yet certified as independent families or all-atom structures.
