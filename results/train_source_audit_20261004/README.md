@@ -32,3 +32,5 @@ The equal-budget all-atom pilots on the two additional unblocked groups found on
 The one passing 6RIE pose is marginal at the 2.2 Å heavy-atom cutoff. Its atom-type and distance sensitivity, which preserves the fixed 1/90 count, is in `EXPERIMENTAL_6RIE_CONTACT_SENSITIVITY.md` and `experimental_lightdock_6rie_contact_sensitivity.json`.
 
 The broad prefilter's sequence screen yielded 107 provisional components; see `BROAD_TRAIN_SEQUENCE_FINDINGS.md` and `broad_train_family_sequence_screen.json`. An exact replay diagnosed the giant alias root as largely transitive across distinct cluster IDs, so the 145-pair prefilter is conservative metadata evidence and its rejected rows are not verified homologs. See `TRAIN_ALIAS_TRANSITIVITY_DIAGNOSTIC.md` and `train_alias_transitivity.json`.
+
+The conservative broad observed-family screen yielded 103/107 atom-viable representatives; see `BROAD_TRAIN_ATOM_FINDINGS.md` and `broad_train_experimental_atom_screen.json`. The separately frozen direct-alias sensitivity selected 400 metadata pairs before sequence and atom screens; see `DIRECT_ALIAS_SELECTION_FINDINGS.md` and `direct_alias_train_inventory.json`.
