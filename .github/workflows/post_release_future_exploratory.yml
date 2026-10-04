@@ -63,7 +63,8 @@ jobs:
         run: |
           python -m interface_esm.independent_confirmation \
             --manifest locked_future.json --artifacts archived \
-            --output future_run --manifest-sha 1a1e1007dd03d52e9a2ccfcf9ad79dbed98fa15c05aed9f20452485fcefb896c
+            --output future_run --manifest-sha 1a1e1007dd03d52e9a2ccfcf9ad79dbed98fa15c05aed9f20452485fcefb896c \
+            --expected-families 18
       - uses: actions/upload-artifact@v4
         if: always()
         with:

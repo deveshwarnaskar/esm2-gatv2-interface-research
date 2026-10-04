@@ -24,14 +24,21 @@ ARMS={
     'intra_source_cycle_175':('intra',229776,'source_cycle'),
 }
 
-def confirm(manifest, artifacts, output, manifest_sha):
+FUTURE_18_SHA='1a1e1007dd03d52e9a2ccfcf9ad79dbed98fa15c05aed9f20452485fcefb896c'
+
+def confirm(manifest, artifacts, output, manifest_sha, expected_families=64):
     doc=read_manifest(manifest)
     if doc['sha256']!=manifest_sha:raise ValueError('Unregistered independent manifest')
+    if expected_families not in (18,64):raise ValueError('Unsupported family count')
+    if expected_families==18 and doc['sha256']!=FUTURE_18_SHA:
+        raise ValueError('Exploratory family count requires locked future manifest')
     records=doc['payload']['records'];meta=doc['payload']['metadata']
-    if (len(records)!=64 or len({r['provenance']['diagnostic_component'] for r in records})!=64
+    requested=24 if expected_families==18 else 64
+    if (len(records)!=expected_families or
+        len({r['provenance']['diagnostic_component'] for r in records})!=expected_families
         or any(r['split']!='val' or not r['example_id'].startswith('rcsb_') or
                r['provenance']['release_date'][:10]<'2024-06-01' for r in records)
-        or meta['original_validation_or_final_scored'] or meta['requested']!=64):
+        or meta['original_validation_or_final_scored'] or meta['requested']!=requested):
         raise ValueError('Independent family and holdout gate failed')
     torch.set_num_threads(1)
     artifacts=Path(artifacts);output=Path(output);output.mkdir(parents=True,exist_ok=False)
@@ -90,7 +97,7 @@ def confirm(manifest, artifacts, output, manifest_sha):
     report={'schema':1,'independent_manifest_sha256':doc['sha256'],
             'source_catalog_sha256':meta['source_catalog_sha256'],
             'historical_exclusion_sha256':meta['historical_catalog_sha256'],
-            'backbone_sha256':sha,'new_family_count':64,'original_holdout_evaluated':False,
+            'backbone_sha256':sha,'new_family_count':expected_families,'original_holdout_evaluated':False,
             'baseline':base,'arms':reports,'seed_averaged':summary,
             'paired_comparisons':comparisons,
             'interpretation_limits':['masked native reconstruction, not binding affinity',
@@ -108,4 +115,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--manifest',required=True)
     p.add_argument('--artifacts',required=True);p.add_argument('--output',required=True)
     p.add_argument('--manifest-sha',required=True)
-    a=p.parse_args();confirm(a.manifest,a.artifacts,a.output,a.manifest_sha)
+    p.add_argument('--expected-families',type=int,default=64)
+    a=p.parse_args();confirm(a.manifest,a.artifacts,a.output,a.manifest_sha,
+                             a.expected_families)
