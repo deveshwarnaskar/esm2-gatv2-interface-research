@@ -31,7 +31,7 @@ def sha(path):
 
 
 def run(index_path, metadata_path, history_path, future_path, old_inventory_path,
-        full400_alias_path, output):
+        full400_alias_path, output, diagnostic_output=None):
     assert sha(index_path) == INDEX_SHA and sha(metadata_path) == METADATA_SHA
     history = json.loads(Path(history_path).read_text())
     future = json.loads(Path(future_path).read_text())
@@ -101,6 +101,8 @@ def run(index_path, metadata_path, history_path, future_path, old_inventory_path
     selected = []
     occupied = set()
     rejections = Counter()
+    same_root_detail = Counter()
+    same_root_component_size = Counter()
     for row in ranked:
         roots = []
         for role in ("R", "L"):
@@ -116,6 +118,13 @@ def run(index_path, metadata_path, history_path, future_path, old_inventory_path
             rejections["missing_chain_alias"] += 1
         elif roots[0] == roots[1]:
             rejections["same_family_partners"] += 1
+            if row["cluster_id_R"] == row["cluster_id_L"]:
+                same_root_detail["direct_same_chain_cluster"] += 1
+            else:
+                same_root_detail["distinct_chain_clusters_connected_transitively"] += 1
+            if row["uniprot_R"] == row["uniprot_L"]:
+                same_root_detail["direct_same_uniprot"] += 1
+            same_root_component_size[str(roots[0])] += 1
         elif any(root in old_roots for root in roots) or direct(row) & old_direct:
             rejections["historical_or_future_alias"] += 1
         elif any(root in occupied for root in roots):
@@ -139,6 +148,17 @@ def run(index_path, metadata_path, history_path, future_path, old_inventory_path
                               "no model scores or original validation/final residue labels used"]}
     result["sha256"] = digest(result)
     Path(output).write_text(canonical_json(result) + "\n")
+    if diagnostic_output is not None:
+        diagnostic = {"schema": 1, "score_blind": True,
+                      "prefilter_sha256": result["sha256"],
+                      "same_root_pairs": rejections["same_family_partners"],
+                      "same_root_detail": dict(same_root_detail),
+                      "top_same_root_components": same_root_component_size.most_common(10),
+                      "limitations": ["direct chain-cluster equality versus transitive alias closure only",
+                                      "these categories are not biological homology classifications"]}
+        diagnostic["sha256"] = digest(diagnostic)
+        Path(diagnostic_output).write_text(canonical_json(diagnostic) + "\n")
+        print("alias diagnostic", diagnostic["same_root_detail"], diagnostic["sha256"], flush=True)
     print("selected", len(selected), "rejections", dict(rejections), result["sha256"], flush=True)
 
 
@@ -147,5 +167,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     for key in ("index", "metadata", "history", "future", "old_inventory", "full400_alias", "output"):
         p.add_argument(key)
+    p.add_argument("--diagnostic-output")
     x = p.parse_args()
-    run(x.index, x.metadata, x.history, x.future, x.old_inventory, x.full400_alias, x.output)
+    run(x.index, x.metadata, x.history, x.future, x.old_inventory, x.full400_alias,
+        x.output, x.diagnostic_output)
