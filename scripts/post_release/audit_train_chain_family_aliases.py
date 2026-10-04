@@ -76,8 +76,10 @@ def run(index_path, history_path, future_path, sequence_path, atom_path, output)
     future = json.loads(Path(future_path).read_text())
     sequence = json.loads(Path(sequence_path).read_text())
     atom = json.loads(Path(atom_path).read_text())
-    assert sequence["sha256"] == "5fef87a65917626a4ef14d4f5c5d12279b1271c5c59899cbe3512a89399996a4"
-    assert atom["sha256"] == "048588614a888115b703dd4f0d5458efff782986ae2318ba90969b1cb81d4d21"
+    assert digest({k: v for k, v in sequence.items() if k != "sha256"}) == sequence["sha256"]
+    assert digest({k: v for k, v in atom.items() if k != "sha256"}) == atom["sha256"]
+    assert sequence["source_inventory_sha256"] == "9e65acc102372e132156d76757af3178a129ebc3f393fe890a39d8eb70862968"
+    assert sequence["sampled_first"] in (120, 400)
     assert history["sha256"] == sequence["historical_sha256"]
     assert future["sha256"] == sequence["future_manifest_sha256"]
     candidates = {e["official_row"]["id"]: e["official_row"] for e in sequence["representatives"]}

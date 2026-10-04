@@ -76,7 +76,11 @@ def map_chain(model, sequence, source_ca):
 
 def run(screen_path, output):
     screen = json.loads(Path(screen_path).read_text())
-    assert screen["sha256"] == "5fef87a65917626a4ef14d4f5c5d12279b1271c5c59899cbe3512a89399996a4"
+    body = json.dumps({k: v for k, v in screen.items() if k != "sha256"},
+                      sort_keys=True, separators=(",", ":"), allow_nan=False)
+    assert hashlib.sha256(body.encode()).hexdigest() == screen["sha256"]
+    assert screen["source_inventory_sha256"] == "9e65acc102372e132156d76757af3178a129ebc3f393fe890a39d8eb70862968"
+    assert screen["sampled_first"] in (120, 400)
     rows = []
     for index, e in enumerate(screen["representatives"]):
         official = e["official_row"]
