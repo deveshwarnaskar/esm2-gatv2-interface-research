@@ -7,4 +7,6 @@ See `UNUSED_TRAIN_INVENTORY.md` and `unused_train_inventory.json` for the repair
 
 The fixed first-120 observed-sequence pilot is in `TRAIN_SEQUENCE_SCREEN.md` and `train_family_sequence_screen.json`; 27 provisional components remain before domain and experimental-coordinate gates.
 
+The deposited 1NKW atom check is archived in `experimental_atom_audit.json` (initial mapping failure) and `experimental_atom_audit_corrected.json` (unique matching chains, but Cα-only deposited atoms). See `LIGHTDOCK_FINDINGS.md`.
+
 See `TRAIN_DOMAIN_SENSITIVITY.md` for the 30% identity sensitivity and shuffled null calibration; the extra gate flags nearly all shuffled controls and does not certify family independence.
