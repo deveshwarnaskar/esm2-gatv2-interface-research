@@ -1,6 +1,10 @@
 import json
 
-from scripts.freeze_dockground_successor_split import build_split, split_rank
+from scripts.freeze_dockground_successor_split import (
+    build_split,
+    read_physical_passes,
+    split_rank,
+)
 
 
 def component(family_id, pdbs, start_rank=1):
@@ -27,8 +31,8 @@ def frozen_like_inputs():
     for c in comps:
         for m in c["members"]:
             physical[m["pdb_id"]] = {
-                "bound_pdb": m["pdb_id"],
-                "status": "PASS_PHYSICAL",
+                "pdb_id": m["pdb_id"],
+                "status": "PASS_ALL_SCORE_BLIND_PHYSICAL_GATES",
                 "design_positions_zero_based": [1, 2],
             }
     return {"clean_components": comps}, physical
@@ -73,3 +77,22 @@ def test_anchor_overlap_is_rejected():
         assert "anchor-overlapping" in str(exc)
     else:
         raise AssertionError("anchor overlap must fail")
+
+
+def test_physical_jsonl_reader_uses_frozen_schema(tmp_path):
+    path = tmp_path / "scan.jsonl"
+    rows = [
+        {
+            "pdb_id": "1abc",
+            "status": "PASS_ALL_SCORE_BLIND_PHYSICAL_GATES",
+            "design_positions_zero_based": [1],
+        },
+        {
+            "pdb_id": "2def",
+            "status": "FAIL_SYMMETRIC_NCCO",
+        },
+    ]
+    path.write_text("\n".join(json.dumps(x) for x in rows) + "\n")
+    got = read_physical_passes(path)
+    assert list(got) == ["1abc"]
+    assert got["1abc"]["status"] == "PASS_ALL_SCORE_BLIND_PHYSICAL_GATES"

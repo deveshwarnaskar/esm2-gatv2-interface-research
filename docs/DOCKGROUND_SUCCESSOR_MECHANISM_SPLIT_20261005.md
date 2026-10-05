@@ -14,7 +14,7 @@ Frozen family-screen input:
 Frozen physical-record input:
 - `results/dockground_successor_feasibility_20261005/scan_records.jsonl`
 - SHA256 `9ce084487d8f1fc986b7e5560007c78fb8d749594d3d30e97d584364a53822a3`
-- only records with status `PASS_PHYSICAL` are eligible.
+- only records with status `PASS_ALL_SCORE_BLIND_PHYSICAL_GATES` are eligible.
 
 No model probability, loss, gradient, checkpoint result, or architecture score may enter split construction.
 

@@ -34,9 +34,9 @@ def read_physical_passes(path: Path) -> dict[str, dict]:
         if not line.strip():
             continue
         row = json.loads(line)
-        if row.get("status") != "PASS_PHYSICAL":
+        if row.get("status") != "PASS_ALL_SCORE_BLIND_PHYSICAL_GATES":
             continue
-        pdb = row["bound_pdb"].lower()
+        pdb = row["pdb_id"].lower()
         if pdb in rows:
             raise ValueError(f"duplicate physical PASS record: {pdb}")
         rows[pdb] = row
