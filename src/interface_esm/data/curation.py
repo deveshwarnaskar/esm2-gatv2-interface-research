@@ -128,6 +128,90 @@ def sequence_components(sequences, identity=0.30, coverage=0.80):
     return {sequence: "seq_" + digest(group)[:16] for group in members.values() for sequence in group}
 
 
+
+def domain_aware_homology_stats(a, b, *, aligner=None):
+    """Return frozen future-cohort homology statistics or ``None``.
+
+    The relation is the union of the historical >=30% identity / >=80%
+    bilateral-coverage rule and the predeclared embedded-domain sensitivity:
+    >=40% identity across >=40 aligned residues with >=80% shorter-chain and
+    >=40% longer-chain coverage. Local BLOSUM62 and the historical affine-gap
+    penalties are retained.
+    """
+    if not a or not b:
+        raise ValueError("nonempty protein sequences required")
+    if a == b:
+        n = len(a)
+        return dict(identity=1.0, aligned=n, shorter_coverage=1.0,
+                    longer_coverage=1.0, whole_chain=True,
+                    embedded_domain=bool(n >= 40))
+    if min(len(a), len(b)) / max(len(a), len(b)) < 0.40:
+        return None
+    aligner = aligner or PairwiseAligner(
+        mode="local", substitution_matrix=substitution_matrices.load("BLOSUM62"),
+        open_gap_score=-10, extend_gap_score=-0.5)
+    alignment = next(iter(aligner.align(a, b)), None)
+    if alignment is None:
+        return None
+    aligned = matches = 0
+    for (a0, a1), (b0, b1) in zip(*alignment.aligned):
+        aligned += a1 - a0
+        matches += sum(x == y for x, y in zip(a[a0:a1], b[b0:b1]))
+    if not aligned:
+        return None
+    identity = matches / aligned
+    shorter_coverage = aligned / min(len(a), len(b))
+    longer_coverage = aligned / max(len(a), len(b))
+    whole_chain = bool(
+        identity >= 0.30
+        and aligned / len(a) >= 0.80
+        and aligned / len(b) >= 0.80
+    )
+    embedded_domain = bool(
+        identity >= 0.40
+        and aligned >= 40
+        and shorter_coverage >= 0.80
+        and longer_coverage >= 0.40
+    )
+    if not (whole_chain or embedded_domain):
+        return None
+    return dict(identity=float(identity), aligned=int(aligned),
+                shorter_coverage=float(shorter_coverage),
+                longer_coverage=float(longer_coverage),
+                whole_chain=whole_chain, embedded_domain=embedded_domain)
+
+
+def sequence_components_domain_aware(sequences):
+    """Cluster sequences under the frozen whole-chain + embedded-domain relation."""
+    unique = sorted(set(sequences))
+    parent = list(range(len(unique)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    aligner = PairwiseAligner(
+        mode="local", substitution_matrix=substitution_matrices.load("BLOSUM62"),
+        open_gap_score=-10, extend_gap_score=-0.5)
+    comparisons = 0
+    for i, a in enumerate(unique):
+        for j in range(i):
+            comparisons += 1
+            if domain_aware_homology_stats(a, unique[j], aligner=aligner):
+                parent[find(i)] = find(j)
+    members = {}
+    for i, sequence in enumerate(unique):
+        members.setdefault(find(i), []).append(sequence)
+    mapping = {
+        sequence: "seq_" + digest(group)[:16]
+        for group in members.values()
+        for sequence in group
+    }
+    return mapping, comparisons
+
+
 def curate(cache, output, *, per_split=8, max_length=256):
     """Fetch by ID order only; exclusions never depend on model performance.
 
