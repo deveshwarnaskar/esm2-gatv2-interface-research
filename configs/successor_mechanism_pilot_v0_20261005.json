@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_BEFORE_FIRST_DEVELOPMENT_SCORE",
+  "split_manifest_sha256": "af04715f1407416627a9bb4f6a19816aeb99ff4df1f642d953d430fed97019a8",
+  "base": {
+    "model": "ProteinMPNN v_48_020 full backbone",
+    "upstream_commit": "8907e6671bfbfc92303b5f79c4b5e6ce47cdef57",
+    "source_sha256": "74c8f9b7553422a7a0bbd705874844ee103c8926c2c96f154a87e0b824071e1b",
+    "checkpoint_sha256": "c9cb4a671d79604111231f8dbfc7c590e06f1197453b7a6854ac6661a642f5bd",
+    "condition": "binder_only",
+    "scoring": "visible-first, query-next, remaining-design-masked-last",
+    "trainable": false,
+    "base_logits": "20-way conditional log probabilities at the frozen G+ design positions",
+    "binder_features": "detached 20-way binder-only log probabilities"
+  },
+  "target": {
+    "features": "20-way canonical amino-acid one-hot",
+    "geometry": "target CA to frozen G+ binder-design-position CA graph",
+    "cutoff_angstrom": 8.0,
+    "n_rbf": 16,
+    "identity_null": "deterministic within-target residue permutation; seed dockground-target-null-v1"
+  },
+  "residual": {
+    "binder_dim": 20,
+    "target_dim": 20,
+    "edge_dim": 16,
+    "hidden_dim": 64,
+    "detach_base": true,
+    "message_zero_subtraction": true,
+    "amino_acid_centering": true
+  },
+  "arms": {
+    "no_cf": {"beta_counterfactual": 0.0},
+    "counterfactual": {"beta_counterfactual": 1.0}
+  },
+  "loss": {
+    "native_conditioned_weight": 1.0,
+    "counterfactual_margin": 0.2,
+    "target_identity_weight": 0.5,
+    "target_identity_margin": 0.1,
+    "base_loss_weight": 0.0,
+    "noninterface_loss_weight": 0.0,
+    "noninterface_note": "V0 receivers are frozen G+ interface design positions; positions with no cross-edge are exact-zero by construction and are tested as a null"
+  },
+  "optimization": {
+    "seeds": [7, 17, 27],
+    "epochs": 100,
+    "batch_size_complexes": 1,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip_norm": 1.0,
+    "scheduler": "none",
+    "train_order": "seeded permutation of the 20 train complexes each epoch",
+    "development_evaluation": "once per arm/seed after the final epoch; never used for checkpoint selection"
+  },
+  "analysis": {
+    "family_component_weighting": "equal component weight after within-complex residue averaging",
+    "bootstrap_draws": 20000,
+    "bootstrap_seed": 20261005,
+    "continue_rule_document": "docs/DOCKGROUND_SUCCESSOR_MECHANISM_SPLIT_20261005.md"
+  },
+  "scope": {
+    "independent_confirmation": false,
+    "different_decoy_source_confirmation_required_after_positive_pilot": true,
+    "original_pr5_validation_used": false,
+    "original_final_holdout_used": false
+  }
+}
