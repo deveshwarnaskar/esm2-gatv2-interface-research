@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_BEFORE_FIRST_SUCCESSOR_DEVELOPMENT_SCORE",
+  "training_config_sha256": "2f9920be375675a1f00d5ac48928b19dc6dd1d58050c2b3a0e65e7e0799dae77",
+  "split_manifest_sha256": "af04715f1407416627a9bb4f6a19816aeb99ff4df1f642d953d430fed97019a8",
+  "cache_sha256": "d08c3581d77b43112a81336027aeb6acc17f868e2342394a88f54a798525ff17",
+  "seed_aggregation": {
+    "seeds": [7, 17, 27],
+    "rule": "within each arm, average complex-level effects across the three seeds before family-component aggregation and the primary component bootstrap",
+    "no_seed_selection": true,
+    "replication_guard": "each counterfactual-arm seed must have positive equal-component-weight mean Delta_pose"
+  },
+  "arm_comparison": "compare counterfactual versus no_cf after the same seed-then-component aggregation; require counterfactual mean Delta_pose > no_cf mean Delta_pose",
+  "target_identity_gate": "on the seed-averaged counterfactual arm, equal-component mean native G+ utility must exceed equal-component mean target-permuted G+ utility",
+  "bootstrap": {"draws": 20000, "seed": 20261005, "unit": "family_component"},
+  "continue_rule": {
+    "positive_components_required": 5,
+    "development_components": 6,
+    "mean_delta_pose_gt": 0.0,
+    "bootstrap_lower_gt": 0.0,
+    "counterfactual_must_exceed_no_cf": true,
+    "target_identity_native_must_exceed_permuted": true,
+    "all_counterfactual_seed_means_positive": true,
+    "null_and_base_invariance_required": true
+  },
+  "scope": {
+    "independent_confirmation": false,
+    "original_pr5_validation_used": false,
+    "original_final_holdout_used": false,
+    "different_decoy_source_required_after_pass": true
+  }
+}
