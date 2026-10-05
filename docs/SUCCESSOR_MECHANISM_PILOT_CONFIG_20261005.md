@@ -54,6 +54,12 @@ Use seeds 7, 17 and 27. For every arm/seed train exactly 100 epochs over the 20 
 
 There is **no development checkpoint selection**. Development is evaluated once, after the final epoch, for each arm/seed. Training metrics may be logged during optimization but cannot change epochs, width, learning rate, margins, loss weights or architecture.
 
+## Pre-run compute eligibility
+
+Before constructing ProteinMPNN, reconstruct every frozen train/development complex from the pinned Dockground source bytes and require all frozen binder design positions to have complete N/CA/C/O backbone atoms. Target and wrong-pose target residues must retain valid C-alpha coordinates for the residual graph. Reconstructed design positions, source hashes, and frozen wrong-pose index must match the split manifest.
+
+This is a score-blind compute-compatibility gate. If any frozen split member fails it, stop this V0 run and preserve the failure; do not backfill, move components, weaken the atom requirement, or switch the base model after seeing any model output.
+
 ## Evaluation and stopping
 
 Residue effects are averaged within complex, then complexes are averaged within the frozen family component, then components receive equal weight. The deterministic component bootstrap uses 20,000 draws with seed 20261005.

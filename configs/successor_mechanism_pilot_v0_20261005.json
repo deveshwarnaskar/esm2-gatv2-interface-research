@@ -54,6 +54,12 @@
     "train_order": "seeded permutation of the 20 train complexes each epoch",
     "development_evaluation": "once per arm/seed after the final epoch; never used for checkpoint selection"
   },
+  "pre_run_eligibility": {
+    "binder_design_positions_require_complete_n_ca_c_o": true,
+    "target_and_wrong_target_require_ca": true,
+    "reconstructed_design_positions_and_wrong_pose_must_match_manifest": true,
+    "failure_policy": "stop V0 without backfill or base-model change"
+  },
   "analysis": {
     "family_component_weighting": "equal component weight after within-complex residue averaging",
     "bootstrap_draws": 20000,
