@@ -28,6 +28,17 @@ SPLIT_SHA256 = "af04715f1407416627a9bb4f6a19816aeb99ff4df1f642d953d430fed97019a8
 CACHE_SHA256 = "d08c3581d77b43112a81336027aeb6acc17f868e2342394a88f54a798525ff17"
 ARMS = {"no_cf": 0.0, "counterfactual": 1.0}
 SEEDS = (7, 17, 27)
+TRAINING_STATUS_PATH = Path("configs/successor_v0_training_status_20261005.json")
+
+
+def assert_training_authorized(path: Path = TRAINING_STATUS_PATH) -> dict:
+    status = json.loads(path.read_text(encoding="utf-8"))
+    if status.get("training_allowed") is not True:
+        raise RuntimeError(
+            "V0 successor training is paused by the exact-mechanism collision audit; "
+            "a new explicit training-authorization commit is required before any development score"
+        )
+    return status
 
 
 def sha256_file(path: Path) -> str:
@@ -109,6 +120,7 @@ def evaluate_record(model: GeometricInterfaceResidual, row: dict, beta: float) -
 
 
 def run(cache_path: Path, config_path: Path, output_dir: Path, arm: str, seed: int) -> dict:
+    assert_training_authorized()
     if arm not in ARMS or seed not in SEEDS:
         raise ValueError("unregistered arm or seed")
     if output_dir.exists():

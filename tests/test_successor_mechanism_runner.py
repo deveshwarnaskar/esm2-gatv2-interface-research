@@ -1,11 +1,13 @@
 import copy
 
 import torch
+import pytest
 
 from scripts.analyze_successor_mechanism_pilot import analyze
 from scripts.run_successor_mechanism_pilot import (
     ARMS,
     SEEDS,
+    assert_training_authorized,
     evaluate_record,
     record_inputs,
 )
@@ -103,3 +105,8 @@ def test_frozen_analysis_rejects_seed_selection_by_requiring_all_seed_means_posi
     summary = analyze(results)
     assert summary["gates"]["all_counterfactual_seed_means_positive"] is False
     assert summary["all_gates_met"] is False
+
+
+def test_v0_real_training_is_fail_closed_by_collision_status():
+    with pytest.raises(RuntimeError, match="paused by the exact-mechanism collision audit"):
+        assert_training_authorized()
