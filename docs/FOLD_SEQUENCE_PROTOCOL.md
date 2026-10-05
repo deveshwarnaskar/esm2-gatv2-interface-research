@@ -1,0 +1,18 @@
+# Adaptive sequence-plus-fold ablation, frozen before execution
+
+Decision source: the full [24-run archive](../results/successor_factorized_20260930_1a12e6af/README.md) and [exact-mechanism audit](EXACT_MECHANISM_PRIOR_ART_20260930.md).
+
+This is a **new exploratory hypothesis on a reused development split**. It does not rehabilitate the physically unmatched pose branch, estimate binding affinity, or support novelty. Freeze this text and implementation before the first run. Preserve the original 58 validation and 58 final holdout unscored.
+
+- Data: rederive the SHA256 `1a12e6af4d1fb16ecafbb7d306f8baea51a8bcea1ce1e4eabb0c6c956bf6f0ae` manifest from the original training-only parent. Exactly 228 train / 64 development / 0 test records, 35 development components.
+- Mechanism: `fold_sequence` has the graph-free mean of target ESM states plus binder intrachain GATv2 from the same pre-update masked binder state; it contains no cross-pose branch. Hidden width 101 gives 229,575 trainable parameters, 68 above joint width 64 and close to the two wide single-channel controls.
+- Budget: frozen ESM-2 8M, CA 8 Å graph, after layer 3, native ESM head, AdamW 0.001, batch 4, five epochs, mask seed 49317, seeds 7/17/27, identical canonical-20 evaluator. The existing best-epoch rule within each five-epoch fit is shared with archived arms.
+- Output: three complete per-seed result histories/checkpoints and a family-paired aggregate. Primary contrasts are `fold_sequence_101 − joint`, `− intra_wide`, and `− sequence_wide`; also report `− intra` and versus frozen ESM-2. Report mean family NLL, all three seed values, 95% family-block bootstrap intervals after seed averaging, per-family differences, worst family harm, seed spread, parameters and provenance. A negative contrast favors this successor. Preserve results even if worse.
+- Decision rule: no promotion based on this reused development set alone. A meaningful positive increment over both wide single-channel arms is only a reason to acquire independent family-separated data and a stronger target identity counterfactual. Overlapping intervals, negative mean, or harms leave the simpler controls preferable. Physical pose utility still requires independent, physically matched alternate poses; no rerun of V1–V4 threshold search on the present set.
+
+The workflow rejects wrong provenance, missing runs, changed sample IDs/families/masks, more than 1e-5 numerical drift in independently computed ESM baseline NLL, and any reported final-test evaluation. Since the old eight arms were inspected to choose this ablation, its family bootstrap is descriptive, not a new preregistered confirmatory test.
+
+
+## Completed result and decision, 30 September 2026
+
+The [hosted three-seed comparison](https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/actions/runs/36736878797) completed successfully. Full results and all seed JSONs are in [the result archive](../results/fold_sequence_successor_20260930_1a12e6af/README.md). Mean development NLL 2.894063; delta versus ESM-2 −0.029867 with family bootstrap [−0.064706, 0.005195]. Direct contrasts versus intra-only, intra-wide, joint and sequence-wide were respectively +0.003938, +0.001189, +0.003616 and +0.002640 NLL, with all 95% intervals spanning zero. The training-probe delta −0.083447 was larger than development's −0.029867. This adaptive arm does not establish incremental target-sequence value or a scale bottleneck. Stop additional architecture selection on this reused development split; independent data and frozen controls must come next. The original validation and final holdout remain unscored.

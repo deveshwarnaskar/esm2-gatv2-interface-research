@@ -19,11 +19,35 @@ import time
 import torch
 from ..model import InterfaceESM, load_small_esm2
 from ..diagnostic_model import DiagnosticAdapter, graphs_for_pair
+from ..factorized_model import FactorizedTargetAdapter
+from ..pose_control_v3 import matched_wrong_pose_v3
 from ..data.dataset import ComplexDataset, make_loader, canonical_json, digest
 from ..evaluation.runner import evaluate
 from ..evaluation.metrics import paired_difference
 from ..objectives import masked_loss
 from .trainer import seed_everything, backbone_digest, save_checkpoint
+
+
+def cycle_intra_sources(graphs, example_id):
+    """Nonphysical fold-identity control with matched edges and edge features.
+
+    A bijective source-index cycle keeps every receiver degree, every source
+    degree up to relabeling, and every original RBF value. It breaks the
+    correspondence between source ESM states and actual nearby residues.
+    Self-edges can result; this is an information ablation, never a pose decoy.
+    """
+    from ..diagnostic_model import GraphPair
+    from ..graph import InterfaceGraph
+    g = graphs.intra
+    if g.n_target != g.n_binder or g.n_target < 2:
+        raise ValueError("Intra cycle needs at least two binder residues")
+    offset = 1 + int(digest(["intra-source-cycle-v1", example_id])[:12], 16) % (g.n_target - 1)
+    edges = g.edge_index.clone()
+    edges[0] = (edges[0] + offset) % g.n_target
+    result = GraphPair(graphs.cross, InterfaceGraph(edges, g.edge_features,
+                                                    g.n_target, g.n_binder))
+    result.validate()
+    return result
 
 
 @dataclass(frozen=True)
@@ -42,8 +66,26 @@ class DiagnosisConfig:
     mask_seed: int = 49317
     mask_fraction: float = 0.15
     device: str = "cpu"
+    factorized_mode: str | None = None
+    wrong_pose_v3: bool = False
+    factorized_attention: str = "gatv2"
+    intra_graph_control: str | None = None
 
     def validate(self):
+        if self.intra_graph_control not in {None, "source_cycle"}:
+            raise ValueError("Invalid intrachain control")
+        if self.intra_graph_control and (
+            self.factorized_mode != "intra" or self.geometry != "ca" or
+            self.connectivity != "8" or self.wrong_pose_v3
+        ):
+            raise ValueError("Intrachain control requires native CA 8 A eligibility")
+        if self.factorized_attention not in {"gatv2", "mean"}:
+            raise ValueError("Invalid factorized attention")
+        if self.wrong_pose_v3 and (self.factorized_mode != "pose" or
+                                   self.connectivity != "8" or self.geometry != "ca"):
+            raise ValueError("V3 control requires pose-only, CA, 8 A graph")
+        if self.factorized_mode is not None and self.factorized_mode not in FactorizedTargetAdapter.MODES:
+            raise ValueError("Invalid factorized mode")
         if self.scope not in {"cross", "intra", "both"} or self.geometry not in {
             "ca",
             "frames",
@@ -81,9 +123,20 @@ class DiagnosticDataset(ComplexDataset):
             cutoff=8.0,
             geometry="ca",
         )
-        self.graphs = [
-            graphs_for_pair(p, config.connectivity, config.geometry) for p in self.pairs
-        ]
+        self.pose_audits = []
+        if config.wrong_pose_v3:
+            controls = [matched_wrong_pose_v3(p, config.connectivity,
+                                              config.geometry, attempts=256)
+                        for p in self.pairs]
+            self.graphs = [x.graph for x in controls]
+            self.pose_audits = [x.audit for x in controls]
+        else:
+            self.graphs = [
+                graphs_for_pair(p, config.connectivity, config.geometry) for p in self.pairs
+            ]
+        if config.intra_graph_control == "source_cycle":
+            self.graphs = [cycle_intra_sources(g, r["example_id"])
+                           for g, r in zip(self.graphs, self.records)]
 
     def __getitem__(self, index):
         sample = super().__getitem__(index)
@@ -102,8 +155,13 @@ def make_model(config):
     seed_everything(config.seed)
     backbone, _ = load_small_esm2()
     seed_everything(config.seed)
-    adapter = DiagnosticAdapter(
-        backbone.embed_dim, config.scope, config.geometry, config.hidden_dim
+    adapter = (
+        DiagnosticAdapter(backbone.embed_dim, config.scope, config.geometry,
+                          config.hidden_dim)
+        if config.factorized_mode is None else
+        FactorizedTargetAdapter(backbone.embed_dim, config.geometry,
+                                config.hidden_dim, config.factorized_mode,
+                                attention=config.factorized_attention)
     )
     return InterfaceESM(backbone, adapter, config.after_layer).to(config.device)
 
@@ -185,6 +243,9 @@ def fit(manifest, output, config, *, resume=None):
     (output / "config.json").write_text(canonical_json(asdict(config)))
     graphs = dict(train=graph_summary(train_data), val=graph_summary(val))
     (output / "graphs.json").write_text(canonical_json(graphs))
+    if config.wrong_pose_v3:
+        (output / "pose_audit.json").write_text(canonical_json(dict(
+            train=train_data.pose_audits, val=val.pose_audits)))
     for epoch in range(start, config.epochs):
         model.train()
         train_data.epoch = epoch

@@ -1,0 +1,74 @@
+name: Fixed exploratory scores on 18 domain-aware families
+on:
+  push:
+    branches: [research/pose-utility-redesign-20260929]
+    paths:
+      - .github/workflows/post_release_future_exploratory.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install '.[test,research]'
+      - name: Verify complete failed curation artifact and frozen 18 records
+        run: |
+          cat results/post_release_future_20261001/curation_attempt.zip.part* > future_attempt.zip
+          echo '81530af9a3044f4bacbfb85795b0d27b31165bd237fe9050d889dde712f0d8c9  future_attempt.zip' | sha256sum -c
+          echo 'd9dcf77a42139e50d890d9bb8054e57b6604a66a0a8348f71a0651571bd85b1a  results/post_release_future_20261001/manifest.json.gz' | sha256sum -c
+          unzip -q future_attempt.zip -d future_source_snapshot
+          gzip -dc results/post_release_future_20261001/manifest.json.gz > locked_future.json
+          python - <<'PY'
+          import json, hashlib
+          from interface_esm.data.dataset import read_manifest
+          doc=read_manifest('locked_future.json')
+          assert doc['sha256']=='1a1e1007dd03d52e9a2ccfcf9ad79dbed98fa15c05aed9f20452485fcefb896c'
+          assert len(doc['payload']['records'])==18
+          assert all(r['split']=='val' and r['example_id'].startswith('rcsb_') for r in doc['payload']['records'])
+          snapshot=json.load(open('future_source_snapshot/independent_manifest_future.json'))
+          assert snapshot==doc
+          history=json.load(open('future_source_snapshot/historical_exclusion_catalog.json'))
+          assert not {r['pdb_id'] for r in doc['payload']['records']} & {r['pdb_id'] for r in history['records']}
+          print('locked 18',doc['sha256'])
+          PY
+      - name: Retrieve exact archived comparison weights
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p archived
+          for arm in intra intra_wide sequence_wide pose_wide joint; do
+            gh run download 36671217139 --repo "$GITHUB_REPOSITORY" -n "successor-${arm}" -D "download_${arm}"
+            mv "download_${arm}/runs/${arm}" "archived/${arm}"
+          done
+          mkdir -p archived/intra_source_cycle_175
+          for seed in 7 17 27; do
+            mkdir -p "archived/intra_source_cycle_175/seed_${seed}"
+            cat "results/intra_source_cycle_20260930_1a12e6af/seed_${seed}/best.pt.part"* > \
+              "results/intra_source_cycle_20260930_1a12e6af/seed_${seed}/best.pt"
+            test "$(wc -c < "results/intra_source_cycle_20260930_1a12e6af/seed_${seed}/best.pt")" -eq 922851
+          done
+          sha256sum -c results/intra_source_cycle_20260930_1a12e6af/SHA256SUMS
+          for seed in 7 17 27; do
+            cp "results/intra_source_cycle_20260930_1a12e6af/seed_${seed}/best.pt" \
+              "archived/intra_source_cycle_175/seed_${seed}/best.pt"
+          done
+      - name: Score frozen eight arms on 18 families
+        run: |
+          python -m interface_esm.independent_confirmation \
+            --manifest locked_future.json --artifacts archived \
+            --output future_run --manifest-sha 1a1e1007dd03d52e9a2ccfcf9ad79dbed98fa15c05aed9f20452485fcefb896c \
+            --expected-families 18
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: future-18-exploratory-scores
+          path: future_run/independent_results.json
+          retention-days: 90
+          if-no-files-found: warn

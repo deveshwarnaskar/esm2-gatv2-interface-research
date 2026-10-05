@@ -1,0 +1,13 @@
+# All-atom Train docking-control pilot, frozen before outcomes
+
+## Selection and source
+
+Use the first representative in the fixed 120-row observed-sequence-screen order that (i) passed exact-sequence/raw-Cα deposited atom screening and (ii) is unblocked by full-index **per-chain cluster-to-UniProt alias** connections plus direct PDB/interface-cluster exclusions against the historical catalog. Do not select by model score or docking outcome. The original 58 validation and 58 final holdout records are never scored; their metadata keys in the historical catalog are exclusion anchors only. A candidate from the official Train partition is a method-development example, not an independent external validation cohort.
+
+Fetch both pinned PINDER Cα monomers and the deposited RCSB CIF again. Check every SHA256 against the archived atom screen, uniquely map exact observed sequences to deposited chains at raw Cα RMSD ≤0.5 Å, and require ≥95% N/CA/C completeness with median ≥4 heavy atoms per residue. Write full experimental heavy atoms as separate target and binder PDBs, renumbering residues consecutively and recording the source chain mapping. The longer observed chain is target; ties use R before L. Use native Cα 8 Å geometry to choose the top three contact-degree residues per partner as site-informed restraints. This is a hard-decoy feasibility search, not blind docking.
+
+## Fixed compute and physical gate
+
+Pinned LightDock `1.0.0rc2`: ten swarms × 30 glowworms × 20 steps, `fastdfire`, seed 49317 and two CPU cores. Generate all 30 poses from the first swarm, retaining source PDBs, SHA256s, setup, optimizer output and every pose. No trained model score enters pose selection. Before any NLL comparison, the existing source-aligned auditor requires rigid monomer correspondence (≤0.5 Å Cα RMSD), ≥2.2 Å minimum interchain heavy distance, 0.7–1.3 native heavy-contact ratio at 5 Å, identical masked binder receiver eligibility, Cα interface-size bounds, mean masked receiver degree error ≤1, distance-quantile error ≤1.5 Å, Cα minimum distance ≥4 Å, contact Jaccard ≤0.5, and interface RMSD ≥3.5 Å.
+
+One successful Train example proves only feasibility. The original matched-pose comparison still requires at least 200/228 Train and 50/64 development examples across at least 25 development components under the frozen gates. If this pilot fails, preserve counts and source/pose artifacts; do not weaken thresholds after seeing outcomes. Continue ESM-2 8M mechanism development only when data and controls support a credible comparison. No novelty claim follows from docking feasibility.

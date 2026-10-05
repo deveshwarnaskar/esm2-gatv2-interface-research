@@ -1,0 +1,70 @@
+name: Locked post-release independent confirmation
+on:
+  push:
+    branches: [research/pose-utility-redesign-20260929]
+    paths:
+      - .github/workflows/post_release_confirmation.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  confirm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install '.[test,research]'
+      - name: Rebuild and verify locked source archive before any model forward
+        run: |
+          cat results/post_release_independent_20261001/manifest.json.gz.part* > results/post_release_independent_20261001/manifest.json.gz
+          cat results/post_release_independent_20261001/curation_sources.tar.gz.part* > results/post_release_independent_20261001/curation_sources.tar.gz
+          sha256sum -c results/post_release_independent_20261001/SHA256SUMS
+          mkdir -p independent_sources
+          tar -xzf results/post_release_independent_20261001/curation_sources.tar.gz -C independent_sources
+          python scripts/post_release/verify_locked.py independent_sources
+          gzip -dc results/post_release_independent_20261001/manifest.json.gz > locked_independent.json
+          python - <<'PY'
+          from interface_esm.data.dataset import read_manifest
+          doc=read_manifest('locked_independent.json')
+          assert doc['sha256']=='6ea050c2526f925a793e0f11b9262b41ab5c8c2cba6bbfe455c848cb5640fe3b'
+          assert len(doc['payload']['records'])==64
+          assert all(r['split']=='val' and r['example_id'].startswith('rcsb_') for r in doc['payload']['records'])
+          print('locked',doc['sha256'])
+          PY
+      - name: Retrieve exact archived comparison weights
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p archived
+          for arm in intra intra_wide sequence_wide pose_wide joint; do
+            gh run download 36671217139 --repo "$GITHUB_REPOSITORY" -n "successor-${arm}" -D "download_${arm}"
+            mv "download_${arm}/runs/${arm}" "archived/${arm}"
+          done
+          mkdir -p archived/intra_source_cycle_175
+          for seed in 7 17 27; do
+            mkdir -p "archived/intra_source_cycle_175/seed_${seed}"
+            cat "results/intra_source_cycle_20260930_1a12e6af/seed_${seed}/best.pt.part"* > \
+              "results/intra_source_cycle_20260930_1a12e6af/seed_${seed}/best.pt"
+            test "$(wc -c < "results/intra_source_cycle_20260930_1a12e6af/seed_${seed}/best.pt")" -eq 922851
+          done
+          sha256sum -c results/intra_source_cycle_20260930_1a12e6af/SHA256SUMS
+          for seed in 7 17 27; do
+            cp "results/intra_source_cycle_20260930_1a12e6af/seed_${seed}/best.pt" \
+              "archived/intra_source_cycle_175/seed_${seed}/best.pt"
+          done
+      - name: Score each independent family once with fixed controls
+        run: |
+          python -m interface_esm.independent_confirmation \
+            --manifest locked_independent.json --artifacts archived \
+            --output independent_run --manifest-sha 6ea050c2526f925a793e0f11b9262b41ab5c8c2cba6bbfe455c848cb5640fe3b
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: post-release-independent-scores
+          path: independent_run/independent_results.json
+          retention-days: 90
+          if-no-files-found: warn

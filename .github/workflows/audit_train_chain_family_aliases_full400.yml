@@ -1,0 +1,43 @@
+name: Audit full-index per-chain Train family aliases for full 400
+on:
+  push:
+    branches: [research/pose-utility-redesign-20260929]
+    paths: [.github/workflows/audit_train_chain_family_aliases_full400.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  family-aliases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install '.[test,research]'
+      - name: Read pinned full index and excluded historical metadata
+        run: |
+          cat results/post_release_future_20261001/curation_attempt.zip.part* > future_attempt.zip
+          echo '81530af9a3044f4bacbfb85795b0d27b31165bd237fe9050d889dde712f0d8c9  future_attempt.zip' | sha256sum -c
+          unzip -q future_attempt.zip -d future_source_snapshot
+          gzip -dc results/post_release_future_20261001/manifest.json.gz > future_18.json
+          python - <<'PY'
+          from pathlib import Path
+          from interface_esm.data.cohort import INDEX_SHA, INDEX_URL
+          from scripts.post_release.download_pinder_inventory_sources import fetch
+          Path('pinder_index').mkdir(exist_ok=True)
+          fetch(INDEX_URL, INDEX_SHA, Path('pinder_index/index.parquet'))
+          PY
+          python scripts/post_release/audit_train_chain_family_aliases.py \
+            pinder_index/index.parquet future_source_snapshot/historical_exclusion_catalog.json \
+            future_18.json results/train_source_audit_20261004/train_family_sequence_screen_full400.json \
+            results/train_source_audit_20261004/train_experimental_atom_screen_full400.json \
+            train_chain_family_aliases_full400.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: train-chain-family-aliases-full400
+          path: train_chain_family_aliases_full400.json
+          retention-days: 90
+          if-no-files-found: warn

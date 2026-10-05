@@ -1,0 +1,58 @@
+name: Dock remaining full-400 unblocked experimental Train families
+on:
+  push:
+    branches: [research/pose-utility-redesign-20260929]
+    paths: [.github/workflows/lightdock_experimental_train_full400.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: 6rie
+            id: 6rie__D1_P68609--6rie__E1_Q76ZQ8
+          - slug: 7obr
+            id: 7obr__WA1_P16255--7obr__YA1_P21262
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install '.[test,research]' scipy 'lightdock==1.0.0rc2'
+      - name: Recover fixed full-index-unblocked experimental all-atom Train pair
+        run: |
+          python scripts/post_release/prepare_train_experimental_lightdock.py \
+            results/train_source_audit_20261004/train_family_sequence_screen_full400.json \
+            results/train_source_audit_20261004/train_experimental_atom_screen_full400.json \
+            results/train_source_audit_20261004/train_chain_family_aliases_full400.json \
+            experimental_lightdock_${{ matrix.slug }} --id '${{ matrix.id }}'
+      - name: Generate and audit first-swarm poses without model scores
+        run: |
+          cd experimental_lightdock_${{ matrix.slug }}
+          lgd_setup.py target.pdb binder.pdb -s 10 -g 30 --seed_points 49317 --noxt --noh -r restraints.list
+          lgd_run.py setup.json 20 -s fastdfire -c 2 -sg 49317
+          cd swarm_0
+          lgd_generate_conformations.py ../target.pdb ../binder.pdb gso_20.out 30
+          cd ../..
+          python scripts/post_release/audit_train_lightdock.py experimental_lightdock_${{ matrix.slug }} experimental_lightdock_${{ matrix.slug }}_audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experimental-train-lightdock-${{ matrix.slug }}
+          path: |
+            experimental_lightdock_${{ matrix.slug }}/metadata.json
+            experimental_lightdock_${{ matrix.slug }}/source_record.json
+            experimental_lightdock_${{ matrix.slug }}/target.pdb
+            experimental_lightdock_${{ matrix.slug }}/binder.pdb
+            experimental_lightdock_${{ matrix.slug }}/restraints.list
+            experimental_lightdock_${{ matrix.slug }}/setup.json
+            experimental_lightdock_${{ matrix.slug }}/swarm_0/gso_20.out
+            experimental_lightdock_${{ matrix.slug }}/swarm_0/*.pdb
+            experimental_lightdock_${{ matrix.slug }}_audit.json
+          retention-days: 90
+          if-no-files-found: warn

@@ -1,0 +1,40 @@
+name: Prefilter broad PINDER Train pool by full-index chain families
+on:
+  push:
+    branches: [research/pose-utility-redesign-20260929]
+    paths: [.github/workflows/prefilter_full_index_train_families.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prefilter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install '.[test,research]'
+      - name: Recover fixed historical and future exclusions and pinned full index
+        run: |
+          cat results/post_release_future_20261001/curation_attempt.zip.part* > future_attempt.zip
+          echo '81530af9a3044f4bacbfb85795b0d27b31165bd237fe9050d889dde712f0d8c9  future_attempt.zip' | sha256sum -c
+          unzip -q future_attempt.zip -d future_source_snapshot
+          gzip -dc results/post_release_future_20261001/manifest.json.gz > future_18.json
+          python scripts/post_release/download_pinder_inventory_sources.py pinder_index
+      - name: Select at most 400 score-blind metadata-disjoint chain families
+        run: |
+          python scripts/post_release/prefilter_full_index_train_families.py \
+            pinder_index/index.parquet pinder_index/metadata.parquet \
+            future_source_snapshot/historical_exclusion_catalog.json future_18.json \
+            results/train_source_audit_20261004/unused_train_inventory.json \
+            results/train_source_audit_20261004/train_chain_family_aliases_full400.json \
+            full_index_train_prefilter.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-index-train-prefilter
+          path: full_index_train_prefilter.json
+          retention-days: 90
+          if-no-files-found: warn

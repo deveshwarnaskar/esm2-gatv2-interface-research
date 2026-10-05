@@ -1,0 +1,54 @@
+name: Bounded train-derived LightDock pose pilot
+on:
+  push:
+    branches: [research/pose-utility-redesign-20260929]
+    paths: [.github/workflows/lightdock_train_pilot.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned docking package and research dependencies
+        run: |
+          python -m pip install '.[test,research]' 'lightdock==1.0.0rc2'
+          lgd_setup.py --help | head -35
+          lgd_run.py --help | head -35
+      - name: Recover verified train-derived structure pair and restraints
+        run: |
+          python -m interface_esm.data.development \
+            --manifest results/diagnosis_cohort_20260929_446644d3018d/manifest.json.gz \
+            --output inner.json --audit inner_audit.json
+          python scripts/post_release/prepare_train_lightdock.py inner.json lightdock_pilot
+      - name: Dock under fixed modest budget
+        run: |
+          cd lightdock_pilot
+          lgd_setup.py target.pdb binder.pdb -s 10 -g 30 --seed_points 49317 --noxt --noh -r restraints.list
+          lgd_run.py setup.json 20 -s fastdfire -c 2 -sg 49317
+          cd swarm_0
+          lgd_generate_conformations.py ../target.pdb ../binder.pdb gso_20.out 30
+          ls -lh *.pdb | head -15
+          cd ../..
+          python scripts/post_release/audit_train_lightdock.py lightdock_pilot lightdock_audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: train-lightdock-pilot
+          path: |
+            lightdock_pilot/metadata.json
+            lightdock_pilot/source_record.json
+            lightdock_pilot/target.pdb
+            lightdock_pilot/binder.pdb
+            lightdock_pilot/restraints.list
+            lightdock_pilot/setup.json
+            lightdock_pilot/swarm_0/gso_20.out
+            lightdock_pilot/swarm_0/*.pdb
+            lightdock_audit.json
+          retention-days: 90
+          if-no-files-found: warn

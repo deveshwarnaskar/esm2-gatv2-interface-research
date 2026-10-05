@@ -1,0 +1,46 @@
+name: Rigid-pose V6 all-atom feasibility only
+on:
+  push:
+    branches: [research/pose-utility-redesign-20260929]
+    paths:
+      - .github/workflows/rigid_pose_v6_allatom.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  physical_gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install '.[test,research]' scipy
+      - name: Verify exact locked coordinates and CA candidate audit
+        run: |
+          cat results/post_release_independent_20261001/manifest.json.gz.part* > manifest.json.gz
+          echo '51b14f98741718b25c4e6aac10f6e13206f673e4045c1183888becf7699bb81f  manifest.json.gz' | sha256sum -c
+          gzip -dc manifest.json.gz > locked_independent.json
+          python - <<'PY'
+          import hashlib,json
+          from interface_esm.data.dataset import read_manifest
+          d=read_manifest('locked_independent.json')
+          assert d['sha256']=='6ea050c2526f925a793e0f11b9262b41ab5c8c2cba6bbfe455c848cb5640fe3b'
+          p='results/rigid_pose_v5_v6_20261001/ca_v6_masked_receiver.json'
+          assert hashlib.sha256(open(p,'rb').read()).hexdigest()=='c2c2b38523d0cbb2c13950b25ffd50010603483a3a5775b127f2c91310aa0bb2'
+          assert json.load(open(p))['ca_matched_count']==32
+          PY
+      - name: Source-hash and all-heavy-atom pose gates
+        run: |
+          python scripts/post_release/all_atom_pose_audit.py \
+            locked_independent.json \
+            results/rigid_pose_v5_v6_20261001/ca_v6_masked_receiver.json \
+            physical_pose_audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rigid-pose-v6-allatom-audit
+          path: physical_pose_audit.json
+          retention-days: 90
+          if-no-files-found: warn

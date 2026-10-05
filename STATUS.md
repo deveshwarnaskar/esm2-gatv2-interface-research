@@ -1,3 +1,25 @@
+# 30 September 2026: adaptive fold-plus-sequence successor completed, negative
+
+The three-seed equal-budget fold-plus-sequence ablation completed on the same 228/64 train-derived split: mean family-macro NLL **2.894063** and delta versus frozen ESM-2 **−0.029867 [−0.064706, 0.005195]**. It was worse on average than intra-only (+0.003938 NLL), intra-wide (+0.001189), joint (+0.003616), and sequence-wide (+0.002640); all four direct family-bootstrap intervals cross zero. The stronger training-probe gain (−0.083447) did not generalize. Its [full three-run archive](results/fold_sequence_successor_20260930_1a12e6af/README.md) preserves seed histories, per-example results, checksums and the paired summary. [Hosted run 36736878797](https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/actions/runs/36736878797) and [verification run 36736878654](https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/actions/runs/36736878654) succeeded; the latter reports 74 passed, 3 optional skips.
+
+The smaller intra-only arm is the economical exploratory reconstruction control, not a validated binder/pose mechanism. Stop selecting architectures on these reused development families. V1–V4 per-example physical-control failures are [durably archived](results/pose_controls_v1_v4_20260929/README.md). Independent family-separated data, a frozen graph-blind intrachain control and physically matched alternative target poses are needed for stronger mechanistic claims. No larger ESM-2 is justified by these results. PR #5, the original 58 validation examples and 58 final-test holdout remain untouched.
+
+---
+
+# 30 September 2026: complete successor comparison and narrower experiment
+
+The PR #6 branch now archives all **24** five-epoch fits (8 arms × seeds 7/17/27), their 4.87 MB of complete per-seed JSON, SHA256 index, and family-paired aggregate at [results/successor_factorized_20260930_1a12e6af/](results/successor_factorized_20260930_1a12e6af/). The 228/64 train-derived split had 35 development families. Intra-only reached family-macro NLL 2.890125; joint reached 2.890447; joint minus sequence-wide was −0.000976 [−0.015367, 0.012265] and joint minus intra-wide −0.002427 [−0.012352, 0.006607]. Pose-only was weaker on average. The physical V1–V4 wrong-pose feasibility gate failed, so there is no matched native-versus-wrong-pose performance result. The original 58 validation and 58 final holdout were not evaluated. These are exploratory residue-reconstruction results, not binding or novelty evidence.
+
+A new [exact-mechanism prior-art audit](docs/EXACT_MECHANISM_PRIOR_ART_20260930.md) found extensive structural PLM and target-conditioned binder design precedents; no architecture novelty is claimed. The evidence motivates a narrow **target-sequence plus binder-intrachain** ablation without the pose branch, at 229,575 parameters, ESM-2 8M, with the equal-budget [frozen exploratory protocol](docs/FOLD_SEQUENCE_PROTOCOL.md). Its reused inner development set cannot provide independent confirmation. PR #5 stays unchanged.
+
+---
+
+# Exploratory successor after negative Gate C, 29 September 2026
+
+The separate successor branch contains a conservative prior-art comparison, a factorized target-sequence/pose/intrachain adapter candidate and a proposed exploratory comparison protocol. Its model performance and scientific novelty are **unvalidated**. The original final holdout remains sealed. The earlier Gate C diagnosis below is the frozen result on PR #5.
+
+---
+
 # Completed Gate C diagnosis, 29 September 2026
 
 The frozen 292/58/58 PINDER study completed all 18 Stage C replications on seeds 7/17/27 after the archived eight Stage A and six Stage B screens. The run index has 31 unique fits, with Stage B reusing one A configuration. The registered validation-only decision is **negative**: all six scope/geometry groups fail the three-seed family-bootstrap gate. Every cross/both replicate has a positive 95% upper bound; the best pooled family-macro NLL (both/frames, 2.71606) has a paired delta of −0.01149 with interval [−0.04663, 0.02267]. Small average gains do not establish reproducible target-interface utility. The reserved final test remains unscored. The matched G+/G− architecture is not started.
