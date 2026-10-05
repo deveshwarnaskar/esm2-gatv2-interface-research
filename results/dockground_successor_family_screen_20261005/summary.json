@@ -1,0 +1,52 @@
+{
+  "counts": {
+    "anchor_direct_pdb_ids": 1263,
+    "anchor_records_dockground_exposed": 20,
+    "anchor_records_future": 18,
+    "anchor_records_historical": 444,
+    "anchor_records_post_release": 64,
+    "anchor_tainted_components": 12,
+    "anchor_tainted_records": 20,
+    "candidate_anchor_alignments_run": 71243,
+    "candidate_anchor_pair_checks": 95316,
+    "candidate_complex_components_after_within_pair": 38,
+    "candidate_sequence_pairwise_comparisons": 4371,
+    "candidate_unique_sequences": 94,
+    "clean_components": 26,
+    "clean_records": 27,
+    "physical_candidates": 48,
+    "unique_anchor_sequences": 1014,
+    "within_pair_homology_exclusions": 1
+  },
+  "future_manifest_sha256": "1a1e1007dd03d52e9a2ccfcf9ad79dbed98fa15c05aed9f20452485fcefb896c",
+  "git_sha": "d58e7d01adfd3c611f58bdb8e169bd78d05b2d7e",
+  "guardrails": [
+    "No inverse-folding or successor probability was read during this screen.",
+    "Original validation/final-holdout sequence/PDB metadata are exclusion anchors only; no model score or label is used.",
+    "Any candidate component touching an anchor is removed in full.",
+    "No train/development split is selected by this script.",
+    "Sequence/domain screening cannot exclude all remote structural homology or external-model pretraining overlap."
+  ],
+  "historical_catalog_sha256": "507fbbb13640b3a474cf18384f0fb77aed99429130bd0103a460e021bae111f5",
+  "homology_parameters": {
+    "complex_linkage": "transitive through either partner sequence component",
+    "embedded_domain_identity": 0.4,
+    "embedded_domain_longer_coverage": 0.4,
+    "embedded_domain_min_aligned": 40,
+    "embedded_domain_shorter_coverage": 0.8,
+    "gap_extension": -0.5,
+    "gap_open": -10.0,
+    "length_ratio_prefilter": 0.4,
+    "matrix": "BLOSUM62",
+    "whole_chain_coverage_both": 0.8,
+    "whole_chain_identity": 0.3
+  },
+  "minimum_clean_family_components": 24,
+  "physical_records_sha256": "9ce084487d8f1fc986b7e5560007c78fb8d749594d3d30e97d584364a53822a3",
+  "physical_summary_sha256": "2ed7c6cb65a30bb3650b13ec13819c1819e14f59d8561552ca5bc301f58643e5",
+  "post_release_manifest_sha256": "6ea050c2526f925a793e0f11b9262b41ab5c8c2cba6bbfe455c848cb5640fe3b",
+  "queue_sha256": "53e0cd74f90cedae86350b1104bc233ef188fb26222600b39407f46b1301247b",
+  "schema_version": 1,
+  "score_blind": true,
+  "status": "FAMILY_GATE_PASS_SPLIT_NOT_YET_FROZEN"
+}
