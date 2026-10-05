@@ -16,12 +16,20 @@ import torch
 
 from interface_esm.baselines import AA_ORDER
 from interface_esm.proteinmpnn import ProteinMPNNBackboneConditional
-from scripts.audit_successor_compute_eligibility import (
-    EXPECTED_QUEUE_SHA256,
-    EXPECTED_SPLIT_SHA256,
-    expected_members,
-    validate_prepared,
-)
+try:
+    from scripts.audit_successor_compute_eligibility import (
+        EXPECTED_QUEUE_SHA256,
+        EXPECTED_SPLIT_SHA256,
+        expected_members,
+        validate_prepared,
+    )
+except ModuleNotFoundError:  # direct `python scripts/...py` execution
+    from audit_successor_compute_eligibility import (
+        EXPECTED_QUEUE_SHA256,
+        EXPECTED_SPLIT_SHA256,
+        expected_members,
+        validate_prepared,
+    )
 
 EXPECTED_CONFIG_SHA256 = "2f9920be375675a1f00d5ac48928b19dc6dd1d58050c2b3a0e65e7e0799dae77"
 
