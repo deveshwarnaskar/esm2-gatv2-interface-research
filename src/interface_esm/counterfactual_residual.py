@@ -116,7 +116,15 @@ class GeometricInterfaceResidual(nn.Module):
                 messages.append(binder_context.new_zeros(self.target_value.out_features))
 
         messages = torch.stack(messages)
-        raw_delta = self.residual_head(torch.cat((binder_context, messages), dim=-1))
+        # Make the correction identifiable as an interface-message effect rather
+        # than allowing this branch to become a second binder-only inverse folder.
+        # Binder context may modulate a target message, but it cannot create a
+        # correction when that message is exactly zero.
+        conditioned_raw = self.residual_head(torch.cat((binder_context, messages), dim=-1))
+        zero_message = torch.zeros_like(messages)
+        binder_only_raw = self.residual_head(
+            torch.cat((binder_context, zero_message), dim=-1))
+        raw_delta = conditioned_raw - binder_only_raw
         residual = center_amino_acid_residual(raw_delta)
         residual = residual * neighbor_mask[:, None].to(residual.dtype)
         return ResidualOutput(base + residual, residual, neighbor_mask)

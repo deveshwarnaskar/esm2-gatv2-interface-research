@@ -62,6 +62,11 @@ Do not inject an unrestricted hidden-state message into the base model as old CI
 
 `delta_z_i(G) = ResidualHead(m_i(G), b_i)`
 
+For the bounded V0 implementation, compute this as a message-induced difference,
+`ResidualHead(m_i(G), b_i) - ResidualHead(0, b_i)`. This keeps binder context as
+a modulator while preventing the residual branch from becoming a second generic
+binder-only inverse folder when the interface message is zero.
+
 Center each correction across amino acids:
 
 `delta_z_i <- delta_z_i - mean_a(delta_z_i[a])`

@@ -139,3 +139,26 @@ def test_detach_base_false_allows_joint_training_ablation():
     assert base.grad is not None
     assert binder.grad is not None
     assert target.grad is not None
+
+
+def test_zero_interface_message_cannot_create_binder_only_correction():
+    torch.manual_seed(4)
+    graph = InterfaceGraph(
+        edge_index=torch.tensor([[0, 1], [0, 1]], dtype=torch.long),
+        edge_features=torch.randn(2, 4),
+        n_target=2,
+        n_binder=2,
+    )
+    model = GeometricInterfaceResidual(5, 6, 4, hidden_dim=7)
+    with torch.no_grad():
+        model.target_value.weight.zero_()
+        model.edge_value.weight.zero_()
+    binder = torch.randn(2, 5)
+    target = torch.randn(2, 6)
+    base = torch.randn(2, 20)
+
+    out = model(binder, target, base, graph)
+
+    assert out.neighbor_mask.all()
+    assert torch.equal(out.residual_logits, torch.zeros_like(base))
+    assert torch.equal(out.conditioned_logits, base)
