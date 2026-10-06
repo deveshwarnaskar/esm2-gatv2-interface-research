@@ -181,3 +181,25 @@ Branch base: `e59d4ee4e6f69bbc7008f418fcd4654eb71556d4`.
 ### NOVELTY CLAIMS
 
 **NONE.**
+
+## 2026-10-06 — checkpoint 7: prospective external source gate V2 frozen
+
+### FACTS
+
+- The failed T050/SAbDab2 cohort remains closed and unchanged.
+- New primary-source leads were identified after that failure: Pierce Antibody Docking Benchmark 5.5, DeepRank-Ab Zenodo record 17911452, and AF3-AQA as a fallback pose source.
+- `docs/EXTERNAL_BINDER_SOURCE_GATE_V2_20261006.md` freezes the V2 source population, unchanged both-chain family/domain rule, exact project exclusion anchors, source-level coordinate requirements, minimum clean-family count, deterministic clean-family tranche selection, and the requirement for a separate source-specific pose protocol before any candidate-decoy geometry or sequence score is used.
+- V2 requires at least five clean binder-specific transitive family components before a confirmatory pose/baseline cohort is attempted.
+
+### FAILURES
+
+- No V2 case has yet passed family/domain or pose gates. The new source names are leads only, not clearance.
+
+### HYPOTHESES
+
+- Pierce/DeepRank-Ab may contain antibody-antigen families not linked to the existing project anchors, but the first SAbDab2 result makes framework/domain overlap a serious expected blocker.
+- If enough clean families survive, DeepRank-Ab may supply bounded source docking poses; otherwise V2 will stop before model scoring.
+
+### NOVELTY CLAIMS
+
+**NONE.**
