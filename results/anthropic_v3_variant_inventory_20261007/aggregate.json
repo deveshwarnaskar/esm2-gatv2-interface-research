@@ -1,0 +1,551 @@
+{
+  "by_target": {
+    "15-PGDH": {
+      "equal_length_pairs": 7,
+      "groups": 7,
+      "strict_contrast": 1
+    },
+    "BBF-14": {
+      "equal_length_pairs": 38,
+      "groups": 38
+    },
+    "BHRF1": {
+      "equal_length_pairs": 73,
+      "groups": 28,
+      "strict_contrast": 1
+    },
+    "Cas9": {
+      "equal_length_pairs": 74,
+      "groups": 15,
+      "strict_contrast": 1
+    },
+    "EGFR": {
+      "equal_length_pairs": 23,
+      "groups": 23,
+      "unequal_length": 2
+    },
+    "IL-7Ra": {
+      "equal_length_pairs": 36,
+      "groups": 36,
+      "strict_contrast": 3
+    },
+    "Latent GDF-8": {
+      "equal_length_pairs": 19,
+      "groups": 14,
+      "unequal_length": 2
+    },
+    "MBP": {
+      "equal_length_pairs": 37,
+      "groups": 37
+    },
+    "Nipah-G": {
+      "equal_length_pairs": 61,
+      "groups": 26,
+      "strict_contrast": 2
+    },
+    "PD-L1": {
+      "equal_length_pairs": 65,
+      "groups": 29,
+      "strict_contrast": 1
+    },
+    "RBX1": {
+      "equal_length_pairs": 33,
+      "groups": 33,
+      "strict_contrast": 3
+    },
+    "TNFa": {
+      "equal_length_pairs": 120,
+      "groups": 33,
+      "strict_contrast": 5
+    },
+    "TREM2": {
+      "equal_length_pairs": 29,
+      "groups": 29,
+      "strict_contrast": 1
+    },
+    "TrkA": {
+      "equal_length_pairs": 37,
+      "groups": 37,
+      "strict_contrast": 1
+    },
+    "VEGF-A": {
+      "equal_length_pairs": 67,
+      "groups": 28,
+      "strict_contrast": 14
+    }
+  },
+  "counts": {
+    "equal_length_pairs": 719,
+    "groups": 413,
+    "strict_contrast": 33,
+    "unequal_length": 4
+  },
+  "interpretation": "Root lineage only; backbone/pose, construct, quality and family unverified. Retrospective feasibility, no causal mutation effect or model evaluation.",
+  "protocol": "ANTHROPIC_V3_ALL_LINEAGE_VARIANT_INVENTORY_FREEZE_20261007",
+  "small_distance_or_strict_contrast_pairs": [
+    {
+      "ancestor_design_id": "bb_597327a629",
+      "sequence_differences": 31,
+      "strict_categories": [
+        "both_bind",
+        "neither_bind"
+      ],
+      "strict_contrast": true,
+      "target": "15-PGDH",
+      "uuids": [
+        "5406bbe9-a678-5aa9-b51f-85b5b0af9dd4",
+        "7fd85ec1-1c61-5575-b5a6-2e459e1e02ad"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_54b32055d2",
+      "sequence_differences": 6,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "BHRF1",
+      "uuids": [
+        "306093a4-a353-5636-8137-a7c72c0c2113",
+        "8005d024-5776-5085-b0db-82de9224c06f"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_ca885e375b",
+      "sequence_differences": 39,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "Cas9",
+      "uuids": [
+        "93ecde7e-2f7a-5352-915d-88129784d10e",
+        "f30e068f-92c4-5c1e-85f6-a98cab7f489a"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_1dcc6532ec",
+      "sequence_differences": 23,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "IL-7Ra",
+      "uuids": [
+        "89b0f36f-4a43-5f19-8368-637b08a1e616",
+        "c836aa56-3b6d-5a71-a272-36e64b73be61"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_37b573b43d",
+      "sequence_differences": 17,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "IL-7Ra",
+      "uuids": [
+        "25f18261-82e3-56e3-b15b-d775b60e41f4",
+        "6d2a2efa-ea9e-5747-834a-d5354a83e95c"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_76447a1622",
+      "sequence_differences": 16,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "IL-7Ra",
+      "uuids": [
+        "2ae436a6-33ce-585d-9269-93e9c9fb7051",
+        "7edec892-4175-5389-8a1c-02981f3e691b"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_3cb476980c",
+      "sequence_differences": 11,
+      "strict_categories": [
+        "both_bind",
+        "neither_bind"
+      ],
+      "strict_contrast": true,
+      "target": "Nipah-G",
+      "uuids": [
+        "2bd1f68a-b9bb-552f-8753-75e69c7a0973",
+        "3cc6c0da-81b5-5bce-98f1-4aabc37408ee"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_c8d96a1d3c",
+      "sequence_differences": 26,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "Nipah-G",
+      "uuids": [
+        "53f86cef-9d62-522d-8cfe-5ea17f6a6d5d",
+        "82987173-f9eb-5add-b136-28ecb425fffc"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_e07bd3680a",
+      "sequence_differences": 32,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "PD-L1",
+      "uuids": [
+        "52111508-08f0-51aa-bc98-ac86ff2bccc1",
+        "d996a541-e95b-5ccf-83c9-af83e892e985"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_5a3634b2a6",
+      "sequence_differences": 38,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "RBX1",
+      "uuids": [
+        "5ededeaf-4a2c-5059-9c5c-85811dbb089d",
+        "f845e490-cd93-5303-9388-a0a76e1072b9"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_71aa053862",
+      "sequence_differences": 23,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "RBX1",
+      "uuids": [
+        "3b2d6da3-d273-5de8-8f1f-9c35e84381d3",
+        "89265d07-964a-5246-a910-6d7bec246a12"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_75ec26e70b",
+      "sequence_differences": 31,
+      "strict_categories": [
+        "both_bind",
+        "neither_bind"
+      ],
+      "strict_contrast": true,
+      "target": "RBX1",
+      "uuids": [
+        "5495b3bf-da38-5dce-81ae-62970f7168ee",
+        "92220ae8-5aa0-5d03-9b0e-9781cf87dd0c"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_0e9dfb2cbc",
+      "sequence_differences": 11,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "TNFa",
+      "uuids": [
+        "0bed8c10-5055-4209-8fed-542572b30bc4",
+        "d0747c7e-c92f-451a-83cc-7952f892afcb"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_0e9dfb2cbc",
+      "sequence_differences": 13,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "TNFa",
+      "uuids": [
+        "0bed8c10-5055-4209-8fed-542572b30bc4",
+        "e803ccc6-244d-4e2f-b6c9-3d09acd8c9dc"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_0e9dfb2cbc",
+      "sequence_differences": 16,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "TNFa",
+      "uuids": [
+        "420fe7d7-c0af-47eb-9f02-46fac9acbfb3",
+        "d0747c7e-c92f-451a-83cc-7952f892afcb"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_0e9dfb2cbc",
+      "sequence_differences": 13,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "TNFa",
+      "uuids": [
+        "420fe7d7-c0af-47eb-9f02-46fac9acbfb3",
+        "e803ccc6-244d-4e2f-b6c9-3d09acd8c9dc"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_271e4f658a",
+      "sequence_differences": 22,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "TNFa",
+      "uuids": [
+        "cf9ea481-5e46-4e9e-a09c-da23e01bfdff",
+        "f1ef49b0-f458-47a4-b80a-ed149abf2cba"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_b808dbdadd",
+      "sequence_differences": 14,
+      "strict_categories": [
+        "both_bind",
+        "neither_bind"
+      ],
+      "strict_contrast": true,
+      "target": "TREM2",
+      "uuids": [
+        "4609be01-1964-564b-bb2d-ee8e6c9a0649",
+        "e51ec8a4-e63d-59d5-ad07-1fa37ca8d936"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_2769e79800",
+      "sequence_differences": 21,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "TrkA",
+      "uuids": [
+        "104c4511-e2bc-5b95-8253-ead0a37eb073",
+        "ca6687a6-cd77-56d7-a19a-6d97d339f9c6"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_3be86e6281",
+      "sequence_differences": 21,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "VEGF-A",
+      "uuids": [
+        "07a834bc-a1e3-5ab9-b2b5-2559a8ad2812",
+        "6193dd6d-8751-5766-8e9e-cedeb5443d3e"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_3be86e6281",
+      "sequence_differences": 33,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "VEGF-A",
+      "uuids": [
+        "07a834bc-a1e3-5ab9-b2b5-2559a8ad2812",
+        "da767205-a1be-5d63-92ef-afd917068810"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_6dd7a5470f",
+      "sequence_differences": 44,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "VEGF-A",
+      "uuids": [
+        "03ae7840-b1d8-53c0-91f2-8e7e7b15033e",
+        "74bb8a2f-1fa4-53a0-9719-cde923fc3840"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_6dd7a5470f",
+      "sequence_differences": 31,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "VEGF-A",
+      "uuids": [
+        "03ae7840-b1d8-53c0-91f2-8e7e7b15033e",
+        "cbc1681e-daef-5532-9508-b328d885f846"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_6dd7a5470f",
+      "sequence_differences": 33,
+      "strict_categories": [
+        "both_bind",
+        "neither_bind"
+      ],
+      "strict_contrast": true,
+      "target": "VEGF-A",
+      "uuids": [
+        "74bb8a2f-1fa4-53a0-9719-cde923fc3840",
+        "7b0e30f7-9155-51bb-8fa8-0869eb852467"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_6dd7a5470f",
+      "sequence_differences": 42,
+      "strict_categories": [
+        "both_bind",
+        "neither_bind"
+      ],
+      "strict_contrast": true,
+      "target": "VEGF-A",
+      "uuids": [
+        "74bb8a2f-1fa4-53a0-9719-cde923fc3840",
+        "f68fe220-33fc-50eb-b73c-f26012922556"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_6dd7a5470f",
+      "sequence_differences": 34,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "VEGF-A",
+      "uuids": [
+        "7b0e30f7-9155-51bb-8fa8-0869eb852467",
+        "cbc1681e-daef-5532-9508-b328d885f846"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_6dd7a5470f",
+      "sequence_differences": 24,
+      "strict_categories": [
+        "both_bind",
+        "neither_bind"
+      ],
+      "strict_contrast": true,
+      "target": "VEGF-A",
+      "uuids": [
+        "cbc1681e-daef-5532-9508-b328d885f846",
+        "f68fe220-33fc-50eb-b73c-f26012922556"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_88d288923f",
+      "sequence_differences": 24,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "VEGF-A",
+      "uuids": [
+        "d97fc3bb-6dab-5a7d-afdb-d15b238e7a63",
+        "ffc98de9-3675-5335-a8fc-ac9229029159"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_be9d722338",
+      "sequence_differences": 24,
+      "strict_categories": [
+        "both_bind",
+        "neither_bind"
+      ],
+      "strict_contrast": true,
+      "target": "VEGF-A",
+      "uuids": [
+        "04f7da73-f870-5464-bba7-d91541291450",
+        "4d100adc-4a7e-5c66-89b6-687eb94d8fa6"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_be9d722338",
+      "sequence_differences": 20,
+      "strict_categories": [
+        "both_bind",
+        "neither_bind"
+      ],
+      "strict_contrast": true,
+      "target": "VEGF-A",
+      "uuids": [
+        "04f7da73-f870-5464-bba7-d91541291450",
+        "e1e53790-4299-50aa-b799-9ffb011bfbaa"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_be9d722338",
+      "sequence_differences": 28,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "VEGF-A",
+      "uuids": [
+        "4d100adc-4a7e-5c66-89b6-687eb94d8fa6",
+        "c1a89786-1b72-56a0-8391-42070ae5a432"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_be9d722338",
+      "sequence_differences": 19,
+      "strict_categories": [
+        "both_bind",
+        "neither_bind"
+      ],
+      "strict_contrast": true,
+      "target": "VEGF-A",
+      "uuids": [
+        "c1a89786-1b72-56a0-8391-42070ae5a432",
+        "e1e53790-4299-50aa-b799-9ffb011bfbaa"
+      ]
+    },
+    {
+      "ancestor_design_id": "bb_db85138cce",
+      "sequence_differences": 10,
+      "strict_categories": [
+        "neither_bind",
+        "both_bind"
+      ],
+      "strict_contrast": true,
+      "target": "VEGF-A",
+      "uuids": [
+        "40c23902-5a60-54d1-80c0-6b831b9f6bb7",
+        "51913349-19ae-5855-bcf8-5778432e4d50"
+      ]
+    }
+  ],
+  "source_archive_sha256": "bb7d45f9957bee70e715191566577d59e69363e42f18981aa96468b4b6547dec"
+}
+
