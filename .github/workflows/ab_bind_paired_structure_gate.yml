@@ -1,0 +1,30 @@
+name: AB-Bind paired mutation coordinate gate
+on:
+  push:
+    branches: [research/counterfactual-interface-contribution-20261004]
+    paths: [.github/workflows/ab_bind_paired_structure_gate.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned geometry dependencies
+        run: python -m pip install 'numpy==2.3.3' 'gemmi==0.7.3'
+      - name: Audit only frozen six WT structures and 50 mutation keys
+        run: |
+          python scripts/ab_bind_paired_structure_gate.py \
+            --cache /tmp/ab_bind_six_structures \
+            --output results/ab_bind_paired_structure_gate_20261007/aggregate.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ab-bind-paired-coordinate-audit
+          path: results/ab_bind_paired_structure_gate_20261007/aggregate.json
+          if-no-files-found: warn
