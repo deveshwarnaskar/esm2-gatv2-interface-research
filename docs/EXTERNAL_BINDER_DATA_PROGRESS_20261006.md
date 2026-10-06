@@ -424,3 +424,24 @@ Branch base: `e59d4ee4e6f69bbc7008f418fcd4654eb71556d4`.
 ### NOVELTY CLAIMS
 
 **NONE.**
+
+## 2026-10-06 — checkpoint 15: V5 pose execution prepared and bounded Actions workflow defined
+
+### FACTS
+
+- The source-preparation script was executed score-blind on all nine frozen family representatives before docking. All nine reproduced their frozen RCSB source hashes, chain mappings, complete N/CA/C/O and native interface metrics.
+- Frozen native design-position counts are: `22XC` 19, `7N3T` 11, `7ZRV` 15, `8SK7` 18, `9DIS` 20, `9DNN` 4, `9HAC` 12, `9HAD` 14, `9S83` 12.
+- A synthetic no-motion audit smoke test on `9DIS` correctly rejected the native geometry only for `pose_not_distinct` and `contact_set_not_changed`, while target/binder internal RMSD was effectively zero and G0 retained zero design-position contacts.
+- `.github/workflows/external_binder_v5_lightdock.yml` is workflow-dispatch only and contains exactly the nine frozen family representatives, one matrix job each, with the preregistered LightDock `1.0.0rc2` budget and frozen physical audit.
+
+### FAILURES
+
+- Local WSL installation of `lightdock==1.0.0rc2` failed because its `freesasa` dependency requires a C compiler and the authorized WSL environment has no `cc` and no passwordless sudo. This is an environment failure, not a docking or data result.
+
+### HYPOTHESES
+
+- GitHub-hosted Ubuntu runners should provide the compiler/toolchain required by the same LightDock installation used in the project's earlier successful docking workflows.
+
+### NOVELTY CLAIMS
+
+**NONE.**

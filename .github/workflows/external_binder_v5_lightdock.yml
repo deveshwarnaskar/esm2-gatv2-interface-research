@@ -1,0 +1,61 @@
+name: External V5 independent-binder LightDock pose gate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {slug: 22xc, pdb: 22XC}
+          - {slug: 7n3t, pdb: 7N3T}
+          - {slug: 7zrv, pdb: 7ZRV}
+          - {slug: 8sk7, pdb: 8SK7}
+          - {slug: 9dis, pdb: 9DIS}
+          - {slug: 9dnn, pdb: 9DNN}
+          - {slug: 9hac, pdb: 9HAC}
+          - {slug: 9had, pdb: 9HAD}
+          - {slug: 9s83, pdb: 9S83}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install frozen docking/runtime dependencies
+        run: python -m pip install '.[test,research]' scipy 'lightdock==1.0.0rc2'
+      - name: Prepare score-blind frozen representative
+        run: |
+          python scripts/external_data/prepare_external_binder_v5_lightdock.py \
+            --pdb-id '${{ matrix.pdb }}' \
+            --output 'external_pose_${{ matrix.slug }}'
+      - name: Generate first-swarm hard decoys and audit frozen physical gate
+        run: |
+          cd 'external_pose_${{ matrix.slug }}'
+          lgd_setup.py target.pdb binder.pdb -s 10 -g 30 --seed_points 49317 --noxt --noh -r restraints.list
+          lgd_run.py setup.json 20 -s fastdfire -c 2 -sg 49317
+          cd swarm_0
+          lgd_generate_conformations.py ../target.pdb ../binder.pdb gso_20.out 30
+          cd ../..
+          python scripts/external_data/audit_external_binder_v5_lightdock.py \
+            'external_pose_${{ matrix.slug }}' \
+            'external_pose_${{ matrix.slug }}_audit.json'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: external-v5-lightdock-${{ matrix.slug }}
+          path: |
+            external_pose_${{ matrix.slug }}/source.pdb
+            external_pose_${{ matrix.slug }}/metadata.json
+            external_pose_${{ matrix.slug }}/target.pdb
+            external_pose_${{ matrix.slug }}/binder.pdb
+            external_pose_${{ matrix.slug }}/restraints.list
+            external_pose_${{ matrix.slug }}/setup.json
+            external_pose_${{ matrix.slug }}/swarm_0/gso_20.out
+            external_pose_${{ matrix.slug }}/swarm_0/*.pdb
+            external_pose_${{ matrix.slug }}_audit.json
+          retention-days: 90
+          if-no-files-found: warn
