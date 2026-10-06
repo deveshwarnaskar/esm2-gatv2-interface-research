@@ -225,3 +225,27 @@ Branch base: `e59d4ee4e6f69bbc7008f418fcd4654eb71556d4`.
 ### NOVELTY CLAIMS
 
 **NONE.**
+
+## 2026-10-06 — checkpoint 9: V2 family/domain gate failed prospectively
+
+### FACTS
+
+- The V2 source-level atom gate left 1,467 records for family screening: 65 Pierce and 1,402 DeepRank-Ab.
+- The unchanged both-chain family/domain screen used 1,028 protected anchor sequences / 596 anchor PDB IDs and performed 32,635 candidate-anchor pair checks with 25,160 alignments until first hit or full exhaustion.
+- **1,462/1,467 records are anchor-tainted.** Every 1,402 complete-backbone DeepRank-Ab record is tainted through its processed binder chain A by the protected post-release `8RZ0` antibody sequence under the frozen domain-aware relation.
+- Pierce leaves five anchor-clean records: `6BPC`, `2VIS`, `4ETQ`, `6A0Z`, `3L5W`. Under the same relation these five form one transitive family component.
+- The frozen V2 minimum is five clean binder-specific family components; observed clean components = **1**. Decision: `V2_FAMILY_GATE_FAIL_LT5_CLEAN_COMPONENTS`.
+- The family manifest is deterministic: two runs produced SHA256 `72874cc658c91d1cb2d64cba40e7bcdd76ecb73adef1a640bdacadda865a76bd`.
+
+### FAILURES
+
+- V2 fails before pose acquisition because antibody/framework/domain overlap leaves insufficient independent families.
+- The five Pierce survivors cannot be treated as five independent cases because they are transitively linked under the preregistered candidate-family relation.
+
+### HYPOTHESES
+
+- A defensible future data route probably needs binder scaffolds outside the antibody variable-domain family already present in protected project data, or a completely fresh project split built prospectively before any model selection. This branch does not change the current protected splits or thresholds to obtain such a result.
+
+### NOVELTY CLAIMS
+
+**NONE.**
