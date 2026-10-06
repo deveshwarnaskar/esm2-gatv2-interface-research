@@ -445,3 +445,8 @@ Branch base: `e59d4ee4e6f69bbc7008f418fcd4654eb71556d4`.
 ### NOVELTY CLAIMS
 
 **NONE.**
+
+### OPERATIONS NOTE
+
+- A direct `workflow_dispatch` attempt returned GitHub HTTP 404 because the new workflow file does not exist on the repository default branch; no job was launched by that failed request.
+- To keep branch isolation and avoid touching `main`, the workflow was versioned to trigger only when its own file is pushed on `research/independent-binder-baselines-20261006`. That path-scoped push is the single intended launch of the bounded 9-family matrix.

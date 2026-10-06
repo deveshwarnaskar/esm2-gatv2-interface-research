@@ -1,5 +1,8 @@
 name: External V5 independent-binder LightDock pose gate
 on:
+  push:
+    branches: [research/independent-binder-baselines-20261006]
+    paths: [.github/workflows/external_binder_v5_lightdock.yml]
   workflow_dispatch:
 permissions:
   contents: read
