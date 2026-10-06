@@ -17,7 +17,7 @@ jobs:
           python-version: '3.11'
       - name: Install pinned bounded dependencies
         run: python -m pip install 'pandas==2.3.3' 'pyarrow==21.0.0' 'numpy==2.3.3' 'gemmi==0.7.3'
-      - name: Download and verify selected first-pair design structures
+      - name: Download pinned source index and selected first-pair structures
         run: |
           python scripts/anthropic_v3_pair_geometry.py \
             --archive /tmp/anthropic_v3_docs_tables.zip \
