@@ -25,3 +25,7 @@ The candidate total is **50 paired mutation keys in three binder systems**, not 
 ## Decision
 
 This is a promising **mechanism diagnostic and matched-baseline panel**, not an independent-family novelty validation. No IQDI/target-correction architecture is authorized for training from this source alone. Exact-mechanism prior art, especially AbBiBench, AlphaBind, de Kanter and antigen-aware inverse-folding work, remains a collision gate. Preserve all negative mappings and outcomes and the original final holdout untouched.
+
+## Prior-art collision discovered after freezing the metadata panel
+
+[ADAPT (2017)](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0181490) already scans 18 alternatives per CDR residue on these solved bH1–VEGF/HER2 complexes, ranks target-specific energy consensus, experimentally validates single mutants and combines them into higher-affinity sequences. Thus the 34 bH1 mutations are historically score-selected and assayed by a target-conditioned design pipeline, not a random prospective mutation sample. They can diagnose modern baseline behavior but cannot support a first-to-learn-target-residue-utility claim, nor should they be treated as an independent test of a newly proposed model trained on overlapping historical data. Preserve this collision and any negative baseline outcome.
