@@ -1,0 +1,31 @@
+name: Anthropic V3 score-blind metadata eligibility gate
+on:
+  push:
+    branches: [research/counterfactual-interface-contribution-20261004]
+    paths: [.github/workflows/anthropic_v3_metadata_gate.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install bounded table dependencies
+        run: python -m pip install 'pandas==2.3.3' 'pyarrow==21.0.0'
+      - name: Verify source archive and count score-blind coverage
+        run: |
+          python scripts/anthropic_v3_metadata_screen.py \
+            --archive /tmp/anthropic_v3_docs_tables.zip \
+            --download \
+            --output results/anthropic_v3_metadata_gate_20261007/coverage.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: anthropic-v3-metadata-eligibility
+          path: results/anthropic_v3_metadata_gate_20261007/coverage.json
+          if-no-files-found: warn
