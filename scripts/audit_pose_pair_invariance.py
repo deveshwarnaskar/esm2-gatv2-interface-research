@@ -76,7 +76,7 @@ def contacts(binder_residue, target, cutoff, transform=None):
         d = np.linalg.norm(b[:, None, :] - t[None, :, :], axis=2)
         near = int(np.count_nonzero(d <= cutoff))
         if near:
-            indices.append([k[0], k[1]])
+            indices.append(list(k))
         pairs += near
         min_distance = min(min_distance, float(np.min(d)))
     return indices, pairs, min_distance
@@ -85,12 +85,16 @@ def contacts(binder_residue, target, cutoff, transform=None):
 def report(native_path, decoy_path, binder_chain, target_chain, design, ca_cutoff=8.,
            heavy_cutoff=5., clash_cutoff=2.):
     n, d = load_pdb(native_path), load_pdb(decoy_path)
-    if binder_chain == target_chain:
-        raise ValueError("binder and target chain must differ")
-    if any(c not in a for a in (n, d) for c in (binder_chain, target_chain)):
+    target_chains = [target_chain] if isinstance(target_chain, str) else list(target_chain)
+    if not target_chains or len(target_chains) != len(set(target_chains)) or binder_chain in target_chains:
+        raise ValueError("binder and target chain group must be disjoint and unique")
+    if any(c not in a for a in (n, d) for c in [binder_chain, *target_chains]):
         raise ValueError("one or more requested chains are missing")
     bk, bx, by = compare_chain(n[binder_chain], d[binder_chain], "binder")
-    tk, tx, ty = compare_chain(n[target_chain], d[target_chain], "target")
+    mapped = [compare_chain(n[ch], d[ch], f"target {ch}") for ch in target_chains]
+    tx, ty = np.concatenate([z[1] for z in mapped]), np.concatenate([z[2] for z in mapped])
+    native_target = OrderedDict(((ch, *k), v) for ch in target_chains for k, v in n[ch].items())
+    decoy_target = OrderedDict(((ch, *k), v) for ch in target_chains for k, v in d[ch].items())
     br, bt, binder_rmsd = align(bx, by)
     _, _, target_internal_rmsd = align(tx, ty)
     if not design or any(k not in n[binder_chain] for k in design) or len(design) != len(set(design)):
@@ -98,13 +102,13 @@ def report(native_path, decoy_path, binder_chain, target_chain, design, ca_cutof
     rows = []
     for k in design:
         native_b = n[binder_chain][k]
-        nc = OrderedDict((j, {"atoms": {"CA": r["atoms"]["CA"]}}) for j, r in n[target_chain].items())
-        dc = OrderedDict((j, {"atoms": {"CA": r["atoms"]["CA"]}}) for j, r in d[target_chain].items())
+        nc = OrderedDict((j, {"atoms": {"CA": r["atoms"]["CA"]}}) for j, r in native_target.items())
+        dc = OrderedDict((j, {"atoms": {"CA": r["atoms"]["CA"]}}) for j, r in decoy_target.items())
         bn_ca = {"atoms": {"CA": native_b["atoms"]["CA"]}}
         na, ne, _ = contacts(bn_ca, nc, ca_cutoff)
         da, de, _ = contacts(bn_ca, dc, ca_cutoff, (br, bt))
-        nh, npe, nd = contacts(native_b, n[target_chain], heavy_cutoff)
-        dh, dpe, dd = contacts(native_b, d[target_chain], heavy_cutoff, (br, bt))
+        nh, npe, nd = contacts(native_b, native_target, heavy_cutoff)
+        dh, dpe, dd = contacts(native_b, decoy_target, heavy_cutoff, (br, bt))
         rows.append({"binder_residue": [k[0], k[1]], "native_ca_target_residues": na,
                      "decoy_ca_target_residues": da, "native_ca_edges": ne,
                      "decoy_ca_edges": de, "native_heavy_target_residues": nh,
@@ -123,16 +127,16 @@ def report(native_path, decoy_path, binder_chain, target_chain, design, ca_cutof
                                         < clash_cutoff**2) for i in range(0, len(b), 256)))
     return {"schema_version": 1, "status": "GEOMETRY_DIAGNOSTIC_NOT_BINDING_LABEL",
             "native_path": str(native_path), "decoy_path": str(decoy_path),
-            "binder_chain": binder_chain, "target_chain": target_chain,
-            "binder_residue_count": len(bk), "target_residue_count": len(tk),
+            "binder_chain": binder_chain, "target_chains": target_chains,
+            "binder_residue_count": len(bk), "target_residue_count": len(native_target),
             "binder_backbone_rmsd_angstrom": binder_rmsd,
             "target_internal_backbone_rmsd_angstrom": target_internal_rmsd,
             "target_displacement_after_binder_alignment_angstrom": float(np.mean(np.linalg.norm(
                 tx @ br + bt - ty, axis=1))),
             "ca_contact_cutoff_angstrom": ca_cutoff, "heavy_contact_cutoff_angstrom": heavy_cutoff,
             "clash_cutoff_angstrom": clash_cutoff,
-            "native_interchain_heavy_atom_pairs_below_clash_cutoff": clash_count(n[binder_chain], n[target_chain]),
-            "decoy_interchain_heavy_atom_pairs_below_clash_cutoff": clash_count(n[binder_chain], d[target_chain], (br, bt)),
+            "native_interchain_heavy_atom_pairs_below_clash_cutoff": clash_count(n[binder_chain], native_target),
+            "decoy_interchain_heavy_atom_pairs_below_clash_cutoff": clash_count(n[binder_chain], decoy_target, (br, bt)),
             "n_design": len(rows),
             "retained_ca_contact_positions": sum(r["retained_ca_contact"] for r in rows),
             "retained_heavy_contact_positions": sum(r["retained_heavy_contact"] for r in rows),
@@ -154,7 +158,8 @@ if __name__ == "__main__":
     p.add_argument("native", type=Path)
     p.add_argument("decoy", type=Path)
     p.add_argument("--binder-chain", required=True)
-    p.add_argument("--target-chain", required=True)
+    p.add_argument("--target-chain", action="append", required=True,
+                   help="Repeat for a multichain target, e.g. --target-chain A --target-chain B")
     p.add_argument("--design-residue", type=parse_position, action="append", required=True)
     p.add_argument("--ca-cutoff", type=float, default=8.)
     p.add_argument("--heavy-cutoff", type=float, default=5.)
