@@ -62,3 +62,26 @@ Branch base: `e59d4ee4e6f69bbc7008f418fcd4654eb71556d4`.
 ### NOVELTY CLAIMS
 
 **NONE.**
+
+## 2026-10-06 — checkpoint 2: CAPRI binder/assembly queue reconciled to official source
+
+### FACTS
+
+- Official CAPRI Scoreset v2022 `scoreset.json` was reacquired: 119,938 bytes, SHA256 `8181735d759aedd687282015173479a0b7c225090845bc98905239915e58602e`.
+- The frozen source-label rule reproduces exactly 10 candidates and 17,159 reported decoys: T042, T050, T053, T054, T088, T096, T097, T123, T124 and T165.
+- Official Info and Targets archive SHA256 values are `dbad41f979fc805178c441d947fcc16e9c7e0161574649b60a23bcaa80be24d5` and `dcdfb2a54c14fd486241bee928776954d4c9ce531211d597b855b7b671b5bba2` respectively.
+- Every CAPRI interface chain named for the 10 native target files is present and has complete N/CA/C/O atoms at every parsed standard residue.
+- T050, T096, T097 and T123 are single-binder-chain records with source descriptions that are explicitly binder-like. T165 is binder-specific but uses a two-chain antibody. T042/T088 are self-assembly/synthetic assembly records. T053/T054 remain artificial-binding records with ambiguous binder semantics.
+
+### FAILURES
+
+- T124 is blocked before baseline use as a binder-specific example: source metadata labels an antibody ligand, but its extracted target-file chain B is PorM-like and the source ligand range duplicates the receptor-domain range. Binder mapping is unresolved and will not be repaired by guessing.
+- No CAPRI decoy has yet been selected or scored. Native atom completeness is not wrong-pose physical clearance.
+
+### HYPOTHESES
+
+- T050, T096/T097 and T123 are the strongest CAPRI source-level leads for a binder-relevant, different-decoy-source check if both-chain family/domain and pose gates pass.
+
+### NOVELTY CLAIMS
+
+**NONE.**

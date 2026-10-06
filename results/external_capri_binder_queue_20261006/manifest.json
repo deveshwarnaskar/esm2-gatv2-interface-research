@@ -1,0 +1,600 @@
+{
+  "date": "2026-10-06",
+  "guardrails": [
+    "Source labels do not establish family independence, physical wrong-pose suitability, affinity, or binding improvement.",
+    "Receptor/ligand is only a CAPRI interface convention; biological target/binder semantics are recorded separately.",
+    "Both target and binder chains require project-wide family/domain screening before baseline use.",
+    "No decoy is selected and no model output is read at this checkpoint."
+  ],
+  "model_outputs_read": false,
+  "novelty_claims": "NONE",
+  "records": [
+    {
+      "baseline_compatibility": "CONDITIONAL",
+      "chain_mapping_status": "PASS_SOURCE_CHAIN_MAPPING",
+      "chains": {
+        "B": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 104,
+          "residue_count": 104,
+          "sequence": "PGNSAEAWYNLGNAYYKQGDYDEAIEYYQKALELYPNNAEAWYNLGNAYYKQGDYDEAIEYYQKALELYPNNAEAWYNLGNAYYKQGDYDEAIEYYQKALELYP"
+        },
+        "C": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 104,
+          "residue_count": 104,
+          "sequence": "PGNSAEAWYNLGNAYYKQGDYDEAIEYYQKALELYPNNAEAWYNLGNAYYKQGDYDEAIEYYQKALELYPNNAEAWYNLGNAYYKQGDYDEAIEYYQKALELYP"
+        }
+      },
+      "description": "Oligomeric assembly of a designed tetratricopeptide",
+      "docking_type": "unbound",
+      "interaction_type": "artificial binding",
+      "interface_chains": "B:C",
+      "ligand_chains": [
+        "C"
+      ],
+      "missing_target_file_chains": [],
+      "native_pdb": "2wqh",
+      "notes": [],
+      "pmid": "20455268",
+      "receptor_chains": [
+        "B"
+      ],
+      "reported_decoys": 278,
+      "reported_interface_lengths": "104:104",
+      "semantic_status": "DESIGNED_OR_SYNTHETIC_SELF_ASSEMBLY_NOT_BINDER_SPECIFIC",
+      "source_components": [
+        {
+          "@common_name": "designed",
+          "@range": "105-229",
+          "@type": "Receptor",
+          "@uniprot": "designed"
+        },
+        {
+          "@common_name": "designed",
+          "@range": "209-333",
+          "@type": "Ligand",
+          "@uniprot": "designed"
+        }
+      ],
+      "source_target_json": "https://scoreset.org/targets/T042.1.json",
+      "source_target_page": "https://scoreset.org/index.php?T042",
+      "source_target_pdb": "https://scoreset.org/targets/T042.1.pdb",
+      "stoichiometry": "A2",
+      "target_id": "T042",
+      "target_json_sha256": "219ed8cc024735124c27e07c3ea3e2f059e7338eb0ab9d1cdab52e2f9ca733e7",
+      "target_pdb_sha256": "01e8413b10547eae53c98b8a5e8bf6afcf6a7cf0f1761bd642a3eb74312e457b"
+    },
+    {
+      "baseline_compatibility": "CONDITIONAL",
+      "chain_mapping_status": "PASS_SOURCE_CHAIN_MAPPING",
+      "chains": {
+        "A": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 322,
+          "residue_count": 322,
+          "sequence": "DTICIGYHANNSTDTVDTVLEKNVTVTHSVNLLEDSHNGKLCKLKGIAPLQLGKCNIAGWLLGNPECDLLLTASSWSYIVETSNSENGTCYPGDFIDYEELREQLSSVSSFEKFEIFPKTSSWPNHETTKGVTAACSYAGASSFYRNLLWLTKKGSSYPKLSKSYVNNKGKEVLVLWGVHHPPTGTDQQSLYQNADAYVSVGSSKYNRRFTPEIAARPKVRDQAGRMNYYWTLLEPGDTITFEATGNLIAPWYAFALNRGSGSGIITSDAPVHDCNTKCQTPHGAINSSLPFQNIHPVTIGECPKYVRSTKLRMATGLRNIP"
+        },
+        "B": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 171,
+          "residue_count": 171,
+          "sequence": "GLFGAIAGFIEGGWTGMIDGWYGYHHQNEQGSGYAADQKSTQNAIDGITNKVNSVIEKMNTQFTAVGKEFNNLERRIENLNKKVDDGFLDIWTYNAELLVLLENERTLDFHDSNVRNLYEKVKSQLKNNAKEIGNGCFEFYHKCDDACMESVRNGTYDYPKYSEESKLNRE"
+        },
+        "C": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 82,
+          "residue_count": 82,
+          "sequence": "DGQQLNRLLLEWIGAWDPFGLGKDAYDVEAEAVLQAVYETESAFDLAMRIMWIYVFAFNRPIPFPHAQKLARRLLELKQAAS"
+        }
+      },
+      "description": "HB36.3 designed protein/flu hemagglutinin",
+      "docking_type": "unbound",
+      "interaction_type": "antigen/antibody",
+      "interface_chains": "AB:C",
+      "ligand_chains": [
+        "C"
+      ],
+      "missing_target_file_chains": [],
+      "native_pdb": "3r2x",
+      "notes": [],
+      "pmid": "21566186",
+      "receptor_chains": [
+        "A",
+        "B"
+      ],
+      "reported_decoys": 1948,
+      "reported_interface_lengths": "327/171:82",
+      "semantic_status": "BINDER_SPECIFIC_SOURCE_DESCRIPTION",
+      "source_components": [
+        {
+          "@common_name": "HEMA_I18A0",
+          "@range": "7-328/1-173",
+          "@type": "Receptor",
+          "@uniprot": "Q9WFX3"
+        },
+        {
+          "@common_name": "designed",
+          "@range": "1-93",
+          "@type": "Ligand",
+          "@uniprot": "designed"
+        }
+      ],
+      "source_target_json": "https://scoreset.org/targets/T050.1.json",
+      "source_target_page": "https://scoreset.org/index.php?T050",
+      "source_target_pdb": "https://scoreset.org/targets/T050.1.pdb",
+      "stoichiometry": "ABC",
+      "target_id": "T050",
+      "target_json_sha256": "15e5155e1cd1a4112cfd0ca8ede0965e6c165bfc4030ae530f0222e7400a7c97",
+      "target_pdb_sha256": "74879451106f045653f4824c297460ae493385282a2aa37803412fb5cc1083b7"
+    },
+    {
+      "baseline_compatibility": "CONDITIONAL",
+      "chain_mapping_status": "PASS_SOURCE_CHAIN_MAPPING",
+      "chains": {
+        "A": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 73,
+          "residue_count": 73,
+          "sequence": "PEKVEMYIKNLQDDSSVVRKAAAVALGEIGDERAVEPLIKALKDEDQFVRIAAAWALGKIGGERVRAAMEKLA"
+        },
+        "B": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 190,
+          "residue_count": 190,
+          "sequence": "HHHHTDPEKVEMYIKNLQDDSYYVRRAAAYALGKIGDERAVEPLIKALKDEDAWVRRAAADALGQIGDERAVEPLIKALKDEDGWVRQSAAVALGQIGDERAVEPLIKALKDEDWFVRIAAAFALGEIGDERAVEPLIKALKDEDGWVRQSAADALGEIGGERVRAAMEKLAETGTGFARKVAVNYLETH"
+        }
+      },
+      "description": "Designed Rep4/Rep2 alpha-repeat complex",
+      "docking_type": "unbound",
+      "interaction_type": "artificial binding",
+      "interface_chains": "B:A",
+      "ligand_chains": [
+        "A"
+      ],
+      "missing_target_file_chains": [],
+      "native_pdb": "4jw2",
+      "notes": [],
+      "pmid": "24014183",
+      "receptor_chains": [
+        "B"
+      ],
+      "reported_decoys": 1914,
+      "reported_interface_lengths": "190:73",
+      "semantic_status": "ARTIFICIAL_BINDING_AMBIGUOUS_BINDER_SEMANTICS",
+      "source_components": [
+        {
+          "@common_name": "designed",
+          "@range": "6-196",
+          "@type": "Receptor",
+          "@uniprot": "designed"
+        },
+        {
+          "@common_name": "designed",
+          "@range": "1-93",
+          "@type": "Ligand",
+          "@uniprot": "designed"
+        }
+      ],
+      "source_target_json": "https://scoreset.org/targets/T053.1.json",
+      "source_target_page": "https://scoreset.org/index.php?T053",
+      "source_target_pdb": "https://scoreset.org/targets/T053.1.pdb",
+      "stoichiometry": "AB",
+      "target_id": "T053",
+      "target_json_sha256": "61c467472e893223a638ad08dccd924e0c54e9b7558861f44675fae4b0f45d61",
+      "target_pdb_sha256": "3d13a391977e92a6ec1bab2a6a54b734e0eef9cd32befa1a7da410e55ba46b4d"
+    },
+    {
+      "baseline_compatibility": "CONDITIONAL",
+      "chain_mapping_status": "PASS_SOURCE_CHAIN_MAPPING",
+      "chains": {
+        "A": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 111,
+          "residue_count": 111,
+          "sequence": "APTATVTPSSGLSDGTVVKVAGAGLQAGTAYWVAQWARVDTGVWAYNPADNSSVTADANGSASTSLTVRRSFEGFLFDGTRWGTVDCTTAACQVGLSDAAGNGPEGVAISF"
+        },
+        "C": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 96,
+          "residue_count": 96,
+          "sequence": "HHTDPEKVEMYIKNLQDDSYFVRRAAAAALGKIGDERAVEPLIKALKDEDRFVRSSAAYALGEIGDERAVEPLIKALKDEDWFVRRAAAVALGEIG"
+        }
+      },
+      "description": "Designed neocarzinostatin/Rep16 alpha-repeat complex",
+      "docking_type": "unbound",
+      "interaction_type": "artificial binding",
+      "interface_chains": "A:C",
+      "ligand_chains": [
+        "C"
+      ],
+      "missing_target_file_chains": [],
+      "native_pdb": "4jw3",
+      "notes": [],
+      "pmid": "24014183",
+      "receptor_chains": [
+        "A"
+      ],
+      "reported_decoys": 1907,
+      "reported_interface_lengths": "111:96",
+      "semantic_status": "ARTIFICIAL_BINDING_AMBIGUOUS_BINDER_SEMANTICS",
+      "source_components": [
+        {
+          "@common_name": "designed",
+          "@range": "1-115",
+          "@type": "Receptor",
+          "@uniprot": "designed"
+        },
+        {
+          "@common_name": "NCZS_STRML",
+          "@range": "6-114",
+          "@type": "Ligand",
+          "@uniprot": "P0A3S0"
+        }
+      ],
+      "source_target_json": "https://scoreset.org/targets/T054.1.json",
+      "source_target_page": "https://scoreset.org/index.php?T054",
+      "source_target_pdb": "https://scoreset.org/targets/T054.1.pdb",
+      "stoichiometry": "AB",
+      "target_id": "T054",
+      "target_json_sha256": "57d75ec3896af1c9949b7d91b2f40f5dff13f91b8ad19660e0c6bb87eca8dde1",
+      "target_pdb_sha256": "b20df5ae5b70d5efac108abc08b23e3830fddcf97917acc02507c378e4f147e1"
+    },
+    {
+      "baseline_compatibility": "CONDITIONAL",
+      "chain_mapping_status": "PASS_SOURCE_CHAIN_MAPPING",
+      "chains": {
+        "A": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 199,
+          "residue_count": 199,
+          "sequence": "WGVAFSPDGQTIASASDDKTVKLWNRNGQLLQTLTGHSSSVWGVAFSPDGQTIASASDDKTVKLWNRNGQLLQTLTGHSSSVWGVAFSPDGQTIASASDDKTVKLWNRNGQLLQTLTGHSSSVWGVAFSPDGQTIASASDDKTVKLWNRNGQLLQTLTGHSSSVWGVAFSPDGQTIASASDDKTVKLWNRNGQLLQTLT"
+        },
+        "B": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 176,
+          "residue_count": 176,
+          "sequence": "RNGQLLQTLTGHSSSVWGVAFSPDGQTIASASDDKTVKLWNRNGQLLQTLTGHSSSVWGVAFSPDGQTIASASDDKTVKLWNRNGQLLQTLTGHSSSVWGVAFSPDGQTIASASDDKTVKLWNRNGQLLQTLTGHSSSVWGVAFSPDGQTIASASDDKTVKLWNRNGQLLQTLTGH"
+        }
+      },
+      "description": "WRAP-5 synthetic construct",
+      "docking_type": "unbound",
+      "interaction_type": "artificial binding",
+      "interface_chains": "B:A",
+      "ligand_chains": [
+        "A"
+      ],
+      "missing_target_file_chains": [],
+      "native_pdb": "6r60",
+      "notes": [],
+      "pmid": "31613220",
+      "receptor_chains": [
+        "B"
+      ],
+      "reported_decoys": 1301,
+      "reported_interface_lengths": "176:199",
+      "semantic_status": "DESIGNED_OR_SYNTHETIC_SELF_ASSEMBLY_NOT_BINDER_SPECIFIC",
+      "source_components": [
+        {
+          "@common_name": "B2J0I0_NOSP7",
+          "@range": "3-207",
+          "@type": "Monomer",
+          "@uniprot": "B2J0I0"
+        }
+      ],
+      "source_target_json": "https://scoreset.org/targets/T088.1.json",
+      "source_target_page": "https://scoreset.org/index.php?T088",
+      "source_target_pdb": "https://scoreset.org/targets/T088.1.pdb",
+      "stoichiometry": "A2",
+      "target_id": "T088",
+      "target_json_sha256": "63c31eccfacf60d724ee0fb3ee9396e619c6963157635efbea5a70fb8ee227ac",
+      "target_pdb_sha256": "fd29def590daa5dab34a3ce26c47ba01acc518a04a252a407377506b3cf1dfe9"
+    },
+    {
+      "baseline_compatibility": "CONDITIONAL",
+      "chain_mapping_status": "PASS_SOURCE_CHAIN_MAPPING",
+      "chains": {
+        "A": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 226,
+          "residue_count": 226,
+          "sequence": "KGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITL"
+        },
+        "C": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 245,
+          "residue_count": 245,
+          "sequence": "KVEMYIKNLQDDSPPVRVYAAFALGKIGDERAVEPLIKALKDEDASVRYAAATALGQIGDERAVEPLIKALKDEDGYVRTAAAEALGQIGDERAVEPLIKALKDEDPWVRLTAARALGEIGDERAVEPLIKALKDEDPWVRLTAARALGQIGDERAVEPLIKALKDEDASVRKAAAVALGQIGDERAVEPLIKALKDEDEYVRQRAASALGKIGGERVRAAMEKLAEPAPGFARKVAVNYLETHK"
+        }
+      },
+      "description": "artificial alpha-repeat eGFP-binder",
+      "docking_type": "unbound",
+      "interaction_type": "artificial binding",
+      "interface_chains": "A:C",
+      "ligand_chains": [
+        "C"
+      ],
+      "missing_target_file_chains": [],
+      "native_pdb": "4xl5",
+      "notes": [],
+      "pmid": "26182430",
+      "receptor_chains": [
+        "A"
+      ],
+      "reported_decoys": 1843,
+      "reported_interface_lengths": "226:245",
+      "semantic_status": "BINDER_SPECIFIC_SOURCE_DESCRIPTION",
+      "source_components": [
+        {
+          "@common_name": "GFP_AEQVI",
+          "@range": "1-253",
+          "@type": "Receptor",
+          "@uniprot": "P42212"
+        },
+        {
+          "@common_name": "designed",
+          "@range": "1-263",
+          "@type": "Ligand",
+          "@uniprot": "designed"
+        }
+      ],
+      "source_target_json": "https://scoreset.org/targets/T096.1.json",
+      "source_target_page": "https://scoreset.org/index.php?T096",
+      "source_target_pdb": "https://scoreset.org/targets/T096.1.pdb",
+      "stoichiometry": "AB",
+      "target_id": "T096",
+      "target_json_sha256": "6141686fab1bf61dc3ab744d29c88f150fe94f14c0a037beee03d19cd1b1516d",
+      "target_pdb_sha256": "6a7b01da45a93aec29acf13972e4571682b9684e86423e2ce777708488ac162c"
+    },
+    {
+      "baseline_compatibility": "CONDITIONAL",
+      "chain_mapping_status": "PASS_SOURCE_CHAIN_MAPPING",
+      "chains": {
+        "C": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 226,
+          "residue_count": 226,
+          "sequence": "KGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITL"
+        },
+        "F": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 158,
+          "residue_count": 158,
+          "sequence": "HHTDPEKVEMYIKNLQDDSMRVRYNAATALGKIGDERAVEPLIKALKDEDGYVRLEAAEALGEIGDERAVEPLIKALKDEDPDVRSEAALALGKIGDERAVEPLIKALKDEDRYVRMAAAWALGKIGGERVRAAMEKLAETGTGFARKVAVNYLETHK"
+        }
+      },
+      "description": "artificial alpha-repeat eGFP-binder",
+      "docking_type": "unbound",
+      "interaction_type": "artificial binding",
+      "interface_chains": "C:F",
+      "ligand_chains": [
+        "F"
+      ],
+      "missing_target_file_chains": [],
+      "native_pdb": "4xvp",
+      "notes": [],
+      "pmid": "26182430",
+      "receptor_chains": [
+        "C"
+      ],
+      "reported_decoys": 1837,
+      "reported_interface_lengths": "226:158",
+      "semantic_status": "BINDER_SPECIFIC_SOURCE_DESCRIPTION",
+      "source_components": [
+        {
+          "@common_name": "GFP_AEQVI",
+          "@range": "1-253",
+          "@type": "Receptor",
+          "@uniprot": "P42212"
+        },
+        {
+          "@common_name": "designed",
+          "@range": "1-170",
+          "@type": "Ligand",
+          "@uniprot": "designed"
+        }
+      ],
+      "source_target_json": "https://scoreset.org/targets/T097.1.json",
+      "source_target_page": "https://scoreset.org/index.php?T097",
+      "source_target_pdb": "https://scoreset.org/targets/T097.1.pdb",
+      "stoichiometry": "AB",
+      "target_id": "T097",
+      "target_json_sha256": "502311f254f795dc937069b5bdfbb9017b30cb1e2ebbe05bcdba14e335266f3a",
+      "target_pdb_sha256": "2a2ae750ce8ffdc2da15b3456a96e92ec4028e33a56a143c46a66aa7492ab8f6"
+    },
+    {
+      "baseline_compatibility": "CONDITIONAL",
+      "chain_mapping_status": "PASS_SOURCE_CHAIN_MAPPING",
+      "chains": {
+        "A": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 147,
+          "residue_count": 147,
+          "sequence": "NPEKVKVWYERSLVLQKEADSLCTFIDDLKLAIARESDGKDAKVNDIRRKDNLDASSVVMLNPINGKGSTLRKEVDKFRELVATLMTDKAKLKLIDQALNTESGTKGKSWESSLFENMPTVAAITLLTKLQSDVRYAQGEVLADLVK"
+        },
+        "E": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 125,
+          "residue_count": 125,
+          "sequence": "DVQLVESGGGLVQAGGSLRVSCAASGRTFSSYSMGWFRQAPGKEREFVAAISRSDNSTYYADSVKGRFTISRDSAKNTVYLQMNSLKPEDTAVYYCAATPYGSRYYLRELREYDYWGQGTQVTVS"
+        }
+      },
+      "description": "PorM-Nt/nb(02)",
+      "docking_type": "unbound",
+      "interaction_type": "nanobody binding",
+      "interface_chains": "A:E",
+      "ligand_chains": [
+        "E"
+      ],
+      "missing_target_file_chains": [],
+      "native_pdb": "6ey0",
+      "notes": [],
+      "pmid": "29382829",
+      "receptor_chains": [
+        "A"
+      ],
+      "reported_decoys": 2593,
+      "reported_interface_lengths": "147:125",
+      "semantic_status": "BINDER_SPECIFIC_SOURCE_DESCRIPTION",
+      "source_components": [
+        {
+          "@common_name": "B2RLE8_PORG3",
+          "@range": "44-217",
+          "@type": "Receptor",
+          "@uniprot": "B2RLE8"
+        },
+        {
+          "@common_name": "antibody",
+          "@range": "1-113",
+          "@type": "Ligand",
+          "@uniprot": "antibody"
+        }
+      ],
+      "source_target_json": "https://scoreset.org/targets/T123.1.json",
+      "source_target_page": "https://scoreset.org/index.php?T123",
+      "source_target_pdb": "https://scoreset.org/targets/T123.1.pdb",
+      "stoichiometry": "AB",
+      "target_id": "T123",
+      "target_json_sha256": "fbf705f54973696dca9fa4385ad23d2d4765eff464933c4ab9098fa70efea773",
+      "target_pdb_sha256": "b17f50660f9d1d7ca3ae46097a5ca0b71f3d8c90c5e2fbc00a1f8a6f7b45295a"
+    },
+    {
+      "baseline_compatibility": "BLOCKED_SOURCE_MAPPING",
+      "chain_mapping_status": "PASS_SOURCE_CHAIN_MAPPING",
+      "chains": {
+        "A": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 198,
+          "residue_count": 198,
+          "sequence": "SVAPTMMNVLYAGIDNPINIAVPGVAQQNVSATINNGTLTRRGNLWIARPTKVGSEAIISVTAQSGGRTIQMAKTTLRVRALPDPLPYIEYKDVQGNTKRFKGGRLGKREILAAGGIKAALDDDLLEVNYTVVKFQLVFYDSMGNSIPEVSDGASFSERQKRQIQNLGKGKRFYVTEVIARGPDGIERKIPAIEVIVN"
+        },
+        "B": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 202,
+          "residue_count": 202,
+          "sequence": "EPMASVAPTMMNVLYAGIDNPINIAVPGVAQQNVSATINNGTLTRRGNLWIARPTKVGSEAIISVTAQSGGRTIQMAKTTLRVRALPDPLPYIEYKDVQGNTKRFKGGRLGKREILAAGGIKAALDDDLLEVNYTVVKFQLVFYDSMGNSIPEVSDGASFSERQKRQIQNLGKGKRFYVTEVIARGPDGIERKIPAIEVIVN"
+        }
+      },
+      "description": "PorM-Ct/nb(130)",
+      "docking_type": "unbound",
+      "interaction_type": "nanobody binding",
+      "interface_chains": "A:B",
+      "ligand_chains": [
+        "B"
+      ],
+      "missing_target_file_chains": [],
+      "native_pdb": "6ey6",
+      "notes": [
+        "Source metadata labels ligand as antibody but target-file chain B is PorM-like and metadata ligand range duplicates receptor-domain range; do not treat as nanobody until independently resolved."
+      ],
+      "pmid": "29382829",
+      "receptor_chains": [
+        "A"
+      ],
+      "reported_decoys": 2142,
+      "reported_interface_lengths": "198:202",
+      "semantic_status": "SOURCE_BINDER_LABEL_COORDINATE_MAPPING_UNRESOLVED",
+      "source_components": [
+        {
+          "@common_name": "B2RLE8_PORG3",
+          "@range": "315-516",
+          "@type": "Receptor",
+          "@uniprot": "B2RLE8"
+        },
+        {
+          "@common_name": "antibody",
+          "@range": "315-516",
+          "@type": "Ligand",
+          "@uniprot": "antibody"
+        }
+      ],
+      "source_target_json": "https://scoreset.org/targets/T124.1.json",
+      "source_target_page": "https://scoreset.org/index.php?T124",
+      "source_target_pdb": "https://scoreset.org/targets/T124.1.pdb",
+      "stoichiometry": "AB",
+      "target_id": "T124",
+      "target_json_sha256": "8089c05ec149a0aa4b3fe44aedb31319f7c3a1bdc7aa7e32da98120caf3e46df",
+      "target_pdb_sha256": "dc76240550f8296eeee28600aea7ccaecb8cd5643338c255ad000e5ba909d306"
+    },
+    {
+      "baseline_compatibility": "MULTICHAIN_BINDER_NOT_PRIMARY_SINGLE_BINDER_QUEUE",
+      "chain_mapping_status": "PASS_SOURCE_CHAIN_MAPPING",
+      "chains": {
+        "A": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 584,
+          "residue_count": 584,
+          "sequence": "TKPTFYVCPPPTGSTIVRLEPPRTCPDYHLGKNFTEGIAVVYKENIAAYKFKATVYYKDVIVSTAWAGSSYTQITNRYADRVPIPVSEITDTIDKFGKCSSKATYVRNNHKVEAFNEDKNPQDMPLIASKYNSVGSKAWHTTNDTYMVAGTPGTYRTGTSVNCIIEEVEARSIFPYDSFGLSTGDIIYMSPFFGLRDGAYREHSNYAMDRFHQFEGYRQRDLDTRALLEPAARNFLVTPHLTVGWNWKPKRTEVCSLVKWREVEDVVRDEYAHNFRFTMKTLSTTFISETNEFNLNQIHLSQCVKEEARAIINRIYTTRYNSSHVRTGDIQTYLARGGFVVVFQPLLSNSNRTITTTSSVEFAMLQFTYDHIQEHVNEMLARISSSWCQLQNRERALWSGLFPINPSALASTILDQRVKARILGDVISVSNCPELGSDTRIILQNSMRVSGSTTRCYSRPLISIVSLNGSGTVEGQLGTDNELIMSRDLLEPCVANHKRYFLFGHHYVYYEDYRYVREIAVHDVGMISTYVDLNLTLLKDREFMPLRVYTRDELRDTGLLDYSEIQRRNQMHSLRFYDIDKVVQ"
+        },
+        "H": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 128,
+          "residue_count": 128,
+          "sequence": "QVQLVQSGAEVKKPGSSVKVSCKASGGTFSNFAISWVRQAPGQGLEWMGRIMPLFVTSTYAQKFQGRVTISADASTSTAYMELSSLRSDDTAMYYCARDITAPGAAPTPLNFYGMDVWGQGTTVTVSS"
+        },
+        "L": {
+          "all_n_ca_c_o_complete": true,
+          "n_ca_c_o_complete_count": 106,
+          "residue_count": 106,
+          "sequence": "DIQMTQSPSTLSASVGDRVTITCRASQTISTWLAWYQQTPRKAPKLMIYKASILENGVPSRFSGSGSGTEFTLTISSLQPEDFATYYCQQYKSYPWTFGQGTKVEI"
+        }
+      },
+      "description": "MC Ab 93k bound to varicella-zoster virus glycoprotein gB",
+      "docking_type": "unbound",
+      "interaction_type": "antigen/antibody",
+      "interface_chains": "A:HL",
+      "ligand_chains": [
+        "H",
+        "L"
+      ],
+      "missing_target_file_chains": [],
+      "native_pdb": "6vn1",
+      "notes": [],
+      "pmid": "32811830",
+      "receptor_chains": [
+        "A"
+      ],
+      "reported_decoys": 1396,
+      "reported_interface_lengths": "584:128/106",
+      "semantic_status": "BINDER_SPECIFIC_SOURCE_DESCRIPTION",
+      "source_components": [
+        {
+          "@common_name": "GB_VZVD",
+          "@range": "115-736",
+          "@type": "Receptor",
+          "@uniprot": "P09257"
+        },
+        {
+          "@common_name": "antibody",
+          "@range": "1-128/1-106",
+          "@type": "Ligand",
+          "@uniprot": "antibody"
+        }
+      ],
+      "source_target_json": "https://scoreset.org/targets/T165.1.json",
+      "source_target_page": "https://scoreset.org/index.php?T165",
+      "source_target_pdb": "https://scoreset.org/targets/T165.1.pdb",
+      "stoichiometry": "ABC",
+      "target_id": "T165",
+      "target_json_sha256": "441664e25d45db9c97fd756e67432bc347e0c9de4fcf79322a182bcc48037fbb",
+      "target_pdb_sha256": "dad088de557674dfd2f1f0f75e67e74c3d5b87a863ab0c79133aad49f59d904e"
+    }
+  ],
+  "schema_version": 1,
+  "score_blind": true,
+  "source": {
+    "candidate_count": 10,
+    "info_archive_sha256": "dbad41f979fc805178c441d947fcc16e9c7e0161574649b60a23bcaa80be24d5",
+    "info_archive_url": "https://scoreset.org/archive/Scoreset_v2022_Info.tar.bz2",
+    "name": "CAPRI Scoreset v2022",
+    "query_rule": "interaction_type in {antigen/antibody, nanobody binding, artificial binding}; no source-label exclusion before coordinate review",
+    "reported_decoys_total": 17159,
+    "scoreset_json_bytes": 119938,
+    "scoreset_json_sha256": "8181735d759aedd687282015173479a0b7c225090845bc98905239915e58602e",
+    "scoreset_json_url": "https://scoreset.org/scoreset.json",
+    "source_total_targets": 96,
+    "targets_archive_sha256": "dcdfb2a54c14fd486241bee928776954d4c9ce531211d597b855b7b671b5bba2",
+    "targets_archive_url": "https://scoreset.org/archive/Scoreset_v2022_Targets.tar.bz2"
+  },
+  "status": "SOURCE_AND_CHAIN_MAPPING_FROZEN_NO_MODEL_SCORING"
+}
