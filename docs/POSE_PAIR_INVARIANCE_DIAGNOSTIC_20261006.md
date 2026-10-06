@@ -6,7 +6,7 @@
 python scripts/audit_pose_pair_invariance.py native.pdb decoy.pdb \
   --binder-chain B --target-chain A \
   --design-residue 42 --design-residue 43A > pose_audit.json
-python -m unittest tests/test_pose_pair_invariance.py
+python tests/test_pose_pair_invariance.py
 ```
 
 The caller supplies exact PDB author residue IDs and chain mapping. The script **rejects** changed chain residue identifiers/order, residue names, duplicate selected atoms and missing N/CA/C/O. It independently superposes binder and target backbones using a proper Kabsch rotation, reports both internal RMSDs, and reports target displacement after binder alignment. This distinguishes a global coordinate-frame change from a relative target-binder pose change. It then counts C-alpha target contacts (default 8 Å), heavy-atom target contacts (default 5 Å), and full-interface interchain heavy-atom pairs below a descriptive clash cutoff (default 2 Å), including per-frozen-binder-position contact retention.
