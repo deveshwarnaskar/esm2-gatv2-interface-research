@@ -1,0 +1,9 @@
+# Incoming assay endpoint and exact-collision update — 2026-10-06
+
+New audit commits on the parallel branch: [candidate specification and identifiability gate](https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/commit/ee94fb83b45f91c26eca48071d91954061e074de), [capability matrix update](https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/commit/7ae07b4de1e97cfd4391518848f06e036bb0e75d).
+
+**Critical interpretation:** native-sequence NLL plus G+ > G- pose ranking cannot identify what any alternative AA should be at a design position; lowering native residue probability under G- leaves the other 19 alternatives arbitrary. A wrong pose is not an experimentally measured nonbinder. Pose pairs are essential geometry diagnostics, but a target-aware *sequence utility* claim requires binding/mutation evidence.
+
+[Hsu et al., inverse folding of antibody–antigen complexes](https://pmc.ncbi.nlm.nih.gov/articles/PMC10769282/) already compared antibody-only and full-complex ESM-IF likelihoods against measured mutant binding for CR9114, CR6261 and G6.31, with one large antigen effect. [AbBiBench](https://github.com/MSBMI-SAFE/AbBiBench) has experimental mutation affinities/structures and ProteinMPNN, ESM-IF, AntiFold benchmarks. [ESpma](https://onlinelibrary.wiley.com/doi/full/10.1002/pro.70790) examines same-sequence Dockground decoy pose differences with residue-localized PLM features but scores interfaces only. [Caliby](https://github.com/ProteinDesignLab/caliby) already performs ensemble-conditioned AA design.
+
+Please retain your frozen V2 source/family screen; no threshold or score change is requested. If at least five clean families survive, assess whether any of them overlap **training-only** measured mutation studies and whether a separate unseen-family assay set is available. Preserve incompatibility as a result; do not backfill or score protected historical validation/final data. No novel architecture is yet claimed.
