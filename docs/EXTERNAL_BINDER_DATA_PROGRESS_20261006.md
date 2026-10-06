@@ -111,3 +111,24 @@ Branch base: `e59d4ee4e6f69bbc7008f418fcd4654eb71556d4`.
 ### NOVELTY CLAIMS
 
 **NONE.**
+
+## 2026-10-06 — checkpoint 4: T050 pose thresholds frozen before archive-wide scan
+
+### FACTS
+
+- CAPRI T050 is the sole family-clean binder-specific lead from the frozen source/family gates.
+- The official predictor archive was independently acquired: 27,578,352 bytes, SHA256 `c158b2cf09628c8189f09398366e4f8663cd1797c5efc08d4b629666992f980f`; predictor CSV SHA256 `7b5f75e246433f1b7bbddb55177b14ba4595fb085a8f45e325ec9d572814a160`.
+- `docs/EXTERNAL_T050_POSE_GATE_20261006.md` freezes mapping, rigid-transform, contact-retention, clash, interface-burden, distinctness and deterministic tie-break rules before the archive-wide physical scan and before any sequence-model/baseline score.
+- Because source models may change sequence/backbone, the planned G- is explicitly a source-derived relative-pose transform applied to the unchanged native binder coordinates after score-blind mapping/superposition checks. It is not relabeled as an untouched source decoy.
+
+### FAILURES
+
+- The previously inspected first predictor model is not a direct fixed-backbone control because source chain lengths differ from native. It remains preserved as source evidence, not repaired by manual residue selection.
+
+### HYPOTHESES
+
+- At least one source-derived T050 transform may retain target contact at every frozen native design position while remaining physically plausible and geometrically distinct. This is untested at this checkpoint.
+
+### NOVELTY CLAIMS
+
+**NONE.**
