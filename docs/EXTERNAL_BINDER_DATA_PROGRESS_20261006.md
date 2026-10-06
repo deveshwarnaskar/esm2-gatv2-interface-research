@@ -361,3 +361,45 @@ Branch base: `e59d4ee4e6f69bbc7008f418fcd4654eb71556d4`.
 ### NOVELTY CLAIMS
 
 **NONE.**
+﻿
+## 2026-10-06 — checkpoint 12: V5 deterministic RCSB source inventory frozen
+
+### FACTS
+
+- The frozen official RCSB full-text query returned 92 experimental entries for `de novo designed binder`.
+- Fourteen query entries were already reviewed in V3/V4 and were excluded from new-addition counting by provenance.
+- Source filtering used official metadata and experimental coordinates only and produced 13 new source-eligible records with 79 preserved rejections and zero metadata-fetch failures.
+- Source inventory SHA256: `6f44f7e8505eec639e0dddbadf370b4eae40d3ef4503d670c16934adf7b5dadb`.
+
+### FAILURES
+
+- Source eligibility alone does not establish independence or a valid competing pose.
+
+### HYPOTHESES
+
+- Some of the deterministic query additions may increase the clean non-immunoglobulin family count above the frozen threshold.
+
+### NOVELTY CLAIMS
+
+**NONE.**
+
+## 2026-10-06 — checkpoint 13: V5 family/domain gate passed prospectively
+
+### FACTS
+
+- Of 13 new V5 source-eligible records, six are anchor-clean: `9DIS`, `8SK7`, `7ZSS`, `7ZRV`, `22XC`, `9DNN`; seven are anchor-tainted and preserved.
+- With the four locked V4-clean records, the clean union contains 10 records in **9 transitive family components**. `7ZSS`/`7ZRV` are one family.
+- The preregistered minimum was >=5 clean binder-specific components. V5 therefore passes the family gate without changing any threshold.
+- Family manifest SHA256: `1700ebebf3b6fc87459cddd9ae0ecfb2b4066d0fccfdabe1338f52ebceee639e`.
+
+### FAILURES
+
+- No clean V5 family has yet passed a prospective same-backbone, contact-retaining competing-pose gate. Baseline sequence scoring remains blocked until that gate is frozen and executed.
+
+### HYPOTHESES
+
+- A single frozen non-Dockground rigid-body docking protocol may produce physically plausible competing poses in at least five of the nine clean families.
+
+### NOVELTY CLAIMS
+
+**NONE.**
