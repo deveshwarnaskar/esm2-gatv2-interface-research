@@ -1,0 +1,30 @@
+name: AB-Bind frozen measured differential analysis
+on:
+  push:
+    branches: [research/counterfactual-interface-contribution-20261004]
+    paths: [.github/workflows/ab_bind_differential_analysis.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned analysis dependencies
+        run: python -m pip install 'numpy==1.26.4' 'scipy==1.15.3'
+      - name: Apply frozen three-panel assay analysis
+        run: |
+          python scripts/ab_bind_differential_analysis.py \
+            --predictions results/ab_bind_mpnn_differential_20261007/aggregate.json \
+            --output results/ab_bind_differential_analysis_20261007/aggregate.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ab-bind-measured-differential
+          path: results/ab_bind_differential_analysis_20261007/aggregate.json
+          if-no-files-found: warn
