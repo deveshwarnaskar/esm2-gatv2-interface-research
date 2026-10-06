@@ -249,3 +249,27 @@ Branch base: `e59d4ee4e6f69bbc7008f418fcd4654eb71556d4`.
 ### NOVELTY CLAIMS
 
 **NONE.**
+
+## 2026-10-06 — checkpoint 10: non-immunoglobulin V3 source and family gate
+
+### FACTS
+
+- V3 froze nine experimentally resolved non-immunoglobulin designed-binder complexes from Cao 2022, BindCraft 2025 and beta-pairing RFdiffusion 2025 before family screening.
+- All 9/9 passed source-level chain presence, native-contact and N/CA/C/O completeness checks.
+- The unchanged both-chain family/domain screen left exactly three clean records/components: `7N3T`, `9HAC`, `9HAD`.
+- Six records were excluded by protected overlap/homology; the manifest preserves the exact direct or chain-level reason.
+- Frozen pass threshold was >=5 clean components, so V3 status is `V3_FAMILY_GATE_FAIL_LT5_CLEAN_COMPONENTS`.
+- Family manifest SHA256: `93530a316be18feb4817f107fc16f996671d83ee7a97506ee4a2dbc63ab5a809`.
+
+### FAILURES
+
+- V3 yields only 3 independent components, so pose generation and baseline scoring remain blocked.
+- The protected family rule was not weakened and no rejected structure was backfilled.
+
+### HYPOTHESES
+
+- Additional official experimentally resolved non-immunoglobulin binder structures may expand the locked three clean components to the preregistered minimum without changing thresholds.
+
+### NOVELTY CLAIMS
+
+**NONE.**
