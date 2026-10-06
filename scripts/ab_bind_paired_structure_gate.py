@@ -60,7 +60,9 @@ def rmsd(a: np.ndarray, b: np.ndarray) -> float:
 
 def screen(cache: Path) -> dict:
     raw, source_sha = fetch("AB-Bind_experimental_data.csv", 1_000_000)
-    rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
+    # Upstream CSV contains legacy single-byte characters in reference text.
+    # All selected PDB IDs, mutations and assay tokens are ASCII.
+    rows = list(csv.DictReader(io.StringIO(raw.decode("latin-1"))))
     if len(rows) != 1101:
         raise ValueError("AB-Bind source row count changed")
     paths = {}
