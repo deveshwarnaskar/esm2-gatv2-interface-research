@@ -6,7 +6,7 @@ from collections import OrderedDict
 
 import numpy as np
 
-ROOT=Path('/home/dev/esm2-gatv2-interface-research')
+ROOT=Path(__file__).resolve().parents[2]
 FAM=ROOT/'results/external_binder_family_screen_v5_20261006/manifest.json'
 V3=ROOT/'results/external_binder_source_v3_20261006/source_inventory.json'
 V4=ROOT/'results/external_binder_source_v4_20261006/source_inventory.json'

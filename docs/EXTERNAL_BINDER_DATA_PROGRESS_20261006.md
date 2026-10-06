@@ -450,3 +450,26 @@ Branch base: `e59d4ee4e6f69bbc7008f418fcd4654eb71556d4`.
 
 - A direct `workflow_dispatch` attempt returned GitHub HTTP 404 because the new workflow file does not exist on the repository default branch; no job was launched by that failed request.
 - To keep branch isolation and avoid touching `main`, the workflow was versioned to trigger only when its own file is pushed on `research/independent-binder-baselines-20261006`. That path-scoped push is the single intended launch of the bounded 9-family matrix.
+
+## 2026-10-06 — checkpoint 16: first V5 Actions attempt failed before docking; path defect fixed
+
+### FACTS
+
+- The single bounded Actions run is `37505829491`: `https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/actions/runs/37505829491` at head `6dbaf36d44521949eddbb2c4a6fab06bf271fa2d`.
+- All nine matrix jobs installed LightDock/runtime dependencies successfully and then failed in the score-blind preparation step before any docking pose was generated or audited.
+- Every matrix job failed at the same implementation defect: `prepare_external_binder_v5_lightdock.py` used the local absolute repository path `/home/dev/esm2-gatv2-interface-research`, which is absent on GitHub-hosted runners.
+- This is an execution-path failure, not a family/pose/model result. Passing-pose count is **UNKNOWN**, not zero.
+- The preparer has been fixed to derive repository root from its own file location (`Path(__file__).resolve().parents[2]`). The corrected script reproduces the frozen `9DIS` source hash/chain/design-position preparation locally.
+- No second Actions run is launched automatically because the handoff explicitly requested launching the bounded long job once. The corrected code is preserved for a later authorized retry or another equivalent execution environment.
+
+### FAILURES
+
+- Run `37505829491` produced zero scientific pose audits because preparation never began on any of the nine families.
+
+### HYPOTHESES
+
+- With the path defect removed, the unchanged LightDock protocol can execute in the same hosted environment; this remains untested until an authorized retry or equivalent execution.
+
+### NOVELTY CLAIMS
+
+**NONE.**
