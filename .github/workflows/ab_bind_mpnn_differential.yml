@@ -1,0 +1,42 @@
+name: AB-Bind blinded official ProteinMPNN target differential
+on:
+  push:
+    branches: [research/counterfactual-interface-contribution-20261004]
+    paths: [.github/workflows/ab_bind_mpnn_differential.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned CPU runtime
+        run: |
+          python -m pip install 'torch==2.5.1+cpu' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'numpy==1.26.4' 'gemmi==0.7.3'
+      - name: Fetch and verify official full-backbone ProteinMPNN
+        run: |
+          mkdir -p /tmp/official_mpnn
+          curl -fL --retry 5 https://raw.githubusercontent.com/dauparas/ProteinMPNN/8907e6671bfbfc92303b5f79c4b5e6ce47cdef57/protein_mpnn_utils.py -o /tmp/official_mpnn/protein_mpnn_utils.py
+          curl -fL --retry 5 https://raw.githubusercontent.com/dauparas/ProteinMPNN/8907e6671bfbfc92303b5f79c4b5e6ce47cdef57/vanilla_model_weights/v_48_020.pt -o /tmp/official_mpnn/v_48_020.pt
+          echo '74c8f9b7553422a7a0bbd705874844ee103c8926c2c96f154a87e0b824071e1b  /tmp/official_mpnn/protein_mpnn_utils.py' | sha256sum -c
+          echo 'c9cb4a671d79604111231f8dbfc7c590e06f1197453b7a6854ac6661a642f5bd  /tmp/official_mpnn/v_48_020.pt' | sha256sum -c
+      - name: Score fixed 51 paired mutations without outcomes
+        run: |
+          python scripts/ab_bind_mpnn_differential.py \
+            --geometry results/ab_bind_paired_structure_gate_20261007/aggregate.json \
+            --source /tmp/official_mpnn/protein_mpnn_utils.py \
+            --weight /tmp/official_mpnn/v_48_020.pt \
+            --cache /tmp/ab_bind_mpnn_structures \
+            --output results/ab_bind_mpnn_differential_20261007/aggregate.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ab-bind-mpnn-differential
+          path: results/ab_bind_mpnn_differential_20261007/aggregate.json
+          if-no-files-found: warn
