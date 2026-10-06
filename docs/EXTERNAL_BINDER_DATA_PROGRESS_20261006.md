@@ -158,3 +158,26 @@ Branch base: `e59d4ee4e6f69bbc7008f418fcd4654eb71556d4`.
 ### NOVELTY CLAIMS
 
 **NONE.**
+
+## 2026-10-06 — checkpoint 6: external data gate closed negative; Gate C blocked
+
+### FACTS
+
+- The full frozen source/family/pose sequence is summarized in `docs/EXTERNAL_BINDER_DATA_BASELINE_DECISION_20261006.md`.
+- The both-chain family/domain screen left three clean CAPRI records but only one source-described binder-specific record, T050; the bounded SAbDab2 set left zero clean records under the frozen relation.
+- T050 then failed the prospectively frozen competing-pose gate: 0/357 predictor models produced a source-derived, fixed-native-backbone G- passing all mapping, contact-retention, interface-burden, clash and distinctness requirements.
+- Gate C baseline sequence scoring is therefore not authorized on this cohort. No ProteinMPNN/LigandMPNN/RedNet/AntiFold/ESM/PST/successor external score was generated for selection, and no original validation/final holdout record was model-scored.
+
+### FAILURES
+
+- Current frozen external sources do not yield a multi-family binder-specific confirmation cohort with physically eligible contact-retaining competing poses.
+- G0 remains a valid no-contact/dissociation control but cannot substitute for the missing competing-pose endpoint.
+
+### HYPOTHESES
+
+- The narrow same-target, same-native-backbone, contact-retaining alternate-pose sequence-preference question remains experimentally unresolved; current data cannot test it defensibly.
+- Any future attempt must use a newly versioned prospective source/decoy protocol rather than relaxing or backfilling the failed T050/SAbDab2 gates.
+
+### NOVELTY CLAIMS
+
+**NONE.**
