@@ -5,7 +5,7 @@ Protocol: [metadata/endpoint freeze](../../docs/ANTHROPIC_BINDER_V3_METADATA_END
 ## Exact coverage (not model performance)
 
 - 1,440 designs indexed; 1,254 measured on Twist.
-- 719 same-design human assay + mouse ortholog antigen; 599 of these also have cynomolgus ortholog antigen. These counts are **assay coverage**, not binder hits or a validated Kd contrast. Five relevant target labels with both mouse/cyno coverage plus EGFR/IL-7Ra/PD-L1/TNFa/TREM2/TrkA and mouse-only 15-PGDH/VEGF-A; per-target counts in JSON.
+- 719 same-design human assay + mouse ortholog antigen; 599 of these also have cynomolgus ortholog antigen. These counts are **assay coverage**, not binder hits or a validated Kd contrast. Six target labels have both mouse/cynomolgus coverage (EGFR, IL-7Ra, PD-L1, TNFa, TREM2, TrkA), and two have mouse-only coverage (15-PGDH, VEGF-A); per-target counts are in the JSON.
 - 444 pairs-or-larger design lineage groups with a shared first-step `ancestor_design_id` and >1 distinct sequence, covering 990 designs. **Lineage does not prove identical N/CA/C/O binder coordinates, identical relative target pose, or controlled design positions.**
 - Zero first-step lineage missing. No binding outcome, `binder_final`, kinetic Kd, design-model confidence, per-record sequence, or holdout score was inspected. Local synthetic-schema smoke test verified joins and aggregate counting; the full Actions run also passed its source checksum and 1,440-row assertions.
 
