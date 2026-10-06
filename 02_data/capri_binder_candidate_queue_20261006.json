@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "status": "METADATA_ONLY_CANDIDATE_QUEUE_FROZEN_BEFORE_MODEL_SCORING",
+  "accessed_utc": "2026-10-06",
+  "source_release": "CAPRI scoreset v2022",
+  "source_json_url": "https://scoreset.org/scoreset.json",
+  "source_download_page": "https://scoreset.org/index.php?download",
+  "query_rule": "All source interaction_type == antigen/antibody OR nanobody binding OR artificial binding; no exclusions before coordinate verification and family screening",
+  "source_total_targets": 96,
+  "candidate_targets": 10,
+  "reported_decoys_total": 17159,
+  "target_records": [
+    {
+      "target_id": "T042",
+      "native_pdb": "2WQH",
+      "pmid": "20455268",
+      "description": "Oligomeric assembly of a designed tetratricopeptide",
+      "interaction_type": "artificial binding",
+      "docking_type": "unbound",
+      "stoichiometry": "A2",
+      "components": [
+        {
+          "@type": "Receptor",
+          "@uniprot": "designed",
+          "@common_name": "designed",
+          "@range": "105-229"
+        },
+        {
+          "@type": "Ligand",
+          "@uniprot": "designed",
+          "@common_name": "designed",
+          "@range": "209-333"
+        }
+      ],
+      "reported_decoys": 278,
+      "review_status": "UNSCREENED_CANDIDATE_DO_NOT_SCORE",
+      "notes": ""
+    },
+    {
+      "target_id": "T050",
+      "native_pdb": "3R2X",
+      "pmid": "21566186",
+      "description": "HB36.3 designed protein/flu hemagglutinin",
+      "interaction_type": "antigen/antibody",
+      "docking_type": "unbound",
+      "stoichiometry": "ABC",
+      "components": [
+        {
+          "@type": "Receptor",
+          "@uniprot": "Q9WFX3",
+          "@common_name": "HEMA_I18A0",
+          "@range": "7-328/1-173"
+        },
+        {
+          "@type": "Ligand",
+          "@uniprot": "designed",
+          "@common_name": "designed",
+          "@range": "1-93"
+        }
+      ],
+      "reported_decoys": 1948,
+      "review_status": "UNSCREENED_CANDIDATE_DO_NOT_SCORE",
+      "notes": ""
+    },
+    {
+      "target_id": "T053",
+      "native_pdb": "4JW2",
+      "pmid": "24014183",
+      "description": "Designed Rep4/Rep2 alpha-repeat complex",
+      "interaction_type": "artificial binding",
+      "docking_type": "unbound",
+      "stoichiometry": "AB",
+      "components": [
+        {
+          "@type": "Receptor",
+          "@uniprot": "designed",
+          "@common_name": "designed",
+          "@range": "6-196"
+        },
+        {
+          "@type": "Ligand",
+          "@uniprot": "designed",
+          "@common_name": "designed",
+          "@range": "1-93"
+        }
+      ],
+      "reported_decoys": 1914,
+      "review_status": "UNSCREENED_CANDIDATE_DO_NOT_SCORE",
+      "notes": ""
+    },
+    {
+      "target_id": "T054",
+      "native_pdb": "4JW3",
+      "pmid": "24014183",
+      "description": "Designed neocarzinostatin/Rep16 alpha-repeat complex",
+      "interaction_type": "artificial binding",
+      "docking_type": "unbound",
+      "stoichiometry": "AB",
+      "components": [
+        {
+          "@type": "Receptor",
+          "@uniprot": "designed",
+          "@common_name": "designed",
+          "@range": "1-115"
+        },
+        {
+          "@type": "Ligand",
+          "@uniprot": "P0A3S0",
+          "@common_name": "NCZS_STRML",
+          "@range": "6-114"
+        }
+      ],
+      "reported_decoys": 1907,
+      "review_status": "UNSCREENED_CANDIDATE_DO_NOT_SCORE",
+      "notes": ""
+    },
+    {
+      "target_id": "T088",
+      "native_pdb": "6R60",
+      "pmid": "31613220",
+      "description": "WRAP-5 synthetic construct",
+      "interaction_type": "artificial binding",
+      "docking_type": "unbound",
+      "stoichiometry": "A2",
+      "components": {
+        "@type": "Monomer",
+        "@uniprot": "B2J0I0",
+        "@common_name": "B2J0I0_NOSP7",
+        "@range": "3-207"
+      },
+      "reported_decoys": 1301,
+      "review_status": "UNSCREENED_CANDIDATE_DO_NOT_SCORE",
+      "notes": ""
+    },
+    {
+      "target_id": "T096",
+      "native_pdb": "4XL5",
+      "pmid": "26182430",
+      "description": "artificial alpha-repeat eGFP-binder",
+      "interaction_type": "artificial binding",
+      "docking_type": "unbound",
+      "stoichiometry": "AB",
+      "components": [
+        {
+          "@type": "Receptor",
+          "@uniprot": "P42212",
+          "@common_name": "GFP_AEQVI",
+          "@range": "1-253"
+        },
+        {
+          "@type": "Ligand",
+          "@uniprot": "designed",
+          "@common_name": "designed",
+          "@range": "1-263"
+        }
+      ],
+      "reported_decoys": 1843,
+      "review_status": "UNSCREENED_CANDIDATE_DO_NOT_SCORE",
+      "notes": ""
+    },
+    {
+      "target_id": "T097",
+      "native_pdb": "4XVP",
+      "pmid": "26182430",
+      "description": "artificial alpha-repeat eGFP-binder",
+      "interaction_type": "artificial binding",
+      "docking_type": "unbound",
+      "stoichiometry": "AB",
+      "components": [
+        {
+          "@type": "Receptor",
+          "@uniprot": "P42212",
+          "@common_name": "GFP_AEQVI",
+          "@range": "1-253"
+        },
+        {
+          "@type": "Ligand",
+          "@uniprot": "designed",
+          "@common_name": "designed",
+          "@range": "1-170"
+        }
+      ],
+      "reported_decoys": 1837,
+      "review_status": "UNSCREENED_CANDIDATE_DO_NOT_SCORE",
+      "notes": ""
+    },
+    {
+      "target_id": "T123",
+      "native_pdb": "6EY0",
+      "pmid": "29382829",
+      "description": "PorM-Nt/nb(02)",
+      "interaction_type": "nanobody binding",
+      "docking_type": "unbound",
+      "stoichiometry": "AB",
+      "components": [
+        {
+          "@type": "Receptor",
+          "@uniprot": "B2RLE8",
+          "@common_name": "B2RLE8_PORG3",
+          "@range": "44-217"
+        },
+        {
+          "@type": "Ligand",
+          "@uniprot": "antibody",
+          "@common_name": "antibody",
+          "@range": "1-113"
+        }
+      ],
+      "reported_decoys": 2593,
+      "review_status": "UNSCREENED_CANDIDATE_DO_NOT_SCORE",
+      "notes": ""
+    },
+    {
+      "target_id": "T124",
+      "native_pdb": "6EY6",
+      "pmid": "29382829",
+      "description": "PorM-Ct/nb(130)",
+      "interaction_type": "nanobody binding",
+      "docking_type": "unbound",
+      "stoichiometry": "AB",
+      "components": [
+        {
+          "@type": "Receptor",
+          "@uniprot": "B2RLE8",
+          "@common_name": "B2RLE8_PORG3",
+          "@range": "315-516"
+        },
+        {
+          "@type": "Ligand",
+          "@uniprot": "antibody",
+          "@common_name": "antibody",
+          "@range": "315-516"
+        }
+      ],
+      "reported_decoys": 2142,
+      "review_status": "UNSCREENED_CANDIDATE_DO_NOT_SCORE",
+      "notes": "Ligand range appears identical to target-domain range in source metadata; verify source coordinates and chain mapping."
+    },
+    {
+      "target_id": "T165",
+      "native_pdb": "6VN1",
+      "pmid": "32811830",
+      "description": "MC Ab 93k bound to varicella-zoster virus glycoprotein gB",
+      "interaction_type": "antigen/antibody",
+      "docking_type": "unbound",
+      "stoichiometry": "ABC",
+      "components": [
+        {
+          "@type": "Receptor",
+          "@uniprot": "P09257",
+          "@common_name": "GB_VZVD",
+          "@range": "115-736"
+        },
+        {
+          "@type": "Ligand",
+          "@uniprot": "antibody",
+          "@common_name": "antibody",
+          "@range": "1-128/1-106"
+        }
+      ],
+      "reported_decoys": 1396,
+      "review_status": "UNSCREENED_CANDIDATE_DO_NOT_SCORE",
+      "notes": ""
+    }
+  ],
+  "limitations": [
+    "Metadata is not a family-independent cohort; no historical or holdout overlap screen done.",
+    "Artificial binding includes designed self-assemblies and does not automatically imply target-conditioned binder design.",
+    "Two nanobody targets share target protein; two eGFP targets share target protein.",
+    "No decoy contacts, all-atom checks, chain mapping or pretrained baseline scores examined.",
+    "Original validation/final holdouts remain selection-untouched."
+  ]
+}
