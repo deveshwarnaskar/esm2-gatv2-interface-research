@@ -473,3 +473,51 @@ Branch base: `e59d4ee4e6f69bbc7008f418fcd4654eb71556d4`.
 ### NOVELTY CLAIMS
 
 **NONE.**
+
+## 2026-10-07 — checkpoint 17: V5 external competing-pose gate closes negative
+
+### FACTS
+
+- The corrected local execution used official LightDock `1.0.0rc2` with the unchanged frozen V5 protocol on all nine independent family representatives. A user-space Zig compiler was used only to build dependencies because local WSL has no system `cc`; no docking or physical threshold changed.
+- Every representative generated and audited 30 swarm-0 candidates: **270 candidates total**.
+- **0/270 poses and 0/9 families passed the complete competing-pose gate.** The preregistered requirement was >=5/9 families, so aggregate status is `V5_POSE_GATE_FAIL_LT5_FAMILIES`.
+- Overlapping failure counts are: C-alpha design-position contact retention 259/270; severe clash 247/270; heavy-contact retention 236/270; C-alpha interface burden 162/270; heavy interface burden 160/270.
+- Every G0 null control retained zero design-position contacts.
+- The complete machine-readable aggregate SHA256 is `9e8712673864d0a778666b8c621f0acb531a5ca4eb4e5d29f817b1e5039d4ebb`; all nine per-family audits and their hashes are preserved under `results/external_binder_pose_v5_20261007/`.
+- An independent repeat of the full `9DIS` local generation/audit reproduced the exact audit SHA256 `f81780f186675a01a14cc1711e645ad04fc190e5fec65eeaf3ab6b0dc1cdf16f`.
+- The one earlier Actions run `37505829491` remains an execution-path failure before docking and was not relaunched. It is not counted as scientific evidence.
+- Because the frozen pose gate failed, the conditional ProteinMPNN/LigandMPNN baseline gate remains **unexecuted**. No sequence-model score was generated for V5 selection or interpretation.
+
+### FAILURES
+
+- The current independent LightDock protocol cannot produce a multi-family cohort that simultaneously keeps the native binder backbone, preserves target contact at the same frozen design positions, avoids severe clashes and remains a distinct competing pose.
+- V5 cannot support the pose-specific amino-acid-preference experiment; G0/no-contact controls cannot be substituted for G-.
+
+### HYPOTHESES
+
+- The unresolved target-conditioned sequence-utility question may still be testable with assay-anchored mutation/design data, or with a future newly versioned independent pose source/generator. V5 itself cannot answer it.
+
+### NOVELTY CLAIMS
+
+**NONE.**
+
+## 2026-10-07 — checkpoint 18: V5 checksum ledgers reconciled
+
+### FACTS
+
+- Verification found stale `SHA256SUMS` entries for V5 source/family README files and the family manifest after earlier content updates. The underlying canonical files were not changed during this checkpoint.
+- The canonical V5 source inventory remains SHA256 `6f44f7e8505eec639e0dddbadf370b4eae40d3ef4503d670c16934adf7b5dadb`.
+- The canonical V5 family manifest remains SHA256 `1700ebebf3b6fc87459cddd9ae0ecfb2b4066d0fccfdabe1338f52ebceee639e`, matching the pose preparer's frozen checksum guard.
+- `SHA256SUMS` was regenerated for `external_binder_source_v5_inventory_20261006`, `external_binder_family_screen_v5_20261006`, and the new V5 pose-result directory; `sha256sum -c` now passes for all listed files.
+
+### FAILURES
+
+- The previous checksum ledgers were stale metadata and must not be used as provenance for the current branch state.
+
+### HYPOTHESES
+
+- None.
+
+### NOVELTY CLAIMS
+
+**NONE.**

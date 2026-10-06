@@ -1,0 +1,129 @@
+{
+  "confirmation_family_ids": [],
+  "development_family_ids": [],
+  "expected_representatives": [
+    "22xc",
+    "7n3t",
+    "7zrv",
+    "8sk7",
+    "9dis",
+    "9dnn",
+    "9hac",
+    "9had",
+    "9s83"
+  ],
+  "guardrails": [
+    "Primary pose is the lowest eligible LightDock serial under the frozen per-family audit.",
+    "Development/confirmation split is deterministic by sorted family hash only after pose eligibility.",
+    "No ProteinMPNN/LigandMPNN/successor score enters pose selection or split."
+  ],
+  "minimum_passing_families": 5,
+  "missing_representatives": [],
+  "model_outputs_read": false,
+  "novelty_claim": "NONE",
+  "passing_family_count": 0,
+  "rows": [
+    {
+      "audit_path": "results/external_binder_pose_v5_20261007/v5_local_pose_22xc_audit.json",
+      "audit_sha256": "7a956bad6eb6827b056bedc7012b964e4fff9319b058563625116a3de919876d",
+      "candidate_count": 30,
+      "eligible_count": 0,
+      "family_id": "4622345b9ec4b15be5d2",
+      "passed": false,
+      "pdb_id": "22xc",
+      "primary_pose_file": null,
+      "primary_pose_serial": null
+    },
+    {
+      "audit_path": "results/external_binder_pose_v5_20261007/v5_local_pose_7n3t_audit.json",
+      "audit_sha256": "bee5b9f2bb5ed78558c09e7b2b8ead1d637a82ab2ba51df9e319a6499a92b36b",
+      "candidate_count": 30,
+      "eligible_count": 0,
+      "family_id": "8c4651ffdddeed370177",
+      "passed": false,
+      "pdb_id": "7n3t",
+      "primary_pose_file": null,
+      "primary_pose_serial": null
+    },
+    {
+      "audit_path": "results/external_binder_pose_v5_20261007/v5_local_pose_7zrv_audit.json",
+      "audit_sha256": "a2906a56fe4ca694fe218af0eb19e9d57b1b27953df1098caee8d619ee4a72c8",
+      "candidate_count": 30,
+      "eligible_count": 0,
+      "family_id": "56fc9eddf26a2cbbaae2",
+      "passed": false,
+      "pdb_id": "7zrv",
+      "primary_pose_file": null,
+      "primary_pose_serial": null
+    },
+    {
+      "audit_path": "results/external_binder_pose_v5_20261007/v5_local_pose_8sk7_audit.json",
+      "audit_sha256": "9614ba329edab16a749b38852007095751488b07911242b75eb0f89e7a04a4d2",
+      "candidate_count": 30,
+      "eligible_count": 0,
+      "family_id": "1e12b536885a552a6c3f",
+      "passed": false,
+      "pdb_id": "8sk7",
+      "primary_pose_file": null,
+      "primary_pose_serial": null
+    },
+    {
+      "audit_path": "results/external_binder_pose_v5_20261007/v5_local_pose_9dis_audit.json",
+      "audit_sha256": "f81780f186675a01a14cc1711e645ad04fc190e5fec65eeaf3ab6b0dc1cdf16f",
+      "candidate_count": 30,
+      "eligible_count": 0,
+      "family_id": "1f4ead6f139b8cd71434",
+      "passed": false,
+      "pdb_id": "9dis",
+      "primary_pose_file": null,
+      "primary_pose_serial": null
+    },
+    {
+      "audit_path": "results/external_binder_pose_v5_20261007/v5_local_pose_9dnn_audit.json",
+      "audit_sha256": "34d5a446aa6cf6e5c4945842f0527631d3d7722eb0e0d0cc3f50db34c5b14c8f",
+      "candidate_count": 30,
+      "eligible_count": 0,
+      "family_id": "213499543e8d1cf588ef",
+      "passed": false,
+      "pdb_id": "9dnn",
+      "primary_pose_file": null,
+      "primary_pose_serial": null
+    },
+    {
+      "audit_path": "results/external_binder_pose_v5_20261007/v5_local_pose_9hac_audit.json",
+      "audit_sha256": "c755a47c09ebfc82c4dcbcc980f89d7e94fdec2b11bca07e04d21ce3ef9e7d41",
+      "candidate_count": 30,
+      "eligible_count": 0,
+      "family_id": "9ed7cd8a74e06d26e645",
+      "passed": false,
+      "pdb_id": "9hac",
+      "primary_pose_file": null,
+      "primary_pose_serial": null
+    },
+    {
+      "audit_path": "results/external_binder_pose_v5_20261007/v5_local_pose_9had_audit.json",
+      "audit_sha256": "7f5fb30dd7fb5c0aa5c733a67f8dd70e1c935d6712838d1fc9ec54858cddcf27",
+      "candidate_count": 30,
+      "eligible_count": 0,
+      "family_id": "bd324e013152548d8fee",
+      "passed": false,
+      "pdb_id": "9had",
+      "primary_pose_file": null,
+      "primary_pose_serial": null
+    },
+    {
+      "audit_path": "results/external_binder_pose_v5_20261007/v5_local_pose_9s83_audit.json",
+      "audit_sha256": "435774199050174814145b3a7907a32a971852355a36a60eb4fa34232b09019a",
+      "candidate_count": 30,
+      "eligible_count": 0,
+      "family_id": "ffd0540d82e0267b23cf",
+      "passed": false,
+      "pdb_id": "9s83",
+      "primary_pose_file": null,
+      "primary_pose_serial": null
+    }
+  ],
+  "schema_version": 1,
+  "score_blind": true,
+  "status": "V5_POSE_GATE_FAIL_LT5_FAMILIES"
+}
