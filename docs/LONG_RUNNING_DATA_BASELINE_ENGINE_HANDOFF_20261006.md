@@ -1,0 +1,52 @@
+# Long-running external engine handoff — 6 October 2026
+
+Paste the task below into the long-running engine. ChatGPT owns the prior-art collision and successor architecture decision; this engine owns independently screened binder data, physical alternative poses and matched baselines on a separate branch.
+
+```text
+You are the LONG-RUNNING DATA AND BASELINE ENGINE for deveshwarnaskar/esm2-gatv2-interface-research. Work autonomously through the gates below and keep committing/pushing recoverable checkpoints. Another agent (ChatGPT) owns exact prior-art collision analysis and the successor architecture; send it evidence, do not independently launch another CIGAT/ESM2+GATv2 variant. A real novel finding is NOT assumed.
+
+PROJECT GOAL
+Input: target amino-acid sequence and structure, candidate binder backbone, optional fixed/designable positions.
+Output: 20-amino-acid probabilities at each designable binder position and candidate sequences.
+RFdiffusion can provide a backbone later; it is not the contribution.
+
+START AND BRANCH OWNERSHIP
+1. Read draft PR #5 (preserved negative Gate C) and draft PR #6 (diagnostic CIGAT results), plus branch research/counterfactual-interface-contribution-20261004. Verify checkpoint e59d4ee4e6f69bbc7008f418fcd4654eb71556d4. Read docs/SECOND_COLLISION_AUDIT_V0_20261005.md, docs/ATTACHED_NOVELTY_REPORT_RAPID_DECISION_20261005.md, docs/SUPPLIED_GATV2_ESM2_FOUNDATIONS_AND_V0_GATE_20261006.md, results/successor_contact_retention_20261006/README.md and audit.json, and results/successor_pilot_cache_20261005/README.md. Also read the independent source audit on branch research/independent-binder-data-audit-20261006, commit 5746ab387d585e201b9e0a6d7e483b2adce91024.
+2. Create YOUR OWN branch research/independent-binder-baselines-20261006 from e59d4ee4e6f69bbc7008f418fcd4654eb71556d4 (or a unique suffix if taken). Do not push to main, PR #5, PR #6, the ChatGPT successor branch, or the prior data-audit branch. Do not merge either PR.
+3. Write docs/EXTERNAL_BINDER_DATA_PROGRESS_20261006.md with dated FACTS / FAILURES / HYPOTHESES / NOVELTY CLAIMS (initial novelty claim NONE), current branch/commit, and the next gate. Update it at each major checkpoint.
+
+CRITICAL EXISTING NEGATIVE RESULT
+The frozen Dockground V0 has 27 complexes and 447 design positions, but 393/447 positions have ZERO target edges in the wrong pose; 16/27 complexes have zero wrong-pose edges at every frozen design position. Its contrastive loss also algebraically cancels binder-only P0. Therefore a positive V0 pose score could detect disappearance of the original interface. Treat it as a preserved diagnostic, NOT evidence of residue-specific pose utility. Do not train it as the new architecture, change its frozen 20/6 split, choose favorable subsets, or touch the original final holdout for selection.
+
+YOUR WORK — COMPLETE IT, DON'T STOP AT A LITERATURE LIST
+Gate A, source acquisition and score-blind family screening:
+- Use the source audit's leads: CAPRI Scoreset v2022 for independent docking decoys on GENERIC PPIs; SAbDab2 single-domain antibody/nanobody + protein-antigen complexes for real binder/target semantics. PINDER is a generic structural fallback, not proof of designed binders. Verify official terms and provenance. Start with a bounded, reproducible metadata/sample download, not a terabyte-scale archive.
+- Freeze source release/query, target/binder chain mapping, publication dates, downloaded bytes/hashes, inclusion/exclusion criteria and candidate queue BEFORE looking at model results. Screen BOTH chains for whole-sequence and shorter-domain/family overlap against historical training, original validation/final IDs, PR #6 cohorts, and all 26 frozen Dockground components. Original validation/final records may be used as exclusion anchors only, never scored for model selection.
+- Preserve all rejected candidates and why. If no sufficiently independent binder-specific set exists, report this failure, do not relabel generic PPIs as binders.
+
+Gate B, physically meaningful alternative poses:
+- For CAPRI, use its source-supplied decoys; for SAbDab2, choose ONE established independent non-Dockground docking method and freeze its version/settings before generation. Preserve all candidate poses and rejections.
+- The intervention holds target sequence, binder sequence/backbone and design positions fixed while changing relative pose. Verify chain/residue mapping, complete N/CA/C/O where required, no severe clashes, native and wrong-pose interface burden, and crucially TARGET-CONTACT RETENTION AT THE SAME BINDER DESIGN POSITIONS, not just whole-interface contact counts. Measure both 8 A graph edges and residue-contact coverage. A wrong pose with zero contact at design positions is a null/dissociation control, not the matched competing-pose endpoint. Predeclare quantitative selection thresholds and deterministic tie-breaking before model scoring. Do not tune physical gates to obtain favorable model outputs.
+- Keep a different decoy-source confirmation cohort entirely separate from any development cohort. Family/domain separation applies to both chains and transitive components. Do not call a small convenient cohort independent without checking it.
+
+Gate C, strong matched baselines:
+- Only AFTER manifests pass, use official frozen pretrained full-backbone ProteinMPNN v_48_020, and a serious complex-aware inverse-folding baseline such as full-complex ProteinMPNN. Evaluate identical complexes, SAME binder design positions and conditional visibility/decoding semantics. Include binder-only P0, complex-conditioned P1, G+/contact-matched G-, target-identity shuffle, no-contact null and contact-count-only/geometry-only controls. Consider official LigandMPNN/RedNet/AntiFold only where their released inputs, weights and license genuinely permit a matched comparison; record incompatibility rather than substitute an improvised clone. Keep ESM-2 at 8M if used for mechanism development; do not claim scale as the bottleneck without evidence.
+- Metrics: 20-way residue distributions, native masked NLL, absolute versus P0 target contribution, pose-paired comparison, family-clustered intervals, design-position contact balance, and where feasible sampled binder sequences with independently computed structural/selectivity checks. NLL is NOT binding success. Keep generic CAPRI and binder-specific SAbDab2 conclusions separate. Do not train or select on the original final holdout or historically exposed validation set.
+
+STOP/CONTINUE
+- If family separation, binder semantics, contact-matched wrong poses or compute fails, preserve a precise negative report. Do not backfill or relax rules after scores.
+- If baselines already solve the precise capability, report a collision and STOP architecture work; inform ChatGPT with the evidence.
+- If a gap survives, send the frozen manifests, baseline result tables and exact unsolved capability to ChatGPT. ChatGPT will specify and collision-audit the successor BEFORE new-model training. Do not claim novelty from a small positive point estimate.
+
+OPERATIONS
+- Commit/push after source ledger, family screen, pose screen, baseline run, and final interpretation. Record SHA256 inputs/configs/results, exact commands, CI/Actions run URLs and failures. Preserve PR #5/#6 negative evidence.
+- For a long GitHub Actions job, launch the bounded, frozen job once, report its URL/status and continue independent work; if nothing else is possible, state the check time instead of launching variants. Never merge or close PR #5/#6.
+- If any action is blocked, document exactly what failed and continue unaffected gates. Never fabricate a novelty claim, experimental affinity, family clearance, dataset license or model result.
+
+REPLY FORMAT
+1. branch, latest commit, and Actions URLs;
+2. finished gates with exact counts and checks;
+3. negative findings and unresolved blockers;
+4. source-backed recommendation and the next gate;
+5. explicit statement whether a truly novel, independently confirmed binder sequence designer exists yet (default NO).
+```
