@@ -17,7 +17,7 @@ import numpy as np
 
 REF = "f5af13df80000ad9e438a6ccf1147bd5f9d55dba"
 BASE = f"https://raw.githubusercontent.com/sarahsirin/AB-Bind-Database/{REF}/"
-PANELS = [("3BDY", "3BE1", 34), ("2NYY", "HM_2NYY", 9), ("3BN9", "HM_3BN9", 7)]
+PANELS = [("3BDY", "3BE1", 34), ("2NYY", "HM_2NYY", 9), ("3BN9", "HM_3BN9", 8)]
 MUT = re.compile(r"^([HL]):([A-Z])(\d+)([A-Za-z]?)([A-Z])$")
 
 
