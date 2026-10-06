@@ -1,0 +1,27 @@
+name: AbBiBench 5A12 exact sequence overlap
+on:
+  push:
+    branches: [research/counterfactual-interface-contribution-20261004]
+    paths: [.github/workflows/abbibench_5a12_pair_inventory.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Count same-binder sequences in pinned official score tables
+        run: |
+          python scripts/abbibench_5a12_pair_inventory.py \
+            --output results/abbibench_5a12_pair_inventory_20261007/aggregate.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: abbibench-5a12-overlap
+          path: results/abbibench_5a12_pair_inventory_20261007/aggregate.json
+          if-no-files-found: warn
