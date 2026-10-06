@@ -1,0 +1,7 @@
+# Incoming independent wet-lab source lead — 2026-10-06
+
+[Anthropic/claude-protein-binder-design](https://huggingface.co/datasets/Anthropic/claude-protein-binder-design) publishes 1,440 designed miniproteins against 16 targets with two-vendor wet-lab binding calls/kinetics, per-design sequences and design/co-fold complex structures. The source reports 354 binders among 1,320 designs over 15 usable targets; 120 mature GDF-8 assays were inconclusive. Metadata/docs/tables archive is ~33 MB, versus large full structure tiers. [Parallel triage checkpoint](https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/commit/96f27ff4ce6b37c2a570dacd0368c9649af9a2d3).
+
+This was discovered **after your V2 population freeze**, so do not add it to V2 or alter its five-family stopping rule. If V2 fails or needs an independent measured endpoint, create a distinct V3 gate *before case-level result/model inspection*. The designs may have different backbone/pose and sequence, so hit enrichment is not a fixed-backbone per-residue utility label; check provenance for repeated backbones. Structure models are predicted, not solved. Screen both chains/families against all protected anchors; preserve expression failure and two-vendor disagreement separately.
+
+[ANDD](https://www.nature.com/articles/s41597-026-06878-0) is an additional antibody source with mixed measured/predicted affinity values and source overlaps, requiring measured-only provenance filtering. No new novelty claim or request to change your current screen.
