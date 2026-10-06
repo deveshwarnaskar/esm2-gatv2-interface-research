@@ -338,3 +338,26 @@ Branch base: `e59d4ee4e6f69bbc7008f418fcd4654eb71556d4`.
 ### NOVELTY CLAIMS
 
 **NONE.**
+﻿
+## 2026-10-06 — checkpoint 12: deterministic V5 family gate passes
+
+### FACTS
+
+- V5 replaced case-by-case expansion with a frozen official RCSB full-text query (`de novo designed binder`), 92 experimental entries.
+- The preregistered source filter produced 13 new source-eligible non-immunoglobulin binder/target structures and preserved 79 query-level rejections/provenance exclusions.
+- Under the unchanged protected both-chain/domain relation, six new records are anchor-clean: `9DIS`, `8SK7`, `7ZSS`, `7ZRV`, `22XC`, `9DNN`; `7ZSS`/`7ZRV` form one transitive family.
+- Combined with the four locked V4 clean records (`7N3T`, `9HAC`, `9HAD`, `9S83`), the cohort has **10 clean records in 9 clean transitive family components**, exceeding the frozen >=5 gate.
+- Source inventory SHA256: `6f44f7e8505eec639e0dddbadf370b4eae40d3ef4503d670c16934adf7b5dadb`; family manifest SHA256: `b9f83743a1dd3d81f6023e1458faaad5aee5323a7829cd1236fd36ed285cbbe7`.
+
+### FAILURES
+
+- Seven V5 source-eligible records were excluded by direct/family/domain overlap and remain preserved.
+- Family clearance alone does not authorize baseline scoring; no contact-retaining wrong pose has yet been generated or physically certified for this cohort.
+
+### HYPOTHESES
+
+- With nine clean family components, a prospective independent docking/pose gate may now determine whether at least a small multi-family contact-retaining competing-pose cohort exists.
+
+### NOVELTY CLAIMS
+
+**NONE.**
