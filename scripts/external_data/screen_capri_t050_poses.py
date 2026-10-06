@@ -241,11 +241,12 @@ def heavy_metrics(grid, binder_res, r=None, t=None):
 
 
 def load_csv(path: Path):
-    out={}
     with path.open(newline='') as f:
-        for row in csv.DictReader(f):
-            out[int(row['model'])]=row
-    return out
+        rows = list(csv.DictReader(f))
+    by_identification = {row['identification']: row for row in rows}
+    if len(by_identification) != len(rows):
+        raise ValueError('predictor CSV identification values are not unique')
+    return rows, by_identification
 
 
 def main():
@@ -284,14 +285,14 @@ def main():
         'severe_clash_atom_pairs':native_heavy['severe_clash_atom_pairs'],
     }
 
-    csv_rows=load_csv(args.predictor_csv)
+    csv_rows, csv_by_identification = load_csv(args.predictor_csv)
     aligner=PairwiseAligner(mode='global', substitution_matrix=substitution_matrices.load('BLOSUM62'), open_gap_score=-10, extend_gap_score=-0.5)
     results=[]; eligible=[]; reasons=Counter(); model_count=0
 
     for serial,source_id,model in iter_models(args.predictor_pdb_gz):
         model_count += 1
         row={'model_serial':serial,'source_id':source_id,'eligible':False,'rejections':[]}
-        src=csv_rows.get(serial)
+        src=csv_by_identification.get(source_id)
         if src:
             row['source_metadata']={k:src.get(k) for k in ('identification','classification','dockq','lrms','irms','nclash')}
         missing=[ch for ch in ('A','B','C') if ch not in model]
