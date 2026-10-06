@@ -85,3 +85,29 @@ Branch base: `e59d4ee4e6f69bbc7008f418fcd4654eb71556d4`.
 ### NOVELTY CLAIMS
 
 **NONE.**
+
+## 2026-10-06 — checkpoint 3: both-chain family/domain screen complete
+
+### FACTS
+
+- The score-blind family screen evaluates 29 frozen candidates (10 CAPRI + 19 SAbDab2) and 45 unique candidate chain sequences against 1,028 unique exclusion-anchor sequences.
+- The screen performs 46,260 candidate-anchor pair checks; 34,196 pass the length-ratio prefilter into local alignment. Candidate-candidate family construction uses 990 pairwise sequence comparisons.
+- The 29 records form 5 transitive target/binder-family components. Two anchor-tainted components contain 26 records; three one-record CAPRI components are family-clean.
+- Family-clean records are CAPRI T050, T088 and T124. T050 is the only family-clean record with a binder-specific source description. T088 is a synthetic/self-assembly record. T124 remains blocked by unresolved source ligand mapping.
+- All 19 bounded SAbDab2 candidates are individually binder-chain overlapping with frozen exclusion anchors under the predeclared domain-aware relation and contribute no family-clean binder-specific record. No backfill or threshold relaxation is performed.
+- CAPRI T042/T053/T054/T096/T097 form a transitive designed-repeat component; anchor hits to post-release 9T1M taint the component, so T096/T097 are excluded despite binder-like source descriptions.
+- Original validation/final records remain exclusion anchors only; no model output was read.
+
+### FAILURES
+
+- The bounded SAbDab2 window fails the independence gate: 0/19 records are family-clean under the frozen relation.
+- CAPRI yields only one family-clean binder-specific lead (T050), so independent-family power is currently insufficient for a binder-specific result.
+- T050 has not yet passed the wrong-pose gate; the already inspected first predictor model changes chain lengths and cannot be treated as a direct fixed-backbone pose-only control.
+
+### HYPOTHESES
+
+- A source-derived rigid-body transform from a CAPRI T050 decoy may still provide a valid fixed-native-backbone competing pose if mapping, superposition quality, clash burden and same-design-position contact retention pass a prospectively frozen score-blind rule.
+
+### NOVELTY CLAIMS
+
+**NONE.**

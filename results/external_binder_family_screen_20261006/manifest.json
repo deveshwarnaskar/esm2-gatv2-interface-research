@@ -1,0 +1,1718 @@
+{
+  "anchor_counts": {
+    "dockground26": 27,
+    "future18": 18,
+    "historical_test": 68,
+    "historical_train": 312,
+    "historical_val": 64,
+    "post64": 64
+  },
+  "anchor_pdb_ids": 596,
+  "components": [
+    {
+      "anchor_tainted": false,
+      "component_id": "745bb8054b5680863da1",
+      "members": [
+        {
+          "anchor_overlap": false,
+          "baseline_compatibility": "BLOCKED_SOURCE_MAPPING",
+          "binder_chains": [
+            {
+              "chain": "B",
+              "sequence": "EPMASVAPTMMNVLYAGIDNPINIAVPGVAQQNVSATINNGTLTRRGNLWIARPTKVGSEAIISVTAQSGGRTIQMAKTTLRVRALPDPLPYIEYKDVQGNTKRFKGGRLGKREILAAGGIKAALDDDLLEVNYTVVKFQLVFYDSMGNSIPEVSDGASFSERQKRQIQNLGKGKRFYVTEVIARGPDGIERKIPAIEVIVN"
+            }
+          ],
+          "candidate_id": "capri:T124",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_1c1e96eaed319367",
+              "chain": "A",
+              "length": 198,
+              "role": "target",
+              "sequence_sha256": "d798584f73aa15b52b22ecf90b553ab9a7b94632b8cc474ec6e2975988690714"
+            },
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_1c1e96eaed319367",
+              "chain": "B",
+              "length": 202,
+              "role": "binder",
+              "sequence_sha256": "96adc61b1352c538bc76be4966b42b6375054fc243d01a1b6568a19d387b42be"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "6ey6",
+          "semantic_status": "SOURCE_BINDER_LABEL_COORDINATE_MAPPING_UNRESOLVED",
+          "source": "CAPRI_Scoreset_v2022",
+          "source_id": "T124",
+          "source_notes": [
+            "Source metadata labels ligand as antibody but target-file chain B is PorM-like and metadata ligand range duplicates receptor-domain range; do not treat as nanobody until independently resolved."
+          ],
+          "target_chains": [
+            {
+              "chain": "A",
+              "sequence": "SVAPTMMNVLYAGIDNPINIAVPGVAQQNVSATINNGTLTRRGNLWIARPTKVGSEAIISVTAQSGGRTIQMAKTTLRVRALPDPLPYIEYKDVQGNTKRFKGGRLGKREILAAGGIKAALDDDLLEVNYTVVKFQLVFYDSMGNSIPEVSDGASFSERQKRQIQNLGKGKRFYVTEVIARGPDGIERKIPAIEVIVN"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "anchor_tainted": true,
+      "component_id": "794afe3bc02768c8cddb",
+      "members": [
+        {
+          "anchor_overlap": false,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "C",
+              "sequence": "PGNSAEAWYNLGNAYYKQGDYDEAIEYYQKALELYPNNAEAWYNLGNAYYKQGDYDEAIEYYQKALELYPNNAEAWYNLGNAYYKQGDYDEAIEYYQKALELYP"
+            }
+          ],
+          "candidate_id": "capri:T042",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_9689003201bff403",
+              "chain": "B",
+              "length": 104,
+              "role": "target",
+              "sequence_sha256": "241759d39a9667e8752ef4c4e8d8c5ccb060cafbcc95304179ee4127670715b0"
+            },
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_9689003201bff403",
+              "chain": "C",
+              "length": 104,
+              "role": "binder",
+              "sequence_sha256": "241759d39a9667e8752ef4c4e8d8c5ccb060cafbcc95304179ee4127670715b0"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "2wqh",
+          "semantic_status": "DESIGNED_OR_SYNTHETIC_SELF_ASSEMBLY_NOT_BINDER_SPECIFIC",
+          "source": "CAPRI_Scoreset_v2022",
+          "source_id": "T042",
+          "source_notes": [],
+          "target_chains": [
+            {
+              "chain": "B",
+              "sequence": "PGNSAEAWYNLGNAYYKQGDYDEAIEYYQKALELYPNNAEAWYNLGNAYYKQGDYDEAIEYYQKALELYPNNAEAWYNLGNAYYKQGDYDEAIEYYQKALELYP"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "A",
+              "sequence": "PEKVEMYIKNLQDDSSVVRKAAAVALGEIGDERAVEPLIKALKDEDQFVRIAAAWALGKIGGERVRAAMEKLA"
+            }
+          ],
+          "candidate_id": "capri:T053",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 154,
+                  "anchor_labels": [
+                    "post64:9T1M"
+                  ],
+                  "anchor_sequence_sha256": "2598df7c09cd9736cac3c46568ec6e777619c57e626b4e976525d57eb03e768e",
+                  "embedded_domain": true,
+                  "identity": 0.8701298701298701,
+                  "longer_coverage": 0.8105263157894737,
+                  "shorter_coverage": 0.9935483870967742,
+                  "whole_chain": true
+                },
+                {
+                  "aligned": 79,
+                  "anchor_labels": [
+                    "historical_val:1qav"
+                  ],
+                  "anchor_sequence_sha256": "e5d026d1f2d90d92fa1f9cb3d02942eb60ad506ec5cb54fa00f685ef8dbbc6d3",
+                  "embedded_domain": true,
+                  "identity": 0.4050632911392405,
+                  "longer_coverage": 0.41578947368421054,
+                  "shorter_coverage": 0.8777777777777778,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_9689003201bff403",
+              "chain": "B",
+              "length": 190,
+              "role": "target",
+              "sequence_sha256": "58c902f30d2c3bf34eb85cf88cef32a4f69f4050b4e268cd011b50af7191ef4f"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 73,
+                  "anchor_labels": [
+                    "post64:9T1M"
+                  ],
+                  "anchor_sequence_sha256": "2598df7c09cd9736cac3c46568ec6e777619c57e626b4e976525d57eb03e768e",
+                  "embedded_domain": true,
+                  "identity": 0.8767123287671232,
+                  "longer_coverage": 0.47096774193548385,
+                  "shorter_coverage": 1.0,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_9689003201bff403",
+              "chain": "A",
+              "length": 73,
+              "role": "binder",
+              "sequence_sha256": "fef819376c69e5c1ea13a30010a8236f086361259579ecac16b48244f3f89bb9"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "4jw2",
+          "semantic_status": "ARTIFICIAL_BINDING_AMBIGUOUS_BINDER_SEMANTICS",
+          "source": "CAPRI_Scoreset_v2022",
+          "source_id": "T053",
+          "source_notes": [],
+          "target_chains": [
+            {
+              "chain": "B",
+              "sequence": "HHHHTDPEKVEMYIKNLQDDSYYVRRAAAYALGKIGDERAVEPLIKALKDEDAWVRRAAADALGQIGDERAVEPLIKALKDEDGWVRQSAAVALGQIGDERAVEPLIKALKDEDWFVRIAAAFALGEIGDERAVEPLIKALKDEDGWVRQSAADALGEIGGERVRAAMEKLAETGTGFARKVAVNYLETH"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "C",
+              "sequence": "HHTDPEKVEMYIKNLQDDSYFVRRAAAAALGKIGDERAVEPLIKALKDEDRFVRSSAAYALGEIGDERAVEPLIKALKDEDWFVRRAAAVALGEIG"
+            }
+          ],
+          "candidate_id": "capri:T054",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_a74a84209d2478fc",
+              "chain": "A",
+              "length": 111,
+              "role": "target",
+              "sequence_sha256": "68f39d2558faf0143d04d5d42c5a8a1610b572b06ef5ff65b7f5d4d167d208fa"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 93,
+                  "anchor_labels": [
+                    "post64:9T1M"
+                  ],
+                  "anchor_sequence_sha256": "2598df7c09cd9736cac3c46568ec6e777619c57e626b4e976525d57eb03e768e",
+                  "embedded_domain": true,
+                  "identity": 0.8279569892473119,
+                  "longer_coverage": 0.6,
+                  "shorter_coverage": 0.96875,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_9689003201bff403",
+              "chain": "C",
+              "length": 96,
+              "role": "binder",
+              "sequence_sha256": "580d2889972370122f967479ab8ba9c6583feef64e6a3fd0ab89e8b56313662a"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "4jw3",
+          "semantic_status": "ARTIFICIAL_BINDING_AMBIGUOUS_BINDER_SEMANTICS",
+          "source": "CAPRI_Scoreset_v2022",
+          "source_id": "T054",
+          "source_notes": [],
+          "target_chains": [
+            {
+              "chain": "A",
+              "sequence": "APTATVTPSSGLSDGTVVKVAGAGLQAGTAYWVAQWARVDTGVWAYNPADNSSVTADANGSASTSLTVRRSFEGFLFDGTRWGTVDCTTAACQVGLSDAAGNGPEGVAISF"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "C",
+              "sequence": "KVEMYIKNLQDDSPPVRVYAAFALGKIGDERAVEPLIKALKDEDASVRYAAATALGQIGDERAVEPLIKALKDEDGYVRTAAAEALGQIGDERAVEPLIKALKDEDPWVRLTAARALGEIGDERAVEPLIKALKDEDPWVRLTAARALGQIGDERAVEPLIKALKDEDASVRKAAAVALGQIGDERAVEPLIKALKDEDEYVRQRAASALGKIGGERVRAAMEKLAEPAPGFARKVAVNYLETHK"
+            }
+          ],
+          "candidate_id": "capri:T096",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_97ef8e533644d506",
+              "chain": "A",
+              "length": 226,
+              "role": "target",
+              "sequence_sha256": "8fe0b7cca2c082fbd66accb19c722d155b014e83be0511172aca3a98d2b6d396"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 155,
+                  "anchor_labels": [
+                    "post64:9T1M"
+                  ],
+                  "anchor_sequence_sha256": "2598df7c09cd9736cac3c46568ec6e777619c57e626b4e976525d57eb03e768e",
+                  "embedded_domain": true,
+                  "identity": 0.8129032258064516,
+                  "longer_coverage": 0.6326530612244898,
+                  "shorter_coverage": 1.0,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_9689003201bff403",
+              "chain": "C",
+              "length": 245,
+              "role": "binder",
+              "sequence_sha256": "18c04db83ff2bb56ef68ba2cbefca11c96282c47972c9b8d40ebd1a3e8fc2213"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "4xl5",
+          "semantic_status": "BINDER_SPECIFIC_SOURCE_DESCRIPTION",
+          "source": "CAPRI_Scoreset_v2022",
+          "source_id": "T096",
+          "source_notes": [],
+          "target_chains": [
+            {
+              "chain": "A",
+              "sequence": "KGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITL"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "F",
+              "sequence": "HHTDPEKVEMYIKNLQDDSMRVRYNAATALGKIGDERAVEPLIKALKDEDGYVRLEAAEALGEIGDERAVEPLIKALKDEDPDVRSEAALALGKIGDERAVEPLIKALKDEDRYVRMAAAWALGKIGGERVRAAMEKLAETGTGFARKVAVNYLETHK"
+            }
+          ],
+          "candidate_id": "capri:T097",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_97ef8e533644d506",
+              "chain": "C",
+              "length": 226,
+              "role": "target",
+              "sequence_sha256": "8fe0b7cca2c082fbd66accb19c722d155b014e83be0511172aca3a98d2b6d396"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 155,
+                  "anchor_labels": [
+                    "post64:9T1M"
+                  ],
+                  "anchor_sequence_sha256": "2598df7c09cd9736cac3c46568ec6e777619c57e626b4e976525d57eb03e768e",
+                  "embedded_domain": true,
+                  "identity": 0.8838709677419355,
+                  "longer_coverage": 0.9810126582278481,
+                  "shorter_coverage": 1.0,
+                  "whole_chain": true
+                }
+              ],
+              "candidate_sequence_component": "seq_9689003201bff403",
+              "chain": "F",
+              "length": 158,
+              "role": "binder",
+              "sequence_sha256": "2e693c6093b45e261becf0911d1873cd76ef1f2850d99300c98790a39b638255"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "4xvp",
+          "semantic_status": "BINDER_SPECIFIC_SOURCE_DESCRIPTION",
+          "source": "CAPRI_Scoreset_v2022",
+          "source_id": "T097",
+          "source_notes": [],
+          "target_chains": [
+            {
+              "chain": "C",
+              "sequence": "KGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "anchor_tainted": false,
+      "component_id": "7b53960491005765090e",
+      "members": [
+        {
+          "anchor_overlap": false,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "A",
+              "sequence": "WGVAFSPDGQTIASASDDKTVKLWNRNGQLLQTLTGHSSSVWGVAFSPDGQTIASASDDKTVKLWNRNGQLLQTLTGHSSSVWGVAFSPDGQTIASASDDKTVKLWNRNGQLLQTLTGHSSSVWGVAFSPDGQTIASASDDKTVKLWNRNGQLLQTLTGHSSSVWGVAFSPDGQTIASASDDKTVKLWNRNGQLLQTLT"
+            }
+          ],
+          "candidate_id": "capri:T088",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_a2337e517bc73f6e",
+              "chain": "B",
+              "length": 176,
+              "role": "target",
+              "sequence_sha256": "4df58e2a0dac6152bec46b28c0c2fe2890f175e51fe428f7c2c6e4cc0d04ee62"
+            },
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_a2337e517bc73f6e",
+              "chain": "A",
+              "length": 199,
+              "role": "binder",
+              "sequence_sha256": "673b657adf63184a4d40375d72c4f61713644571cc86cba9f17f54e2d46a2863"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "6r60",
+          "semantic_status": "DESIGNED_OR_SYNTHETIC_SELF_ASSEMBLY_NOT_BINDER_SPECIFIC",
+          "source": "CAPRI_Scoreset_v2022",
+          "source_id": "T088",
+          "source_notes": [],
+          "target_chains": [
+            {
+              "chain": "B",
+              "sequence": "RNGQLLQTLTGHSSSVWGVAFSPDGQTIASASDDKTVKLWNRNGQLLQTLTGHSSSVWGVAFSPDGQTIASASDDKTVKLWNRNGQLLQTLTGHSSSVWGVAFSPDGQTIASASDDKTVKLWNRNGQLLQTLTGHSSSVWGVAFSPDGQTIASASDDKTVKLWNRNGQLLQTLTGH"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "anchor_tainted": true,
+      "component_id": "7e40b52362cd6136649b",
+      "members": [
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "E",
+              "sequence": "DVQLVESGGGLVQAGGSLRVSCAASGRTFSSYSMGWFRQAPGKEREFVAAISRSDNSTYYADSVKGRFTISRDSAKNTVYLQMNSLKPEDTAVYYCAATPYGSRYYLRELREYDYWGQGTQVTVS"
+            }
+          ],
+          "candidate_id": "capri:T123",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_aad3a691229657d9",
+              "chain": "A",
+              "length": 147,
+              "role": "target",
+              "sequence_sha256": "611660387f6a38d3c9bfa8486e1e6733d3e52494548cffcaa8452851aeb2ef9c"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 119,
+                  "anchor_labels": [
+                    "post64:8RZ0"
+                  ],
+                  "anchor_sequence_sha256": "46dedebde265f6b9141ffe36e98f48e9a3b42cf36908b47ed3de32ca10dbb280",
+                  "embedded_domain": true,
+                  "identity": 0.5126050420168067,
+                  "longer_coverage": 0.4817813765182186,
+                  "shorter_coverage": 0.952,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "E",
+              "length": 125,
+              "role": "binder",
+              "sequence_sha256": "47d5a32eaa9beb751def1cb39babd25a73b6d8503eff878a00e43532f8eeff56"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "6ey0",
+          "semantic_status": "BINDER_SPECIFIC_SOURCE_DESCRIPTION",
+          "source": "CAPRI_Scoreset_v2022",
+          "source_id": "T123",
+          "source_notes": [],
+          "target_chains": [
+            {
+              "chain": "A",
+              "sequence": "NPEKVKVWYERSLVLQKEADSLCTFIDDLKLAIARESDGKDAKVNDIRRKDNLDASSVVMLNPINGKGSTLRKEVDKFRELVATLMTDKAKLKLIDQALNTESGTKGKSWESSLFENMPTVAAITLLTKLQSDVRYAQGEVLADLVK"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "MULTICHAIN_BINDER_NOT_PRIMARY_SINGLE_BINDER_QUEUE",
+          "binder_chains": [
+            {
+              "chain": "H",
+              "sequence": "QVQLVQSGAEVKKPGSSVKVSCKASGGTFSNFAISWVRQAPGQGLEWMGRIMPLFVTSTYAQKFQGRVTISADASTSTAYMELSSLRSDDTAMYYCARDITAPGAAPTPLNFYGMDVWGQGTTVTVSS"
+            },
+            {
+              "chain": "L",
+              "sequence": "DIQMTQSPSTLSASVGDRVTITCRASQTISTWLAWYQQTPRKAPKLMIYKASILENGVPSRFSGSGSGTEFTLTISSLQPEDFATYYCQQYKSYPWTFGQGTKVEI"
+            }
+          ],
+          "candidate_id": "capri:T165",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_0441bcb6f943fd3c",
+              "chain": "A",
+              "length": 584,
+              "role": "target",
+              "sequence_sha256": "9d2f8f23aed3de70128988ead506e439bc62bec72c4d3798275c3cda1faec9b2"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 128,
+                  "anchor_labels": [
+                    "post64:8RZ0"
+                  ],
+                  "anchor_sequence_sha256": "46dedebde265f6b9141ffe36e98f48e9a3b42cf36908b47ed3de32ca10dbb280",
+                  "embedded_domain": true,
+                  "identity": 0.7265625,
+                  "longer_coverage": 0.5182186234817814,
+                  "shorter_coverage": 1.0,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "H",
+              "length": 128,
+              "role": "binder",
+              "sequence_sha256": "e2bfc5bf7e771afa14c0850ebe6f43bcdaba2bc60b1c851cd4f61a20c15c78bd"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 94,
+                  "anchor_labels": [
+                    "post64:12NP"
+                  ],
+                  "anchor_sequence_sha256": "3fa0cbb371bd0497330f4a1484869bfbefb603a583045e1b2ec7b8cda4eb17d8",
+                  "embedded_domain": false,
+                  "identity": 0.39361702127659576,
+                  "longer_coverage": 0.8103448275862069,
+                  "shorter_coverage": 0.8867924528301887,
+                  "whole_chain": true
+                },
+                {
+                  "aligned": 105,
+                  "anchor_labels": [
+                    "post64:8RZ0"
+                  ],
+                  "anchor_sequence_sha256": "46dedebde265f6b9141ffe36e98f48e9a3b42cf36908b47ed3de32ca10dbb280",
+                  "embedded_domain": true,
+                  "identity": 0.8571428571428571,
+                  "longer_coverage": 0.4251012145748988,
+                  "shorter_coverage": 0.9905660377358491,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "L",
+              "length": 106,
+              "role": "binder",
+              "sequence_sha256": "5f56a120470776fafc873e1c0425218d49287370f9636461d9c60c0c4803b622"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "6vn1",
+          "semantic_status": "BINDER_SPECIFIC_SOURCE_DESCRIPTION",
+          "source": "CAPRI_Scoreset_v2022",
+          "source_id": "T165",
+          "source_notes": [],
+          "target_chains": [
+            {
+              "chain": "A",
+              "sequence": "TKPTFYVCPPPTGSTIVRLEPPRTCPDYHLGKNFTEGIAVVYKENIAAYKFKATVYYKDVIVSTAWAGSSYTQITNRYADRVPIPVSEITDTIDKFGKCSSKATYVRNNHKVEAFNEDKNPQDMPLIASKYNSVGSKAWHTTNDTYMVAGTPGTYRTGTSVNCIIEEVEARSIFPYDSFGLSTGDIIYMSPFFGLRDGAYREHSNYAMDRFHQFEGYRQRDLDTRALLEPAARNFLVTPHLTVGWNWKPKRTEVCSLVKWREVEDVVRDEYAHNFRFTMKTLSTTFISETNEFNLNQIHLSQCVKEEARAIINRIYTTRYNSSHVRTGDIQTYLARGGFVVVFQPLLSNSNRTITTTSSVEFAMLQFTYDHIQEHVNEMLARISSSWCQLQNRERALWSGLFPINPSALASTILDQRVKARILGDVISVSNCPELGSDTRIILQNSMRVSGSTTRCYSRPLISIVSLNGSGTVEGQLGTDNELIMSRDLLEPCVANHKRYFLFGHHYVYYEDYRYVREIAVHDVGMISTYVDLNLTLLKDREFMPLRVYTRDELRDTGLLDYSEIQRRNQMHSLRFYDIDKVVQ"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "A",
+              "sequence": "EVKLQESGGGLVQAGESLRLSCAVPPEVFDIRTVAWYRQVPLGKGRELLSSITPWNKTTYEDSVKDRFTISRDNAKYTVYLQMNDLKPEDTAVYYCAQGWGIASMRYWGQGTQVTVSS"
+            }
+          ],
+          "candidate_id": "sabdab2:pdb_000010zo-A",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_c07966a252cc7e26",
+              "chain": "B",
+              "length": 106,
+              "role": "target",
+              "sequence_sha256": "42cb4537d1c816f9cccfc2cdda3853f7e676d42cf825f200d47e7297c2b638da"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 96,
+                  "anchor_labels": [
+                    "historical_train:8bpe"
+                  ],
+                  "anchor_sequence_sha256": "679bceba83243d01b0e0efd298c75be66a5dc13e9dd5e00dec5e5cba577c4a97",
+                  "embedded_domain": false,
+                  "identity": 0.3229166666666667,
+                  "longer_coverage": 0.8135593220338984,
+                  "shorter_coverage": 0.9056603773584906,
+                  "whole_chain": true
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "A",
+              "length": 118,
+              "role": "binder",
+              "sequence_sha256": "4ce55b3e81931403489acc7d54b9861fd97534e9282bac692fec7d913a859192"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "10zo",
+          "release_date": "2026-02-12",
+          "resolution": 1.65,
+          "semantic_status": "SINGLE_DOMAIN_ANTIBODY_PROTEIN_SOURCE",
+          "source": "SAbDab2_live_snapshot",
+          "source_id": "pdb_000010zo-A",
+          "target_chains": [
+            {
+              "chain": "B",
+              "sequence": "KIHHHHHHGGGSVPSAPPSSPTPSTNRQGEAQTQNGEDSSQDWPRRVKTNKGREFMFPTDLLHRTPPQVLLDALVNEYESPLSATELSDDWPEMTFEERKNVAFNL"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "C",
+              "sequence": "EVKLQESGGGLVQAGESLRLSCAVPPEVFDIRTVAWYRQVPLGKGRELLSSITPWNKTTYEDSVKDRFTISRDNAKYTVYLQMNDLKPEDTAVYYCAQGWGIASMRYWGQGTQVTVSS"
+            }
+          ],
+          "candidate_id": "sabdab2:pdb_000010zo-C",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_c07966a252cc7e26",
+              "chain": "D",
+              "length": 106,
+              "role": "target",
+              "sequence_sha256": "42cb4537d1c816f9cccfc2cdda3853f7e676d42cf825f200d47e7297c2b638da"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 96,
+                  "anchor_labels": [
+                    "historical_train:8bpe"
+                  ],
+                  "anchor_sequence_sha256": "679bceba83243d01b0e0efd298c75be66a5dc13e9dd5e00dec5e5cba577c4a97",
+                  "embedded_domain": false,
+                  "identity": 0.3229166666666667,
+                  "longer_coverage": 0.8135593220338984,
+                  "shorter_coverage": 0.9056603773584906,
+                  "whole_chain": true
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "C",
+              "length": 118,
+              "role": "binder",
+              "sequence_sha256": "4ce55b3e81931403489acc7d54b9861fd97534e9282bac692fec7d913a859192"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "10zo",
+          "release_date": "2026-02-12",
+          "resolution": 1.65,
+          "semantic_status": "SINGLE_DOMAIN_ANTIBODY_PROTEIN_SOURCE",
+          "source": "SAbDab2_live_snapshot",
+          "source_id": "pdb_000010zo-C",
+          "target_chains": [
+            {
+              "chain": "D",
+              "sequence": "KIHHHHHHGGGSVPSAPPSSPTPSTNRQGEAQTQNGEDSSQDWPRRVKTNKGREFMFPTDLLHRTPPQVLLDALVNEYESPLSATELSDDWPEMTFEERKNVAFNL"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "K",
+              "sequence": "EVQLQESGGGLVQPGGSLRLSCAASGRTISRYAMSWFRQAPGKEREFVATARRSGDGAFYADSVQGRFTVSRDDAKNTVYLQMNSLKPEDTAVYYCAIDSDTFYSGSYDYWGQGTQVTVS"
+            }
+          ],
+          "candidate_id": "sabdab2:pdb_000011ol-K",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "L",
+              "length": 216,
+              "role": "target",
+              "sequence_sha256": "999a5d64eac5f051abee6db8c2657df0f1e43d14c8b4439322781ee1e64e699f"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 120,
+                  "anchor_labels": [
+                    "post64:8RZ0"
+                  ],
+                  "anchor_sequence_sha256": "46dedebde265f6b9141ffe36e98f48e9a3b42cf36908b47ed3de32ca10dbb280",
+                  "embedded_domain": true,
+                  "identity": 0.4583333333333333,
+                  "longer_coverage": 0.48582995951417,
+                  "shorter_coverage": 1.0,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "K",
+              "length": 120,
+              "role": "binder",
+              "sequence_sha256": "4da7f0fde04d7cad758153e7efc0aa683adc8061ad277437d18624668d5395eb"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "11ol",
+          "release_date": "2026-03-06",
+          "resolution": 3.2,
+          "semantic_status": "SINGLE_DOMAIN_ANTIBODY_PROTEIN_SOURCE",
+          "source": "SAbDab2_live_snapshot",
+          "source_id": "pdb_000011ol-K",
+          "target_chains": [
+            {
+              "chain": "L",
+              "sequence": "AIRMTQSPGTLSLSPGERATLSCRASQSISSSFLAWYQQKPGQAPRLLIYGASSRATGIPDRFSGSGSGTDFTLTISRLEPEDFAVYYCQQYGTSPRLTFGGGTKVDIKRTVAAPSVFIFPPSDEQLKSGTASVVCLLNNFYPREAKVQWKVDNALQSGNSQESVTEQDSKDSTYSLSSTLTLSKADYEKHKVYACEVTHQGLSSPVTKSFNRGEC"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "K",
+              "sequence": "EVQLQESGGGLVQPGGSLRLSCAASGRTISRYAMSWFRQAPGKEREFVATARRSGDGAFYADSVQGRFTVSRDDAKNTVYLQMNSLKPEDTAVYYCAIDSDTFYSGSYDYWGQGTQVTVS"
+            }
+          ],
+          "candidate_id": "sabdab2:pdb_000011oo-K",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "L",
+              "length": 216,
+              "role": "target",
+              "sequence_sha256": "05f1c20704397cb225761f27fd12f638a64e1762f5d866b0002108f2998bf8b7"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 120,
+                  "anchor_labels": [
+                    "post64:8RZ0"
+                  ],
+                  "anchor_sequence_sha256": "46dedebde265f6b9141ffe36e98f48e9a3b42cf36908b47ed3de32ca10dbb280",
+                  "embedded_domain": true,
+                  "identity": 0.4583333333333333,
+                  "longer_coverage": 0.48582995951417,
+                  "shorter_coverage": 1.0,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "K",
+              "length": 120,
+              "role": "binder",
+              "sequence_sha256": "4da7f0fde04d7cad758153e7efc0aa683adc8061ad277437d18624668d5395eb"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "11oo",
+          "release_date": "2026-03-06",
+          "resolution": 3.4,
+          "semantic_status": "SINGLE_DOMAIN_ANTIBODY_PROTEIN_SOURCE",
+          "source": "SAbDab2_live_snapshot",
+          "source_id": "pdb_000011oo-K",
+          "target_chains": [
+            {
+              "chain": "L",
+              "sequence": "EIVLTQSPGTLSLSPGERATLSCRASQSVSSSYLAWYQQKPGQAPRLLIYGASSRATGIPDRFSGSGSGTDFTLTISRLEPEDFAVYYCQQYGSSPRLTFGGGTKVEIKRTVAAPSVFIFPPSDEQLKSGTASVVCLLNNFYPREAKVQWKVDNALQSGNSQESVTEQDSKDSTYSLSSTLTLSKADYEKHKVYACEVTHQGLSSPVTKSFNRGEC"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "K",
+              "sequence": "EVQLQESGGGLVQPGGSLRLSCAASGRTISRYAMSWFRQAPGKEREFVATARRSGDGAFYADSVQGRFTVSRDDAKNTVYLQMNSLKPEDTAVYYCAIDSDTFYSGSYDYWGQGTQVTVS"
+            }
+          ],
+          "candidate_id": "sabdab2:pdb_000011oq-K",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "L",
+              "length": 216,
+              "role": "target",
+              "sequence_sha256": "05f1c20704397cb225761f27fd12f638a64e1762f5d866b0002108f2998bf8b7"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 120,
+                  "anchor_labels": [
+                    "post64:8RZ0"
+                  ],
+                  "anchor_sequence_sha256": "46dedebde265f6b9141ffe36e98f48e9a3b42cf36908b47ed3de32ca10dbb280",
+                  "embedded_domain": true,
+                  "identity": 0.4583333333333333,
+                  "longer_coverage": 0.48582995951417,
+                  "shorter_coverage": 1.0,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "K",
+              "length": 120,
+              "role": "binder",
+              "sequence_sha256": "4da7f0fde04d7cad758153e7efc0aa683adc8061ad277437d18624668d5395eb"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "11oq",
+          "release_date": "2026-03-06",
+          "resolution": 3.2,
+          "semantic_status": "SINGLE_DOMAIN_ANTIBODY_PROTEIN_SOURCE",
+          "source": "SAbDab2_live_snapshot",
+          "source_id": "pdb_000011oq-K",
+          "target_chains": [
+            {
+              "chain": "L",
+              "sequence": "EIVLTQSPGTLSLSPGERATLSCRASQSVSSSYLAWYQQKPGQAPRLLIYGASSRATGIPDRFSGSGSGTDFTLTISRLEPEDFAVYYCQQYGSSPRLTFGGGTKVEIKRTVAAPSVFIFPPSDEQLKSGTASVVCLLNNFYPREAKVQWKVDNALQSGNSQESVTEQDSKDSTYSLSSTLTLSKADYEKHKVYACEVTHQGLSSPVTKSFNRGEC"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "K",
+              "sequence": "EVQLQESGGGLVQPGGSLRLSCAASGRTISRYAMSWFRQAPGKEREFVATARRSGDGAFYADSVQGRFTVSRDDAKNTVYLQMNSLKPEDTAVYYCAIDSDTFYSGSYDYWGQGTQVTVS"
+            }
+          ],
+          "candidate_id": "sabdab2:pdb_000011or-K",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "L",
+              "length": 211,
+              "role": "target",
+              "sequence_sha256": "3a6ebfa9ea8478d0ee0718a65375342301f436ca02b5d2e9428732a946191e1f"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 120,
+                  "anchor_labels": [
+                    "post64:8RZ0"
+                  ],
+                  "anchor_sequence_sha256": "46dedebde265f6b9141ffe36e98f48e9a3b42cf36908b47ed3de32ca10dbb280",
+                  "embedded_domain": true,
+                  "identity": 0.4583333333333333,
+                  "longer_coverage": 0.48582995951417,
+                  "shorter_coverage": 1.0,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "K",
+              "length": 120,
+              "role": "binder",
+              "sequence_sha256": "4da7f0fde04d7cad758153e7efc0aa683adc8061ad277437d18624668d5395eb"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "11or",
+          "release_date": "2026-03-06",
+          "resolution": 3.2,
+          "semantic_status": "SINGLE_DOMAIN_ANTIBODY_PROTEIN_SOURCE",
+          "source": "SAbDab2_live_snapshot",
+          "source_id": "pdb_000011or-K",
+          "target_chains": [
+            {
+              "chain": "L",
+              "sequence": "MTQSPGTLSLSPGERATLSCRASQSISSSFLAWYQQKPGQAPRLLIYGASSRATGIPDRFSGSGSGTDFTLTISRLEPEDFAVYYCQQYGTSPRLTFGGGTKVDIKRTVAAPSVFIFPPSDEQLKSGTASVVCLLNNFYPREAKVQWKVDNALQSGNSQESVTEQDSKDSTYSLSSTLTLSKADYEKHKVYACEVTHQGLSSPVTKSFNRG"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "K",
+              "sequence": "EVQLQESGGGLVQPGGSLRLSCAASGRTISRYAMSWFRQAPGKEREFVATARRSGDGAFYADSVQGRFTVSRDDAKNTVYLQMNSLKPEDTAVYYCAIDSDTFYSGSYDYWGQGTQVTVS"
+            }
+          ],
+          "candidate_id": "sabdab2:pdb_000011ou-K",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "L",
+              "length": 214,
+              "role": "target",
+              "sequence_sha256": "c5f690f1e3927326ef98bb21fc0efda69a4f845aaeee078d52f74f8016ff5fbb"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 120,
+                  "anchor_labels": [
+                    "post64:8RZ0"
+                  ],
+                  "anchor_sequence_sha256": "46dedebde265f6b9141ffe36e98f48e9a3b42cf36908b47ed3de32ca10dbb280",
+                  "embedded_domain": true,
+                  "identity": 0.4583333333333333,
+                  "longer_coverage": 0.48582995951417,
+                  "shorter_coverage": 1.0,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "K",
+              "length": 120,
+              "role": "binder",
+              "sequence_sha256": "4da7f0fde04d7cad758153e7efc0aa683adc8061ad277437d18624668d5395eb"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "11ou",
+          "release_date": "2026-03-06",
+          "resolution": 3.2,
+          "semantic_status": "SINGLE_DOMAIN_ANTIBODY_PROTEIN_SOURCE",
+          "source": "SAbDab2_live_snapshot",
+          "source_id": "pdb_000011ou-K",
+          "target_chains": [
+            {
+              "chain": "L",
+              "sequence": "IVLTQSPGTLSLSPGERATLSCRASQSVSSSYLAWYQQKPGQAPRLLIYGASSRATGIPDRFSGSGSGTDFTLTISRLEPEDFAVYYCQQYGSSPRLTFGGGTKVEIKRTVAAPSVFIFPPSDEQLKSGTASVVCLLNNFYPREAKVQWKVDNALQSGNSQESVTEQDSKDSTYSLSSTLTLSKADYEKHKVYACEVTHQGLSSPVTKSFNRGE"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "N",
+              "sequence": "QVQLQESGGGLVQPGGSLRLSCAASGRTISRYAMSWFRQAPGKEREFVAVARRSGDGAFYADSVQGRFTVSRDDAKNTVYLQMNSLKPEDTAVYYCAIDSDTFYSGSYDYWGQGTQVTVSS"
+            }
+          ],
+          "candidate_id": "sabdab2:pdb_000011zw-N",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "L",
+              "length": 238,
+              "role": "target",
+              "sequence_sha256": "f6a6e23b93f5c7b6dc77e857d20b602577202540c4e93321ad207de114c11806"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 121,
+                  "anchor_labels": [
+                    "post64:8RZ0"
+                  ],
+                  "anchor_sequence_sha256": "46dedebde265f6b9141ffe36e98f48e9a3b42cf36908b47ed3de32ca10dbb280",
+                  "embedded_domain": true,
+                  "identity": 0.47107438016528924,
+                  "longer_coverage": 0.4898785425101215,
+                  "shorter_coverage": 1.0,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "N",
+              "length": 121,
+              "role": "binder",
+              "sequence_sha256": "494e4559fdc158a302540a71292f126e74024e664f073059b53b5fb234429884"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "11zw",
+          "release_date": "2026-03-21",
+          "resolution": 2.8,
+          "semantic_status": "SINGLE_DOMAIN_ANTIBODY_PROTEIN_SOURCE",
+          "source": "SAbDab2_live_snapshot",
+          "source_id": "pdb_000011zw-N",
+          "target_chains": [
+            {
+              "chain": "L",
+              "sequence": "MPMGSLQPLATLYLLGMLVASVLADIQLTQSPSFLSASVGDRVTITCRATQDISSYLAWYQQKPGKAPKLLIFTASTLQTGVPSRFSGSGSGTEFTLTISSLQPEDFATYYCQQLNSYPWTFGQGTKVDIKRTVAAPSVFIFPPSDEQLKSGTASVVCLLNNFYPREAKVQWKVDNALQSGNSQESVTEQDSKDSTYSLSSTLTLSKADYEKHKVYACEVTHQGLSSPVTKSFNRGEC"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "B",
+              "sequence": "QRQLVESGGGLVQPGGSLRLSCAASGRTSSTYTMGWFRQAPGKEREFVAAISWTGTPYYADSVKGRFTISRDNAKNTVYLQMNSLEPEDTAVYYCAAARPGLFIFVSDYARTAKYDYWGKGTPVTV"
+            }
+          ],
+          "candidate_id": "sabdab2:pdb_000012oy-B",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_2c155a27a63a7c49",
+              "chain": "A",
+              "length": 304,
+              "role": "target",
+              "sequence_sha256": "301b88bfb9dac3edd249d6b231f5020cfe1276c2ed1aee20bedeabce3725edfa"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 122,
+                  "anchor_labels": [
+                    "post64:8RZ0"
+                  ],
+                  "anchor_sequence_sha256": "46dedebde265f6b9141ffe36e98f48e9a3b42cf36908b47ed3de32ca10dbb280",
+                  "embedded_domain": true,
+                  "identity": 0.4672131147540984,
+                  "longer_coverage": 0.4939271255060729,
+                  "shorter_coverage": 0.9682539682539683,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "B",
+              "length": 126,
+              "role": "binder",
+              "sequence_sha256": "1a85ab905562a80a20210d78abf985701959b28ad66559a855edcd341f9e0dc5"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "12oy",
+          "release_date": "2026-04-14",
+          "resolution": 3.6,
+          "semantic_status": "SINGLE_DOMAIN_ANTIBODY_PROTEIN_SOURCE",
+          "source": "SAbDab2_live_snapshot",
+          "source_id": "pdb_000012oy-B",
+          "target_chains": [
+            {
+              "chain": "A",
+              "sequence": "MADAASQVLLGSGLTILSQPLMYVKVLIQVGYEPLPPTIGRNIFGRQVCQLPGLFSYAQHIASIDGRRGLFTGLTPRLCSGVLGTVVHGKVLQHYQESDKGEELGPGNVQKEVSSSFDHVIKETTREMIARSAATLITHPFHVITLRSMVQFIGRESKYCGLCDSIITIYREEGILGFFAGLVPRLLGDILSLWLCNSVYYLMKEAFVKNNILADDVPCHLVSQAVAGFFASMLTYPFVLVSNLMAVNNCGLAGGCPPYSPIYTSWIDCWCMLQKEGNMSRGNSLFFRKVPFGKTYCCDLKMLI"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "B",
+              "sequence": "QRQLVESGGGLVQPGGSLRLSCAASGRTSSTYTMGWFRQAPGKEREFVAAISWTGTPYYADSVKGRFTISRDNAKNTVYLQMNSLEPEDTAVYYCAAARPGLFIFVSDYARTAKYDYWGKGTPVTV"
+            }
+          ],
+          "candidate_id": "sabdab2:pdb_000012oz-B",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_2c155a27a63a7c49",
+              "chain": "A",
+              "length": 304,
+              "role": "target",
+              "sequence_sha256": "a01643b6d746bc41b25a2cc94342ce3f566c095098f718a2cfc7e7e22c8ca4f8"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 122,
+                  "anchor_labels": [
+                    "post64:8RZ0"
+                  ],
+                  "anchor_sequence_sha256": "46dedebde265f6b9141ffe36e98f48e9a3b42cf36908b47ed3de32ca10dbb280",
+                  "embedded_domain": true,
+                  "identity": 0.4672131147540984,
+                  "longer_coverage": 0.4939271255060729,
+                  "shorter_coverage": 0.9682539682539683,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "B",
+              "length": 126,
+              "role": "binder",
+              "sequence_sha256": "1a85ab905562a80a20210d78abf985701959b28ad66559a855edcd341f9e0dc5"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "12oz",
+          "release_date": "2026-04-14",
+          "resolution": 3.3,
+          "semantic_status": "SINGLE_DOMAIN_ANTIBODY_PROTEIN_SOURCE",
+          "source": "SAbDab2_live_snapshot",
+          "source_id": "pdb_000012oz-B",
+          "target_chains": [
+            {
+              "chain": "A",
+              "sequence": "MADAASQVLLGSGLTILSQPLMYVKVLIQVGYEPLPPTIGRNIFGRQVCQLPGLFSYAQHIASIDGRRGLFTGLTPRLCSGVLGTVVHGKVLQHYQESDKGEELGPGNVQKEVSSSFDHVIKETTREMIARSAATLITHPFHVITLRSMVQFIGRESKYCGLCDSIITIYREEGILGFFAGLVPRLLGDILSLWLCNSVYYLMKEAFVKNNILADDVPCHLVSQAVAGFFASMLTYPFVLVSNLMAVNNCGLAGGCPPYSPIYTSWIDCWCMLQKEGNMSRGNSLNNRKVPFGKTYCCDLKMLI"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "B",
+              "sequence": "QRQLVESGGGLVQPGGSLRLSCAASGRTSSTYTMGWFRQAPGKEREFVAAISWTGTPYYADSVKGRFTISRDNAKNTVYLQMNSLEPEDTAVYYCAAARPGLFIFVSDYARTAKYDYWGKGTPVTV"
+            }
+          ],
+          "candidate_id": "sabdab2:pdb_000012pb-B",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_2c155a27a63a7c49",
+              "chain": "A",
+              "length": 304,
+              "role": "target",
+              "sequence_sha256": "9b68da90e5ffc4903f53eb0340e4e51db74e6fcf54e95b0e3e4c9ecaf27cc953"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 122,
+                  "anchor_labels": [
+                    "post64:8RZ0"
+                  ],
+                  "anchor_sequence_sha256": "46dedebde265f6b9141ffe36e98f48e9a3b42cf36908b47ed3de32ca10dbb280",
+                  "embedded_domain": true,
+                  "identity": 0.4672131147540984,
+                  "longer_coverage": 0.4939271255060729,
+                  "shorter_coverage": 0.9682539682539683,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "B",
+              "length": 126,
+              "role": "binder",
+              "sequence_sha256": "1a85ab905562a80a20210d78abf985701959b28ad66559a855edcd341f9e0dc5"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "12pb",
+          "release_date": "2026-04-14",
+          "resolution": 3.1,
+          "semantic_status": "SINGLE_DOMAIN_ANTIBODY_PROTEIN_SOURCE",
+          "source": "SAbDab2_live_snapshot",
+          "source_id": "pdb_000012pb-B",
+          "target_chains": [
+            {
+              "chain": "A",
+              "sequence": "MADAASQVLLGSGLTILSQPLMYVEVLIQVGYEPLPPTIGRNIFGRQVCQLPGLFSYAQHIASIDGRRGLFTGLTPRLCSGVLGTVVHGKVLQHYQESDKGEELGPGNVQKEVSSSFDHVIKETTREMIARSAATLITHPFHVITLRSMVQFIGRESKYCGLCDSIITIYREEGILGFFAGLVPRLLGDILSLWLCNSVYYLMKEAFVKNNILADDVPCHLVSQAVAGFFASMLTAPFDLVSNLMAVNNCGLAGGCPPYSPIYTSWIDCWCMLQKEGNMSRGNSLFFRKVPFGKTYCCDLKMLI"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "A2",
+              "sequence": "EVQLVESGGGLVQPGNSLRLSCAASGFTFSSFGMSWVRQAPGKGLEWVSSISGSGSDTLYADSVKGRFTISRDNAKTTLYLQMNSLRPEDTAVYYCTIGGSLSRSSQGTLVTVSS"
+            }
+          ],
+          "candidate_id": "sabdab2:pdb_000021tv-A2",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_ceeb569c656e0320",
+              "chain": "E",
+              "length": 585,
+              "role": "target",
+              "sequence_sha256": "a35bb68136a5125af3a3f3c491520a248e39ed972d4c377c5b823a5f41dab387"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 115,
+                  "anchor_labels": [
+                    "post64:8RZ0"
+                  ],
+                  "anchor_sequence_sha256": "46dedebde265f6b9141ffe36e98f48e9a3b42cf36908b47ed3de32ca10dbb280",
+                  "embedded_domain": true,
+                  "identity": 0.5391304347826087,
+                  "longer_coverage": 0.46558704453441296,
+                  "shorter_coverage": 1.0,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "A2",
+              "length": 115,
+              "role": "binder",
+              "sequence_sha256": "0e1a078ee828ac810bd6b4913d1846a271b197036619f5a7e096fdf47c5fac3d"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "21tv",
+          "release_date": "2025-12-26",
+          "resolution": 6.19,
+          "semantic_status": "SINGLE_DOMAIN_ANTIBODY_PROTEIN_SOURCE",
+          "source": "SAbDab2_live_snapshot",
+          "source_id": "pdb_000021tv-A2",
+          "target_chains": [
+            {
+              "chain": "E",
+              "sequence": "DAHKSEVAHRFKDLGEENFKALVLIAFAQYLQQCPFEDHVKLVNEVTEFAKTCVADESAENCDKSLHTLFGDKLCTVATLRETYGEMADCCAKQEPERNECFLQHKDDNPNLPRLVRPEVDVMCTAFHDNEETFLKKYLYEIARRHPYFYAPELLFFAKRYKAAFTECCQAADKAACLLPKLDELRDEGKASSAKQRLKCASLQKFGERAFKAWAVARLSQRFPKAEFAEVSKLVTDLTKVHTECCHGDLLECADDRADLAKYICENQDSISSKLKECCEKPLLEKSHCIAEVENDEMPADLPSLAADFVESKDVCKNYAEAKDVFLGMFLYEYARRHPDYSVVLLLRLAKTYETTLEKCCAAADPHECYAKVFDEFKPLVEEPQNLIKQNCELFEQLGEYKFQNALLVRYTKKVPQVSTPTLVEVSRNLGKVGSKCCKHPEAKRMPCAEDYLSVVLNQLCVLHEKTPVSDRVTKCCTESLVNRRPCFSALEVDETYVPKEFNAETFTFHADICTLSEKERQIKKQTALVELVKHKPKATKEQLKAVMDDFAAFVEKCCKADDKETCFAEEGKKLVAASQAALGL"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "B",
+              "sequence": "EVQLLESGGGLVQAGDSLRLSCAASGRTFSAYAMGWFRQAPGKEREFVAAISWSGNSTYYADSVKGRFTISRDNAKNTVYLQMNSLKPEDTAIYYCAARKPMYRVDISKGQNYDYWGQGTQVTVSS"
+            }
+          ],
+          "candidate_id": "sabdab2:pdb_000026ap-B",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_a740c81d11d52391",
+              "chain": "A",
+              "length": 81,
+              "role": "target",
+              "sequence_sha256": "b1e2f7769d1eb901fff310e8953e8ba82c64e010e32f00acd972832e02302154"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 124,
+                  "anchor_labels": [
+                    "post64:8RZ0"
+                  ],
+                  "anchor_sequence_sha256": "46dedebde265f6b9141ffe36e98f48e9a3b42cf36908b47ed3de32ca10dbb280",
+                  "embedded_domain": true,
+                  "identity": 0.4596774193548387,
+                  "longer_coverage": 0.5020242914979757,
+                  "shorter_coverage": 0.9841269841269841,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "B",
+              "length": 126,
+              "role": "binder",
+              "sequence_sha256": "bf823bd2d18865ad5ebd409325c27ff01d0c248c229d407b48f94723b65d7be7"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "26ap",
+          "release_date": "2026-04-24",
+          "resolution": 1.5,
+          "semantic_status": "SINGLE_DOMAIN_ANTIBODY_PROTEIN_SOURCE",
+          "source": "SAbDab2_live_snapshot",
+          "source_id": "pdb_000026ap-B",
+          "target_chains": [
+            {
+              "chain": "A",
+              "sequence": "GAMGPGVDTQIFEDPREFLSHLEEYLRQVGGSEEYWLSQIQNHMNGPAKKWWEFKQGSVKNWVEFKKEFLQYSEGHHHHHH"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "F",
+              "sequence": "QVQLQESGGGLVQPGGSLRLSCAASGFAFSSYWMYWVRQAPEKGLEWVSTINTGGGITYYKDSVKGRFTVSRDNAKNTLYLQMNSLKPEDAAQYYCATDMSGTYRGQGTQVTVSS"
+            }
+          ],
+          "candidate_id": "sabdab2:pdb_000028iy-F",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_14b045d5ea9422d1",
+              "chain": "A",
+              "length": 370,
+              "role": "target",
+              "sequence_sha256": "4f2c6b8e3ba05dab8958827814967af1a3acd1f3c0fe41c964f3788d9083fa2b"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 115,
+                  "anchor_labels": [
+                    "post64:8RZ0"
+                  ],
+                  "anchor_sequence_sha256": "46dedebde265f6b9141ffe36e98f48e9a3b42cf36908b47ed3de32ca10dbb280",
+                  "embedded_domain": true,
+                  "identity": 0.4956521739130435,
+                  "longer_coverage": 0.46558704453441296,
+                  "shorter_coverage": 1.0,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "F",
+              "length": 115,
+              "role": "binder",
+              "sequence_sha256": "d0e7ac309a48bf2828e6adc953ac6eb155cd5e2031af222ce453bd51f6b663fc"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "28iy",
+          "release_date": "2026-02-02",
+          "resolution": 2.129,
+          "semantic_status": "SINGLE_DOMAIN_ANTIBODY_PROTEIN_SOURCE",
+          "source": "SAbDab2_live_snapshot",
+          "source_id": "pdb_000028iy-F",
+          "target_chains": [
+            {
+              "chain": "A",
+              "sequence": "GSHMSKEPLDDLFPNDEDEPGQGIQQQHSSAAAAAQQGGYEIPARLRTLHNLVIQYASQGRYEVAVPLCKQALEDLEKTSGHDHPDVATMLNILALVYRDQNKYKDAANLLNDALAIREKTLGRDHPAVAATLNNLAVLYGKRGKYKEAEPLCKRALEIREKVLGKDHPDVAKQLNNLALLCQNQGKYEEVEYYYQRALGIYQTKLGPDDPNVAKTKNNLASCYLKQGKFKQAETLYKEILTRAHEREFGSVDDENKPIWMHAEEREECKGKQKDGSAFGEYGGWYKACKVDSPTVTTTLKNLGALYRRQGKFEAAETLEEAAMRSRKQTGSTGSTGSTGSTGSTGSTGSTGSTGSTGSYTCPTEDIYLE"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "C",
+              "sequence": "QVQLVESGGGLVQAGGSLKLSCAASGRTFSSAYMGWFRQAPGKEREFVAAIKWSGGSTYYAHSVKGRFTISRDNAKNTVYLQMNSLKPEDTAVYYCATKGNPNSYEYDVWGQGTQVTVSS"
+            }
+          ],
+          "candidate_id": "sabdab2:pdb_000029on-C",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_ab1de37f22a8048b",
+              "chain": "A",
+              "length": 520,
+              "role": "target",
+              "sequence_sha256": "12005e5b6b775e20d3746152451c2a9961efabdea192502a7d29ad5c26dace1a"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 119,
+                  "anchor_labels": [
+                    "post64:8RZ0"
+                  ],
+                  "anchor_sequence_sha256": "46dedebde265f6b9141ffe36e98f48e9a3b42cf36908b47ed3de32ca10dbb280",
+                  "embedded_domain": true,
+                  "identity": 0.5042016806722689,
+                  "longer_coverage": 0.4817813765182186,
+                  "shorter_coverage": 0.9916666666666667,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "C",
+              "length": 120,
+              "role": "binder",
+              "sequence_sha256": "21fad859f8f747a5a27e0431c937965065c2afa7d61352523258e9012c26c199"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "29on",
+          "release_date": "2026-03-26",
+          "resolution": 3.32,
+          "semantic_status": "SINGLE_DOMAIN_ANTIBODY_PROTEIN_SOURCE",
+          "source": "SAbDab2_live_snapshot",
+          "source_id": "pdb_000029on-C",
+          "target_chains": [
+            {
+              "chain": "A",
+              "sequence": "MISFFTKTTDMMTSKKRWTALVVLAVSLFVVTMDMTILIMALPELVRELEPSGTQQLWIVDIYSLVLAGFIIPLSAFADKWGRKKALLTGFALFGLVSLAIFFAESAEFVIAIRFLLGIAGALIMPTTLSMIRVIFENPKERATALAVWSIASSIGAVFGPIIGGALLEQFSWHSAFLINVPFAIIAVVAGLFLLPESKLSKEKSHSWDIPSTILSIAGMIGLVWSIKEFSKEGLADIIPWVVIVLAITMIVIFVKRNLSSSDPMLDVRLFKKRSFSAGTIAAFMTMFAMASVLLLASQWLQVVEELSPFKAGLYLLPMAIGDMVFAPIAPGLAARFGPKIVLPSGIGIAAIGMFIMYFFGHPLSYSTMALALILVGAGMASLAVASALIMLETPTSKAGNAAAVEESMYDLGNVFGVAVLGSLSSMLYRVFLDISSFSSKGIVGDLAHVAEESVVGAVEVAKATGIKQLANEAVTSFNDAFVATALVGGIIMIIISIVVYLLIPKSLDITKQKLEVLFQ"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "D",
+              "sequence": "QVQLVESGGGLVQAGGSLKLSCAASGRTFSSAYMGWFRQAPGKEREFVAAIKWSGGSTYYAHSVKGRFTISRDNAKNTVYLQMNSLKPEDTAVYYCATKGNPNSYEYDVWGQGTQVTVSS"
+            }
+          ],
+          "candidate_id": "sabdab2:pdb_000029on-D",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_ab1de37f22a8048b",
+              "chain": "B",
+              "length": 520,
+              "role": "target",
+              "sequence_sha256": "12005e5b6b775e20d3746152451c2a9961efabdea192502a7d29ad5c26dace1a"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 119,
+                  "anchor_labels": [
+                    "post64:8RZ0"
+                  ],
+                  "anchor_sequence_sha256": "46dedebde265f6b9141ffe36e98f48e9a3b42cf36908b47ed3de32ca10dbb280",
+                  "embedded_domain": true,
+                  "identity": 0.5042016806722689,
+                  "longer_coverage": 0.4817813765182186,
+                  "shorter_coverage": 0.9916666666666667,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "D",
+              "length": 120,
+              "role": "binder",
+              "sequence_sha256": "21fad859f8f747a5a27e0431c937965065c2afa7d61352523258e9012c26c199"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "29on",
+          "release_date": "2026-03-26",
+          "resolution": 3.32,
+          "semantic_status": "SINGLE_DOMAIN_ANTIBODY_PROTEIN_SOURCE",
+          "source": "SAbDab2_live_snapshot",
+          "source_id": "pdb_000029on-D",
+          "target_chains": [
+            {
+              "chain": "B",
+              "sequence": "MISFFTKTTDMMTSKKRWTALVVLAVSLFVVTMDMTILIMALPELVRELEPSGTQQLWIVDIYSLVLAGFIIPLSAFADKWGRKKALLTGFALFGLVSLAIFFAESAEFVIAIRFLLGIAGALIMPTTLSMIRVIFENPKERATALAVWSIASSIGAVFGPIIGGALLEQFSWHSAFLINVPFAIIAVVAGLFLLPESKLSKEKSHSWDIPSTILSIAGMIGLVWSIKEFSKEGLADIIPWVVIVLAITMIVIFVKRNLSSSDPMLDVRLFKKRSFSAGTIAAFMTMFAMASVLLLASQWLQVVEELSPFKAGLYLLPMAIGDMVFAPIAPGLAARFGPKIVLPSGIGIAAIGMFIMYFFGHPLSYSTMALALILVGAGMASLAVASALIMLETPTSKAGNAAAVEESMYDLGNVFGVAVLGSLSSMLYRVFLDISSFSSKGIVGDLAHVAEESVVGAVEVAKATGIKQLANEAVTSFNDAFVATALVGGIIMIIISIVVYLLIPKSLDITKQKLEVLFQ"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "B",
+              "sequence": "QVQLVENGGGCVKAGGSLRLSCAASGRLLSWYDMAWFRQAPGKEREFVAAVTSTGAGTHYVDSVKGRFTISRVNAENTMYLQMNSLKPEDTAVYYCAAANTRLTALSLRTTTGSWAYWGKGTQVMVS"
+            }
+          ],
+          "candidate_id": "sabdab2:pdb_00008rl7-B",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_13bb3ba76ee6df6d",
+              "chain": "A",
+              "length": 556,
+              "role": "target",
+              "sequence_sha256": "25fc2e00008cd64af4badd90375de30705c7c3818e60bcb90b62c6aa23db9a7c"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 120,
+                  "anchor_labels": [
+                    "post64:8RZ0"
+                  ],
+                  "anchor_sequence_sha256": "46dedebde265f6b9141ffe36e98f48e9a3b42cf36908b47ed3de32ca10dbb280",
+                  "embedded_domain": true,
+                  "identity": 0.4,
+                  "longer_coverage": 0.48582995951417,
+                  "shorter_coverage": 0.9448818897637795,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "B",
+              "length": 127,
+              "role": "binder",
+              "sequence_sha256": "d2ac1bcb6c7c1050a2f90bc7c907fc164ab498144a57aea6658e88cf414bea16"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "8rl7",
+          "release_date": "2024-01-02",
+          "resolution": 3.76,
+          "semantic_status": "SINGLE_DOMAIN_ANTIBODY_PROTEIN_SOURCE",
+          "source": "SAbDab2_live_snapshot",
+          "source_id": "pdb_00008rl7-B",
+          "target_chains": [
+            {
+              "chain": "A",
+              "sequence": "MMCLECASAAAGGAEEEEADAERRRRRRGAQRGAGGSGCCGARGAGGAGVSAAGDEVQTLSGSVRRAPTGPPGTPGTPGCAATAKGPGAQQPKPASLGRGRGAAAAILSLGNVLNYLDRYTVAGVLLDIQQHFGVKDRGAGLLQSVFICSFMVAAPIFGYLGDRFNRKVILSCGIFFWSAVTFSSSFIPQQYFWLLVLSRGLVGIGEASYSTIAPTIIGDLFTKNTRTLMLSVFYFAIPLGSGLGYITGSSVKQAAGDWHWALRVSPVLGMITGTLILILVPATKRGHADQLGDQLKARTSWLRDMKALIRNRSYVFSSLATSAVSFATGALGMWIPLYLHRAQVVQKTAETCNSPPCGAKDSLIFGAITCFTGFLGVVTGAGATRWCRLKTQRADPLVCAVGMLGSAIFICLIFVAAKSSIVGAYICIFVGETLLFSNWAITADILMYVVIPTRRATAVALQSFTSHLLGDAGSPYLIGFISDLIRQSTKDSPLWEFLSLGYALMLCPFVVVLGGMFFLATALFFVSDRARAEQQVNQLAMPPASVKVAENLYFQ"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "D",
+              "sequence": "QVQLVENGGGCVKAGGSLRLSCAASGRLLSWYDMAWFRQAPGKEREFVAAVTSTGAGTHYVDSVKGRFTISRVNAENTMYLQMNSLKPEDTAVYYCAAANTRLTALSLRTTTGSWAYWGKGTQVMVS"
+            }
+          ],
+          "candidate_id": "sabdab2:pdb_00008rl7-D",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_13bb3ba76ee6df6d",
+              "chain": "C",
+              "length": 556,
+              "role": "target",
+              "sequence_sha256": "25fc2e00008cd64af4badd90375de30705c7c3818e60bcb90b62c6aa23db9a7c"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 120,
+                  "anchor_labels": [
+                    "post64:8RZ0"
+                  ],
+                  "anchor_sequence_sha256": "46dedebde265f6b9141ffe36e98f48e9a3b42cf36908b47ed3de32ca10dbb280",
+                  "embedded_domain": true,
+                  "identity": 0.4,
+                  "longer_coverage": 0.48582995951417,
+                  "shorter_coverage": 0.9448818897637795,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "D",
+              "length": 127,
+              "role": "binder",
+              "sequence_sha256": "d2ac1bcb6c7c1050a2f90bc7c907fc164ab498144a57aea6658e88cf414bea16"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "8rl7",
+          "release_date": "2024-01-02",
+          "resolution": 3.76,
+          "semantic_status": "SINGLE_DOMAIN_ANTIBODY_PROTEIN_SOURCE",
+          "source": "SAbDab2_live_snapshot",
+          "source_id": "pdb_00008rl7-D",
+          "target_chains": [
+            {
+              "chain": "C",
+              "sequence": "MMCLECASAAAGGAEEEEADAERRRRRRGAQRGAGGSGCCGARGAGGAGVSAAGDEVQTLSGSVRRAPTGPPGTPGTPGCAATAKGPGAQQPKPASLGRGRGAAAAILSLGNVLNYLDRYTVAGVLLDIQQHFGVKDRGAGLLQSVFICSFMVAAPIFGYLGDRFNRKVILSCGIFFWSAVTFSSSFIPQQYFWLLVLSRGLVGIGEASYSTIAPTIIGDLFTKNTRTLMLSVFYFAIPLGSGLGYITGSSVKQAAGDWHWALRVSPVLGMITGTLILILVPATKRGHADQLGDQLKARTSWLRDMKALIRNRSYVFSSLATSAVSFATGALGMWIPLYLHRAQVVQKTAETCNSPPCGAKDSLIFGAITCFTGFLGVVTGAGATRWCRLKTQRADPLVCAVGMLGSAIFICLIFVAAKSSIVGAYICIFVGETLLFSNWAITADILMYVVIPTRRATAVALQSFTSHLLGDAGSPYLIGFISDLIRQSTKDSPLWEFLSLGYALMLCPFVVVLGGMFFLATALFFVSDRARAEQQVNQLAMPPASVKVAENLYFQ"
+            }
+          ]
+        },
+        {
+          "anchor_overlap": true,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "K",
+              "sequence": "QVQLVENGGGCVKAGGSLRLSCAASGSIFSINRMTWYRQAPGKEREWVAAITSGGSTNYADSVKGRFTISRDNAENTVYLQMNSLKPEDTAVYYCEAYGTYTLAPTGEGEYDDYWGQGTQVMVS"
+            }
+          ],
+          "candidate_id": "sabdab2:pdb_00008rla-K",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_f9afb9f6ec42b84f",
+              "chain": "A",
+              "length": 442,
+              "role": "target",
+              "sequence_sha256": "d3bd91203d47e5fba6aa0cb54e10ef01eed9853e6938e3d6cd3be2f5b803441f"
+            },
+            {
+              "anchor_hits": [
+                {
+                  "aligned": 118,
+                  "anchor_labels": [
+                    "post64:8RZ0"
+                  ],
+                  "anchor_sequence_sha256": "46dedebde265f6b9141ffe36e98f48e9a3b42cf36908b47ed3de32ca10dbb280",
+                  "embedded_domain": true,
+                  "identity": 0.4830508474576271,
+                  "longer_coverage": 0.4777327935222672,
+                  "shorter_coverage": 0.9516129032258065,
+                  "whole_chain": false
+                }
+              ],
+              "candidate_sequence_component": "seq_e976dae97ca4beaa",
+              "chain": "K",
+              "length": 124,
+              "role": "binder",
+              "sequence_sha256": "5622df836fdd48e14a8b3483ffc2ecc88d086eec8736cd05a49d117d57dc429f"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "8rla",
+          "release_date": "2024-01-02",
+          "resolution": 3.03,
+          "semantic_status": "SINGLE_DOMAIN_ANTIBODY_PROTEIN_SOURCE",
+          "source": "SAbDab2_live_snapshot",
+          "source_id": "pdb_00008rla-K",
+          "target_chains": [
+            {
+              "chain": "A",
+              "sequence": "PERRVRSTLKKVFGFDSFKTPLQESATMAVVKGNKDVFVCMPTGAGKSLCYQLPALLAKGITIVVSPLIALIQDQVDHLLTLKVRVSSLNSKLSAQERKELLADLEREKPQTKILYITPEMAASSSFQPTLNSLVSRHLLSYLVVDEAHCVSQWGHDFRPDYLRLGALRSRLGHAPCVALTATATPQVQEDVFAALHLKKPVAIFKTPCFRANLFYDVQFKELISDPYGNLKDFCLKALGQEADKGLSGCGIVYCRTREACEQLAIELSCRGVNAKAYHAGLKASERTLVQNDWMEEKVPVIVATISFGMGVDKANVRFVAHWNIAKSMAGYYQESGRAGRDGKPSWCRLYYSRNDRDQVSFLIRKEVAKLQEKRGNKASDKATIMAFDALVTFCEELGCRHAAIAKYFGDALPACAKGCDHCQNPTAVRRRLEALERSSSW"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "anchor_tainted": false,
+      "component_id": "b1c44064e7f2e082d83f",
+      "members": [
+        {
+          "anchor_overlap": false,
+          "baseline_compatibility": "CONDITIONAL",
+          "binder_chains": [
+            {
+              "chain": "C",
+              "sequence": "DGQQLNRLLLEWIGAWDPFGLGKDAYDVEAEAVLQAVYETESAFDLAMRIMWIYVFAFNRPIPFPHAQKLARRLLELKQAAS"
+            }
+          ],
+          "candidate_id": "capri:T050",
+          "chain_family_rows": [
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_24e6e4516a7486e9",
+              "chain": "A",
+              "length": 322,
+              "role": "target",
+              "sequence_sha256": "ec4ba197994839d97215f1375c25f593a98856534817915becaf4fb7f51fe16f"
+            },
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_4e467a5df0abf653",
+              "chain": "B",
+              "length": 171,
+              "role": "target",
+              "sequence_sha256": "1b91463853e25fa851ec8328b77f2fd6115566e924b7d0aa62ab9379adfdd112"
+            },
+            {
+              "anchor_hits": [],
+              "candidate_sequence_component": "seq_80de563f41d334c3",
+              "chain": "C",
+              "length": 82,
+              "role": "binder",
+              "sequence_sha256": "908776d79c8c466dab1fc59699779779aeca5d17c1b2da2d6890983592e38fd8"
+            }
+          ],
+          "direct_anchor_pdb_hits": [],
+          "pdb_id": "3r2x",
+          "semantic_status": "BINDER_SPECIFIC_SOURCE_DESCRIPTION",
+          "source": "CAPRI_Scoreset_v2022",
+          "source_id": "T050",
+          "source_notes": [],
+          "target_chains": [
+            {
+              "chain": "A",
+              "sequence": "DTICIGYHANNSTDTVDTVLEKNVTVTHSVNLLEDSHNGKLCKLKGIAPLQLGKCNIAGWLLGNPECDLLLTASSWSYIVETSNSENGTCYPGDFIDYEELREQLSSVSSFEKFEIFPKTSSWPNHETTKGVTAACSYAGASSFYRNLLWLTKKGSSYPKLSKSYVNNKGKEVLVLWGVHHPPTGTDQQSLYQNADAYVSVGSSKYNRRFTPEIAARPKVRDQAGRMNYYWTLLEPGDTITFEATGNLIAPWYAFALNRGSGSGIITSDAPVHDCNTKCQTPHGAINSSLPFQNIHPVTIGECPKYVRSTKLRMATGLRNIP"
+            },
+            {
+              "chain": "B",
+              "sequence": "GLFGAIAGFIEGGWTGMIDGWYGYHHQNEQGSGYAADQKSTQNAIDGITNKVNSVIEKMNTQFTAVGKEFNNLERRIENLNKKVDDGFLDIWTYNAELLVLLENERTLDFHDSNVRNLYEKVKSQLKNNAKEIGNGCFEFYHKCDDACMESVRNGTYDYPKYSEESKLNRE"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "anchor_tainted_components": 2,
+    "anchor_tainted_records": 26,
+    "candidate_anchor_alignments_run": 34196,
+    "candidate_anchor_pair_checks": 46260,
+    "candidate_components": 5,
+    "candidate_records": 29,
+    "candidate_sequence_pairwise_comparisons": 990,
+    "candidate_unique_sequences": 45,
+    "clean_components": 3,
+    "clean_records": 3,
+    "clean_semantic_records": {
+      "BINDER_SPECIFIC_SOURCE_DESCRIPTION": 1,
+      "DESIGNED_OR_SYNTHETIC_SELF_ASSEMBLY_NOT_BINDER_SPECIFIC": 1,
+      "SOURCE_BINDER_LABEL_COORDINATE_MAPPING_UNRESOLVED": 1
+    },
+    "clean_source_records": {
+      "CAPRI_Scoreset_v2022": 3
+    },
+    "source_candidates": {
+      "CAPRI_Scoreset_v2022": 10,
+      "SAbDab2_live_snapshot": 19
+    }
+  },
+  "date": "2026-10-06",
+  "guardrails": [
+    "Historical validation/final records are exclusion anchors only; no model score is read.",
+    "Any transitive candidate component touching any anchor is excluded in full.",
+    "Family clearance does not establish pose eligibility, binding, or novelty.",
+    "CAPRI semantic/mapping blocks remain in force after family screening."
+  ],
+  "homology_rule": {
+    "complex_linkage": "transitive through any target or binder chain family",
+    "embedded_domain": {
+      "aligned_residues_min": 40,
+      "identity_min": 0.4,
+      "longer_coverage_min": 0.4,
+      "shorter_coverage_min": 0.8
+    },
+    "gap_extension": -0.5,
+    "gap_open": -10.0,
+    "matrix": "BLOSUM62",
+    "mode": "local",
+    "whole_chain": {
+      "bilateral_coverage_min": 0.8,
+      "identity_min": 0.3
+    }
+  },
+  "input_hashes": {
+    "capri_manifest_sha256": "0898cff243e9841b4cdc1e469fdc24fdd4af4ac722d4826b69518b99bda8de7e",
+    "dockground26_family_components_sha256": "c4c5b8ace7ebaa2688b2b92b811b156913ae95bc4e3ae6a2faee5b66be90fea5",
+    "future18_canonical_sha256": "1a1e1007dd03d52e9a2ccfcf9ad79dbed98fa15c05aed9f20452485fcefb896c",
+    "future18_file_sha256": "d9dcf77a42139e50d890d9bb8054e57b6604a66a0a8348f71a0651571bd85b1a",
+    "historical_catalog_canonical_sha256": "507fbbb13640b3a474cf18384f0fb77aed99429130bd0103a460e021bae111f5",
+    "historical_catalog_file_sha256": "102703704912ef4c8d3588ffc1733de5238bd0cb67d5b82b7fe67462cd5536df",
+    "post64_canonical_sha256": "6ea050c2526f925a793e0f11b9262b41ab5c8c2cba6bbfe455c848cb5640fe3b",
+    "post64_reconstructed_gzip_sha256": "51b14f98741718b25c4e6aac10f6e13206f673e4045c1183888becf7699bb81f",
+    "source_manifest_sha256": "5a3f52c56f47465371e9a66d84510f4bf7da0f4dfef8bbd30c30c7cf6efc9865"
+  },
+  "manifest_sha256_without_self_field": "23228de2cbc9d6eab93a447375c93842b1605cb153189a04bc20270e4d8fa123",
+  "model_outputs_read": false,
+  "novelty_claim": "NONE",
+  "schema_version": 1,
+  "score_blind": true,
+  "status": "FAMILY_SCREEN_COMPLETE_SCORE_BLIND",
+  "unique_anchor_sequences": 1028
+}
