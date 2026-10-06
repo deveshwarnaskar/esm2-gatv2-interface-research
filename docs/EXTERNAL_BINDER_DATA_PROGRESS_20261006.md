@@ -37,3 +37,28 @@ Branch base: `e59d4ee4e6f69bbc7008f418fcd4654eb71556d4`.
 2. Recover the protected project exclusion anchors and run overlap/family/domain screening on **both target and binder chains**.
 3. Freeze physical-pose thresholds and a deterministic selection rule before baseline scoring, with contact retention evaluated at the same binder design positions.
 4. Only after a cohort passes all score-blind gates, compare official binder-only and complex-conditioned ProteinMPNN on identical examples/positions and add the predeclared controls.
+
+## 2026-10-06 — checkpoint 1: external source pools frozen
+
+### FACTS
+
+- CAPRI Scoreset v2022 official browse snapshot SHA256: `340ae798d09f8f0312396ced7e59feac02cd716893a14edb3b65b70996ae368a`.
+- CAPRI source parsing covered all 96 official browse targets. The frozen score-blind source filter retained 29 simple `AB`, one-interface, >=40-residue-per-side, unique-native-PDB candidates and preserved 67 source-filter rejections.
+- SAbDab2 live query snapshot SHA256: `d60eb9b7a70845e6be04644916bd601d58243f0a4f71e99e2d92b07d87d6dbf6`.
+- The SAbDab2 API reported 1,364 `SD-H` + protein-antigen matches released on/after 2024-01-01. The bounded audit examines exactly the first 64 ordered records; 19 satisfy the frozen source-level single-protein-antigen / canonical-sequence / unambiguous-chain rule and 45 source-filter rejections are preserved.
+- The immutable SAbDab2 reference release recorded for provenance is Zenodo `22019991`, version `0.2.0`, publication date 2026-08-20, CC-BY-4.0. The live API response is separately hashed because it is not treated as an immutable database release.
+- Exact source IDs, PDB IDs, chain mappings, source URLs, metadata, and every bounded-window source rejection are frozen in `results/external_binder_source_freeze_20261006/source_manifest.json`.
+
+### FAILURES
+
+- No source candidate is yet allowed to be called independent. Source-level eligibility does not establish project-wide family/domain clearance.
+- No wrong pose has yet passed the required same-design-position target-contact-retention gate.
+
+### HYPOTHESES
+
+- At least one CAPRI candidate may survive both-chain family/domain exclusion and provide a different-decoy-source generic-PPI baseline check.
+- At least one SAbDab2 candidate may survive both-chain family/domain exclusion and provide a binder-specific native source, but its wrong poses still require a separate prospectively frozen non-Dockground procedure.
+
+### NOVELTY CLAIMS
+
+**NONE.**
