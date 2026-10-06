@@ -403,3 +403,24 @@ Branch base: `e59d4ee4e6f69bbc7008f418fcd4654eb71556d4`.
 ### NOVELTY CLAIMS
 
 **NONE.**
+﻿
+## 2026-10-06 — checkpoint 14: V5 competing-pose protocol frozen before docking
+
+### FACTS
+
+- V5 family screening passed with 9 clean transitive family components.
+- One representative per family is frozen before docking: `22XC`, `7N3T`, `7ZRV`, `8SK7`, `9DIS`, `9DNN`, `9HAC`, `9HAD`, `9S83`.
+- LightDock `1.0.0rc2`, compute budget, seed, native interface restraints, design-position definition, clash/contact/distinctness thresholds and deterministic lowest-serial G- selection are frozen in `docs/EXTERNAL_BINDER_POSE_GATE_V5_20261006.md`.
+- The family-level pass rule is >=5/9 representatives with an eligible contact-retaining G-.
+
+### FAILURES
+
+- No V5 pose has passed yet. Baseline sequence scoring remains blocked until the physical gate is executed.
+
+### HYPOTHESES
+
+- The larger, scaffold-diverse V5 cohort may produce >=5 physically eligible same-backbone competing poses under one unchanged docking protocol.
+
+### NOVELTY CLAIMS
+
+**NONE.**
