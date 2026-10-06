@@ -44,3 +44,11 @@ This section records [the complete 27-complex geometry audit](../results/success
 | Implementation | [Pose-pair checker](POSE_PAIR_INVARIANCE_DIAGNOSTIC_20261006.md) verifies chain identities/backbones, rigid alignments, positionwise CA/heavy contacts and clashes, including multichain targets. Three synthetic regression tests passed. | Use it as a diagnostic only; source/chemistry/affinity validation and prospective thresholds remain separate. |
 | Source fact | [CAPRI T050 bounded probe](CAPRI_T050_BOUNDED_SOURCE_PROBE_20261006.md) found direct per-target files and confirmed native A/B antigen plus C binder mapping against RCSB 3R2X. | Enables small source decoy inspection but T050 is not cleared as independent and no wrong pose has passed. |
 | Novelty claim | **None.** | Holdout still selection-untouched; all PR #5/#6 negative results remain. |
+
+## 6 October 2026: first independent-source decoy mapping stop
+
+| Status | Statement | Consequence |
+|---|---|---|
+| Source fact | Official T050 predictor PDB.gz was downloaded and hashed: 27,578,352 bytes, SHA256 `c158b2cf09628c8189f09398366e4f8663cd1797c5efc08d4b629666992f980f`. First model T50_P01.M01 maps A326/B172/C90 versus source native A322/B171/C82. [Exact probe](CAPRI_T050_PREDICTOR_COORDINATE_COMPATIBILITY_20261006.md). | That first submitted model is not directly a fixed-binder/backbone pose-only control; do not score it as such. Other models untested. |
+| Transfer limit | An archive-wide length scan was stopped during a slow second transfer and no full-cohort compatibility count was obtained. | Preserve uncertainty, proceed with bounded independent source work rather than extrapolate from one model. |
+| Novelty claim | **None.** | Data gate and matched baseline still pending. |
