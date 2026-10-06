@@ -273,3 +273,26 @@ Branch base: `e59d4ee4e6f69bbc7008f418fcd4654eb71556d4`.
 ### NOVELTY CLAIMS
 
 **NONE.**
+﻿
+## 2026-10-06 — checkpoint 11: V4 expansion remains one family short
+
+### FACTS
+
+- V4 carried forward the three locked V3 clean components and froze five new official RCSB non-immunoglobulin designed-binder complexes before family screening.
+- All five new structures passed source-level native-contact and N/CA/C/O completeness checks.
+- Only `9S83` passed the unchanged project anchor screen. The clean union is `7N3T`, `9HAC`, `9HAD`, `9S83` = **4 clean transitive family components**.
+- The frozen threshold remains >=5; V4 status is `V4_FAMILY_GATE_FAIL_LT5_CLEAN_COMPONENTS`.
+- Family manifest SHA256: `3f35431db0da87a044ad3710c1f0f75b08e0ac4cd09533c12fd0bca72c5b7da2`.
+
+### FAILURES
+
+- V4 is still one clean family short, so no pose generation or baseline scoring is authorized.
+- `43NO`, `23WU`, `8ZNL`, and `9MF4` are preserved as anchor-tainted rather than backfilled or rescued by weaker thresholds.
+
+### HYPOTHESES
+
+- A deterministic RCSB metadata query over released experimentally resolved de novo binder complexes may identify additional non-immunoglobulin families without case-by-case favorable selection.
+
+### NOVELTY CLAIMS
+
+**NONE.**
