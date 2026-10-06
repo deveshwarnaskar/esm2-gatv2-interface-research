@@ -30,3 +30,9 @@ Read only the pinned `AbAgym_metadata.csv`; split lines, parse the `DMS_on` colu
 **Hypothesis:** a cross-source assayed cohort could still support a narrower interaction-specific test.
 
 **Novelty claim:** NONE.
+
+## Companion assay-source and baseline access update
+
+The official [AbDesign download page](https://naturalantibody.com/ab-design/) offers wild-type/mutant structures and experimental single-mutant binding data to noncommercial entities for noncommercial research via its download link. The original [AbDesign paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC12520099/) reports **672** single-point observations across seven antigens/two antibodies each; the later [antigen-aware inverse-folding benchmark](https://pmc.ncbi.nlm.nih.gov/articles/PMC13140557/) says **658** in its selected analysis. These are differing cohorts/reporting, not evidence of data error: obtain the archive, pin exact version and reconcile inclusion criteria before a baseline. Neither is an independent 672-family cohort.
+
+[AbDist (2026)](https://pmc.ncbi.nlm.nih.gov/articles/PMC13003853/) is a simple local-sequence-fragment k-nearest-neighbor mutation-effect predictor, with source code linked by the paper. It reports cross-dataset generalization often near random and warns that shared PDB structures between ostensibly different datasets can inflate transfer. Although AbDist does **not** output a target- and pose-conditioned 20-AA design distribution, include a matched sequence-only assay baseline when training/testing a mutation-effect head. Full-complex inverse folders are still mandatory primary design baselines.
