@@ -1,0 +1,161 @@
+{
+  "branch": "research/assay-interaction-v6-20261007",
+  "date": "2026-10-07",
+  "model_performance_used_for_eligibility": false,
+  "novelty_claim": "NONE",
+  "paired_gate": {
+    "family_screen": "unchanged transitive both-chain/domain protected-anchor screen",
+    "fixed_binder_ca_rmsd_A_max": 0.5,
+    "minimum_clean_binder_family_components": 5,
+    "minimum_confirmation_components": 3,
+    "requires_quality_control_for_quality_disentangled_claim": true,
+    "requires_same_variant_identities_across_at_least_two_target_conditions": true,
+    "self_contained_train_dev_confirmation_minimum_components": 8
+  },
+  "protected": {
+    "original_exposed_validation": "exclusion_only",
+    "original_final_holdout": "exclusion_only",
+    "pr5_pr6": "open_untouched",
+    "v5_pose_result": "0/270 eligible; 0/9 families"
+  },
+  "schema_version": 1,
+  "score_blind_source_freeze": true,
+  "sources": [
+    {
+      "code_public_for_current_version": false,
+      "id": "dekanter_2026_v1",
+      "local_full_html_sha256": "8d024b96780c64e18947f345980c3f7a9dd6aa15aea8658ea6b6f02cf08c768f",
+      "paired_status": "BLOCKED_RAW_DATA_UNAVAILABLE",
+      "raw_measurements_public": false,
+      "reason": "manuscript states data and code will be released upon approval",
+      "source": "bioRxiv 10.64898/2026.03.24.713863v1"
+    },
+    {
+      "antibody_mutated_records": 5,
+      "antigen_mutated_records": 63,
+      "endpoint": "heterogeneous assay-dependent DMS_score; not direct affinity",
+      "id": "abagym",
+      "license": "noncommercial use restriction",
+      "max_named_binder_systems_before_family_screen": 4,
+      "metadata_git_blob": "b9e1a532b031c6ff89a961a1926fa8ec36e6877e",
+      "metadata_records": 68,
+      "metadata_sha256": "43e31a096414f09c2c2c7e06104138cc2e0a337e91544ed4e2a43c8a37effc90",
+      "paired_status": "NOT_A_PAIRED_BINDER_VARIANT_TARGET_MATRIX",
+      "readme_sha256": "003e64a74651a0a00daf373140317e30d77e9ea9a54c8ee913d8dd99150d739a",
+      "revision": "87af82ad68bb90921e15fb8b79c7bcb1d05b23d3"
+    },
+    {
+      "abdesign_rows": 658,
+      "archive_sha256": "988ef0c28b92efe5c36fa620cb4aa48164bf3d1c78c5752e4159709dba468e32",
+      "complexes": 14,
+      "datasets_mut_sha256": "a7f0c8b8284f5f16d14ab75096c1bd25b2e4eac6a55bcc964bcc5424fbde5f6e",
+      "datasets_wt_sha256": "cad4d7843722f63d911c4fff525c0c3b062c24455577497b8f6ddfcc10de3c51",
+      "drive_folder_id": "1vF568s3Ge-fCQ-8-oAJIEH3BLr3O3k6H",
+      "endpoint": "elisa_mut_to_wt_ratio",
+      "id": "abdesign_current_archive",
+      "license": "CC BY-NC 4.0",
+      "license_sha256": "3711f963c05d0be80d53e5923308a6dee31b203da23435c9cfb7c7b6e4dd5e19",
+      "method": "ELISA",
+      "mutation_side": "antibody heavy chain",
+      "paired_status": "SINGLE_TARGET_PER_COMPLEX",
+      "pdb_ids": [
+        "1BJ1",
+        "1BVK",
+        "2YSS",
+        "5F9W",
+        "5GGS",
+        "5GGV",
+        "6MFP",
+        "6NMS",
+        "6NMU",
+        "6RP8",
+        "6XKR",
+        "7BEJ",
+        "7JMO",
+        "7KF0"
+      ],
+      "readme_sha256": "49d5fc11bdd078f5430c3aa60259042053f31a8e7530c2b5ec4e849dd0b558be"
+    },
+    {
+      "code_revision": "7d9c73e23c3c535fbb73ef073cf2fb9633e1fda8",
+      "dataset_readme_sha256": "0d036ce99cd8f532a28b0d7828697f7caafc093eadfc3a07334c3021e7914c22",
+      "dataset_revision": "556fd6913aa231c0d342a8658818be8f963fd582",
+      "g6_ang2_sha256": "6a597b41c47e432710f7f6a8b9e1d58c6cff34e3305eacc74855e6450f239fd3",
+      "g6_cross_target_exact_sequence_pairs": 0,
+      "g6_vegf_sha256": "d6fcb46ce73945ea4885e5926eae01925c540062563e233b81d1be688712bed7",
+      "id": "abbibench_hsu",
+      "license": "CC BY 4.0",
+      "metadata_sha256": "32d95c51193b496dd7c747820d008a628a19f7fe85f912dfc2eedb51bbda20e9",
+      "paired_candidates": [
+        {
+          "binder": "CR9114",
+          "conditions": [
+            "H1",
+            "H3"
+          ],
+          "exact_sequence_pairs": 65093,
+          "h1_sha256": "2c401c2056e4b035d07667e86f5bb5d47bae8db9b9539eb4f4cba8401c18cfac",
+          "h3_sha256": "b7054a65c9816f08db962b3c926f1040ade98c8b02bdf9a66e332cb047fe7933",
+          "pdb_template": "4FQI"
+        },
+        {
+          "binder": "CR6261",
+          "conditions": [
+            "H1",
+            "H9"
+          ],
+          "exact_sequence_pairs": 1812,
+          "h1_sha256": "aa3071f443c19a916dbf206a7a2e6ec8c6fd792a55ed4cc32cb22cf33aa92206",
+          "h9_sha256": "34b58d003206555e717f341e2e08aee4cc0a320a327ab8d7fb0c00c695b3a22d",
+          "pdb_template": "3GBN"
+        }
+      ],
+      "paired_status": "TWO_VERIFIED_SAME_VARIANT_BINDER_SYSTEMS_BEFORE_FAMILY_SCREEN"
+    },
+    {
+      "coordinate_action_run": 37527347139,
+      "designs": 1440,
+      "docs_tables_sha256": "bb7d45f9957bee70e715191566577d59e69363e42f18981aa96468b4b6547dec",
+      "equal_length_pairs": 719,
+      "first_pair_assay_action_run": 37527765612,
+      "geometry_status": "heterogeneous design models; ortholog complex geometry not established by assay metadata",
+      "id": "anthropic_binder_release",
+      "license": "CC BY 4.0",
+      "license_sha256": "2e3fbdf3eeb6d70141dd55edb936f29eb916689661f04efae45ab56965cd924c",
+      "manifest_sha256": "29e44b064352ad4c1bf3903028840a0b108ed711faae79513dc42cf0f0223020",
+      "mature_gdf8": "inconclusive_excluded",
+      "metadata_action_run": 37526633789,
+      "multi_sequence_root_groups_spanning_multiple_design_targets": 0,
+      "ortholog_panel_targets_human_mouse": [
+        "15-PGDH",
+        "VEGF-A"
+      ],
+      "ortholog_panel_targets_human_mouse_cyno": [
+        "EGFR",
+        "IL-7Ra",
+        "PD-L1",
+        "TNFa",
+        "TREM2",
+        "TrkA"
+      ],
+      "paired_status": "NO_GO_PER_RESIDUE_SHARED_ROOT_VARIANT_SUPERVISION",
+      "pairs_with_aa_changes_le_3": 0,
+      "parallel_freeze_commit": "24bffb1876022eea1c77d023112904fdc1ed970b",
+      "predetermined_geometry_pairs_passed": 8,
+      "predetermined_geometry_pairs_total": 15,
+      "predetermined_strict_vendor_contrasts": 0,
+      "revision": "9e1b81696da46835e9e9cde9a3da976e0abc92ab",
+      "root_backbone_groups": 894,
+      "root_backbone_groups_with_multiple_sequences": 444,
+      "shared_root_interpretable_groups": 413,
+      "strict_vendor_contrast_pairs_all_multi_mutant": 33,
+      "twist_designs_with_one_species": 184,
+      "twist_designs_with_three_analytes": 1290,
+      "twist_designs_with_three_species": 616,
+      "twist_designs_with_two_species": 490,
+      "unequal_length_pairs": 4,
+      "unique_sequences": 1440,
+      "variant_inventory_action_run": 37528011097
+    }
+  ]
+}
