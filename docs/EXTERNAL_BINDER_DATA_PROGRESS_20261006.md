@@ -132,3 +132,29 @@ Branch base: `e59d4ee4e6f69bbc7008f418fcd4654eb71556d4`.
 ### NOVELTY CLAIMS
 
 **NONE.**
+
+## 2026-10-06 — checkpoint 5: prospective T050 competing-pose gate failed
+
+### FACTS
+
+- The archive-wide score-blind scan processed all 357 official T050 predictor models under the thresholds frozen at commit `40d335fca9a517be15b0b5dee5a0ca89b3b4f663`; no sequence-model score was read.
+- The native T050 endpoint has 12 frozen binder design positions, 27 C-alpha interface edges and 49 heavy-atom residue-pair contacts under the frozen cutoffs.
+- 308/357 source models reached C-alpha geometry evaluation. Only 10/308 retained target C-alpha contact at all 12 frozen design positions.
+- Four of those ten exceeded the frozen C-alpha interface-burden ratio, leaving six for heavy-atom evaluation. **All six failed the severe-clash gate**; one also failed the >=80% heavy-contact-retention gate.
+- No source-derived model passed every mapping, fit, contact-retention, interface-burden, clash and distinctness requirement. `eligible_models=[]` and `primary_model_serial=null`.
+- The deterministic 50 A G0 translation verifies zero target C-alpha edges at all frozen design positions and remains a no-contact/dissociation control only.
+- The full audit is deterministic: two independent runs produced identical SHA256 `637b3817b985d1d2592308a62843c0b671ac99f27a241d8d347d1d5d53691dd3`.
+
+### FAILURES
+
+- **CAPRI T050 Gate B failure:** no physically eligible contact-retaining competing pose exists in the prospectively screened predictor archive under the frozen rule.
+- The initial execution exposed a bookkeeping bug because CAPRI CSV `model` numbers repeat across predictor groups; commit `d772d02` corrected lookup to the unique `identification` field without changing any threshold. A separate first attempt also used an incorrect local native-PDB scratch path. Neither failure generated or selected a model result.
+- The data gate now blocks pose-specific baseline scoring: substituting G0, relaxing clashes/contact retention, or selecting one of the ten full-C-alpha-retention cases post hoc would change the question after seeing the data.
+
+### HYPOTHESES
+
+- None of the current frozen external sources supplies the required independent binder-specific, same-backbone, contact-retaining competing-pose cohort. A future study would need a newly preregistered source/decoy protocol rather than backfilling this failed cohort.
+
+### NOVELTY CLAIMS
+
+**NONE.**
