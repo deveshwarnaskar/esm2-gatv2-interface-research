@@ -13,3 +13,15 @@
 | Novelty claim | **None.** An absence of reporting in searched papers is not proof of a unique mechanism. | Formal architecture and a second exact-mechanism audit are conditional on a demonstrated residual failure and adequate data. |
 
 Next bounded checkpoint: reproduce official ProteinMPNN on a prospectively curated Train-derived set with fixed target and binder-only/complex runs, identical design masks and calibrated per-family statistics. First audit its data compatibility and the official weight/code provenance. Preserve the original validation and final holdout untouched. If no trustworthy pose pairs exist, report only the target-conditioning baseline and data bottleneck; do not train a pose utility model.
+
+## 6 October 2026: V0 contact-retention stop gate
+
+This section records [the complete 27-complex geometry audit](../results/successor_contact_retention_20261006/README.md), not a retrospective edit to the frozen V0 protocol.
+
+| Status | Statement | Consequence |
+|---|---|---|
+| Data fact | All 27 frozen examples passed backbone and global whole-interface checks; the frozen P0/geometry cache contains 447 design positions. | Preserve the cohort and all score-blind eligibility work. |
+| Control failure | At 393/447 (87.9%) native-pose design positions, the wrong pose provides **zero target edges** under the actual 8 Å graph. In 16/27 complexes, every frozen design position has zero wrong-pose edges. | The wrong pose usually moves contact to other binder residues. It is not a matched competing interface at the exact positions used for native AA design. |
+| Mechanism fact | For a zero-edge wrong pose the current residual is identically zero, so `P_G-=P0` and `U(G-)=0`; for all matched pose pairs `U(G+)-U(G-)` cancels P0. | A positive V0 loss/endpoint can be explained by native-interface presence rather than pose-specific residue preference. |
+| Decision | Stop three-seed V0 training **for the claimed novelty mechanism** before reading successor development scores. Preserve the frozen code, protocol, cache and failures as diagnostics. | Seek independent binder-specific data with prospectively retained design-position contacts and matched inverse-folding baselines. Do not select a favorable subset of the six exposed development families. |
+| Novelty claim | None. | No inference about binder success, affinity, or unseen-family generalization. |
