@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "SCORE_BLIND_SOURCE_INVENTORY_FROZEN",
+  "model_outputs_read": false,
+  "novelty_claim": "NONE",
+  "pierce": {
+    "source_name": "Pierce Antibody Docking Benchmark 5.5",
+    "repository_url": "https://github.com/piercelab/antibody_benchmark",
+    "repository_commit": "e788056bbedb4be83fa1f934feb2007ffb18ec59",
+    "manifest_file": "antibody_antigen_cases.txt",
+    "manifest_sha256": "8f2d2bb7a3fc186145d4bd4e932103fe1e3d126cd05fc432c2baa6168add3790",
+    "license": "CC-BY-4.0",
+    "source_rows": 67,
+    "complete_backbone_rows": 65,
+    "source_rejections_incomplete_backbone": ["1E6J", "6AL0"]
+  },
+  "deeprank_ab": {
+    "source_name": "DeepRank-Ab dataset",
+    "zenodo_record": "https://zenodo.org/records/17911452",
+    "version": "1",
+    "publication_date": "2025-12-12",
+    "license": "CC-BY-4.0",
+    "zenodo_api_snapshot_sha256": "17c92ac34040eae078bd61fb0f19c5dc788927d2af1c3dcd9fa554b70a8cc833",
+    "reference_tar_bytes": 96421980,
+    "reference_tar_md5": "45aff186894960c47c1b0178cbbc3da9",
+    "reference_tar_sha256": "e2915e54fd7431b30898e7dbb341d74ccfcd84123747113c237cad608f8a9f8d",
+    "reference_cases": 1443,
+    "complete_backbone_cases": 1402,
+    "incomplete_backbone_cases": 41,
+    "source_chain_mapping": {"A": "binder/antibody matched representation", "B": "target/antigen matched representation"},
+    "chain_mapping_validation_overlap_with_pierce": 26,
+    "chain_A_binder_best_match_count": 26,
+    "chain_B_target_best_match_count": 26,
+    "code_repository": "https://github.com/haddocking/DeepRank-Ab",
+    "code_repository_commit": "5631b96fa4a61ed97f9a58fa5b7ae0c3e0f6bb4b",
+    "full_balanced_docking_archive_downloaded": false
+  },
+  "guardrails": [
+    "Source completeness and mapping are not family clearance.",
+    "DeepRank-Ab matched chain A non-hits require original chain-separated rescreening before any clearance.",
+    "No docking score, DockQ, AF3 confidence, inverse-folding score, or successor output was used.",
+    "Original validation/final holdout remain exclusion-only."
+  ]
+}

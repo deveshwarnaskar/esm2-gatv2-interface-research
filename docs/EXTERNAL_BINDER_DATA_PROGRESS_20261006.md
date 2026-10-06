@@ -203,3 +203,25 @@ Branch base: `e59d4ee4e6f69bbc7008f418fcd4654eb71556d4`.
 ### NOVELTY CLAIMS
 
 **NONE.**
+
+## 2026-10-06 — checkpoint 8: V2 source inventory frozen
+
+### FACTS
+
+- Pierce Antibody Docking Benchmark 5.5 was pinned at repository commit `e788056bbedb4be83fa1f934feb2007ffb18ec59`; all 67 source rows and bound partner files were inventoried score-blind. Sixty-five cases have complete N/CA/C/O on every parsed bound residue; `1E6J` and `6AL0` fail the source-level backbone-completeness rule.
+- DeepRank-Ab Zenodo record 17911452 reference archive was acquired and hash-verified: 96,421,980 bytes, MD5 `45aff186894960c47c1b0178cbbc3da9`, SHA256 `e2915e54fd7431b30898e7dbb341d74ccfcd84123747113c237cad608f8a9f8d`.
+- The DeepRank-Ab reference archive contains 1,443 matched antibody-antigen PDBs; 1,402 have complete N/CA/C/O on every parsed residue and 41 are preserved as source-level incomplete-backbone failures.
+- All 1,443 DeepRank-Ab references use source chains A/B (stored B|A in file order). Across all 26 cases overlapping Pierce, chain A best matches the Pierce bound antibody and chain B best matches the Pierce bound antigen, validating the source mapping A=binder and B=target for this processed representation.
+- The 18.1 GB DeepRank-Ab balanced docking archive was not downloaded before family screening. Full inventory bytes and per-case hashes are frozen in `results/external_binder_source_v2_20261006/source_inventory.json`.
+
+### FAILURES
+
+- DeepRank-Ab's processed binder chain can combine variable-domain content and is not an original heavy/light split. Therefore a family non-hit on the processed representation cannot by itself establish clearance; only a hit can conservatively exclude without further mapping.
+
+### HYPOTHESES
+
+- The pre-existing project antibody anchor may remove most or all antibody benchmark cases under the frozen domain-aware rule. If so, V2 should fail before decoy acquisition rather than relax the family criterion.
+
+### NOVELTY CLAIMS
+
+**NONE.**
