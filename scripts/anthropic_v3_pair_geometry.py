@@ -32,15 +32,20 @@ STATUSES = {
 MAX_BYTES = 50 * 1024 * 1024
 
 
-def manifest(archive: zipfile.ZipFile) -> pd.DataFrame:
-    names = [x for x in archive.namelist() if x.endswith("manifests/structures_manifest.csv")]
-    if len(names) != 1:
-        raise ValueError(f"expected exactly one structures manifest, got {names}")
+def manifest() -> tuple[pd.DataFrame, str]:
+    # The small docs/tables archive omits the separate structure index.
+    # Resolve that index at the same immutable source ref as the archive.
+    url = BASE + SOURCE_REF + "/data/manifests/structures_manifest.csv"
+    with urllib.request.urlopen(url, timeout=120) as stream:
+        contents = stream.read(32 * 1024 * 1024 + 1)
+    if len(contents) > 32 * 1024 * 1024:
+        raise ValueError("structure manifest exceeds 32 MiB retrieval cap")
+    digest = hashlib.sha256(contents).hexdigest()
     return pd.read_csv(
-        io.BytesIO(archive.read(names[0])),
+        io.BytesIO(contents),
         usecols=["uuid", "rel_path", "file", "bytes", "sha256"],
         dtype={"uuid": str, "rel_path": str, "file": str, "sha256": str},
-    )
+    ), digest
 
 
 def choose_pairs(design: pd.DataFrame, steps: pd.DataFrame, files: pd.DataFrame) -> tuple[list[dict], list[str]]:
@@ -183,7 +188,7 @@ def main() -> None:
     with zipfile.ZipFile(args.archive) as archive:
         design = table(archive, "tables/design_summary.parquet", ["uuid", "target", "sequence", "design_model_status"])
         steps = table(archive, "tables/insilico/provenance_steps.parquet", ["uuid", "step_index", "ancestor_design_id"])
-        files = manifest(archive)
+    files, manifest_digest = manifest()
     pairs, missing = choose_pairs(design, steps, files)
     args.cache.mkdir(parents=True, exist_ok=True)
     results = []
@@ -194,6 +199,8 @@ def main() -> None:
     payload = {
         "protocol": "ANTHROPIC_V3_BACKBONE_PAIR_GATE_20261007",
         "source_archive_sha256": "bb7d45f9957bee70e715191566577d59e69363e42f18981aa96468b4b6547dec",
+        "source_manifest_ref": SOURCE_REF,
+        "source_manifest_sha256": manifest_digest,
         "targets_with_no_metadata_pair": missing,
         "n_pairs": len(results),
         "n_pass": sum(bool(x["pass_fixed_backbone_pose_gate"]) for x in results),
