@@ -16,8 +16,8 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install pinned analysis dependencies
-        run: python -m pip install 'numpy==1.26.4' 'scipy==1.15.3'
-      - name: Apply frozen three-panel assay analysis
+        run: python -m pip install 'numpy==1.26.4' 'scipy==1.15.3' 'gemmi==0.7.3'
+      - name: Apply frozen assay analysis with source geometry helper
         run: |
           python scripts/ab_bind_differential_analysis.py \
             --predictions results/ab_bind_mpnn_differential_20261007/aggregate.json \
