@@ -37,3 +37,11 @@ AgForce explicitly identifies the conditional mutual-information budget for the 
 - **Failure:** independent same-backbone competing-pose cohort remains unavailable.
 - **Hypothesis:** pose-conditioned *distribution utility* under a fixed binder backbone may expose a capability beyond current target-conditioned design; requires feasible data and matched baselines.
 - **Novelty claim:** **none**.
+
+## Further exact collision: ConTact (checked after the first checkpoint)
+
+Primary source: [Ahmed et al., ConTact, arXiv:2605.21600v3, August 2026](https://arxiv.org/html/2605.21600v3), Sections 2–5 and Appendix; [code](https://github.com/mansoor181/ConTact).
+
+ConTact explicitly separates *which CDR positions contact the antigen* from *which amino acid to design there*. It uses a heterogeneous four-backbone-atom graph and EGNN, predicts contacts from complementarity features, injects antigen information into the sequence head through a **per-position predicted-contact gate**, uses distance-biased cross-attention and a contact-weighted sequence cross-entropy. Its task is CDR sequence–structure co-design given antigen, epitope and framework, tested on ChiMERa-Bench with antigen-fold, temporal and epitope-group splits and structural/interface scores. It discusses MaSIF-seed and ProteinMPNN as earlier predict-then-design precedents.
+
+**Collision verdict:** a residue-level interface/contact contribution, target-gated injection, geometry-aware attention, and contact-weighted inverse-folding objective are already implemented. Do not present those components, alone or combined generically with ESM-2, as this project's novel architecture. The fixed candidate binder backbone and controlled same-sequence, same-backbone, contact-retaining **alternative target pose** distribution/design-utility test remain a possible narrower capability question. Neither paper's inspected task/report establishes that intervention; that observation requires a fuller code/method audit and an actual eligible independent cohort, and is **not a novelty finding**. The T050 gate failure still stands.
