@@ -296,3 +296,45 @@ Branch base: `e59d4ee4e6f69bbc7008f418fcd4654eb71556d4`.
 ### NOVELTY CLAIMS
 
 **NONE.**
+﻿
+## 2026-10-06 — checkpoint 10: non-immunoglobulin V3 source gate frozen
+
+### FACTS
+
+- V3 prospectively froze nine experimentally resolved non-immunoglobulin designed-binder complexes from Cao 2022, BindCraft 2025 and beta-pairing RFdiffusion 2025.
+- All 9/9 source records passed source-level chain presence, native-contact and complete N/CA/C/O checks under a deterministic duplicate-copy rule.
+- The unchanged protected family/domain rule and >=5 clean-component threshold were frozen before family screening.
+
+### FAILURES
+
+- None of these nine records was family-independent or pose-eligible at the source checkpoint.
+
+### HYPOTHESES
+
+- Non-immunoglobulin designed binders might escape the antibody-framework collapse that closed V2.
+
+### NOVELTY CLAIMS
+
+**NONE.**
+
+## 2026-10-06 — checkpoint 11: V3 family/domain gate failed prospectively
+
+### FACTS
+
+- The unchanged both-chain/domain screen evaluated all 9 V3 source records against 1,028 protected anchor sequences / 596 protected PDB IDs.
+- Six records are anchor-tainted. Three are anchor-clean: `7N3T`, `9HAC`, `9HAD`.
+- The three clean records form three transitive family components.
+- The preregistered minimum was >=5 clean binder-specific components; observed = **3**. Decision: `V3_FAMILY_GATE_FAIL_LT5_CLEAN_COMPONENTS`.
+- The frozen family manifest SHA256 is `93530a316be18feb4817f107fc16f996671d83ee7a97506ee4a2dbc63ab5a809`.
+
+### FAILURES
+
+- V3 remains too small for the confirmatory pose/baseline gate. The three clean families are preserved but are not promoted by relaxing the threshold.
+
+### HYPOTHESES
+
+- A broader prospective non-immunoglobulin source inventory may yield enough independent families if it is frozen before screening and retains the same protected-anchor relation.
+
+### NOVELTY CLAIMS
+
+**NONE.**
