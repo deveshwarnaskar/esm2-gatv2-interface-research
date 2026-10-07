@@ -39,3 +39,9 @@ During source-schema debugging in this engine, eight example AbDesign `affinity`
 **HYPOTHESIS:** full-complex ProteinMPNN may rank these measured ELISA mutation outcomes differently from binder-only ProteinMPNN.
 
 **NOVELTY CLAIMS:** NONE.
+
+## Blind prediction completion
+
+After the cohort and runner above were frozen, the official baseline completed successfully for all **54 unique sites / 658 rows / 14 complexes**. The artifact reports `assay_outcomes_read=false`, `model_selection_performed=false`, and `original_validation_or_final_holdout_used=false`; all 20-AA vectors normalize within floating-point tolerance and all 658 row scores are finite and uniquely keyed.
+
+Blind prediction SHA256: `d8e86a9309b1ff89e86044803113939c13963a5ba179fcb70b64f87534a3ac3b`.
