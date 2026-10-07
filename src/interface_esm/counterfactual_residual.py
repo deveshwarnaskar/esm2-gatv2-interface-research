@@ -36,6 +36,96 @@ def center_amino_acid_residual(delta: Tensor) -> Tensor:
     return delta - delta.mean(dim=-1, keepdim=True)
 
 
+def center_across_targets(residuals: Tensor, weights: Tensor | None = None) -> Tensor:
+    """Remove target-common mutation effects from a panel of residual logits.
+
+    Args:
+        residuals: Tensor with shape ``[N_target, N_binder, 20]``.
+        weights: Optional non-negative target weights ``[N_target]``. The
+            weights are normalized internally and must have positive sum.
+
+    Returns:
+        A tensor of the same shape whose weighted mean across target contexts
+        is exactly zero (up to floating-point precision) for every
+        binder-position/amino-acid cell.
+
+    This is an identifiability gauge, not a claim that centering perfectly
+    measures folding or expression. Direct quality measurements remain
+    separate when they are available.
+    """
+    if residuals.ndim != 3 or residuals.shape[-1] != N_AA:
+        raise ValueError("residuals must have shape [N_target, N_binder, 20]")
+    n_target = residuals.shape[0]
+    if n_target == 0:
+        raise ValueError("at least one target context is required")
+    if weights is None:
+        weights = residuals.new_ones(n_target)
+    else:
+        if weights.ndim != 1 or weights.shape[0] != n_target:
+            raise ValueError("weights must have shape [N_target]")
+        weights = weights.to(device=residuals.device, dtype=residuals.dtype)
+    if not torch.isfinite(weights).all() or (weights < 0).any():
+        raise ValueError("weights must be finite and non-negative")
+    total = weights.sum()
+    if not torch.isfinite(total) or total <= 0:
+        raise ValueError("weights must have positive finite sum")
+    normalized = weights / total
+    mean = (residuals * normalized[:, None, None]).sum(dim=0, keepdim=True)
+    return residuals - mean
+
+
+def mutation_residual_shift(residual_logits: Tensor, positions: Tensor,
+                            wt_tokens: Tensor, mutant_tokens: Tensor) -> Tensor:
+    """Return ``u_i(mutant)-u_i(wt)`` for measured substitutions.
+
+    ``residual_logits`` has shape ``[N_binder, 20]``. ``positions``,
+    ``wt_tokens`` and ``mutant_tokens`` are aligned one-dimensional long
+    tensors. The helper intentionally operates only on the target residual,
+    leaving the binder-only ProteinMPNN prior outside the interaction
+    estimand.
+    """
+    if residual_logits.ndim != 2 or residual_logits.shape[-1] != N_AA:
+        raise ValueError("residual_logits must have shape [N_binder, 20]")
+    for name, value in (
+        ("positions", positions),
+        ("wt_tokens", wt_tokens),
+        ("mutant_tokens", mutant_tokens),
+    ):
+        if value.dtype != torch.long or value.ndim != 1:
+            raise ValueError(f"{name} must be a one-dimensional long tensor")
+    if not (positions.shape == wt_tokens.shape == mutant_tokens.shape):
+        raise ValueError("positions, wt_tokens and mutant_tokens must align")
+    if positions.numel() == 0:
+        return residual_logits.new_empty((0,))
+    if positions.min() < 0 or positions.max() >= residual_logits.shape[0]:
+        raise ValueError("mutation position is outside the binder")
+    if wt_tokens.min() < 0 or wt_tokens.max() >= N_AA:
+        raise ValueError("wild-type token is outside the 20-amino-acid alphabet")
+    if mutant_tokens.min() < 0 or mutant_tokens.max() >= N_AA:
+        raise ValueError("mutant token is outside the 20-amino-acid alphabet")
+    return (residual_logits[positions, mutant_tokens]
+            - residual_logits[positions, wt_tokens])
+
+
+def target_differential_score(target_a_residual: Tensor, target_b_residual: Tensor,
+                              positions: Tensor, wt_tokens: Tensor,
+                              mutant_tokens: Tensor) -> Tensor:
+    """Compute the predicted same-mutation target differential.
+
+    The returned value is
+
+    ``[u(mut,t_a)-u(wt,t_a)] - [u(mut,t_b)-u(wt,t_b)]``.
+
+    Any target-independent per-mutation offset therefore cancels exactly.
+    """
+    if target_a_residual.shape != target_b_residual.shape:
+        raise ValueError("target residual tensors must have identical shape")
+    return (
+        mutation_residual_shift(target_a_residual, positions, wt_tokens, mutant_tokens)
+        - mutation_residual_shift(target_b_residual, positions, wt_tokens, mutant_tokens)
+    )
+
+
 class GeometricInterfaceResidual(nn.Module):
     """Predict a target-conditioned amino-acid logit residual.
 

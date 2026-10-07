@@ -1,0 +1,117 @@
+{
+  "date": "2026-10-08",
+  "decision": "PASS_FOR_ONE_FAMILY_ALIGNMENT_AND_OBJECTIVE_DRY_RUN_ONLY; NOT_SUFFICIENT_FOR_FAMILY_GENERALIZATION_EVIDENCE",
+  "family_component": "pdz",
+  "family_component_count": 1,
+  "novelty_claim": "NONE",
+  "paired_binder_system_count": 2,
+  "pairs": [
+    {
+      "binder": {
+        "assayed_sequence_length": 90,
+        "assayed_sequence_sha256": "0c92790fa932b99f744702844c95c2e82cc650c43bebfe9432ec65e149f22ea2",
+        "domain": "PDZ2",
+        "name": "PSD95",
+        "uniprot": "P78352"
+      },
+      "id": "psd95_pdz2",
+      "quality": {
+        "library": "psd95_pdz2_abundance",
+        "pearson_quality_vs_target_a_ddg": 0.5280942527737711,
+        "pearson_quality_vs_target_b_ddg": 0.5315011652380451,
+        "pearson_quality_vs_target_differential": -0.13371908174177757,
+        "row_count": 1706,
+        "same_substitutions_with_quality": 1686
+      },
+      "same_substitution_multi_target": {
+        "count": 1686,
+        "mutant_aa_count": 20,
+        "position_count": 90,
+        "wt_aa_count": 18
+      },
+      "target_a": {
+        "library": "psd95_pdz2_cript",
+        "row_count": 1686,
+        "source_name": "CRIPT",
+        "source_uniprot": "Q9P021"
+      },
+      "target_b": {
+        "library": "psd95_pdz2_nmdar2a",
+        "row_count": 1705,
+        "source_name": "NMDAR2A",
+        "source_uniprot": "Q00959"
+      },
+      "target_differential_ddg_kcal_per_mol": {
+        "count_abs_gt_0_2": 628,
+        "definition": "target_a_ddg_binding - target_b_ddg_binding for exact same WT, position, mutant",
+        "mean": 0.03956690263921115,
+        "median_abs": 0.146220326,
+        "q95_abs": 0.799980935,
+        "sample_sd": 0.3590305683534235
+      }
+    },
+    {
+      "binder": {
+        "assayed_sequence_length": 106,
+        "assayed_sequence_sha256": "a30df539e025dc9df4d38bcf2cbbacfd7ee98aa6973ac04f232748a9777b71d4",
+        "domain": "PDZ1",
+        "name": "NHERF3",
+        "uniprot": "Q5T2W1"
+      },
+      "id": "nherf3_pdz1",
+      "quality": {
+        "library": "nherf3_pdz1_abundance",
+        "pearson_quality_vs_target_a_ddg": 0.643988585106253,
+        "pearson_quality_vs_target_b_ddg": 0.5194688058509083,
+        "pearson_quality_vs_target_differential": 0.15773630640672928,
+        "row_count": 2011,
+        "same_substitutions_with_quality": 2009
+      },
+      "same_substitution_multi_target": {
+        "count": 2009,
+        "mutant_aa_count": 20,
+        "position_count": 106,
+        "wt_aa_count": 19
+      },
+      "target_a": {
+        "library": "nherf3_pdz1_dap-1",
+        "row_count": 2009,
+        "source_name": "DLGAP1/2/3/4",
+        "source_uniprot": "Q9D415"
+      },
+      "target_b": {
+        "library": "nherf3_pdz1_uhmk1",
+        "row_count": 2011,
+        "source_name": "UHMK1",
+        "source_uniprot": "Q8TAS1"
+      },
+      "target_differential_ddg_kcal_per_mol": {
+        "count_abs_gt_0_2": 860,
+        "definition": "target_a_ddg_binding - target_b_ddg_binding for exact same WT, position, mutant",
+        "mean": 0.038067500398830764,
+        "median_abs": 0.16023925,
+        "q95_abs": 0.7759808099999999,
+        "sample_sd": 0.3547589966284213
+      }
+    }
+  ],
+  "protected_history": {
+    "original_final_holdout": "sealed/exclusion-only",
+    "pr5": "untouched",
+    "pr6": "untouched"
+  },
+  "purpose": "score-blind public-source materialization and objective/alignment eligibility audit",
+  "quality_interpretation": "The source provides separate abundance/folding and binding free-energy terms. Target differencing is treated as an interaction-specific endpoint, not as a perfect measurement of folding/expression.",
+  "schema_version": 1,
+  "source": {
+    "citation": "Seven complete comparative maps of allosteric mutations in a protein family, Nature Communications (2026)",
+    "code_repository": "https://github.com/lehner-lab/PDZ_homologs",
+    "doi": "10.1038/s41467-026-71005-x",
+    "pinned_code_revision": "657054dda770465c108869e2b68e7035713c14b4",
+    "raw_accession": "ENA PRJEB90582",
+    "structure_archive": "Zenodo 15978782",
+    "supplementary_data_2_sha256": "28c37b49e971397c266b1c522d52a18d804c7b760a21a735f368ef7f25ae852d",
+    "supplementary_data_5_sha256": "49e3bfacb44ba4206c8dba72d6e6202e38a97a90ec0d7ce4a270ba13bb36c1cc"
+  },
+  "training_authorized": false
+}

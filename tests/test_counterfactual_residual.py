@@ -2,9 +2,12 @@ import torch
 
 from interface_esm.counterfactual_residual import (
     GeometricInterfaceResidual,
+    center_across_targets,
     counterfactual_margin_loss,
     native_log_utility,
     noninterface_invariance_loss,
+    mutation_residual_shift,
+    target_differential_score,
 )
 from interface_esm.graph import InterfaceGraph
 
@@ -162,3 +165,66 @@ def test_zero_interface_message_cannot_create_binder_only_correction():
     assert out.neighbor_mask.all()
     assert torch.equal(out.residual_logits, torch.zeros_like(base))
     assert torch.equal(out.conditioned_logits, base)
+
+
+def test_center_across_targets_removes_uniform_panel_mean():
+    torch.manual_seed(5)
+    residuals = torch.randn(4, 3, 20)
+
+    centered = center_across_targets(residuals)
+
+    assert centered.shape == residuals.shape
+    assert torch.allclose(centered.mean(dim=0), torch.zeros(3, 20), atol=1e-6)
+
+
+def test_center_across_targets_respects_predeclared_weights():
+    torch.manual_seed(6)
+    residuals = torch.randn(3, 2, 20)
+    weights = torch.tensor([1.0, 2.0, 1.0])
+
+    centered = center_across_targets(residuals, weights)
+    weighted_mean = (centered * (weights / weights.sum())[:, None, None]).sum(dim=0)
+
+    assert torch.allclose(weighted_mean, torch.zeros(2, 20), atol=1e-6)
+
+
+def test_target_differential_cancels_target_independent_mutation_effect():
+    common = torch.zeros(2, 20)
+    common[0, 3] = 1.7
+    common[0, 5] = -0.4
+    target_a = common.clone()
+    target_b = common.clone()
+    target_a[0, 5] += 0.8
+    target_b[0, 5] -= 0.2
+    positions = torch.tensor([0], dtype=torch.long)
+    wt = torch.tensor([3], dtype=torch.long)
+    mutant = torch.tensor([5], dtype=torch.long)
+
+    score = target_differential_score(target_a, target_b, positions, wt, mutant)
+
+    assert torch.allclose(score, torch.tensor([1.0]))
+
+
+def test_mutation_residual_shift_is_vectorized_and_differentiable():
+    residual = torch.randn(4, 20, requires_grad=True)
+    positions = torch.tensor([0, 2, 3], dtype=torch.long)
+    wt = torch.tensor([1, 4, 8], dtype=torch.long)
+    mutant = torch.tensor([2, 5, 9], dtype=torch.long)
+
+    shifts = mutation_residual_shift(residual, positions, wt, mutant)
+    shifts.sum().backward()
+
+    assert shifts.shape == (3,)
+    assert residual.grad is not None
+    assert residual.grad.abs().sum() == 6
+
+
+def test_center_across_targets_rejects_invalid_weights():
+    residuals = torch.randn(2, 1, 20)
+
+    try:
+        center_across_targets(residuals, torch.tensor([0.0, 0.0]))
+    except ValueError as exc:
+        assert "positive finite sum" in str(exc)
+    else:
+        raise AssertionError("zero target weights must fail")
