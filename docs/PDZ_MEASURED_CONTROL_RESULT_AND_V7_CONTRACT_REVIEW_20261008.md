@@ -70,7 +70,19 @@ Those counts represent different supervision/provenance and are not contradictor
 - model-inferred single-mutant energies can be constrained by additional double-mutant/background data;
 - the source preprocessing explicitly constructs separate background-rescued tables where direct original-background coverage is sparse;
 - a source-inferred folding term is not an independently observed abundance phenotype for every inferred single mutant;
-- release versions and source filters also differ and have not been row-by-row reconciled here.
+- release versions and source filters differ; the identity crosswalk below reconciles the paired label counts without asserting identical final raw-phenotype coverage.
+
+A read-only crosswalk independently SHA256-verified the concurrent final Supplementary Data 5 workbook (`49e3bfacb44ba4206c8dba72d6e6202e38a97a90ec0d7ce4a270ba13bb36c1cc`) and matched exact substitution identities:
+
+| Domain | Final inferred paired + folding labels | Also direct original-background triple | Has direct original-background abundance | Lacks direct original-background abundance |
+|---|---:|---:|---:|---:|
+| PSD95-PDZ2 | 1,686 | 378 | 378 | 1,308 |
+| NHERF3-PDZ1 | 2,009 | 1,200 | 1,347 | 662 |
+| Total | 3,695 | 1,578 | 1,725 | 1,970 |
+
+All 1,578 direct triples are included in the final inferred triples; zero are missing. The larger inferred-label count is therefore confirmed rather than refuted. There are 2,117 inferred triples without a direct original-background triple in this pinned archive. Some have direct abundance but lack one binding context; others lack direct original-background abundance. Double-mutant/alternate-background measurements may still support inference for them. This is not a statement that the source inference lacks experimental support or that final raw assay coverage cannot differ from the archived snapshot.
+
+The machine-readable identity-count crosswalk is `supervision_count_crosswalk.json`. It publishes aggregate counts and pins, not individual mutation scores.
 
 Do not replace missing direct measurements with inferred labels silently. Inferred-energy supervision can remain a declared diagnostic adapter, with its source-model assumptions and uncertainty. Its existence does not independently prove that a new network discovered biological quality/interaction disentanglement.
 
