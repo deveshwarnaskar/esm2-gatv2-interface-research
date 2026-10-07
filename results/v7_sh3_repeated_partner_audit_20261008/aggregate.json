@@ -1,0 +1,166 @@
+{
+  "backgrounds": {
+    "MYO3__Myo3": {
+      "domain": "Myo3",
+      "locus": "MYO3",
+      "mutated_positions": 59,
+      "partner_count": 8,
+      "partner_coverage_histogram": {
+        "1": 1,
+        "8": 1120
+      },
+      "partners": [
+        "Aim21",
+        "Arc18",
+        "Bbc1",
+        "Bzz1",
+        "Lsb3",
+        "Osh2",
+        "Pan1",
+        "Srv2"
+      ],
+      "same_substitution_measured_in_all_eight_partners": 1120,
+      "same_substitution_measured_in_at_least_two_partners": 1120,
+      "theoretical_complete_nonwt_substitutions": 1121,
+      "unique_exact_single_substitutions": 1121
+    },
+    "MYO3__Myo5": {
+      "domain": "Myo5",
+      "locus": "MYO3",
+      "mutated_positions": 59,
+      "partner_count": 8,
+      "partner_coverage_histogram": {
+        "1": 1,
+        "4": 1,
+        "6": 3,
+        "7": 2,
+        "8": 1109
+      },
+      "partners": [
+        "Aim21",
+        "Arc18",
+        "Bbc1",
+        "Bzz1",
+        "Lsb3",
+        "Osh2",
+        "Pan1",
+        "Srv2"
+      ],
+      "same_substitution_measured_in_all_eight_partners": 1109,
+      "same_substitution_measured_in_at_least_two_partners": 1115,
+      "theoretical_complete_nonwt_substitutions": 1121,
+      "unique_exact_single_substitutions": 1116
+    },
+    "MYO5__Myo3": {
+      "domain": "Myo3",
+      "locus": "MYO5",
+      "mutated_positions": 59,
+      "partner_count": 8,
+      "partner_coverage_histogram": {
+        "1": 1,
+        "2": 4,
+        "3": 1,
+        "5": 3,
+        "6": 3,
+        "7": 5,
+        "8": 1078
+      },
+      "partners": [
+        "Aim21",
+        "Arc18",
+        "Bbc1",
+        "Bzz1",
+        "Lsb3",
+        "Osh2",
+        "Pan1",
+        "Srv2"
+      ],
+      "same_substitution_measured_in_all_eight_partners": 1078,
+      "same_substitution_measured_in_at_least_two_partners": 1094,
+      "theoretical_complete_nonwt_substitutions": 1121,
+      "unique_exact_single_substitutions": 1095
+    },
+    "MYO5__Myo5": {
+      "domain": "Myo5",
+      "locus": "MYO5",
+      "mutated_positions": 59,
+      "partner_count": 8,
+      "partner_coverage_histogram": {
+        "2": 1,
+        "4": 1,
+        "5": 1,
+        "6": 3,
+        "7": 4,
+        "8": 1103
+      },
+      "partners": [
+        "Aim21",
+        "Arc18",
+        "Bbc1",
+        "Bzz1",
+        "Lsb3",
+        "Osh2",
+        "Pan1",
+        "Srv2"
+      ],
+      "same_substitution_measured_in_all_eight_partners": 1103,
+      "same_substitution_measured_in_at_least_two_partners": 1113,
+      "theoretical_complete_nonwt_substitutions": 1121,
+      "unique_exact_single_substitutions": 1113
+    }
+  },
+  "date": "2026-10-08",
+  "decision": "PASS_FOR_ONE_FAMILY_REPEATED_PARTNER_MEASUREMENT_MAPPING; GEOMETRY_BRANCH_PENDING",
+  "family_count": {
+    "independent_outer_family_components_contributed": 1,
+    "note": "Myo3 and Myo5 are homologous paralogs and all four backgrounds remain one transitive SH3-family component",
+    "provisional_component": "sh3_myo3_myo5"
+  },
+  "measurement": {
+    "assay": "DHFR-PCA growth selection",
+    "biological_replicates": [
+      "dF1",
+      "dF2",
+      "dF3"
+    ],
+    "classification_counts": {
+      "binding": 24710,
+      "non-binding": 12478
+    },
+    "primary_processed_field": "dF",
+    "semantics": "source-scaled functional effect: silent-like near 1, premature-stop-like near 0; not Kd or delta-delta-G",
+    "sequence_type_counts": {
+      "non-synonymous": 35455,
+      "synonymous": 1733
+    },
+    "total_processed_rows": 37188
+  },
+  "model_outputs_read": false,
+  "novelty_claim": "NONE",
+  "physical_binder_sequences": {
+    "Myo3": "PKFEAAYDFPGSGSSSELPLKKGDIVFISRDEPSGWSLAKLLDGSKEGWVPTAYMTPYK",
+    "Myo5": "PMFEAAYDFPGSGSPSELPLKKGDVIYITREEPSGWSLGKLLDGSKEGWVPTAYMKPHS"
+  },
+  "qc": {
+    "all_domains_have_positions_1_to_59": true,
+    "background_count": 4,
+    "duplicate_mutation_partner_rows": 0,
+    "partner_count": 8
+  },
+  "schema_version": 1,
+  "score_blind": true,
+  "source": {
+    "citation": "Dibyachintan et al., Nature Communications 16, 1530 (2025)",
+    "doi": "10.1038/s41467-025-56597-0",
+    "processed_code_archive": "Zenodo 10.5281/zenodo.14421909 and Landrylab/Dibyachintan_et_al_2024",
+    "raw_sequencing": "SRA BioProject PRJNA1079703",
+    "supplementary_data_2_sha256": "535875e32f7beeb294728610b98876317cb39c3d5af0666840b72aa496c18b7b",
+    "supplementary_data_3_sha256": "125d14ffd5d7f54a2ba60ed0113888d724fa1430365c47414ff5dde48c589149"
+  },
+  "structure_status": {
+    "partner_complexes": "not yet pinned for the eight assay partners",
+    "pinned_binder_structure": "PDB 1RUW (Myo3 SH3) is cited by the source for functional-score mapping",
+    "primary_target_geometry_branch": "NOT_AUTHORIZED_PENDING_PROSPECTIVE_COMPLEX_STRUCTURE_PROVENANCE_AND_MAPPING"
+  },
+  "target_selection_used_assay_outcomes": false
+}
