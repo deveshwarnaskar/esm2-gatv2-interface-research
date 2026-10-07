@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-07",
+  "status": "FROZEN_BEFORE_SCORING",
+  "novelty_claim": "NONE",
+  "source": {
+    "name": "AbDesign selected mutation cohort",
+    "archive_sha256": "988ef0c28b92efe5c36fa620cb4aa48164bf3d1c78c5752e4159709dba468e32",
+    "datasets_mut_csv_sha256": "a7f0c8b8284f5f16d14ab75096c1bd25b2e4eac6a55bcc964bcc5424fbde5f6e",
+    "rows": 658,
+    "pdb_complexes": 14,
+    "exact_antigen_sequences": 13,
+    "method": "ELISA",
+    "endpoint": "elisa_mut_to_wt_ratio",
+    "mutation_chain": "H"
+  },
+  "input_structure": "archived wild-type refined complex only",
+  "mutant_structure_input_forbidden": true,
+  "scoreability": [
+    "mapped wild-type residue exists",
+    "N/CA/C/O complete at scored residue",
+    "structure residue matches orig_residue",
+    "new_residue is standard amino acid"
+  ],
+  "proteinmpnn_score": "logP(mutant)-logP(wildtype) at the assayed heavy-chain position",
+  "information_sets": {
+    "binder_only": "wild-type heavy+light antibody; antigen removed",
+    "full_complex": "same heavy+light antibody plus wild-type antigen fixed as context"
+  },
+  "primary_metric": "per-PDB Spearman(score, log(ELISA mutant/wt ratio))",
+  "secondary_metrics": ["per-PDB Pearson", "beneficial/deleterious sign accuracy", "top-decile beneficial enrichment"],
+  "cluster_bootstrap": {"cluster": "exact antigen sequence", "n_resamples": 10000, "seed": 49317},
+  "interpretation": "descriptive_overlap_contaminated",
+  "independent_confirmation": false,
+  "new_model_training_authorized": false,
+  "protected_final_holdout_used": false
+}
