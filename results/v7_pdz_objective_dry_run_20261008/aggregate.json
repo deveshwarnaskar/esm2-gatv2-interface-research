@@ -1,0 +1,71 @@
+{
+  "aa_order": "ACDEFGHIKLMNPQRSTVWY",
+  "checks": {
+    "across_target_centering_has_zero_panel_mean": true,
+    "all_source_positions_map_to_assayed_wt_sequence": true,
+    "all_wt_and_mutant_amino_acids_map_to_repository_AA_ORDER": true,
+    "quality_labels_kept_separate": true,
+    "target_differential_helper_matches_source_utility_sign_convention": true
+  },
+  "date": "2026-10-08",
+  "decision": "DRY_RUN_PASS_FOR_OBJECTIVE_AND_ALIGNMENT_MECHANICS_ONLY; NO_MODEL_PERFORMANCE_OR_FAMILY_GENERALIZATION_CLAIM",
+  "held_out_performance_reported": false,
+  "mode": "training_only_objective_alignment_dry_run",
+  "model_fit": false,
+  "novelty_claim": "NONE",
+  "pairs": [
+    {
+      "aa_order_index_failures": 0,
+      "id": "psd95_pdz2",
+      "missing_quality_substitutions": 0,
+      "quality_covered_substitutions": 1686,
+      "sequence_length": 90,
+      "sequence_sha256": "0c92790fa932b99f744702844c95c2e82cc650c43bebfe9432ec65e149f22ea2",
+      "shared_exact_substitutions": 1686,
+      "source_sign_adapter": {
+        "model_utility_shift": "-DeltaDeltaG_b",
+        "source": "negative DeltaDeltaG_b is affinity-increasing",
+        "target_differential": "(-ddg_target_a) - (-ddg_target_b) = ddg_target_b - ddg_target_a"
+      },
+      "substitutions_with_at_least_one_affinity_increasing_ddg": 682,
+      "target_centering_failures": 0,
+      "target_differential_mapping_failures": 0,
+      "wt_sequence_alignment_failures": 0
+    },
+    {
+      "aa_order_index_failures": 0,
+      "id": "nherf3_pdz1",
+      "missing_quality_substitutions": 0,
+      "quality_covered_substitutions": 2009,
+      "sequence_length": 106,
+      "sequence_sha256": "a30df539e025dc9df4d38bcf2cbbacfd7ee98aa6973ac04f232748a9777b71d4",
+      "shared_exact_substitutions": 2009,
+      "source_sign_adapter": {
+        "model_utility_shift": "-DeltaDeltaG_b",
+        "source": "negative DeltaDeltaG_b is affinity-increasing",
+        "target_differential": "(-ddg_target_a) - (-ddg_target_b) = ddg_target_b - ddg_target_a"
+      },
+      "substitutions_with_at_least_one_affinity_increasing_ddg": 582,
+      "target_centering_failures": 0,
+      "target_differential_mapping_failures": 0,
+      "wt_sequence_alignment_failures": 0
+    }
+  ],
+  "protected_history": {
+    "original_final_holdout": "sealed/exclusion-only",
+    "pr5": "untouched",
+    "pr6": "untouched"
+  },
+  "schema_version": 1,
+  "source_hashes": {
+    "supplementary_data_2_sha256": "28c37b49e971397c266b1c522d52a18d804c7b760a21a735f368ef7f25ae852d",
+    "supplementary_data_5_sha256": "49e3bfacb44ba4206c8dba72d6e6202e38a97a90ec0d7ce4a270ba13bb36c1cc"
+  },
+  "source_semantics": {
+    "affinity_increasing_rule": "ddg_b < 0",
+    "ddg_b": "source-inferred change in binding free energy",
+    "ddg_f": "source-inferred change in folding free energy; kept as separate quality label",
+    "model_preference_adapter": "measured target utility shift = -ddg_b"
+  },
+  "training_authorized_beyond_this_dry_run": false
+}
