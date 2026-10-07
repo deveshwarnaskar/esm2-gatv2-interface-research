@@ -37,3 +37,7 @@ No mutation ranking, sequence generation, codon modeling or RFdiffusion extensio
 ## Completed source crosswalk
 
 Read-only crosswalk independently verified final Supplementary Data 5 digest 49e3bfacb44ba4206c8dba72d6e6202e38a97a90ec0d7ce4a270ba13bb36c1cc. All 1578 direct triple substitutions occur among 3695 inferred paired-energy/folding-label substitutions. Of the 3695, 1725 have direct original-background abundance entries in the pinned 2025 archive and 1970 do not. This does not reject inference from double-mutant/alternate-background data or assert identical final raw coverage. Aggregate crosswalk and reproducer are committed. Do not silently call all inferred quality labels independently observed single-mutant quality.
+
+## Last concurrent-head inspection in this continuation
+
+V6 remained 6ef5153a1a5033fd2a701a7949f6ed5bf971844d. The independent audit was checkpointed through c524da58335e89ac3094204c627b563a9066287f before this handoff update. The parallel exact-interaction branch advanced to f171831742bcf9eefda76910a5dbcf19f38dd9ee; that commit was inspected and preserved. It materializes JUN/bZIP as one family: 579 reconstructed single-AA substitutions, 573 measured in at least two of 52 partner contexts; 564 paired in at least two of five prospectively chosen predicted-structure contexts. It corrects synthetic target-code fields versus physical partner sequences. Read its full V7_JUN_REPEATED_PARTNER_MATERIALIZATION_20261008.md before further JUN processing. No primary structural training or novelty is established by that materialization.
