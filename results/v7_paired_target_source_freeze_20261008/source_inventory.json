@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-08",
+  "branch": "research/exact-interaction-mechanism-audit-20261008",
+  "novelty_claim": "NONE",
+  "score_blind_source_freeze": true,
+  "model_performance_used_for_eligibility": false,
+  "parent_checkpoint": "3b12442c56f4cf0dc5817a7e6e569963d546f652",
+  "protected": {
+    "pr5": "open_draft_untouched",
+    "pr6": "open_draft_untouched",
+    "original_exposed_validation": "exclusion_only",
+    "original_final_holdout": "exclusion_only",
+    "v5_lightdock": "0/270 eligible poses across 0/9 families; frozen no-go",
+    "v6_paired_gate": "frozen failed protected-family screen; not reopened",
+    "anthropic_v3": "frozen no-go for clean small-mutation per-residue supervision",
+    "abdesign_abdist": "frozen negative diagnostic result at 3b12442"
+  },
+  "family_counting_rule": "count transitive binder-domain OR target-domain connected components; never count mutation rows, assays, target labels or structures as independent families",
+  "provisional_components": [
+    "ras_kras",
+    "bzip_jun",
+    "sh3_myo3_myo5",
+    "pard_antitoxin",
+    "pdz",
+    "atgl_patatin",
+    "immunoglobulin_ha_and_related_antibody_diagnostics"
+  ],
+  "provisional_non_antibody_component_count": 6,
+  "provisional_total_component_count": 7,
+  "gate_status": "PASS_TO_DETERMINISTIC_FAMILY_AND_STRUCTURE_MANIFEST_ONLY",
+  "training_authorized": false,
+  "sources": [
+    {
+      "id": "kras_six_partner_2024",
+      "provisional_component": "ras_kras",
+      "citation": "Weng et al., Nature 626, 643-652 (2024)",
+      "doi": "10.1038/s41586-023-06954-0",
+      "processed_access": [
+        "MAVEdb urn:mavedb:00000115",
+        "Supplementary Tables 4 and 5"
+      ],
+      "raw_access": "SRA BioProject PRJNA907205",
+      "code": [
+        "https://github.com/lehner-lab/MoCHI",
+        "https://github.com/lehner-lab/krasddpcams"
+      ],
+      "same_variant_multi_target": true,
+      "target_contexts": [
+        "RAF1",
+        "PIK3CG",
+        "RALGDS",
+        "SOS1",
+        "DARPin_K27",
+        "DARPin_K55"
+      ],
+      "quality_signal": "inferred folding/abundance term published alongside partner-specific binding free-energy changes",
+      "measurement_scale": "source-specific fitness and thermodynamic free energies",
+      "structure_status": "complex structures referenced in paper; per-target coordinate mapping must be pinned before architecture use",
+      "alphabet_status": "broad mutational scan; exact usable single-AA transition set to be materialized from processed tables",
+      "byte_hash_status": "not_yet_downloaded_in_v7",
+      "eligibility": "CANDIDATE_PASS"
+    },
+    {
+      "id": "jun_bzip_panel_2024",
+      "provisional_component": "bzip_jun",
+      "citation": "Bendel et al., Nature Communications 15, 8868 (2024)",
+      "doi": "10.1038/s41467-024-53195-4",
+      "processed_access": [
+        "Supplementary Data 1-6",
+        "Zenodo 10.5281/zenodo.13285315 for FACS data"
+      ],
+      "raw_access": "GEO GSE245326",
+      "code": "https://github.com/gdiss/JUN_specificity",
+      "same_variant_multi_target": true,
+      "reported_variant_partner_pairs_after_qc": 26648,
+      "reported_unique_variants_after_qc": 580,
+      "target_contexts": "52 quantified human bZIP partners after QC plus controls",
+      "quality_signal": "published global thermodynamic model separates partner-common mutation effect from partner-specific specificity residual",
+      "measurement_scale": "within-assay normalized interaction scores and fitted thermodynamic terms",
+      "structure_status": "representative AlphaFold models deposited for selected JUN partners; full target-panel structure route must be frozen prospectively",
+      "alphabet_status": "near-complete 20-AA substitutions at 32 JUN bZIP positions",
+      "byte_hash_status": "not_yet_downloaded_in_v7",
+      "eligibility": "CANDIDATE_PASS_AND_STRONG_PRIOR_ART_COLLISION"
+    },
+    {
+      "id": "myo3_myo5_sh3_2025",
+      "provisional_component": "sh3_myo3_myo5",
+      "citation": "Dibyachintan et al., Nature Communications 16, 1530 (2025)",
+      "doi": "10.1038/s41467-025-56597-0",
+      "processed_access": [
+        "Supplementary Data 2 functional log-fold changes",
+        "Supplementary Data 3 functional scores"
+      ],
+      "raw_access": "SRA BioProject PRJNA1079703",
+      "same_variant_multi_target": true,
+      "binder_domains": [
+        "Myo3_SH3",
+        "Myo5_SH3"
+      ],
+      "target_context_count": 8,
+      "background_count": 4,
+      "quality_signal": "genomic background/promoter effects explicitly studied; no single universal folding assay assumed",
+      "measurement_scale": "DHFR-PCA growth-derived functional interaction scores",
+      "structure_status": "per-partner structural route not yet pinned for V7",
+      "alphabet_status": "complete single-amino-acid mutant libraries for 59-residue SH3 domains",
+      "byte_hash_status": "not_yet_downloaded_in_v7",
+      "eligibility": "CANDIDATE_PASS"
+    },
+    {
+      "id": "pard3_pare_specificity",
+      "provisional_component": "pard_antitoxin",
+      "citation": "combinatorially complete ParD3-ParE3/ParE2 specificity landscape and later toxin-background extension",
+      "processed_access": "paper/GEO processed records",
+      "raw_access": "GEO GSE153897",
+      "same_variant_multi_target": true,
+      "variant_library": "20^3 = 8000 combinations at three ParD3 specificity positions",
+      "target_contexts": [
+        "ParE3_WT",
+        "ParE2",
+        "multiple_ParE3_variant_backgrounds_in_later_extension"
+      ],
+      "quality_signal": "no standalone folding assay assumed; use paired same-background target differential only",
+      "measurement_scale": "bulk neutralization/growth fitness",
+      "structure_status": "ParD3-ParE3 experimental structure available (PDB 5CEG); other target contexts require pinned homolog/predicted coordinate route",
+      "alphabet_status": "full 20-AA alphabet at three predefined sites in combinatorial backgrounds",
+      "byte_hash_status": "not_yet_downloaded_in_v7",
+      "eligibility": "CANDIDATE_PASS"
+    },
+    {
+      "id": "pdz_comparative_maps_2026",
+      "provisional_component": "pdz",
+      "citation": "Seven complete comparative maps of allosteric mutations in a protein family, Nature Communications (2026)",
+      "doi": "10.1038/s41467-026-71005-x",
+      "processed_access": [
+        "Supplementary Data 4 and 5",
+        "Zenodo record 15978782"
+      ],
+      "raw_access": "ENA PRJEB90582",
+      "code": "https://github.com/lehner-lab/PDZ_homologs",
+      "same_variant_multi_target": true,
+      "repeated_partner_binders": [
+        "PSD95-PDZ2: CRIPT and NMDAR2A",
+        "NHERF3-PDZ1: UHMK1 and DAP-1"
+      ],
+      "reported_free_energy_changes": 21802,
+      "quality_signal": "shared folding-energy term plus partner-specific binding terms in source thermodynamic model",
+      "measurement_scale": "source-specific fitness and inferred free energies",
+      "structure_status": "AlphaFold3 bound/unbound structures publicly deposited at Zenodo 15978782",
+      "alphabet_status": "complete comparative single/double mutation maps; exact repeated-target transition set to be materialized",
+      "byte_hash_status": "not_yet_downloaded_in_v7",
+      "eligibility": "CANDIDATE_PASS"
+    },
+    {
+      "id": "atgl_five_partner_2024",
+      "provisional_component": "atgl_patatin",
+      "citation": "Kohlmayr et al., Nature Communications 15, 2516 (2024)",
+      "doi": "10.1038/s41467-024-46937-x",
+      "processed_access": "article Source Data / Supplementary Data",
+      "raw_or_associated_access": "ProteomeXchange PXD049436 for associated proteomics",
+      "same_variant_multi_target": true,
+      "target_contexts": [
+        "CGI-58",
+        "G0S2",
+        "PLIN1",
+        "PLIN5",
+        "CIDEC"
+      ],
+      "reported_programmed_single_substitutions": ">4000",
+      "quality_signal": "validation subset includes expression check; full DMS should be treated as interaction perturbation, not direct affinity",
+      "measurement_scale": "reverse-Y2H perturbation enrichment with source-normalized profiles; validation subset by co-IP",
+      "structure_status": "per-partner coordinate route not yet pinned for V7",
+      "alphabet_status": "partial A/K/E/L programmed substitution alphabet; unmeasured amino acids are missing labels, never negatives",
+      "byte_hash_status": "not_yet_downloaded_in_v7",
+      "eligibility": "CANDIDATE_PASS_PARTIAL_ALPHABET"
+    },
+    {
+      "id": "influenza_bnabs_existing_v6",
+      "provisional_component": "immunoglobulin_ha_and_related_antibody_diagnostics",
+      "citation": "CR9114 and CR6261 influenza HA mutational landscapes; reused by Shanker et al., Science 2024",
+      "upstream_v6_inventory": "results/v6_assay_source_freeze_20261007/source_inventory.json",
+      "same_variant_multi_target": true,
+      "systems": [
+        {
+          "binder": "CR9114",
+          "targets": [
+            "H1",
+            "H3"
+          ],
+          "v6_exact_sequence_pairs": 65093,
+          "v6_template_pdb": "4FQI"
+        },
+        {
+          "binder": "CR6261",
+          "targets": [
+            "H1",
+            "H9"
+          ],
+          "v6_exact_sequence_pairs": 1812,
+          "v6_template_pdb": "3GBN"
+        }
+      ],
+      "quality_signal": "expression measurements exist in original experimental work; exact reusable fields to be pinned before V7 training",
+      "measurement_scale": "antibody binding selection measurements",
+      "structure_status": "at least one experimental complex template pinned per binder in V6; second-target coordinate provenance still requires explicit V7 mapping",
+      "alphabet_status": "combinatorial predefined mutation sets rather than full per-site saturation",
+      "byte_hash_status": "existing V6 paired data files already hashed; V7 will reference exact upstream hashes rather than redownload silently",
+      "eligibility": "CANDIDATE_PASS_DIAGNOSTIC_ONE_COARSE_IG_COMPONENT"
+    },
+    {
+      "id": "sepia_2026",
+      "provisional_component": null,
+      "same_variant_multi_target": true,
+      "reported_scale": "large repeated VHH x synthetic-epitope measurement matrix",
+      "eligibility": "BLOCKED_FROM_MINIMUM_GATE_PENDING_PUBLIC_RAW_MATRIX_AND_STRUCTURE_FAMILY_MAPPING",
+      "reason": "do not count publication-level row totals until raw pairwise measurements, mutant identities, structure/provenance and usable access terms are verified"
+    }
+  ],
+  "next_required_artifacts": [
+    "byte-pinned processed source snapshots or immutable accession/release identifiers",
+    "canonical binder and target sequences",
+    "mutation-to-sequence coordinate maps",
+    "assay direction/QC/censor adapters",
+    "experimental/predicted complex structure provenance per target context",
+    "transitive binder-domain and target-domain family graph",
+    "protected-history overlap exclusions",
+    "outer connected-component split manifest"
+  ]
+}
