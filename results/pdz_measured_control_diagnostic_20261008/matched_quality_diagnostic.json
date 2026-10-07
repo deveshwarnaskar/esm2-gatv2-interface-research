@@ -1,0 +1,257 @@
+{
+  "bootstrap": {
+    "repeats": 1000,
+    "seed": 20261008,
+    "unit": "residue position within domain/block"
+  },
+  "caveats": [
+    "fitness is a growth/selection proxy, not direct affinity",
+    "normalization was fitted by source authors, not an independent validation split",
+    "abundance is an experimentally observed proxy, not complete protein quality",
+    "correlation cannot distinguish assay nonlinearity from real coupled effects",
+    "one family and no family-transfer evidence",
+    "in-sample decorrelation is tautological"
+  ],
+  "coarse_binder_family_count": 1,
+  "domains": {
+    "nherf3_pdz1": {
+      "blocks": [
+        {
+          "block": 1,
+          "matched_rows": 342,
+          "residue_positions": 56,
+          "statistics": {
+            "first_target_versus_abundance": {
+              "pearson": 0.8271117393161855,
+              "spearman": 0.7982126901429766
+            },
+            "in_sample_ols_residual_versus_abundance_pearson": 2.0189706935007646e-17,
+            "ols_scope": "same-cohort algebraic comparator; no held-out or biological identification claim",
+            "second_target_versus_abundance": {
+              "pearson": 0.7964386899346113,
+              "spearman": 0.7668727447321396
+            },
+            "target_difference_versus_abundance": {
+              "bootstrap_undefined_reason": null,
+              "pearson": 0.10463216140690765,
+              "pearson_ci95": [
+                -0.06611540943697156,
+                0.26898602666920735
+              ],
+              "pearson_valid_bootstraps": 1000,
+              "spearman": 0.11843856454230313,
+              "spearman_ci95": [
+                -0.05445805140699386,
+                0.2966790469099137
+              ],
+              "spearman_valid_bootstraps": 1000
+            }
+          }
+        },
+        {
+          "block": 2,
+          "matched_rows": 884,
+          "residue_positions": 53,
+          "statistics": {
+            "first_target_versus_abundance": {
+              "pearson": 0.9262231668543944,
+              "spearman": 0.9176976258262413
+            },
+            "in_sample_ols_residual_versus_abundance_pearson": 5.22399814664756e-17,
+            "ols_scope": "same-cohort algebraic comparator; no held-out or biological identification claim",
+            "second_target_versus_abundance": {
+              "pearson": 0.8767698729004197,
+              "spearman": 0.8769967299947011
+            },
+            "target_difference_versus_abundance": {
+              "bootstrap_undefined_reason": null,
+              "pearson": 0.37970065130669167,
+              "pearson_ci95": [
+                0.25624159654067663,
+                0.5251908771355559
+              ],
+              "pearson_valid_bootstraps": 1000,
+              "spearman": 0.5027609739819656,
+              "spearman_ci95": [
+                0.36500857721643887,
+                0.6299006936762892
+              ],
+              "spearman_valid_bootstraps": 1000
+            }
+          }
+        }
+      ],
+      "distinct_substitutions_with_abundance": 1200,
+      "matched_identity_sha256": "31fb1d66199395c446f4e5c759141c0806214443ffaba5c165f88025f0c27ec0",
+      "missing_abundance_for_two_target_rows": 159,
+      "reference_aa_sha256": "a30df539e025dc9df4d38bcf2cbbacfd7ee98aa6973ac04f232748a9777b71d4",
+      "reference_length": 106,
+      "table_audits": {
+        "nherf3_pdz1": {
+          "ambiguous_duplicate_keys": 0,
+          "distinct_single_substitutions": 1347,
+          "indel_stop_nonstandard": 59,
+          "not_single_aa": 51,
+          "retained_unambiguous_single_rows": 1386,
+          "rows_in_ambiguous_duplicate_keys": 0,
+          "source_annotated_single_rows": 1445,
+          "total_rows": 1496
+        },
+        "nherf3_pdz1_dap-1": {
+          "ambiguous_duplicate_keys": 0,
+          "distinct_single_substitutions": 1434,
+          "indel_stop_nonstandard": 58,
+          "not_single_aa": 58,
+          "retained_unambiguous_single_rows": 1484,
+          "rows_in_ambiguous_duplicate_keys": 0,
+          "source_annotated_single_rows": 1542,
+          "total_rows": 1600
+        },
+        "nherf3_pdz1_uhmk1": {
+          "ambiguous_duplicate_keys": 0,
+          "distinct_single_substitutions": 1553,
+          "indel_stop_nonstandard": 63,
+          "not_single_aa": 66,
+          "retained_unambiguous_single_rows": 1617,
+          "rows_in_ambiguous_duplicate_keys": 0,
+          "source_annotated_single_rows": 1680,
+          "total_rows": 1746
+        }
+      },
+      "targets": [
+        "nherf3_pdz1_dap-1",
+        "nherf3_pdz1_uhmk1"
+      ],
+      "two_target_and_abundance_matched_rows": 1226,
+      "two_target_matched_rows": 1385
+    },
+    "psd95_pdz2": {
+      "blocks": [
+        {
+          "block": 1,
+          "matched_rows": 359,
+          "residue_positions": 42,
+          "statistics": {
+            "first_target_versus_abundance": {
+              "pearson": 0.8007073770287003,
+              "spearman": 0.7162750346244223
+            },
+            "in_sample_ols_residual_versus_abundance_pearson": -1.7477147022360846e-17,
+            "ols_scope": "same-cohort algebraic comparator; no held-out or biological identification claim",
+            "second_target_versus_abundance": {
+              "pearson": 0.8087778925373712,
+              "spearman": 0.7288140033094205
+            },
+            "target_difference_versus_abundance": {
+              "bootstrap_undefined_reason": null,
+              "pearson": 0.02287789509726517,
+              "pearson_ci95": [
+                -0.16444295157477973,
+                0.20467267274476805
+              ],
+              "pearson_valid_bootstraps": 1000,
+              "spearman": 0.003282965821675148,
+              "spearman_ci95": [
+                -0.17964363286229432,
+                0.1862723722929508
+              ],
+              "spearman_valid_bootstraps": 1000
+            }
+          }
+        },
+        {
+          "block": 2,
+          "matched_rows": 19,
+          "residue_positions": 1,
+          "statistics": {
+            "first_target_versus_abundance": {
+              "pearson": 0.7436794526195671,
+              "spearman": 0.6929824561403507
+            },
+            "in_sample_ols_residual_versus_abundance_pearson": 1.807109044833126e-17,
+            "ols_scope": "same-cohort algebraic comparator; no held-out or biological identification claim",
+            "second_target_versus_abundance": {
+              "pearson": 0.7792295142212666,
+              "spearman": 0.6964912280701753
+            },
+            "target_difference_versus_abundance": {
+              "bootstrap_undefined_reason": "one residue cluster cannot estimate residue-sampling uncertainty",
+              "pearson": -0.6951163522320793,
+              "pearson_ci95": null,
+              "pearson_valid_bootstraps": 0,
+              "spearman": -0.6210526315789472,
+              "spearman_ci95": null,
+              "spearman_valid_bootstraps": 0
+            }
+          }
+        }
+      ],
+      "distinct_substitutions_with_abundance": 378,
+      "matched_identity_sha256": "4f2e73e79262ddab9d3e290162cf568353edbc1cde27addf6108a070c2b8e371",
+      "missing_abundance_for_two_target_rows": 309,
+      "reference_aa_sha256": "0c92790fa932b99f744702844c95c2e82cc650c43bebfe9432ec65e149f22ea2",
+      "reference_length": 90,
+      "table_audits": {
+        "psd95_pdz2": {
+          "ambiguous_duplicate_keys": 0,
+          "distinct_single_substitutions": 378,
+          "indel_stop_nonstandard": 19,
+          "not_single_aa": 26,
+          "retained_unambiguous_single_rows": 378,
+          "rows_in_ambiguous_duplicate_keys": 0,
+          "source_annotated_single_rows": 397,
+          "total_rows": 423
+        },
+        "psd95_pdz2_cript": {
+          "ambiguous_duplicate_keys": 0,
+          "distinct_single_substitutions": 723,
+          "indel_stop_nonstandard": 36,
+          "not_single_aa": 47,
+          "retained_unambiguous_single_rows": 723,
+          "rows_in_ambiguous_duplicate_keys": 0,
+          "source_annotated_single_rows": 759,
+          "total_rows": 806
+        },
+        "psd95_pdz2_nmdar2a": {
+          "ambiguous_duplicate_keys": 0,
+          "distinct_single_substitutions": 761,
+          "indel_stop_nonstandard": 37,
+          "not_single_aa": 37,
+          "retained_unambiguous_single_rows": 761,
+          "rows_in_ambiguous_duplicate_keys": 0,
+          "source_annotated_single_rows": 798,
+          "total_rows": 835
+        }
+      },
+      "targets": [
+        "psd95_pdz2_cript",
+        "psd95_pdz2_nmdar2a"
+      ],
+      "two_target_and_abundance_matched_rows": 378,
+      "two_target_matched_rows": 687
+    }
+  },
+  "fixed_backbone_structure_eligibility": "NOT_VERIFIED",
+  "input_sha256": {
+    "data/MoCHI/nherf3_pdz1/mochi_771_b1_b2_model_design.txt": "7800ba433545d506573e1c38e5c289ade51532e5e58cba4f1436d77c9fcbd577",
+    "data/MoCHI/psd95_pdz2/mochi_762_b1_b2_model_design.txt": "32d9fbf9fbf297aef6be3d4215ac8761f982eeb2d8e812ac943f950f1353541d",
+    "data/fasta_sequences/fasta_sequences.fasta": "cc1ac3426ae0f78bdc259349bc061b450452780f7581258a3a9f8df71345d294",
+    "tmp_tables/fitness_tables_modifications.csv": "a2b643ab13f58132c40ee2ca091685a8e2e6fb20cfaad0a4390dc048775e7033",
+    "tmp_tables/singles_fitness/singles_original_background_nherf3_pdz1.csv": "c77a04866853571452bfc4748ec5780cfab2613470cd08dcbb353dffeeb5102d",
+    "tmp_tables/singles_fitness/singles_original_background_nherf3_pdz1_dap-1.csv": "b8791ef46902c7dcd9a9a3408de60d82925f38a14c7173683d17771ee5518316",
+    "tmp_tables/singles_fitness/singles_original_background_nherf3_pdz1_uhmk1.csv": "3b8e6254fe951eabd7c562785d5ded6b0c69840c2d6a6f2acc824e2f2318917a",
+    "tmp_tables/singles_fitness/singles_original_background_psd95_pdz2.csv": "838786b2eb14baa51ca0773ef4481efde17b6da17c99482aabd5f9da708300a9",
+    "tmp_tables/singles_fitness/singles_original_background_psd95_pdz2_cript.csv": "74d6535f4bd90534229ddff4783106a934efc0048b4873d64ba8180ef6c638ad",
+    "tmp_tables/singles_fitness/singles_original_background_psd95_pdz2_nmdar2a.csv": "1212595a86e5d484609baf05eb57a6f8c31afdd298d3e0e1a671440a202c4ab2"
+  },
+  "modified_backgrounds_used": false,
+  "novelty_claim": "NONE",
+  "numpy_version": "2.4.6",
+  "original_validation_or_final_holdout_used": false,
+  "primary_join": "same single-AA substitution, exact full protein sequence, and library block",
+  "protected_family_eligibility": "NOT_VERIFIED",
+  "record_id": 15978782,
+  "schema_version": 2,
+  "scope": "descriptive measured abundance and two-target fitness contrast; no design/training",
+  "source_code_commit": "657054dda770465c108869e2b68e7035713c14b4"
+}
