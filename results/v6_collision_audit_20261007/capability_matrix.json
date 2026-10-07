@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-07",
+  "status": "V6_IQDI_NO_GO",
+  "novelty_claim": "NONE",
+  "paired_data_gate": {"required_clean_components": 5, "required_confirmation_components": 3, "observed_clean_components": 0},
+  "methods": [
+    {"method":"ProteinMPNN","aa20_output":true,"target_context":true,"measured_assay_training":false,"quality_decomposition":false,"key_collision":"binder-only/full-complex residue logits and weighted multistate state logits"},
+    {"method":"LigandMPNN","aa20_output":true,"target_context":true,"measured_assay_training":false,"quality_decomposition":false,"key_collision":"complex-context inverse folding"},
+    {"method":"Hsu et al.","aa20_output":false,"target_context":true,"measured_assay_training":false,"quality_decomposition":false,"key_collision":"antibody-only versus full-complex inverse-folding scores tested against measured mutant binding"},
+    {"method":"Janusz et al.","aa20_output":false,"target_context":true,"measured_assay_training":false,"quality_decomposition":false,"key_collision":"antigen-aware inverse-folding evaluated on measured antibody mutations"},
+    {"method":"SimBinder-IF","source_revision":"2d4e46b020854d035ac4becfb19cc1b4ab82561b","aa20_output":true,"target_context":true,"measured_assay_training":true,"quality_decomposition":false,"key_collision":"preference-trained target-conditioned inverse folding"},
+    {"method":"Refold","aa20_output":true,"target_context":false,"measured_assay_training":false,"quality_decomposition":false,"key_collision":"base logits plus learned residue correction and utility gate"},
+    {"method":"AgForce","aa20_output":true,"target_context":true,"measured_assay_training":false,"quality_decomposition":false,"key_collision":"antigen-gated target-responsive CDR residue distributions"},
+    {"method":"ConTact","aa20_output":true,"target_context":true,"measured_assay_training":false,"quality_decomposition":false,"key_collision":"predicted contact-gated antigen features at sequence-design positions"},
+    {"method":"Odin-Multi","aa20_output":true,"target_context":true,"measured_assay_training":false,"quality_decomposition":false,"key_collision":"on/off-target 20-AA sequence fields with repulsive off-target preferences"},
+    {"method":"RedNet","aa20_output":true,"target_context":true,"measured_assay_training":false,"quality_decomposition":false,"key_collision":"contrastive positive/negative target-conditioned sequence logits"},
+    {"method":"de Kanter et al.","aa20_output":false,"target_context":true,"measured_assay_training":false,"quality_decomposition":true,"key_collision":"experimental protein-quality versus interaction decomposition"},
+    {"method":"ADAPT/bH1","aa20_output":false,"target_context":true,"measured_assay_training":false,"quality_decomposition":false,"key_collision":"fixed-backbone target-specific residue scanning and differential target selection with wet-lab validation"},
+    {"method":"AlphaBind","aa20_output":false,"target_context":true,"measured_assay_training":true,"quality_decomposition":false,"key_collision":"measured-affinity-trained target-aware sequence optimization"},
+    {"method":"Proteina-Complexa","aa20_output":false,"target_context":true,"measured_assay_training":false,"quality_decomposition":false,"key_collision":"atomistic target-conditioned binder sequence/structure generation with experimental validation"}
+  ],
+  "exact_joint_absence_proven": false,
+  "training_authorized": false,
+  "reason": "Broad mechanism collides with multiple prior systems and the frozen V6 paired family gate has zero clean components."
+}
