@@ -117,6 +117,8 @@ def statistics(q, first, second, positions, rng):
     boot = {'pearson': [], 'spearman': []}
     for _ in range(REPEATS):
         chosen = rng.integers(0,len(groups),size=len(groups))
+        if len(groups)<2:
+            continue  # preserve RNG stream, but do not publish a degenerate interval
         idx = np.concatenate([groups[i] for i in chosen])
         for name,fn in [('pearson',pearson),('spearman',spearman)]:
             val = fn(difference[idx],q[idx])
@@ -126,6 +128,8 @@ def statistics(q, first, second, positions, rng):
         output['target_difference_versus_abundance'][name+'_ci95'] = (
             np.quantile(boot[name],[0.025,0.975]).tolist() if boot[name] else None)
         output['target_difference_versus_abundance'][name+'_valid_bootstraps'] = len(boot[name])
+    output['target_difference_versus_abundance']['bootstrap_undefined_reason'] = (
+        'one residue cluster cannot estimate residue-sampling uncertainty' if len(groups)<2 else None)
     centered_q, centered_d = q-q.mean(),difference-difference.mean()
     denominator = float(np.dot(centered_q,centered_q))
     if denominator > 1e-15:
@@ -139,7 +143,7 @@ def statistics(q, first, second, positions, rng):
 
 def main():
     tables, hashes = load_sources()
-    report = {'schema_version':1,'novelty_claim':'NONE',
+    report = {'schema_version':2,'novelty_claim':'NONE',
               'scope':'descriptive measured abundance and two-target fitness contrast; no design/training',
               'original_validation_or_final_holdout_used':False,
               'source_code_commit':'657054dda770465c108869e2b68e7035713c14b4',
