@@ -15,8 +15,6 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
-from Levenshtein import distance as levenshtein_distance
-from scipy.stats import ConstantInputWarning, pearsonr, spearmanr
 
 TABLE_SHA256 = "a7f0c8b8284f5f16d14ab75096c1bd25b2e4eac6a55bcc964bcc5424fbde5f6e"
 MANIFEST_SHA256 = "da33fa7ccce03b4557d5f6871aba2376f8849575b518b2d849886e7096a7529b"
@@ -46,6 +44,52 @@ def fragment(seq: str, center: int, radius: int) -> str:
     return frag + "-" * (2 * radius + 1 - len(frag))
 
 
+def levenshtein_distance(a: str, b: str) -> int:
+    """Exact Myers bit-parallel Levenshtein distance for short AbDist fragments."""
+    if not a:
+        return len(b)
+    m = len(a)
+    if m > 63:
+        raise ValueError("AbDist fragment unexpectedly exceeds bit-parallel bound")
+    mask = (1 << m) - 1
+    peq = {}
+    for i, c in enumerate(a):
+        peq[c] = peq.get(c, 0) | (1 << i)
+    pv, mv, score = mask, 0, m
+    last = 1 << (m - 1)
+    for c in b:
+        eq = peq.get(c, 0)
+        xv = eq | mv
+        xh = ((((eq & pv) + pv) ^ pv) | eq) & mask
+        ph = (mv | ~(xh | pv)) & mask
+        mh = pv & xh
+        if ph & last:
+            score += 1
+        elif mh & last:
+            score -= 1
+        ph = ((ph << 1) | 1) & mask
+        mh = (mh << 1) & mask
+        pv = (mh | ~(xv | ph)) & mask
+        mv = ph & xv
+    return int(score)
+
+
+def rankdata_average(values: list[float]) -> np.ndarray:
+    values = np.asarray(values, dtype=float)
+    order = np.argsort(values, kind="mergesort")
+    ranks = np.empty(len(values), dtype=float)
+    start = 0
+    while start < len(values):
+        end = start + 1
+        v = values[order[start]]
+        while end < len(values) and values[order[end]] == v:
+            end += 1
+        avg = (start + 1 + end) / 2.0
+        ranks[order[start:end]] = avg
+        start = end
+    return ranks
+
+
 def corr(x: list[float], y: list[float], kind: str) -> tuple[float | None, str | None]:
     if len(x) < 2:
         return None, "fewer_than_two_rows"
@@ -53,10 +97,12 @@ def corr(x: list[float], y: list[float], kind: str) -> tuple[float | None, str |
         return None, "constant_model_score"
     if len(set(y)) < 2:
         return None, "constant_assay_outcome"
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", ConstantInputWarning)
-        out = spearmanr(x, y) if kind == "spearman" else pearsonr(x, y)
-    v = float(out.statistic)
+    xa = rankdata_average(x) if kind == "spearman" else np.asarray(x, dtype=float)
+    ya = rankdata_average(y) if kind == "spearman" else np.asarray(y, dtype=float)
+    sx, sy = float(np.std(xa)), float(np.std(ya))
+    if sx == 0.0 or sy == 0.0:
+        return None, "constant_input"
+    v = float(np.corrcoef(xa, ya)[0, 1])
     return (v, None) if math.isfinite(v) else (None, "nonfinite_statistic")
 
 
