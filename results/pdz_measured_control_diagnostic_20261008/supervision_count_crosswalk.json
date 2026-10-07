@@ -1,0 +1,51 @@
+{
+  "direct_phenotype_member_sha256": {
+    "data/MoCHI/nherf3_pdz1/mochi_771_b1_b2_model_design.txt": "7800ba433545d506573e1c38e5c289ade51532e5e58cba4f1436d77c9fcbd577",
+    "data/MoCHI/psd95_pdz2/mochi_762_b1_b2_model_design.txt": "32d9fbf9fbf297aef6be3d4215ac8761f982eeb2d8e812ac943f950f1353541d",
+    "data/fasta_sequences/fasta_sequences.fasta": "cc1ac3426ae0f78bdc259349bc061b450452780f7581258a3a9f8df71345d294",
+    "tmp_tables/fitness_tables_modifications.csv": "a2b643ab13f58132c40ee2ca091685a8e2e6fb20cfaad0a4390dc048775e7033",
+    "tmp_tables/singles_fitness/singles_original_background_nherf3_pdz1.csv": "c77a04866853571452bfc4748ec5780cfab2613470cd08dcbb353dffeeb5102d",
+    "tmp_tables/singles_fitness/singles_original_background_nherf3_pdz1_dap-1.csv": "b8791ef46902c7dcd9a9a3408de60d82925f38a14c7173683d17771ee5518316",
+    "tmp_tables/singles_fitness/singles_original_background_nherf3_pdz1_uhmk1.csv": "3b8e6254fe951eabd7c562785d5ded6b0c69840c2d6a6f2acc824e2f2318917a",
+    "tmp_tables/singles_fitness/singles_original_background_psd95_pdz2.csv": "838786b2eb14baa51ca0773ef4481efde17b6da17c99482aabd5f9da708300a9",
+    "tmp_tables/singles_fitness/singles_original_background_psd95_pdz2_cript.csv": "74d6535f4bd90534229ddff4783106a934efc0048b4873d64ba8180ef6c638ad",
+    "tmp_tables/singles_fitness/singles_original_background_psd95_pdz2_nmdar2a.csv": "1212595a86e5d484609baf05eb57a6f8c31afdd298d3e0e1a671440a202c4ab2"
+  },
+  "domains": [
+    {
+      "direct_original_background_triple_distinct_substitutions": 378,
+      "direct_original_background_two_target_distinct_substitutions": 687,
+      "direct_triples_missing_final_inferred_triple": 0,
+      "domain": "psd95_pdz2",
+      "inferred_triples_also_direct_original_background_triples": 378,
+      "inferred_triples_with_direct_original_background_abundance": 378,
+      "inferred_triples_without_direct_original_background_abundance": 1308,
+      "inferred_triples_without_direct_original_background_triples": 1308,
+      "source_inferred_paired_substitutions": 1686,
+      "source_inferred_pairs_with_folding_label": 1686
+    },
+    {
+      "direct_original_background_triple_distinct_substitutions": 1200,
+      "direct_original_background_two_target_distinct_substitutions": 1342,
+      "direct_triples_missing_final_inferred_triple": 0,
+      "domain": "nherf3_pdz1",
+      "inferred_triples_also_direct_original_background_triples": 1200,
+      "inferred_triples_with_direct_original_background_abundance": 1347,
+      "inferred_triples_without_direct_original_background_abundance": 662,
+      "inferred_triples_without_direct_original_background_triples": 809,
+      "source_inferred_paired_substitutions": 2009,
+      "source_inferred_pairs_with_folding_label": 2009
+    }
+  ],
+  "final_inferred_workbook_sha256": "49e3bfacb44ba4206c8dba72d6e6202e38a97a90ec0d7ce4a270ba13bb36c1cc",
+  "interpretation": "inferred-energy coverage is larger than directly observed original-background phenotype coverage; these are distinct supervision types",
+  "limits": [
+    "crosswalk compares a 2025 archive to final 2026 supplementary energy labels",
+    "missing direct entries can still have double-mutant or background measurements supporting inference",
+    "does not reject the source inference or claim final raw-phenotype tables have identical coverage",
+    "one PDZ family; no clean-family or causal-identification claim"
+  ],
+  "novelty_claim": "NONE",
+  "raw_mutations_or_scores_redistributed": false,
+  "schema_version": 1
+}
