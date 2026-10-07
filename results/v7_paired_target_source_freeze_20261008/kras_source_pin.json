@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-08",
+  "source_id": "kras_six_partner_2024",
+  "novelty_claim": "NONE",
+  "score_blind": true,
+  "assay_values_used_for_eligibility": false,
+  "article": {
+    "citation": "Weng et al., Nature 626, 643-652 (2024)",
+    "doi": "10.1038/s41586-023-06954-0",
+    "license": "CC BY 4.0"
+  },
+  "public_data": {
+    "mavedb_accession": "urn:mavedb:00000115",
+    "sra_bioproject": "PRJNA907205",
+    "supplementary_table_4": {
+      "description": "fitness estimates for KRAS abundance and binding to six binding partners",
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41586-023-06954-0/MediaObjects/41586_2023_6954_MOESM5_ESM.xlsx",
+      "sha256": "10dd1e5f2c32f1d7dd02c0da514dc12c32084659fe7d7e3f1df702c7eec5a4a3"
+    },
+    "supplementary_table_5": {
+      "description": "inferred folding and binding free energy changes for KRAS",
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41586-023-06954-0/MediaObjects/41586_2023_6954_MOESM6_ESM.xlsx",
+      "sha256": "a517f2493f5edf5a70e2f6cfd948461f17a7bf8f1c0d495768a405bcdd5374df"
+    }
+  },
+  "structure_files": {
+    "6VJJ": {
+      "download_url": "https://files.rcsb.org/download/6VJJ.pdb",
+      "sha256": "6937115ed3e1658bcbc95d3ef91c72ba2b8bd2b1acee4888dcac814fbaac5116",
+      "binder_chain": "A",
+      "partner_chain": "B",
+      "context": "RAF1",
+      "provenance": "experimental_canonical_complex"
+    },
+    "1HE8": {
+      "download_url": "https://files.rcsb.org/download/1HE8.pdb",
+      "sha256": "1814c7e5e4a5104301564d41d01d82482958bf20b46ef9eab16021feebc4b489",
+      "binder_chain": "B",
+      "partner_chain": "A",
+      "context": "PIK3CG",
+      "provenance": "experimental_homolog_rigid_transfer_to_canonical_binder"
+    },
+    "1LFD": {
+      "download_url": "https://files.rcsb.org/download/1LFD.pdb",
+      "sha256": "005cb2d0b934fed9615fc1192d41d82c02c66e687cc1e83a794dbe602d3fa7cf",
+      "binder_chain": "B",
+      "partner_chain": "A",
+      "context": "RALGDS",
+      "provenance": "experimental_homolog_rigid_transfer_to_canonical_binder"
+    },
+    "1NVW": {
+      "download_url": "https://files.rcsb.org/download/1NVW.pdb",
+      "sha256": "d80fbd024ad835edcbdb619165b1258e71af07bb54108696b50cba73f03591b6",
+      "binder_chain": "R",
+      "partner_chain": "S",
+      "context": "SOS1",
+      "provenance": "experimental_homolog_rigid_transfer_to_canonical_binder",
+      "chain_choice_note": "R is the active-site Ras chain; distal allosteric Ras chain Q is excluded"
+    },
+    "5O2S": {
+      "download_url": "https://files.rcsb.org/download/5O2S.pdb",
+      "sha256": "c0a4c5237f8fbfa3ad63f0c4675d28aa0a3aac8fedde3f07e6c8ca7b288af7c1",
+      "binder_chain": "A",
+      "partner_chain": "B",
+      "context": "DARPin_K27",
+      "provenance": "experimental_homolog_rigid_transfer_to_canonical_binder"
+    },
+    "5O2T": {
+      "download_url": "https://files.rcsb.org/download/5O2T.pdb",
+      "sha256": "f257824209dc658a995cd98b51c1cfb1ac1936391f38abbc4458224a93d8949b",
+      "binder_chain": "A",
+      "partner_chain": "B",
+      "context": "DARPin_K55",
+      "provenance": "experimental_homolog_rigid_transfer_to_canonical_binder"
+    }
+  },
+  "structure_gate": {
+    "protocol": "docs/V7_KRAS_STRUCTURE_HARMONIZATION_GATE_20261008.md",
+    "result": "results/v7_paired_target_source_freeze_20261008/kras_structure_gate.json",
+    "result_sha256_from_frozen_run": "98d9381a31ceb31fc65e313d26db2863e18d8a3d28757732b5f5ec8ef2514104",
+    "passing_contexts": [
+      "RAF1",
+      "PIK3CG",
+      "RALGDS",
+      "DARPin_K27",
+      "DARPin_K55"
+    ],
+    "failed_contexts": [
+      "SOS1"
+    ],
+    "family_structurally_eligible": true,
+    "failure_policy": "SOS1 remains excluded from the fixed-backbone geometry branch; thresholds are not relaxed after seeing the result"
+  }
+}
