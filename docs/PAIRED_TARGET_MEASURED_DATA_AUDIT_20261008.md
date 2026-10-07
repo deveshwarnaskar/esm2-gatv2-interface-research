@@ -1,8 +1,10 @@
 # Paired-target measured-data eligibility audit — 2026-10-08
 
-**Status: FROZEN PRE-TRAINING DATA AUDIT. Novelty claim: NONE. Original final holdout: UNTOUCHED.**
+**Status: FROZEN PRE-TRAINING DATA AUDIT, V2. Novelty claim: NONE. Original final holdout: UNTOUCHED.**
 
 This audit counts **independent binder/domain family components**, not mutation rows, assays, structures, or target labels. It preserves the failed V6 protected-family gate, the V5 `0/270` pose gate, Anthropic V3 no-go, AbAgym family bottleneck, AB-Bind's three-system limitation, and the negative frozen AbDist result.
+
+A concurrent recovery audit correctly recorded that the earlier V6 source freeze required **8 components** for a self-contained train/development/confirmation split and that V6 itself remained `V6_IQDI_NO_GO`. This V7 audit does not rewrite that negative checkpoint. It asks whether newly identified public sources can prospectively satisfy the missing family-count prerequisite under a new frozen source version.
 
 ## Eligibility question
 
@@ -50,10 +52,10 @@ Weng et al., *Nature* 2024, DOI `10.1038/s41586-023-06954-0`.
 Bendel et al., *Nature Communications* 2024, DOI `10.1038/s41467-024-53195-4`.
 
 - 32 JUN bZIP positions were mutated to every amino acid and assayed against the human bZIP interaction panel (54 bZIPs plus negative controls).
-- After QC, tens of thousands of variant–partner measurements remain.
+- After QC, 26,648 variant–partner pairs covering 580 unique variants and 52 quantified bZIP partners were reported.
 - The published thermodynamic model explicitly separates mutation effects common across partners from partner-specific specificity effects. This is a direct prior-art collision with claiming that decomposition itself as novel.
 - Public sequencing: GEO `GSE245326`; processed supplementary tables and code are public; representative AF complex models are deposited.
-- **Family count here: 1**, not 54.
+- **Family count here: 1**, not 52 or 54.
 
 ### 3. Myo3/Myo5 SH3 — one SH3-domain family component
 
@@ -94,18 +96,30 @@ Kohlmayr et al., *Nature Communications* 2024, DOI `10.1038/s41467-024-46937-x`.
 - Source/processed data are supplied with the article; associated proteomics data are public under ProteomeXchange `PXD049436`.
 - **Family count here: 1**.
 
-### 7. Influenza broadly neutralizing antibodies — one conservative immunoglobulin/HA component
+### 7. NF2/Merlin — one FERM-domain family component
+
+Moesslacher et al., *Life Science Alliance* 2023, DOI `10.26508/lsa.202302043`.
+
+- >2,000 programmed NF2 single-amino-acid substitutions were tested against four conformation-dependent partners/readouts: KDM1A, EMILIN1, PIK3R3 and the NF2 C-terminal domain.
+- The library systematically substitutes NF2 positions with A/K/E/L; it is another **partial-alphabet** source, not full 20-AA supervision.
+- The same variants are compared across interaction partners, and a validation matrix identifies partner-selective versus broad interaction effects.
+- The article is CC BY 4.0 and raw sequencing is public at ENA `PRJEB57973`.
+- These readouts probe interaction/conformation, not direct equilibrium affinity, so source-specific semantics must be preserved.
+- **Family count here: 1**.
+
+### 8. Influenza broadly neutralizing antibodies — one conservative immunoglobulin/HA component
 
 Phillips et al. / later Shanker et al. reuse of CR9114 and CR6261 measured landscapes.
 
 - CR9114 combinatorial variants were measured against multiple influenza HA contexts; CR6261 against two HA contexts.
+- The existing V6 inventory already pinned 65,093 exact paired CR9114 sequence measurements across H1/H3 and 1,812 exact paired CR6261 measurements across H1/H9.
 - Expression measurements exist in the original experimental work and complex structures are available for several antibody–HA pairs.
 - These data are valuable, but under the project's conservative transitive domain-family rule the antibody/HA systems should be treated as **one immunoglobulin/HA family component**, not two independent antibody families.
 - Existing AB-Bind systems should not be added as three more independent families unless the deterministic family graph actually separates them; a coarse immunoglobulin family grouping is the safer preregistered default.
 
-## Conservative family count
+## Conservative provisional family count
 
-Before any sequence-identity/domain clustering script is run, the public sources above provide the following deliberately coarse provisional components:
+Before any sequence-identity/domain clustering script is run, the public sources above provide these deliberately coarse provisional components:
 
 1. Ras/KRAS
 2. bZIP/JUN
@@ -113,17 +127,20 @@ Before any sequence-identity/domain clustering script is run, the public sources
 4. ParD antitoxin
 5. PDZ
 6. ATGL/patatin
-7. immunoglobulin/HA and related antibody diagnostics
+7. NF2/Merlin FERM
+8. immunoglobulin/HA and related antibody diagnostics
 
-Therefore the measured-data search is **no longer limited to three antibody systems**. There are at least **six clearly different non-antibody domain families** with repeated partner measurements, plus an antibody family component.
+There are therefore **8 provisional repeated-partner family components**, of which **7 are non-antibody**. This reaches the *numerical* eight-component threshold recorded in the V6 source freeze for a self-contained train/development/confirmation design.
 
-This does **not** mean six clean train/test components are already approved. The deterministic both-binder-and-target family graph, assay QC, exact sequence mapping, structure provenance, license/terms and protected-history overlap still have to be materialized before training.
+That threshold is **not yet scientifically passed**. The count can fall after deterministic binder/target family linkage, structure availability, protected-history overlap, mutation mapping, assay QC or license/access checks. Training remains unauthorized until those checks are materialized and committed.
 
 ## Eligibility verdict
 
-**PASS FOR SOURCE/FAMILY MANIFEST FREEZE; NOT A PASS FOR A NOVELTY OR PERFORMANCE CLAIM.**
+**PROVISIONAL PASS TO DETERMINISTIC FAMILY/STRUCTURE MANIFEST; NOT YET PASS TO TRAINING, NOVELTY OR PERFORMANCE CLAIM.**
 
-The earlier conclusion "insufficient repeated-partner data exists at multi-family scale" is no longer supported after this expanded source audit. The project now has enough *candidate public family components* to justify a prospective manifest and a family-held-out experiment. The key caveat is that several sources differ strongly in assay physics, alphabet coverage and structure provenance, so raw labels must never be pooled as if they shared an absolute affinity scale.
+The earlier V6 conclusion "zero clean paired components under the protected V6 screen" remains true for V6. The new V7 result is a separate prospective source expansion: the literature/public-data audit now identifies enough *candidate independent domain families* to justify doing the expensive deterministic sequence/family/structure eligibility work instead of stopping at the antibody-only gate.
+
+The key caveat is that several sources differ strongly in assay physics, alphabet coverage and structure provenance, so raw labels must never be pooled as if they shared an absolute affinity scale.
 
 ## Predeclared harmonization rules
 
@@ -132,7 +149,7 @@ The earlier conclusion "insufficient repeated-partner data exists at multi-famil
 - For two targets measured in the same source/background, use `D(i,a;t1,t0)=d(i,a,t1)-d(i,a,t0)` as the primary interaction-specific endpoint where possible.
 - When a source supplies a validated thermodynamic decomposition (KRAS, JUN/bZIP, PDZ), preserve its folding/global and partner-specific terms as separate labels; do not silently recompute incompatible pseudo-affinities.
 - For combinatorial landscapes, create one-step mutation edges only between sequences differing by one amino acid in the same genetic background; compute the same edge in multiple target contexts before forming a target differential.
-- ATGL's A/K/E/L subset is a sparse-alphabet source: unmeasured amino acids contribute no assay loss and cannot be treated as negatives.
+- ATGL and NF2 A/K/E/L subsets are sparse-alphabet sources: unmeasured amino acids contribute no assay loss and cannot be treated as negatives.
 - Predicted structures must be tagged as predicted; experimental and modeled complexes are never conflated.
 - Design positions and source inclusion/exclusion are frozen before model scores are inspected.
 
@@ -144,4 +161,4 @@ No original CIGAT exposed validation/final-holdout record may be used for select
 
 ## Highest-value next action
 
-Materialize a machine-readable `V7` source/family manifest with pinned source versions/hashes, exact sequence identifiers, mutation maps, partner identifiers, assay direction/QC and structure provenance. Only after that manifest is committed should any new architecture training begin.
+The machine-readable V7 source inventory now records all eight provisional components. Next, materialize source bytes/immutable revisions, canonical sequences, mutation maps, structure provenance, protected-overlap checks and the transitive binder+target family graph. If that deterministic screen returns fewer than eight clean components, preserve the failure and downscope rather than weakening the threshold.
