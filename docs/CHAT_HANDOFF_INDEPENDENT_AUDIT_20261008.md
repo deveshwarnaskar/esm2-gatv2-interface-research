@@ -33,3 +33,7 @@ Next highest-value action: freeze the inference reference-panel/weight contract 
 No novel architecture established. V7 specification is an experimental hypothesis, not novelty clearance. The family cohort is still provisional. Previous BA-DDG, StaB-ddG, DETANGO, MoCHI and other collisions remain documented. Original final holdout, V5 0/270 across 0/9, V6 failure and all source/AbDist negatives remain preserved.
 
 No mutation ranking, sequence generation, codon modeling or RFdiffusion extension was run. Scalar diagnostic fits are exploratory; position transfer is not family transfer. GitHub and Remote Desktop Commander sufficed. Progress is committed to the PR branch.
+
+## Completed source crosswalk
+
+Read-only crosswalk independently verified final Supplementary Data 5 digest 49e3bfacb44ba4206c8dba72d6e6202e38a97a90ec0d7ce4a270ba13bb36c1cc. All 1578 direct triple substitutions occur among 3695 inferred paired-energy/folding-label substitutions. Of the 3695, 1725 have direct original-background abundance entries in the pinned 2025 archive and 1970 do not. This does not reject inference from double-mutant/alternate-background data or assert identical final raw coverage. Aggregate crosswalk and reproducer are committed. Do not silently call all inferred quality labels independently observed single-mutant quality.
