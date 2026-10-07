@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "date": "2026-10-08",
   "branch": "research/exact-interaction-mechanism-audit-20261008",
   "novelty_claim": "NONE",
@@ -12,11 +12,12 @@
     "original_exposed_validation": "exclusion_only",
     "original_final_holdout": "exclusion_only",
     "v5_lightdock": "0/270 eligible poses across 0/9 families; frozen no-go",
-    "v6_paired_gate": "frozen failed protected-family screen; not reopened",
+    "v6_paired_gate": "historical V6 protected-family gate remains frozen failed; V7 source expansion is a new version and does not rewrite V6",
     "anthropic_v3": "frozen no-go for clean small-mutation per-residue supervision",
     "abdesign_abdist": "frozen negative diagnostic result at 3b12442"
   },
   "family_counting_rule": "count transitive binder-domain OR target-domain connected components; never count mutation rows, assays, target labels or structures as independent families",
+  "v6_self_contained_threshold_components": 8,
   "provisional_components": [
     "ras_kras",
     "bzip_jun",
@@ -24,11 +25,12 @@
     "pard_antitoxin",
     "pdz",
     "atgl_patatin",
+    "nf2_merlin_ferm",
     "immunoglobulin_ha_and_related_antibody_diagnostics"
   ],
-  "provisional_non_antibody_component_count": 6,
-  "provisional_total_component_count": 7,
-  "gate_status": "PASS_TO_DETERMINISTIC_FAMILY_AND_STRUCTURE_MANIFEST_ONLY",
+  "provisional_non_antibody_component_count": 7,
+  "provisional_total_component_count": 8,
+  "gate_status": "PROVISIONAL_8_COMPONENT_THRESHOLD_REACHED_PENDING_DETERMINISTIC_FAMILY_STRUCTURE_QC",
   "training_authorized": false,
   "sources": [
     {
@@ -171,6 +173,29 @@
       "measurement_scale": "reverse-Y2H perturbation enrichment with source-normalized profiles; validation subset by co-IP",
       "structure_status": "per-partner coordinate route not yet pinned for V7",
       "alphabet_status": "partial A/K/E/L programmed substitution alphabet; unmeasured amino acids are missing labels, never negatives",
+      "byte_hash_status": "not_yet_downloaded_in_v7",
+      "eligibility": "CANDIDATE_PASS_PARTIAL_ALPHABET"
+    },
+    {
+      "id": "nf2_four_partner_2023",
+      "provisional_component": "nf2_merlin_ferm",
+      "citation": "Moesslacher et al., Life Science Alliance 6:e202302043 (2023)",
+      "doi": "10.26508/lsa.202302043",
+      "raw_access": "ENA PRJEB57973",
+      "license": "CC BY 4.0",
+      "same_variant_multi_target": true,
+      "target_contexts": [
+        "KDM1A",
+        "EMILIN1",
+        "PIK3R3",
+        "NF2_C_terminal_domain"
+      ],
+      "reported_single_substitutions": ">2000",
+      "library_design": "all NF2 positions programmed to A/K/E/L; article describes 2145 mutagenic primer sequences",
+      "quality_signal": "partner-selective validation matrix; interaction patterns used as conformation readouts, not direct affinity; no universal folding scalar assumed",
+      "measurement_scale": "reverse-Y2H interaction perturbation enrichment with validation by pairwise Y2H and functional assays",
+      "structure_status": "NF2 structures and domain models exist, but per-partner complex coordinate route is not yet pinned for V7",
+      "alphabet_status": "partial A/K/E/L substitution alphabet; unmeasured amino acids are missing labels",
       "byte_hash_status": "not_yet_downloaded_in_v7",
       "eligibility": "CANDIDATE_PASS_PARTIAL_ALPHABET"
     },
