@@ -1,0 +1,41 @@
+{
+  "checks_passed": true,
+  "distinct_substitutions": 1578,
+  "schema_version": 1,
+  "scope": "arithmetic and fold consistency; not independent biological replication",
+  "selected_member_hashes_verified": true,
+  "tests": [
+    {
+      "block": 1,
+      "bootstrap_stream_or_degenerate_guard_verified": true,
+      "closed_form_vs_lstsq_max_prediction_difference": 2.7755575615628914e-17,
+      "crossfit_fold_and_mse_verified": true,
+      "domain": "psd95_pdz2",
+      "independent_correlations_agree": true
+    },
+    {
+      "block": 2,
+      "bootstrap_stream_or_degenerate_guard_verified": true,
+      "closed_form_vs_lstsq_max_prediction_difference": null,
+      "crossfit_fold_and_mse_verified": false,
+      "domain": "psd95_pdz2",
+      "independent_correlations_agree": true
+    },
+    {
+      "block": 1,
+      "bootstrap_stream_or_degenerate_guard_verified": true,
+      "closed_form_vs_lstsq_max_prediction_difference": 6.245004513516506e-17,
+      "crossfit_fold_and_mse_verified": true,
+      "domain": "nherf3_pdz1",
+      "independent_correlations_agree": true
+    },
+    {
+      "block": 2,
+      "bootstrap_stream_or_degenerate_guard_verified": true,
+      "closed_form_vs_lstsq_max_prediction_difference": 1.6653345369377348e-16,
+      "crossfit_fold_and_mse_verified": true,
+      "domain": "nherf3_pdz1",
+      "independent_correlations_agree": true
+    }
+  ]
+}
