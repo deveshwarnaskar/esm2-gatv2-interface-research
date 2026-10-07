@@ -1,0 +1,218 @@
+{
+  "blocks": [
+    {
+      "abundance_regression": {
+        "oof_mse": 0.02931976510392928,
+        "oof_pearson": -0.1253168930137344,
+        "oof_spearman": -0.10155745060508449
+      },
+      "block": 1,
+      "domain": "psd95_pdz2",
+      "eligible": true,
+      "fold_counts": [
+        {
+          "fold": 0,
+          "test_positions": 9,
+          "test_rows": 63,
+          "train_rows": 296
+        },
+        {
+          "fold": 1,
+          "test_positions": 9,
+          "test_rows": 76,
+          "train_rows": 283
+        },
+        {
+          "fold": 2,
+          "test_positions": 8,
+          "test_rows": 73,
+          "train_rows": 286
+        },
+        {
+          "fold": 3,
+          "test_positions": 8,
+          "test_rows": 89,
+          "train_rows": 270
+        },
+        {
+          "fold": 4,
+          "test_positions": 8,
+          "test_rows": 58,
+          "train_rows": 301
+        }
+      ],
+      "intercept_only": {
+        "oof_mse": 0.02915120442945978,
+        "oof_pearson": -0.15061936028896022,
+        "oof_spearman": -0.09260757800758597
+      },
+      "oof_residual_versus_abundance": {
+        "pearson": -0.0034460180614518656,
+        "spearman": -0.02848435806061738
+      },
+      "position_fold_sha256": "99e8682cefe5dba003649c3eef771718389bd99d4f55d3ed61d552ad988f7e93",
+      "raw_difference_versus_abundance": {
+        "pearson": 0.02287789509726517,
+        "spearman": 0.003282965821675148
+      },
+      "relative_mse_reduction": -0.005782288511522182,
+      "residue_positions": 42,
+      "rows": 359
+    },
+    {
+      "block": 2,
+      "domain": "psd95_pdz2",
+      "eligible": false,
+      "reason": "fewer than five residue-position groups",
+      "residue_positions": 1,
+      "rows": 19
+    },
+    {
+      "abundance_regression": {
+        "oof_mse": 0.04648414533798391,
+        "oof_pearson": -0.00022423919952378431,
+        "oof_spearman": -0.00427050629746309
+      },
+      "block": 1,
+      "domain": "nherf3_pdz1",
+      "eligible": true,
+      "fold_counts": [
+        {
+          "fold": 0,
+          "test_positions": 12,
+          "test_rows": 70,
+          "train_rows": 272
+        },
+        {
+          "fold": 1,
+          "test_positions": 11,
+          "test_rows": 63,
+          "train_rows": 279
+        },
+        {
+          "fold": 2,
+          "test_positions": 11,
+          "test_rows": 91,
+          "train_rows": 251
+        },
+        {
+          "fold": 3,
+          "test_positions": 11,
+          "test_rows": 64,
+          "train_rows": 278
+        },
+        {
+          "fold": 4,
+          "test_positions": 11,
+          "test_rows": 54,
+          "train_rows": 288
+        }
+      ],
+      "intercept_only": {
+        "oof_mse": 0.04641500917235679,
+        "oof_pearson": -0.14833796341829777,
+        "oof_spearman": -0.11683499010982562
+      },
+      "oof_residual_versus_abundance": {
+        "pearson": -0.0015922674177543256,
+        "spearman": 0.011334668588401998
+      },
+      "position_fold_sha256": "f71b1c389671d87fb2f389f84991f126b46475199ac972bec96c3210005e3e85",
+      "raw_difference_versus_abundance": {
+        "pearson": 0.10463216140690765,
+        "spearman": 0.11843856454230313
+      },
+      "relative_mse_reduction": -0.0014895217486738943,
+      "residue_positions": 56,
+      "rows": 342
+    },
+    {
+      "abundance_regression": {
+        "oof_mse": 0.025465902864109324,
+        "oof_pearson": 0.3603999786517804,
+        "oof_spearman": 0.49838945572898874
+      },
+      "block": 2,
+      "domain": "nherf3_pdz1",
+      "eligible": true,
+      "fold_counts": [
+        {
+          "fold": 0,
+          "test_positions": 11,
+          "test_rows": 196,
+          "train_rows": 688
+        },
+        {
+          "fold": 1,
+          "test_positions": 11,
+          "test_rows": 167,
+          "train_rows": 717
+        },
+        {
+          "fold": 2,
+          "test_positions": 11,
+          "test_rows": 174,
+          "train_rows": 710
+        },
+        {
+          "fold": 3,
+          "test_positions": 10,
+          "test_rows": 173,
+          "train_rows": 711
+        },
+        {
+          "fold": 4,
+          "test_positions": 10,
+          "test_rows": 174,
+          "train_rows": 710
+        }
+      ],
+      "intercept_only": {
+        "oof_mse": 0.0295332823901197,
+        "oof_pearson": -0.1320853801701347,
+        "oof_spearman": -0.1880209451952421
+      },
+      "oof_residual_versus_abundance": {
+        "pearson": -0.009610472167208079,
+        "spearman": 0.1889223869466607
+      },
+      "position_fold_sha256": "c10de705128a463a9b0ef1e7339003b4702126b47c10070353e11f55c30f994e",
+      "raw_difference_versus_abundance": {
+        "pearson": 0.37970065130669167,
+        "spearman": 0.5027609739819656
+      },
+      "relative_mse_reduction": 0.13772189194151718,
+      "residue_positions": 53,
+      "rows": 884
+    }
+  ],
+  "caveats": [
+    "exploratory; descriptive data were already inspected",
+    "one binder family; position transfer is not family transfer",
+    "quality is experimentally measured at test time",
+    "source authors fitted normalization; not an independent future assay",
+    "prediction/correlation cannot establish a causal decomposition",
+    "no categorical nuisance-projection architecture tested"
+  ],
+  "coarse_binder_family_count": 1,
+  "folds": 5,
+  "held_out_abundance_is_oracle_diagnostic_input": true,
+  "novelty_claim": "NONE",
+  "original_validation_or_final_holdout_used": false,
+  "schema_version": 1,
+  "scope": "exploratory five-fold held-residue-position scalar diagnostic after descriptive exposure",
+  "seed": 20261008,
+  "sequence_or_structure_design_model_trained": false,
+  "source_sha256": {
+    "data/MoCHI/nherf3_pdz1/mochi_771_b1_b2_model_design.txt": "7800ba433545d506573e1c38e5c289ade51532e5e58cba4f1436d77c9fcbd577",
+    "data/MoCHI/psd95_pdz2/mochi_762_b1_b2_model_design.txt": "32d9fbf9fbf297aef6be3d4215ac8761f982eeb2d8e812ac943f950f1353541d",
+    "data/fasta_sequences/fasta_sequences.fasta": "cc1ac3426ae0f78bdc259349bc061b450452780f7581258a3a9f8df71345d294",
+    "tmp_tables/fitness_tables_modifications.csv": "a2b643ab13f58132c40ee2ca091685a8e2e6fb20cfaad0a4390dc048775e7033",
+    "tmp_tables/singles_fitness/singles_original_background_nherf3_pdz1.csv": "c77a04866853571452bfc4748ec5780cfab2613470cd08dcbb353dffeeb5102d",
+    "tmp_tables/singles_fitness/singles_original_background_nherf3_pdz1_dap-1.csv": "b8791ef46902c7dcd9a9a3408de60d82925f38a14c7173683d17771ee5518316",
+    "tmp_tables/singles_fitness/singles_original_background_nherf3_pdz1_uhmk1.csv": "3b8e6254fe951eabd7c562785d5ded6b0c69840c2d6a6f2acc824e2f2318917a",
+    "tmp_tables/singles_fitness/singles_original_background_psd95_pdz2.csv": "838786b2eb14baa51ca0773ef4481efde17b6da17c99482aabd5f9da708300a9",
+    "tmp_tables/singles_fitness/singles_original_background_psd95_pdz2_cript.csv": "74d6535f4bd90534229ddff4783106a934efc0048b4873d64ba8180ef6c638ad",
+    "tmp_tables/singles_fitness/singles_original_background_psd95_pdz2_nmdar2a.csv": "1212595a86e5d484609baf05eb57a6f8c31afdd298d3e0e1a671440a202c4ab2"
+  }
+}
