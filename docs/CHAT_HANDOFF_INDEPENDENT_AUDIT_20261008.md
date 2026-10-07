@@ -1,23 +1,35 @@
-# Independent audit recovery handoff
+# Independent audit recovery handoff — continued measured-data checkpoint
 
-Review [draft PR #7](https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/pull/7), from `research/evidence-identifiability-audit-20261008` into V6. Check live GitHub branch heads before continuing; preserve concurrent work. Do not merge or force-push during recovery.
+Review [draft PR #7](https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/pull/7). Check live GitHub heads first; preserve concurrent work. Do not merge or force-push during recovery.
 
-Last verified V6 head: `6ef5153a1a5033fd2a701a7949f6ed5bf971844d`. Concurrent `3b12442c56f4cf0dc5817a7e6e569963d546f652` already completed the frozen AbDist fallback. Audit evidence committed through `9802898129355b8937e0827319c207639a831f72`.
+Read next:
+1. `docs/PDZ_MEASURED_CONTROL_RESULT_AND_V7_CONTRACT_REVIEW_20261008.md` on this branch.
+2. The three PDZ source/endpoint/cross-fitting freeze documents and results under `results/pdz_measured_control_diagnostic_20261008/`.
+3. `docs/INDEPENDENT_JOINT_MECHANISM_AUDIT_20261008.md` for the broader collision ledger and previous AbDist audit.
+4. The current specification/dry run on `research/exact-interaction-mechanism-audit-20261008`; last inspected `8b31a527570b770e5a81af857abf13489a902874`.
 
-Read:
-- `docs/INDEPENDENT_JOINT_MECHANISM_AUDIT_20261008.md` on this branch.
-- `docs/EXACT_MECHANISM_AND_PAIRED_DATA_AUDIT_20261008.md` on V6.
-- Both JSON reports under `results/evidence_identifiability_audit_20261008/`.
-- `docs/RECOVERY_EVIDENCE_CHECKPOINT_20261008.md` for branch-location corrections and digest transcription errata.
+Last observed V6 head: `6ef5153a1a5033fd2a701a7949f6ed5bf971844d`. Concurrent AbDist result `3b12442` is completed; do not rerun merely because chat restarts. PR #5/#6 remain preserved open drafts at 87ec8ce2ec70de49ffc02d271fef691c14a876ce / 5c1506afcc4ffd5f239c577b8974f1b42965a323.
 
-No novel architecture established. Broad claim rejected; full exact conjunction insufficiently identified/testable. Nuisance-orthogonal successor remains unproven. Additional collisions: BA-DDG, StaB-ddG, DETANGO, Blend and Disentangle, MoCHI, specificity-score differencing. A bounded search is not novelty clearance.
+## Newly completed
 
-AbDist mean Spearman -0.0728912; primary negative result preserved. Artifact hashes, manifest identities, aggregate arithmetic and fold/grid membership checked. Raw CV fitting and bootstrap calculations were not independently rerun. Post-hoc constant-negative direction comparator 0.7388705 versus AbDist 0.7351759 does not change the frozen protocol.
+Accessible PDZ release pinned: official analysis code 657054dda770465c108869e2b68e7035713c14b4 and Zenodo 15978782. Archive is a 2025 preprint snapshot; ten original-background members were retrieved by exact HTTP ranges, CRC/SHA256 verified. Full-archive MD5 was recorded, not independently verified.
 
-Executed synthetic categorical counterexamples show decomposition ambiguity, loss of genuine context signal overlapping nuisance directions, and local Fisher orthogonality without finite distributional invariance. These are mathematical checks, not protein experiments.
+Direct original-background joins: PSD95-PDZ2 378 distinct substitutions; NHERF3-PDZ1 1200 distinct substitutions. Total 1578 distinct, 1604 domain/block observations because 26 NHERF3 substitutions repeat across blocks. Two homologous domains, ONE binder family. Protected-family and fixed-backbone structural eligibility remain unverified.
 
-Frozen V6 clean-family count remains zero. SEPIA raw release/quality/family eligibility remains unverified after article/supplement/data-tab inspection. SNOOPPI and SpecificityStudio metadata were inspected as new sources; neither establishes an eligible paired-quality fixed-backbone cohort. Eight study/protein records are not eight eligible families.
+NHERF3 block 2 target difference versus measured abundance: Spearman 0.502761, descriptive residue-bootstrap interval [0.365009,0.629901]. Exploratory five-fold held-position abundance OLS reduces MSE 13.772% versus intercept-only there; no improvement in the other two testable blocks. Its out-of-fold residual still has rank association 0.188922 with abundance. Abundance is a measured oracle diagnostic input; no sequence architecture was trained.
 
-Next highest-value action: pin a public independently quality-measured multiple-context diagnostic and explicit observation map; compare matched baselines for retained context signal and finite-distribution nuisance dependence before freezing a sequence architecture.
+One-position PSD95 block 2 has undefined residue-bootstrap uncertainty and no held-position fitting result. Initial degenerate bounds are preserved separately; final schema v2 withholds them. Independent arithmetic/fold/OLS validation passed.
 
-PR #5/#6 remain open drafts at 87ec8ce2ec70de49ffc02d271fef691c14a876ce / 5c1506afcc4ffd5f239c577b8974f1b42965a323. The V5 0/270, 0/9 gate, V6 failure, all source negatives and the sealed original final holdout remain preserved. No architecture training, sequence generation, codon component or RFdiffusion extension was run by this audit. GitHub and Remote Desktop Commander sufficed; no additional plugin needed.
+Concurrent dry-run counts (1686/2009) use source-inferred energy labels, unlike this direct original-background phenotype cohort. Do not silently equate those supervision types or claim the smaller count refutes the inferred-energy dry run.
+
+## Current contract issue
+
+The concurrent primary architecture now centers target residuals across a target panel. Its paired mutation score is algebraically unchanged by that centering. The mean field is not identified by the contrast objective. Final category probabilities can still change with the reference panel. Anonymous categorical checks verify both facts; they are not protein experiments.
+
+Next highest-value action: freeze the inference reference-panel/weight contract and raw-versus-centered regularization semantics; reconcile direct/inferred quality labels before the structural/baseline smoke test. A no-centering ablation's fixed-parameter primary-score equality is a diagnostic, not an operator performance comparison.
+
+## Decision
+
+No novel architecture established. V7 specification is an experimental hypothesis, not novelty clearance. The family cohort is still provisional. Previous BA-DDG, StaB-ddG, DETANGO, MoCHI and other collisions remain documented. Original final holdout, V5 0/270 across 0/9, V6 failure and all source/AbDist negatives remain preserved.
+
+No mutation ranking, sequence generation, codon modeling or RFdiffusion extension was run. Scalar diagnostic fits are exploratory; position transfer is not family transfer. GitHub and Remote Desktop Commander sufficed. Progress is committed to the PR branch.
