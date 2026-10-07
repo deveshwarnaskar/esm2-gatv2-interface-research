@@ -1,0 +1,5137 @@
+{
+  "abdist_code_sha256": "9b7016336e646eb8d96293f253b08af0ad162d5f07cbd864ffb4ef1916086cf0",
+  "abdist_commit": "59846f10c464284a8b09016425ccebb6435122f8",
+  "aggregate": {
+    "cluster_bootstrap": {
+      "cluster_count": 13,
+      "mean_pearson_ci95": [
+        -0.24215847929037074,
+        0.09502840630295538
+      ],
+      "mean_spearman_ci95": [
+        -0.2370554008791913,
+        0.08352794687315705
+      ],
+      "median_abdist_minus_binder_spearman_ci95": [
+        -0.5281882868089764,
+        0.02407753570544268
+      ],
+      "median_abdist_minus_complex_spearman_ci95": [
+        -0.5268983268983269,
+        -0.03522738589860816
+      ],
+      "repeats": 10000,
+      "seed": 49317
+    },
+    "defined_direction_pdbs": 14,
+    "defined_enrichment_pdbs": 12,
+    "defined_pearson_pdbs": 14,
+    "defined_spearman_pdbs": 14,
+    "mean_direction_accuracy": 0.7351759119968369,
+    "mean_pearson": -0.06833200504945204,
+    "mean_spearman": -0.07289120829612668,
+    "mean_top_decile_beneficial_enrichment": 1.6831142460528425,
+    "median_abdist_minus_binder_spearman": -0.19941862253529796,
+    "median_abdist_minus_complex_spearman": -0.2598658334749256
+  },
+  "antigen_sequence_clusters": 13,
+  "assay_trained_sequence_only_control": true,
+  "blind_manifest_sha256": "da33fa7ccce03b4557d5f6871aba2376f8849575b518b2d849886e7096a7529b",
+  "endpoint": "log(elisa_mut_to_wt_ratio); source-specific ELISA functional outcome, not Kd or direct affinity",
+  "equal_information_to_zero_shot_proteinmpnn": false,
+  "inner_selection": "leave-one-training-antigen-sequence-cluster-out; maximize equal-PDB mean Spearman",
+  "k_values": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    20,
+    40
+  ],
+  "mpnn_evaluation_sha256": "085d8daa1150f9e9a69d2cdb2eed5b593d0df5874f2409b9da8084402afd89d9",
+  "novelty_claim": "NONE",
+  "original_validation_or_final_holdout_used": false,
+  "outer_hyperparameter_choices": [
+    {
+      "inner_equal_pdb_mean_spearman": 0.1899234102385575,
+      "k": 20,
+      "outer_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "radius": 2,
+      "test_rows": 48,
+      "train_rows": 610
+    },
+    {
+      "inner_equal_pdb_mean_spearman": 0.10353563641702701,
+      "k": 10,
+      "outer_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "radius": 8,
+      "test_rows": 58,
+      "train_rows": 600
+    },
+    {
+      "inner_equal_pdb_mean_spearman": 0.1228401452128992,
+      "k": 20,
+      "outer_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "radius": 2,
+      "test_rows": 46,
+      "train_rows": 612
+    },
+    {
+      "inner_equal_pdb_mean_spearman": 0.06752519047233854,
+      "k": 20,
+      "outer_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "radius": 2,
+      "test_rows": 36,
+      "train_rows": 622
+    },
+    {
+      "inner_equal_pdb_mean_spearman": 0.100813493293131,
+      "k": 40,
+      "outer_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "radius": 8,
+      "test_rows": 60,
+      "train_rows": 598
+    },
+    {
+      "inner_equal_pdb_mean_spearman": 0.1137629812727104,
+      "k": 40,
+      "outer_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "radius": 1,
+      "test_rows": 43,
+      "train_rows": 615
+    },
+    {
+      "inner_equal_pdb_mean_spearman": 0.18646729770997256,
+      "k": 40,
+      "outer_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "radius": 3,
+      "test_rows": 51,
+      "train_rows": 607
+    },
+    {
+      "inner_equal_pdb_mean_spearman": 0.12883780329673,
+      "k": 20,
+      "outer_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "radius": 2,
+      "test_rows": 34,
+      "train_rows": 624
+    },
+    {
+      "inner_equal_pdb_mean_spearman": 0.12067062973202412,
+      "k": 40,
+      "outer_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "radius": 1,
+      "test_rows": 28,
+      "train_rows": 630
+    },
+    {
+      "inner_equal_pdb_mean_spearman": 0.11472368746939769,
+      "k": 40,
+      "outer_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "radius": 1,
+      "test_rows": 66,
+      "train_rows": 592
+    },
+    {
+      "inner_equal_pdb_mean_spearman": 0.12204085934008065,
+      "k": 20,
+      "outer_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "radius": 2,
+      "test_rows": 58,
+      "train_rows": 600
+    },
+    {
+      "inner_equal_pdb_mean_spearman": 0.2079927406843343,
+      "k": 20,
+      "outer_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "radius": 6,
+      "test_rows": 94,
+      "train_rows": 564
+    },
+    {
+      "inner_equal_pdb_mean_spearman": 0.07781393337542888,
+      "k": 20,
+      "outer_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "radius": 1,
+      "test_rows": 36,
+      "train_rows": 622
+    }
+  ],
+  "outer_split": "leave-one-frozen-antigen-sequence-cluster-out",
+  "pdbs_evaluated": 14,
+  "per_pdb": [
+    {
+      "abdist_minus_binder_spearman": -0.35026862286933963,
+      "abdist_minus_complex_spearman": -0.19406572521022983,
+      "direction": {
+        "accuracy": 0.4482758620689655,
+        "correct": 26,
+        "model_score_ties": 0,
+        "n_non_neutral": 58
+      },
+      "n": 58,
+      "pdb_name": "1BJ1",
+      "pearson": -0.1813172565111057,
+      "pearson_undefined_reason": null,
+      "spearman": -0.38955005262725284,
+      "spearman_undefined_reason": null,
+      "top_decile_beneficial": {
+        "enrichment_ratio": 0.3222222222222222,
+        "k_nominal": 6,
+        "n": 58,
+        "score_cutoff": -0.05699782396372569,
+        "selected": 6,
+        "selected_beneficial_fraction": 0.16666666666666666,
+        "whole_beneficial_fraction": 0.5172413793103449
+      }
+    },
+    {
+      "abdist_minus_binder_spearman": -0.18026287364938182,
+      "abdist_minus_complex_spearman": -0.1270841888917497,
+      "direction": {
+        "accuracy": 1.0,
+        "correct": 38,
+        "model_score_ties": 0,
+        "n_non_neutral": 38
+      },
+      "n": 38,
+      "pdb_name": "1BVK",
+      "pearson": -0.0452654682756349,
+      "pearson_undefined_reason": null,
+      "spearman": 0.05772815381532987,
+      "spearman_undefined_reason": null,
+      "top_decile_beneficial": {
+        "enrichment_ratio": null,
+        "k_nominal": 4,
+        "n": 38,
+        "score_cutoff": -0.14213389387365297,
+        "selected": 4,
+        "selected_beneficial_fraction": 0.0,
+        "whole_beneficial_fraction": 0.0
+      }
+    },
+    {
+      "abdist_minus_binder_spearman": 0.11683536373732971,
+      "abdist_minus_complex_spearman": 0.15900897959515609,
+      "direction": {
+        "accuracy": 0.6607142857142857,
+        "correct": 37,
+        "model_score_ties": 0,
+        "n_non_neutral": 56
+      },
+      "n": 56,
+      "pdb_name": "2YSS",
+      "pearson": 0.05373373939847333,
+      "pearson_undefined_reason": null,
+      "spearman": 0.10671916414744591,
+      "spearman_undefined_reason": null,
+      "top_decile_beneficial": {
+        "enrichment_ratio": 1.4736842105263157,
+        "k_nominal": 6,
+        "n": 56,
+        "score_cutoff": -1.1356966939213118,
+        "selected": 6,
+        "selected_beneficial_fraction": 0.5,
+        "whole_beneficial_fraction": 0.3392857142857143
+      }
+    },
+    {
+      "abdist_minus_binder_spearman": -0.19883724507059586,
+      "abdist_minus_complex_spearman": 0.13485496324094867,
+      "direction": {
+        "accuracy": 0.9827586206896551,
+        "correct": 57,
+        "model_score_ties": 0,
+        "n_non_neutral": 58
+      },
+      "n": 58,
+      "pdb_name": "5F9W",
+      "pearson": 0.2729821407244401,
+      "pearson_undefined_reason": null,
+      "spearman": 0.3118213417822757,
+      "spearman_undefined_reason": null,
+      "top_decile_beneficial": {
+        "enrichment_ratio": null,
+        "k_nominal": 6,
+        "n": 58,
+        "score_cutoff": -0.15817667618010817,
+        "selected": 6,
+        "selected_beneficial_fraction": 0.0,
+        "whole_beneficial_fraction": 0.0
+      }
+    },
+    {
+      "abdist_minus_binder_spearman": -0.7672398190045249,
+      "abdist_minus_complex_spearman": -0.8786425339366515,
+      "direction": {
+        "accuracy": 0.7254901960784313,
+        "correct": 37,
+        "model_score_ties": 0,
+        "n_non_neutral": 51
+      },
+      "n": 51,
+      "pdb_name": "5GGS",
+      "pearson": -0.48361872020143926,
+      "pearson_undefined_reason": null,
+      "spearman": -0.49004524886877826,
+      "spearman_undefined_reason": null,
+      "top_decile_beneficial": {
+        "enrichment_ratio": 0.6071428571428571,
+        "k_nominal": 6,
+        "n": 51,
+        "score_cutoff": -0.6618402976830797,
+        "selected": 6,
+        "selected_beneficial_fraction": 0.16666666666666666,
+        "whole_beneficial_fraction": 0.27450980392156865
+      }
+    },
+    {
+      "abdist_minus_binder_spearman": -0.4522508311952259,
+      "abdist_minus_complex_spearman": -0.5969121400356393,
+      "direction": {
+        "accuracy": 0.7878787878787878,
+        "correct": 52,
+        "model_score_ties": 0,
+        "n_non_neutral": 66
+      },
+      "n": 66,
+      "pdb_name": "5GGV",
+      "pearson": 0.05318607355359687,
+      "pearson_undefined_reason": null,
+      "spearman": -0.1521360206326541,
+      "spearman_undefined_reason": null,
+      "top_decile_beneficial": {
+        "enrichment_ratio": 0.0,
+        "k_nominal": 7,
+        "n": 66,
+        "score_cutoff": -0.24900778524273054,
+        "selected": 7,
+        "selected_beneficial_fraction": 0.0,
+        "whole_beneficial_fraction": 0.21212121212121213
+      }
+    },
+    {
+      "abdist_minus_binder_spearman": 0.02187902187902188,
+      "abdist_minus_complex_spearman": -0.5268983268983269,
+      "direction": {
+        "accuracy": 0.9722222222222222,
+        "correct": 35,
+        "model_score_ties": 0,
+        "n_non_neutral": 36
+      },
+      "n": 36,
+      "pdb_name": "6MFP",
+      "pearson": -0.51129211101005,
+      "pearson_undefined_reason": null,
+      "spearman": -0.24633204633204633,
+      "spearman_undefined_reason": null,
+      "top_decile_beneficial": {
+        "enrichment_ratio": 9.0,
+        "k_nominal": 4,
+        "n": 36,
+        "score_cutoff": -0.2528832464679966,
+        "selected": 4,
+        "selected_beneficial_fraction": 0.25,
+        "whole_beneficial_fraction": 0.027777777777777776
+      }
+    },
+    {
+      "abdist_minus_binder_spearman": -0.5599218410768563,
+      "abdist_minus_complex_spearman": -0.26009552757273124,
+      "direction": {
+        "accuracy": 0.75,
+        "correct": 36,
+        "model_score_ties": 0,
+        "n_non_neutral": 48
+      },
+      "n": 48,
+      "pdb_name": "6NMS",
+      "pearson": -0.5374403936821613,
+      "pearson_undefined_reason": null,
+      "spearman": -0.5693660442900564,
+      "spearman_undefined_reason": null,
+      "top_decile_beneficial": {
+        "enrichment_ratio": 0.0,
+        "k_nominal": 5,
+        "n": 48,
+        "score_cutoff": -0.35816583589706186,
+        "selected": 5,
+        "selected_beneficial_fraction": 0.0,
+        "whole_beneficial_fraction": 0.25
+      }
+    },
+    {
+      "abdist_minus_binder_spearman": 0.16885599753314834,
+      "abdist_minus_complex_spearman": -0.25963613937711993,
+      "direction": {
+        "accuracy": 0.5777777777777777,
+        "correct": 26,
+        "model_score_ties": 0,
+        "n_non_neutral": 45
+      },
+      "n": 46,
+      "pdb_name": "6NMU",
+      "pearson": 0.021705247229935196,
+      "pearson_undefined_reason": null,
+      "spearman": 0.15448658649398705,
+      "spearman_undefined_reason": null,
+      "top_decile_beneficial": {
+        "enrichment_ratio": 1.936842105263158,
+        "k_nominal": 5,
+        "n": 46,
+        "score_cutoff": -0.31360312879954166,
+        "selected": 5,
+        "selected_beneficial_fraction": 0.8,
+        "whole_beneficial_fraction": 0.41304347826086957
+      }
+    },
+    {
+      "abdist_minus_binder_spearman": -0.5281882868089764,
+      "abdist_minus_complex_spearman": -0.3158182813355227,
+      "direction": {
+        "accuracy": 0.35714285714285715,
+        "correct": 10,
+        "model_score_ties": 0,
+        "n_non_neutral": 28
+      },
+      "n": 28,
+      "pdb_name": "6RP8",
+      "pearson": -0.12441978097207895,
+      "pearson_undefined_reason": null,
+      "spearman": -0.10344827586206896,
+      "spearman_undefined_reason": null,
+      "top_decile_beneficial": {
+        "enrichment_ratio": 0.5185185185185185,
+        "k_nominal": 3,
+        "n": 28,
+        "score_cutoff": -0.06630078430869332,
+        "selected": 3,
+        "selected_beneficial_fraction": 0.3333333333333333,
+        "whole_beneficial_fraction": 0.6428571428571429
+      }
+    },
+    {
+      "abdist_minus_binder_spearman": 0.026276049531863483,
+      "abdist_minus_complex_spearman": 0.05662941709453337,
+      "direction": {
+        "accuracy": 0.4883720930232558,
+        "correct": 21,
+        "model_score_ties": 0,
+        "n_non_neutral": 43
+      },
+      "n": 43,
+      "pdb_name": "6XKR",
+      "pearson": 0.16303375828347894,
+      "pearson_undefined_reason": null,
+      "spearman": -0.01993355481727575,
+      "spearman_undefined_reason": null,
+      "top_decile_beneficial": {
+        "enrichment_ratio": 0.7818181818181819,
+        "k_nominal": 5,
+        "n": 43,
+        "score_cutoff": -0.4347192865010367,
+        "selected": 5,
+        "selected_beneficial_fraction": 0.4,
+        "whole_beneficial_fraction": 0.5116279069767442
+      }
+    },
+    {
+      "abdist_minus_binder_spearman": 0.23529411764705885,
+      "abdist_minus_complex_spearman": 0.24171122994652408,
+      "direction": {
+        "accuracy": 0.8529411764705882,
+        "correct": 29,
+        "model_score_ties": 0,
+        "n_non_neutral": 34
+      },
+      "n": 34,
+      "pdb_name": "7BEJ",
+      "pearson": 0.36220541892988545,
+      "pearson_undefined_reason": null,
+      "spearman": 0.3946524064171123,
+      "spearman_undefined_reason": null,
+      "top_decile_beneficial": {
+        "enrichment_ratio": 1.7,
+        "k_nominal": 4,
+        "n": 34,
+        "score_cutoff": -0.5987320235989433,
+        "selected": 4,
+        "selected_beneficial_fraction": 0.25,
+        "whole_beneficial_fraction": 0.14705882352941177
+      }
+    },
+    {
+      "abdist_minus_binder_spearman": -0.9276213125682923,
+      "abdist_minus_complex_spearman": -0.7694106985088314,
+      "direction": {
+        "accuracy": 0.8833333333333333,
+        "correct": 53,
+        "model_score_ties": 0,
+        "n_non_neutral": 60
+      },
+      "n": 60,
+      "pdb_name": "7JMO",
+      "pearson": -0.4467598929941057,
+      "pearson_undefined_reason": null,
+      "spearman": -0.37185582215428825,
+      "spearman_undefined_reason": null,
+      "top_decile_beneficial": {
+        "enrichment_ratio": 0.0,
+        "k_nominal": 6,
+        "n": 60,
+        "score_cutoff": -0.14731372269802454,
+        "selected": 6,
+        "selected_beneficial_fraction": 0.0,
+        "whole_beneficial_fraction": 0.11666666666666667
+      }
+    },
+    {
+      "abdist_minus_binder_spearman": -0.20000000000000007,
+      "abdist_minus_complex_spearman": -0.38043758043758047,
+      "direction": {
+        "accuracy": 0.8055555555555556,
+        "correct": 29,
+        "model_score_ties": 0,
+        "n_non_neutral": 36
+      },
+      "n": 36,
+      "pdb_name": "7KF0",
+      "pearson": 0.4466191748344375,
+      "pearson_undefined_reason": null,
+      "spearman": 0.2967824967824968,
+      "spearman_undefined_reason": null,
+      "top_decile_beneficial": {
+        "enrichment_ratio": 3.857142857142857,
+        "k_nominal": 4,
+        "n": 36,
+        "score_cutoff": -0.31876512437809235,
+        "selected": 4,
+        "selected_beneficial_fraction": 0.75,
+        "whole_beneficial_fraction": 0.19444444444444445
+      }
+    }
+  ],
+  "protocol": "V6_ABDESIGN_ABDIST_NESTED_CLUSTER_CV_20261007",
+  "radii": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "rows": [
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": 0.009882707166552478,
+      "row_key": "1BJ1:H:101:H>Y:0",
+      "source_index": 0
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.090565230976295,
+      "row_key": "1BJ1:H:101:H>G:1",
+      "source_index": 1
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.1202123186781854,
+      "row_key": "1BJ1:H:101:H>I:2",
+      "source_index": 2
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -2.0820935366092383,
+      "row_key": "1BJ1:H:102:Y>W:3",
+      "source_index": 3
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -2.4441437950921374,
+      "row_key": "1BJ1:H:102:Y>G:4",
+      "source_index": 4
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -2.4441437950921374,
+      "row_key": "1BJ1:H:102:Y>I:5",
+      "source_index": 5
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.8949914036795874,
+      "row_key": "1BJ1:H:103:Y>W:6",
+      "source_index": 6
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.8949914036795874,
+      "row_key": "1BJ1:H:103:Y>G:7",
+      "source_index": 7
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.8949914036795874,
+      "row_key": "1BJ1:H:103:Y>I:8",
+      "source_index": 8
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -0.06850232920115937,
+      "row_key": "1BJ1:H:106:S>Y:9",
+      "source_index": 9
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -0.06845274937753856,
+      "row_key": "1BJ1:H:106:S>G:10",
+      "source_index": 10
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -0.059184509805422836,
+      "row_key": "1BJ1:H:106:S>I:11",
+      "source_index": 11
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.345993113429365,
+      "row_key": "1BJ1:H:108:W>Y:12",
+      "source_index": 12
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": 0.027532329360566783,
+      "row_key": "1BJ1:H:101:H>W:13",
+      "source_index": 13
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -2.8070565090879365,
+      "row_key": "1BJ1:H:101:H>R:14",
+      "source_index": 14
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.0469823674114362,
+      "row_key": "1BJ1:H:101:H>K:15",
+      "source_index": 15
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -2.4441437950921374,
+      "row_key": "1BJ1:H:102:Y>H:16",
+      "source_index": 16
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -2.4441437950921374,
+      "row_key": "1BJ1:H:102:Y>R:17",
+      "source_index": 17
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -2.4441437950921374,
+      "row_key": "1BJ1:H:102:Y>K:18",
+      "source_index": 18
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.890981458888556,
+      "row_key": "1BJ1:H:103:Y>H:19",
+      "source_index": 19
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.9945660347325251,
+      "row_key": "1BJ1:H:103:Y>R:20",
+      "source_index": 20
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.999746607928791,
+      "row_key": "1BJ1:H:103:Y>K:21",
+      "source_index": 21
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -0.04802050376418628,
+      "row_key": "1BJ1:H:106:S>W:22",
+      "source_index": 22
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -0.06845274937753856,
+      "row_key": "1BJ1:H:106:S>H:23",
+      "source_index": 23
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -0.06845274937753856,
+      "row_key": "1BJ1:H:106:S>R:24",
+      "source_index": 24
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -2.3474401887302383,
+      "row_key": "1BJ1:H:108:W>H:25",
+      "source_index": 25
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.1903670484227502,
+      "row_key": "1BJ1:H:108:W>R:26",
+      "source_index": 26
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.1529058472450007,
+      "row_key": "1BJ1:H:108:W>K:27",
+      "source_index": 27
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.054934253101497,
+      "row_key": "1BJ1:H:101:H>S:28",
+      "source_index": 28
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.0846069921383488,
+      "row_key": "1BJ1:H:101:H>T:29",
+      "source_index": 29
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.4190888966398072,
+      "row_key": "1BJ1:H:101:H>A:30",
+      "source_index": 30
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -2.4441437950921374,
+      "row_key": "1BJ1:H:102:Y>S:31",
+      "source_index": 31
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -2.142708195263408,
+      "row_key": "1BJ1:H:102:Y>T:32",
+      "source_index": 32
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -2.4441437950921374,
+      "row_key": "1BJ1:H:102:Y>A:33",
+      "source_index": 33
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.8885513741809739,
+      "row_key": "1BJ1:H:103:Y>S:34",
+      "source_index": 34
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.9085045321398948,
+      "row_key": "1BJ1:H:103:Y>T:35",
+      "source_index": 35
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.8547335099795597,
+      "row_key": "1BJ1:H:103:Y>A:36",
+      "source_index": 36
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -0.06845274937753855,
+      "row_key": "1BJ1:H:106:S>K:37",
+      "source_index": 37
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -0.06845274937753855,
+      "row_key": "1BJ1:H:106:S>T:38",
+      "source_index": 38
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -0.05699782396372569,
+      "row_key": "1BJ1:H:106:S>A:39",
+      "source_index": 39
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.1607421157750744,
+      "row_key": "1BJ1:H:108:W>S:40",
+      "source_index": 40
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.1681281787444884,
+      "row_key": "1BJ1:H:108:W>T:41",
+      "source_index": 41
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.2637775044645685,
+      "row_key": "1BJ1:H:108:W>A:42",
+      "source_index": 42
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -0.010241662680683283,
+      "row_key": "1BJ1:H:101:H>D:43",
+      "source_index": 43
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.0175763404062663,
+      "row_key": "1BJ1:H:101:H>E:44",
+      "source_index": 44
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.135582631377108,
+      "row_key": "1BJ1:H:101:H>V:45",
+      "source_index": 45
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -2.326811864591439,
+      "row_key": "1BJ1:H:102:Y>D:46",
+      "source_index": 46
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -2.4497373583176456,
+      "row_key": "1BJ1:H:102:Y>E:47",
+      "source_index": 47
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -2.465661333243235,
+      "row_key": "1BJ1:H:102:Y>V:48",
+      "source_index": 48
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.3020313316104744,
+      "row_key": "1BJ1:H:103:Y>D:49",
+      "source_index": 49
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -2.4441437950921374,
+      "row_key": "1BJ1:H:103:Y>E:50",
+      "source_index": 50
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.909705441404315,
+      "row_key": "1BJ1:H:103:Y>V:51",
+      "source_index": 51
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -0.052292785452551394,
+      "row_key": "1BJ1:H:106:S>D:52",
+      "source_index": 52
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -0.06845274937753855,
+      "row_key": "1BJ1:H:106:S>E:53",
+      "source_index": 53
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -0.06845274937753855,
+      "row_key": "1BJ1:H:106:S>V:54",
+      "source_index": 54
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.2421062228195052,
+      "row_key": "1BJ1:H:108:W>D:55",
+      "source_index": 55
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.4837918394344312,
+      "row_key": "1BJ1:H:108:W>E:56",
+      "source_index": 56
+    },
+    {
+      "antigen_cluster": "4825af7097354b0f992ae4369000c5d25e1f5ccb5aa1459dc2bbab7b2fc9d449",
+      "pdb_name": "1BJ1",
+      "prediction": -1.4516944020791387,
+      "row_key": "1BJ1:H:108:W>V:57",
+      "source_index": 57
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.1704345800088102,
+      "row_key": "1BVK:H:100:D>Y:58",
+      "source_index": 58
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.1635914379390534,
+      "row_key": "1BVK:H:100:D>W:59",
+      "source_index": 59
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.16166962589994766,
+      "row_key": "1BVK:H:100:D>I:60",
+      "source_index": 60
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.15099339242877113,
+      "row_key": "1BVK:H:100:D>L:61",
+      "source_index": 61
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.14213389387365297,
+      "row_key": "1BVK:H:100:D>M:62",
+      "source_index": 62
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -1.1851377394471296,
+      "row_key": "1BVK:H:101:Y>S:63",
+      "source_index": 63
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.8371187595636261,
+      "row_key": "1BVK:H:101:Y>T:64",
+      "source_index": 64
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -1.0009947512325221,
+      "row_key": "1BVK:H:101:Y>A:65",
+      "source_index": 65
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -1.2173748161251803,
+      "row_key": "1BVK:H:101:Y>C:66",
+      "source_index": 66
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -1.0576089528980934,
+      "row_key": "1BVK:H:101:Y>P:67",
+      "source_index": 67
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -1.2173748161251803,
+      "row_key": "1BVK:H:101:Y>F:68",
+      "source_index": 68
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.14345304935691866,
+      "row_key": "1BVK:H:100:D>H:69",
+      "source_index": 69
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.15003652356216188,
+      "row_key": "1BVK:H:100:D>R:70",
+      "source_index": 70
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.1627759279007311,
+      "row_key": "1BVK:H:100:D>K:71",
+      "source_index": 71
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.15319725003059695,
+      "row_key": "1BVK:H:100:D>N:72",
+      "source_index": 72
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.14213389387365297,
+      "row_key": "1BVK:H:100:D>Q:73",
+      "source_index": 73
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.14213389387365297,
+      "row_key": "1BVK:H:100:D>C:74",
+      "source_index": 74
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -1.038403462549501,
+      "row_key": "1BVK:H:101:Y>D:75",
+      "source_index": 75
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -1.032844745026551,
+      "row_key": "1BVK:H:101:Y>E:76",
+      "source_index": 76
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.8796571179109925,
+      "row_key": "1BVK:H:101:Y>V:77",
+      "source_index": 77
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.5347651528741408,
+      "row_key": "1BVK:H:100:D>S:78",
+      "source_index": 78
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.1543807417940894,
+      "row_key": "1BVK:H:100:D>T:79",
+      "source_index": 79
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.17743177191553886,
+      "row_key": "1BVK:H:100:D>A:80",
+      "source_index": 80
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.15945265602257402,
+      "row_key": "1BVK:H:100:D>P:81",
+      "source_index": 81
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.14213389387365297,
+      "row_key": "1BVK:H:100:D>F:82",
+      "source_index": 82
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.8285342796346249,
+      "row_key": "1BVK:H:101:Y>W:83",
+      "source_index": 83
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.18350615394584086,
+      "row_key": "1BVK:H:101:Y>G:84",
+      "source_index": 84
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -1.0607181979122988,
+      "row_key": "1BVK:H:101:Y>I:85",
+      "source_index": 85
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -1.218562833703543,
+      "row_key": "1BVK:H:101:Y>L:86",
+      "source_index": 86
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.1629417365007339,
+      "row_key": "1BVK:H:100:D>E:87",
+      "source_index": 87
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.1567670069096867,
+      "row_key": "1BVK:H:100:D>V:88",
+      "source_index": 88
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -0.3942314615068898,
+      "row_key": "1BVK:H:100:D>G:89",
+      "source_index": 89
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -1.0467266917619418,
+      "row_key": "1BVK:H:101:Y>H:90",
+      "source_index": 90
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -1.0159293095874706,
+      "row_key": "1BVK:H:101:Y>R:91",
+      "source_index": 91
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -1.02355751029731,
+      "row_key": "1BVK:H:101:Y>K:92",
+      "source_index": 92
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -1.2173748161251803,
+      "row_key": "1BVK:H:101:Y>M:93",
+      "source_index": 93
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -1.0554231748994205,
+      "row_key": "1BVK:H:101:Y>N:94",
+      "source_index": 94
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "1BVK",
+      "prediction": -1.2173748161251803,
+      "row_key": "1BVK:H:101:Y>Q:95",
+      "source_index": 95
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.6349339192522325,
+      "row_key": "2YSS:H:97:R>E:96",
+      "source_index": 96
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.703200394528227,
+      "row_key": "2YSS:H:97:R>V:97",
+      "source_index": 97
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.7131060864487888,
+      "row_key": "2YSS:H:97:R>G:98",
+      "source_index": 98
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.7525145894013114,
+      "row_key": "2YSS:H:98:W>H:99",
+      "source_index": 99
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.436918959079236,
+      "row_key": "2YSS:H:98:W>R:100",
+      "source_index": 100
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.645311872303387,
+      "row_key": "2YSS:H:98:W>K:101",
+      "source_index": 101
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.3909044192148252,
+      "row_key": "2YSS:H:98:W>M:102",
+      "source_index": 102
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.436918959079236,
+      "row_key": "2YSS:H:98:W>N:103",
+      "source_index": 103
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.3909044192148252,
+      "row_key": "2YSS:H:98:W>Q:104",
+      "source_index": 104
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.1142628688610643,
+      "row_key": "2YSS:H:99:D>T:105",
+      "source_index": 105
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.3167183783154544,
+      "row_key": "2YSS:H:99:D>A:106",
+      "source_index": 106
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.463466948936108,
+      "row_key": "2YSS:H:99:D>E:107",
+      "source_index": 107
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.6966785119631838,
+      "row_key": "2YSS:H:97:R>Y:108",
+      "source_index": 108
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.6359613971097997,
+      "row_key": "2YSS:H:97:R>W:109",
+      "source_index": 109
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.7131060864487888,
+      "row_key": "2YSS:H:97:R>I:110",
+      "source_index": 110
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.7131060864487888,
+      "row_key": "2YSS:H:97:R>L:111",
+      "source_index": 111
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.7131060864487888,
+      "row_key": "2YSS:H:97:R>M:112",
+      "source_index": 112
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.6579419285786572,
+      "row_key": "2YSS:H:98:W>S:113",
+      "source_index": 113
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.5859089760212868,
+      "row_key": "2YSS:H:98:W>T:114",
+      "source_index": 114
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.6196393144028953,
+      "row_key": "2YSS:H:98:W>A:115",
+      "source_index": 115
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.3909044192148252,
+      "row_key": "2YSS:H:98:W>C:116",
+      "source_index": 116
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.3909044192148252,
+      "row_key": "2YSS:H:98:W>P:117",
+      "source_index": 117
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.3909044192148254,
+      "row_key": "2YSS:H:98:W>F:118",
+      "source_index": 118
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.0765502071348263,
+      "row_key": "2YSS:H:99:D>V:119",
+      "source_index": 119
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.1341154149904438,
+      "row_key": "2YSS:H:99:D>G:120",
+      "source_index": 120
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.3374731476197605,
+      "row_key": "2YSS:H:99:D>I:121",
+      "source_index": 121
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.5210349629187356,
+      "row_key": "2YSS:H:97:R>H:122",
+      "source_index": 122
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.2462398066190528,
+      "row_key": "2YSS:H:97:R>K:123",
+      "source_index": 123
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.4181828445774767,
+      "row_key": "2YSS:H:97:R>S:124",
+      "source_index": 124
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.7131060864487888,
+      "row_key": "2YSS:H:97:R>N:125",
+      "source_index": 125
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.7131060864487888,
+      "row_key": "2YSS:H:97:R>Q:126",
+      "source_index": 126
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.7131060864487888,
+      "row_key": "2YSS:H:97:R>C:127",
+      "source_index": 127
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.7402934832289059,
+      "row_key": "2YSS:H:98:W>D:128",
+      "source_index": 128
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.5873979832633835,
+      "row_key": "2YSS:H:98:W>E:129",
+      "source_index": 129
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.7076262547840266,
+      "row_key": "2YSS:H:98:W>V:130",
+      "source_index": 130
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.2254893073153323,
+      "row_key": "2YSS:H:99:D>Y:131",
+      "source_index": 131
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.3371379866893922,
+      "row_key": "2YSS:H:99:D>W:132",
+      "source_index": 132
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.2162171238262576,
+      "row_key": "2YSS:H:99:D>H:133",
+      "source_index": 133
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.3374731476197605,
+      "row_key": "2YSS:H:99:D>L:134",
+      "source_index": 134
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.3374731476197605,
+      "row_key": "2YSS:H:99:D>M:135",
+      "source_index": 135
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.3086999077804895,
+      "row_key": "2YSS:H:99:D>N:136",
+      "source_index": 136
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.5245555466452874,
+      "row_key": "2YSS:H:97:R>T:137",
+      "source_index": 137
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.6136210723889726,
+      "row_key": "2YSS:H:97:R>A:138",
+      "source_index": 138
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.4574116033878586,
+      "row_key": "2YSS:H:97:R>D:139",
+      "source_index": 139
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.7131060864487888,
+      "row_key": "2YSS:H:97:R>P:140",
+      "source_index": 140
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.7131060864487888,
+      "row_key": "2YSS:H:97:R>F:141",
+      "source_index": 141
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.6117643718935906,
+      "row_key": "2YSS:H:98:W>Y:142",
+      "source_index": 142
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.490935386532741,
+      "row_key": "2YSS:H:98:W>G:143",
+      "source_index": 143
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.4880703990646968,
+      "row_key": "2YSS:H:98:W>I:144",
+      "source_index": 144
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.3909044192148252,
+      "row_key": "2YSS:H:98:W>L:145",
+      "source_index": 145
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.1356966939213118,
+      "row_key": "2YSS:H:99:D>R:146",
+      "source_index": 146
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.2501272388788378,
+      "row_key": "2YSS:H:99:D>K:147",
+      "source_index": 147
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.1286358845401954,
+      "row_key": "2YSS:H:99:D>S:148",
+      "source_index": 148
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.135563951301481,
+      "row_key": "2YSS:H:99:D>Q:149",
+      "source_index": 149
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.3374731476197605,
+      "row_key": "2YSS:H:99:D>C:150",
+      "source_index": 150
+    },
+    {
+      "antigen_cluster": "eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c",
+      "pdb_name": "2YSS",
+      "prediction": -1.3374731476197605,
+      "row_key": "2YSS:H:99:D>P:151",
+      "source_index": 151
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.6728530570444539,
+      "row_key": "5F9W:H:102:T>Y:152",
+      "source_index": 152
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.7245303916958697,
+      "row_key": "5F9W:H:102:T>G:153",
+      "source_index": 153
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.2538096435424152,
+      "row_key": "5F9W:H:102:T>I:154",
+      "source_index": 154
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.1078306883622284,
+      "row_key": "5F9W:H:103:E>Y:155",
+      "source_index": 155
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.20276365594380974,
+      "row_key": "5F9W:H:103:E>G:156",
+      "source_index": 156
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": 0.03942379107536862,
+      "row_key": "5F9W:H:103:E>I:157",
+      "source_index": 157
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.602243184971252,
+      "row_key": "5F9W:H:105:S>Y:158",
+      "source_index": 158
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.628331675450688,
+      "row_key": "5F9W:H:105:S>G:159",
+      "source_index": 159
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.390598957201559,
+      "row_key": "5F9W:H:105:S>I:160",
+      "source_index": 160
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.5369244032831145,
+      "row_key": "5F9W:H:106:L>Y:161",
+      "source_index": 161
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.44314049772296826,
+      "row_key": "5F9W:H:106:L>V:162",
+      "source_index": 162
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.35790866761403667,
+      "row_key": "5F9W:H:106:L>G:163",
+      "source_index": 163
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.4193683248074983,
+      "row_key": "5F9W:H:106:L>I:164",
+      "source_index": 164
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.5244860771096269,
+      "row_key": "5F9W:H:102:T>W:165",
+      "source_index": 165
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.4990391350314356,
+      "row_key": "5F9W:H:102:T>H:166",
+      "source_index": 166
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.9597330582828529,
+      "row_key": "5F9W:H:102:T>R:167",
+      "source_index": 167
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.1713444311690745,
+      "row_key": "5F9W:H:103:E>W:168",
+      "source_index": 168
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.12571058983297823,
+      "row_key": "5F9W:H:103:E>H:169",
+      "source_index": 169
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.3689754253210732,
+      "row_key": "5F9W:H:103:E>R:170",
+      "source_index": 170
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.5182147701241024,
+      "row_key": "5F9W:H:105:S>W:171",
+      "source_index": 171
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.5654987326281884,
+      "row_key": "5F9W:H:105:S>H:172",
+      "source_index": 172
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.793834681342333,
+      "row_key": "5F9W:H:105:S>R:173",
+      "source_index": 173
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.4731010141427556,
+      "row_key": "5F9W:H:106:L>W:174",
+      "source_index": 174
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.35865035019196456,
+      "row_key": "5F9W:H:106:L>H:175",
+      "source_index": 175
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.5109290387643263,
+      "row_key": "5F9W:H:106:L>R:176",
+      "source_index": 176
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.17478282021950686,
+      "row_key": "5F9W:H:107:L>Y:177",
+      "source_index": 177
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.19650679596456,
+      "row_key": "5F9W:H:107:L>W:178",
+      "source_index": 178
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.9665357419962491,
+      "row_key": "5F9W:H:107:L>H:179",
+      "source_index": 179
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.8340879278878361,
+      "row_key": "5F9W:H:102:T>K:180",
+      "source_index": 180
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.5253638245693273,
+      "row_key": "5F9W:H:102:T>S:181",
+      "source_index": 181
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -1.1532540819950128,
+      "row_key": "5F9W:H:102:T>A:182",
+      "source_index": 182
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.2950080290907577,
+      "row_key": "5F9W:H:103:E>K:183",
+      "source_index": 183
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.2013070961724615,
+      "row_key": "5F9W:H:103:E>S:184",
+      "source_index": 184
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.12933669966107536,
+      "row_key": "5F9W:H:103:E>T:185",
+      "source_index": 185
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.57144174068941,
+      "row_key": "5F9W:H:105:S>K:186",
+      "source_index": 186
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.5666159542622309,
+      "row_key": "5F9W:H:105:S>T:187",
+      "source_index": 187
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.7002252570284112,
+      "row_key": "5F9W:H:105:S>A:188",
+      "source_index": 188
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.36842521731576666,
+      "row_key": "5F9W:H:106:L>K:189",
+      "source_index": 189
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.40561783747213137,
+      "row_key": "5F9W:H:106:L>S:190",
+      "source_index": 190
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.3382306881999385,
+      "row_key": "5F9W:H:106:L>T:191",
+      "source_index": 191
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.5975183248678808,
+      "row_key": "5F9W:H:107:L>R:192",
+      "source_index": 192
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.48418669942370773,
+      "row_key": "5F9W:H:107:L>K:193",
+      "source_index": 193
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.31475041358061717,
+      "row_key": "5F9W:H:107:L>S:194",
+      "source_index": 194
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.6206242379599749,
+      "row_key": "5F9W:H:102:T>D:195",
+      "source_index": 195
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.7270115333112853,
+      "row_key": "5F9W:H:102:T>E:196",
+      "source_index": 196
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.3177770204098273,
+      "row_key": "5F9W:H:102:T>V:197",
+      "source_index": 197
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.1929347008786259,
+      "row_key": "5F9W:H:103:E>A:198",
+      "source_index": 198
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.15817667618010817,
+      "row_key": "5F9W:H:103:E>D:199",
+      "source_index": 199
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.030007818911533125,
+      "row_key": "5F9W:H:103:E>V:200",
+      "source_index": 200
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.499991488135742,
+      "row_key": "5F9W:H:105:S>D:201",
+      "source_index": 201
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.40402690176682415,
+      "row_key": "5F9W:H:105:S>E:202",
+      "source_index": 202
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.39938432385750117,
+      "row_key": "5F9W:H:105:S>V:203",
+      "source_index": 203
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.44660086977351304,
+      "row_key": "5F9W:H:106:L>A:204",
+      "source_index": 204
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.5458815294336239,
+      "row_key": "5F9W:H:106:L>D:205",
+      "source_index": 205
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.40131904524627926,
+      "row_key": "5F9W:H:106:L>E:206",
+      "source_index": 206
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.30825721212021706,
+      "row_key": "5F9W:H:107:L>T:207",
+      "source_index": 207
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.2897729159775534,
+      "row_key": "5F9W:H:107:L>A:208",
+      "source_index": 208
+    },
+    {
+      "antigen_cluster": "e6bdc03107c6c5c3f366455b1a7b18f71ce4b6008726668dc6d769f4d1d06dcb",
+      "pdb_name": "5F9W",
+      "prediction": -0.3860034262847267,
+      "row_key": "5F9W:H:107:L>D:209",
+      "source_index": 209
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -1.312380061071061,
+      "row_key": "5GGS:H:98:R>Y:210",
+      "source_index": 210
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -0.7445112826745472,
+      "row_key": "5GGS:H:98:R>W:211",
+      "source_index": 211
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.6865473624521443,
+      "row_key": "5GGS:H:100:Y>H:212",
+      "source_index": 212
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.1913133161457297,
+      "row_key": "5GGS:H:101:R>S:213",
+      "source_index": 213
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -0.6294696942146676,
+      "row_key": "5GGS:H:102:F>T:214",
+      "source_index": 214
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.4392661954491244,
+      "row_key": "5GGS:H:104:M>A:215",
+      "source_index": 215
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.7038699372104675,
+      "row_key": "5GGS:H:100:Y>R:216",
+      "source_index": 216
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.217062087463065,
+      "row_key": "5GGS:H:101:R>T:217",
+      "source_index": 217
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -0.509835453892431,
+      "row_key": "5GGS:H:102:F>A:218",
+      "source_index": 218
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.3990367387984115,
+      "row_key": "5GGS:H:104:M>D:219",
+      "source_index": 219
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.696671282986103,
+      "row_key": "5GGS:H:100:Y>K:220",
+      "source_index": 220
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.1160111512922124,
+      "row_key": "5GGS:H:101:R>A:221",
+      "source_index": 221
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -0.6564697020147953,
+      "row_key": "5GGS:H:102:F>D:222",
+      "source_index": 222
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.5091893112462755,
+      "row_key": "5GGS:H:104:M>E:223",
+      "source_index": 223
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -1.356604101401517,
+      "row_key": "5GGS:H:98:R>H:224",
+      "source_index": 224
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.594899654374946,
+      "row_key": "5GGS:H:100:Y>S:225",
+      "source_index": 225
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.030404533809089,
+      "row_key": "5GGS:H:101:R>D:226",
+      "source_index": 226
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -0.7234066597184288,
+      "row_key": "5GGS:H:102:F>E:227",
+      "source_index": 227
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.460166154016021,
+      "row_key": "5GGS:H:104:M>V:228",
+      "source_index": 228
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -1.2894395768397078,
+      "row_key": "5GGS:H:98:R>K:229",
+      "source_index": 229
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.6276054167240326,
+      "row_key": "5GGS:H:100:Y>T:230",
+      "source_index": 230
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.2306705292503373,
+      "row_key": "5GGS:H:101:R>E:231",
+      "source_index": 231
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -0.6853058603046243,
+      "row_key": "5GGS:H:102:F>V:232",
+      "source_index": 232
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -1.3602838778026702,
+      "row_key": "5GGS:H:98:R>S:233",
+      "source_index": 233
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.5772913033847162,
+      "row_key": "5GGS:H:100:Y>A:234",
+      "source_index": 234
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.217539021102353,
+      "row_key": "5GGS:H:101:R>V:235",
+      "source_index": 235
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.5452524373955545,
+      "row_key": "5GGS:H:104:M>Y:236",
+      "source_index": 236
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -1.311548426541912,
+      "row_key": "5GGS:H:98:R>T:237",
+      "source_index": 237
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.637372566388398,
+      "row_key": "5GGS:H:100:Y>D:238",
+      "source_index": 238
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -0.6854799462396011,
+      "row_key": "5GGS:H:102:F>Y:239",
+      "source_index": 239
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.4133565413393816,
+      "row_key": "5GGS:H:104:M>W:240",
+      "source_index": 240
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -1.3328698201573652,
+      "row_key": "5GGS:H:98:R>A:241",
+      "source_index": 241
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.773690012505594,
+      "row_key": "5GGS:H:100:Y>E:242",
+      "source_index": 242
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -0.4563042050987815,
+      "row_key": "5GGS:H:102:F>W:243",
+      "source_index": 243
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.3966329240696025,
+      "row_key": "5GGS:H:104:M>H:244",
+      "source_index": 244
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -1.356943459843461,
+      "row_key": "5GGS:H:98:R>D:245",
+      "source_index": 245
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.534453618721789,
+      "row_key": "5GGS:H:101:R>Y:246",
+      "source_index": 246
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -0.4019319595675599,
+      "row_key": "5GGS:H:102:F>H:247",
+      "source_index": 247
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.5995301082986777,
+      "row_key": "5GGS:H:104:M>R:248",
+      "source_index": 248
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -1.338341564615959,
+      "row_key": "5GGS:H:98:R>E:249",
+      "source_index": 249
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.174402072000346,
+      "row_key": "5GGS:H:101:R>W:250",
+      "source_index": 250
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -0.8071578884842883,
+      "row_key": "5GGS:H:102:F>R:251",
+      "source_index": 251
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.4678315184600303,
+      "row_key": "5GGS:H:104:M>K:252",
+      "source_index": 252
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -1.3828894332128208,
+      "row_key": "5GGS:H:98:R>V:253",
+      "source_index": 253
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.1506461492559397,
+      "row_key": "5GGS:H:101:R>H:254",
+      "source_index": 254
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -0.6728049264445896,
+      "row_key": "5GGS:H:102:F>K:255",
+      "source_index": 255
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.4491587926176024,
+      "row_key": "5GGS:H:104:M>S:256",
+      "source_index": 256
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.554080695597855,
+      "row_key": "5GGS:H:100:Y>W:257",
+      "source_index": 257
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.2979921652985147,
+      "row_key": "5GGS:H:101:R>K:258",
+      "source_index": 258
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -0.6618402976830797,
+      "row_key": "5GGS:H:102:F>S:259",
+      "source_index": 259
+    },
+    {
+      "antigen_cluster": "9d0f56e3c1f40f994ec616768229c4bc6d4656c8f6e16a2b7267de98a90c3fd7",
+      "pdb_name": "5GGS",
+      "prediction": -2.4540972377003394,
+      "row_key": "5GGS:H:104:M>T:260",
+      "source_index": 260
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.25515962451468677,
+      "row_key": "5GGV:H:101:R>A:261",
+      "source_index": 261
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.40655616113489224,
+      "row_key": "5GGV:H:101:R>D:262",
+      "source_index": 262
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.288892555625301,
+      "row_key": "5GGV:H:101:R>E:263",
+      "source_index": 263
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.5377765504061138,
+      "row_key": "5GGV:H:105:L>K:264",
+      "source_index": 264
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.47105723657969667,
+      "row_key": "5GGV:H:105:L>S:265",
+      "source_index": 265
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.4653432399435988,
+      "row_key": "5GGV:H:105:L>T:266",
+      "source_index": 266
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.6351384179718975,
+      "row_key": "5GGV:H:106:Y>R:267",
+      "source_index": 267
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.6442720775927505,
+      "row_key": "5GGV:H:106:Y>K:268",
+      "source_index": 268
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.5678080843554906,
+      "row_key": "5GGV:H:106:Y>S:269",
+      "source_index": 269
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -1.1714378397662693,
+      "row_key": "5GGV:H:107:Y>W:270",
+      "source_index": 270
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -1.151070174838387,
+      "row_key": "5GGV:H:107:Y>H:271",
+      "source_index": 271
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -1.3037017531885844,
+      "row_key": "5GGV:H:107:Y>R:272",
+      "source_index": 272
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -1.3217143194249463,
+      "row_key": "5GGV:H:107:Y>L:273",
+      "source_index": 273
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -1.3116179058911075,
+      "row_key": "5GGV:H:107:Y>N:274",
+      "source_index": 274
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.3636821472309834,
+      "row_key": "5GGV:H:110:Y>W:275",
+      "source_index": 275
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.24900778524273054,
+      "row_key": "5GGV:H:101:R>V:276",
+      "source_index": 276
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.21925658498776968,
+      "row_key": "5GGV:H:101:R>G:277",
+      "source_index": 277
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.22820702434434179,
+      "row_key": "5GGV:H:101:R>I:278",
+      "source_index": 278
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.49889510579420726,
+      "row_key": "5GGV:H:105:L>A:279",
+      "source_index": 279
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.47053905821667474,
+      "row_key": "5GGV:H:105:L>D:280",
+      "source_index": 280
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.5641880140476652,
+      "row_key": "5GGV:H:105:L>E:281",
+      "source_index": 281
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.5568237606261052,
+      "row_key": "5GGV:H:106:Y>T:282",
+      "source_index": 282
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.5776102669460391,
+      "row_key": "5GGV:H:106:Y>A:283",
+      "source_index": 283
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.5523580666847548,
+      "row_key": "5GGV:H:106:Y>D:284",
+      "source_index": 284
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -1.2652640459196933,
+      "row_key": "5GGV:H:107:Y>K:285",
+      "source_index": 285
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -1.193865580644753,
+      "row_key": "5GGV:H:107:Y>S:286",
+      "source_index": 286
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.339696056051263,
+      "row_key": "5GGV:H:110:Y>H:287",
+      "source_index": 287
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.5798504858923612,
+      "row_key": "5GGV:H:110:Y>R:288",
+      "source_index": 288
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.585544547287526,
+      "row_key": "5GGV:H:110:Y>K:289",
+      "source_index": 289
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.25405503331152346,
+      "row_key": "5GGV:H:101:R>Y:290",
+      "source_index": 290
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.26841150127837377,
+      "row_key": "5GGV:H:101:R>W:291",
+      "source_index": 291
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.2459158796155468,
+      "row_key": "5GGV:H:101:R>H:292",
+      "source_index": 292
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.22433414572932708,
+      "row_key": "5GGV:H:101:R>L:293",
+      "source_index": 293
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.24352439462409325,
+      "row_key": "5GGV:H:101:R>N:294",
+      "source_index": 294
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.5815738166385663,
+      "row_key": "5GGV:H:105:L>Y:295",
+      "source_index": 295
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.6099421927789241,
+      "row_key": "5GGV:H:105:L>V:296",
+      "source_index": 296
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.5056684004124274,
+      "row_key": "5GGV:H:105:L>G:297",
+      "source_index": 297
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.524439054680506,
+      "row_key": "5GGV:H:105:L>I:298",
+      "source_index": 298
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.5619417231251014,
+      "row_key": "5GGV:H:106:Y>E:299",
+      "source_index": 299
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.657392473793092,
+      "row_key": "5GGV:H:106:Y>V:300",
+      "source_index": 300
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.534374767246606,
+      "row_key": "5GGV:H:106:Y>G:301",
+      "source_index": 301
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -1.19794529568783,
+      "row_key": "5GGV:H:107:Y>A:302",
+      "source_index": 302
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -1.2711941714978405,
+      "row_key": "5GGV:H:107:Y>D:303",
+      "source_index": 303
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -1.296672488440372,
+      "row_key": "5GGV:H:107:Y>E:304",
+      "source_index": 304
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.3677676480705994,
+      "row_key": "5GGV:H:110:Y>S:305",
+      "source_index": 305
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.3658926093880621,
+      "row_key": "5GGV:H:110:Y>T:306",
+      "source_index": 306
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.39060029370233096,
+      "row_key": "5GGV:H:110:Y>A:307",
+      "source_index": 307
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.4820292661305826,
+      "row_key": "5GGV:H:101:R>K:308",
+      "source_index": 308
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.2410963052741204,
+      "row_key": "5GGV:H:101:R>S:309",
+      "source_index": 309
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.49069153103730134,
+      "row_key": "5GGV:H:105:L>W:310",
+      "source_index": 310
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.4941662007872372,
+      "row_key": "5GGV:H:105:L>H:311",
+      "source_index": 311
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.5128569171364908,
+      "row_key": "5GGV:H:105:L>R:312",
+      "source_index": 312
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -1.0157844761947614,
+      "row_key": "5GGV:H:105:L>N:313",
+      "source_index": 313
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.6098031385982371,
+      "row_key": "5GGV:H:106:Y>W:314",
+      "source_index": 314
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.5413236443267762,
+      "row_key": "5GGV:H:106:Y>H:315",
+      "source_index": 315
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.544088808161612,
+      "row_key": "5GGV:H:106:Y>I:316",
+      "source_index": 316
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -1.021342648486444,
+      "row_key": "5GGV:H:106:Y>L:317",
+      "source_index": 317
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -1.0157844761947614,
+      "row_key": "5GGV:H:106:Y>N:318",
+      "source_index": 318
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -1.3157611752835687,
+      "row_key": "5GGV:H:107:Y>V:319",
+      "source_index": 319
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -1.207545917244247,
+      "row_key": "5GGV:H:107:Y>G:320",
+      "source_index": 320
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -1.2453958937452168,
+      "row_key": "5GGV:H:107:Y>I:321",
+      "source_index": 321
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.5138656024147868,
+      "row_key": "5GGV:H:110:Y>D:322",
+      "source_index": 322
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.6126469526635375,
+      "row_key": "5GGV:H:110:Y>E:323",
+      "source_index": 323
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -1.2213714975487084,
+      "row_key": "5GGV:H:107:Y>T:324",
+      "source_index": 324
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.2739523808510985,
+      "row_key": "5GGV:H:101:R>T:325",
+      "source_index": 325
+    },
+    {
+      "antigen_cluster": "d6727c5e8db0f1695d671890964925950eec0d63ccb87295e7bab36eacaf6b48",
+      "pdb_name": "5GGV",
+      "prediction": -0.4512880843613005,
+      "row_key": "5GGV:H:110:Y>V:326",
+      "source_index": 326
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.3802532488266658,
+      "row_key": "6MFP:H:105:V>Y:327",
+      "source_index": 327
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.36621255295611704,
+      "row_key": "6MFP:H:105:V>W:328",
+      "source_index": 328
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.1311937391138257,
+      "row_key": "6MFP:H:105:V>I:329",
+      "source_index": 329
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -2.2524488360172557,
+      "row_key": "6MFP:H:107:Y>W:330",
+      "source_index": 330
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -1.707122633218063,
+      "row_key": "6MFP:H:107:Y>H:331",
+      "source_index": 331
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -2.4857290452863388,
+      "row_key": "6MFP:H:107:Y>I:332",
+      "source_index": 332
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.4406420795497411,
+      "row_key": "6MFP:H:108:R>Y:333",
+      "source_index": 333
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.4484260067168644,
+      "row_key": "6MFP:H:108:R>W:334",
+      "source_index": 334
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.5518019896314778,
+      "row_key": "6MFP:H:108:R>I:335",
+      "source_index": 335
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.3768102506666828,
+      "row_key": "6MFP:H:105:V>H:336",
+      "source_index": 336
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.672287845046324,
+      "row_key": "6MFP:H:105:V>R:337",
+      "source_index": 337
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.48163776379047774,
+      "row_key": "6MFP:H:105:V>K:338",
+      "source_index": 338
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -2.0329178832019323,
+      "row_key": "6MFP:H:107:Y>R:339",
+      "source_index": 339
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -2.1703349128077565,
+      "row_key": "6MFP:H:107:Y>K:340",
+      "source_index": 340
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -1.910622667486264,
+      "row_key": "6MFP:H:107:Y>S:341",
+      "source_index": 341
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.539163095719977,
+      "row_key": "6MFP:H:108:R>H:342",
+      "source_index": 342
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.6371295883683399,
+      "row_key": "6MFP:H:108:R>K:343",
+      "source_index": 343
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.5136044657790373,
+      "row_key": "6MFP:H:108:R>S:344",
+      "source_index": 344
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.2528832464679966,
+      "row_key": "6MFP:H:105:V>S:345",
+      "source_index": 345
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.1617012220840553,
+      "row_key": "6MFP:H:105:V>T:346",
+      "source_index": 346
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.41781488560940216,
+      "row_key": "6MFP:H:105:V>A:347",
+      "source_index": 347
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -2.0794745504837495,
+      "row_key": "6MFP:H:107:Y>T:348",
+      "source_index": 348
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -1.7780216475793913,
+      "row_key": "6MFP:H:107:Y>A:349",
+      "source_index": 349
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -1.7943251053395617,
+      "row_key": "6MFP:H:107:Y>D:350",
+      "source_index": 350
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.4624483891720714,
+      "row_key": "6MFP:H:108:R>T:351",
+      "source_index": 351
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.5528665798922573,
+      "row_key": "6MFP:H:108:R>A:352",
+      "source_index": 352
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.3869568241418303,
+      "row_key": "6MFP:H:108:R>D:353",
+      "source_index": 353
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.5647006665823768,
+      "row_key": "6MFP:H:105:V>D:354",
+      "source_index": 354
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.50457402240792,
+      "row_key": "6MFP:H:105:V>E:355",
+      "source_index": 355
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.18164505072964446,
+      "row_key": "6MFP:H:105:V>G:356",
+      "source_index": 356
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -2.018931807617556,
+      "row_key": "6MFP:H:107:Y>E:357",
+      "source_index": 357
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -2.0583791771267714,
+      "row_key": "6MFP:H:107:Y>V:358",
+      "source_index": 358
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -2.2502084833717313,
+      "row_key": "6MFP:H:107:Y>G:359",
+      "source_index": 359
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.5878502386753597,
+      "row_key": "6MFP:H:108:R>E:360",
+      "source_index": 360
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.5723079496826087,
+      "row_key": "6MFP:H:108:R>V:361",
+      "source_index": 361
+    },
+    {
+      "antigen_cluster": "ec644c4cf513ea729d56ed9b8f63b7e8d80f77790d99b90461b2e07f02d501cd",
+      "pdb_name": "6MFP",
+      "prediction": -0.44475687280286635,
+      "row_key": "6MFP:H:108:R>G:362",
+      "source_index": 362
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.8297266735225761,
+      "row_key": "6NMS:H:99:E>Y:363",
+      "source_index": 363
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.7100518636329832,
+      "row_key": "6NMS:H:99:E>W:364",
+      "source_index": 364
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.6967628622969706,
+      "row_key": "6NMS:H:99:E>I:365",
+      "source_index": 365
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -3.3996777401221268,
+      "row_key": "6NMS:H:102:R>Y:366",
+      "source_index": 366
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -3.392966533132042,
+      "row_key": "6NMS:H:102:R>W:367",
+      "source_index": 367
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -3.395174460153668,
+      "row_key": "6NMS:H:102:R>I:368",
+      "source_index": 368
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.8216671352633018,
+      "row_key": "6NMS:H:103:Y>W:369",
+      "source_index": 369
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.7325702058989279,
+      "row_key": "6NMS:H:103:Y>H:370",
+      "source_index": 370
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.47369805656760544,
+      "row_key": "6NMS:H:103:Y>I:371",
+      "source_index": 371
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.3067447419377472,
+      "row_key": "6NMS:H:104:R>Y:372",
+      "source_index": 372
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.3431161169311862,
+      "row_key": "6NMS:H:104:R>W:373",
+      "source_index": 373
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.28590395146630604,
+      "row_key": "6NMS:H:104:R>I:374",
+      "source_index": 374
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -1.6032129237294306,
+      "row_key": "6NMS:H:99:E>R:375",
+      "source_index": 375
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -1.453593933674683,
+      "row_key": "6NMS:H:99:E>K:376",
+      "source_index": 376
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -3.414916582023429,
+      "row_key": "6NMS:H:102:R>H:377",
+      "source_index": 377
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -3.39053208729223,
+      "row_key": "6NMS:H:102:R>K:378",
+      "source_index": 378
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -3.2828669492436,
+      "row_key": "6NMS:H:102:R>S:379",
+      "source_index": 379
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.7789787849400561,
+      "row_key": "6NMS:H:103:Y>R:380",
+      "source_index": 380
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -1.0193275802050563,
+      "row_key": "6NMS:H:103:Y>K:381",
+      "source_index": 381
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.8591032832480436,
+      "row_key": "6NMS:H:103:Y>S:382",
+      "source_index": 382
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.2877161326307509,
+      "row_key": "6NMS:H:104:R>H:383",
+      "source_index": 383
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.4476497757536958,
+      "row_key": "6NMS:H:104:R>K:384",
+      "source_index": 384
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.44895307441324367,
+      "row_key": "6NMS:H:104:R>S:385",
+      "source_index": 385
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.8609611182867809,
+      "row_key": "6NMS:H:99:E>S:386",
+      "source_index": 386
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.8838206847234986,
+      "row_key": "6NMS:H:99:E>T:387",
+      "source_index": 387
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.8474375675198342,
+      "row_key": "6NMS:H:99:E>A:388",
+      "source_index": 388
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -3.312088794088708,
+      "row_key": "6NMS:H:102:R>T:389",
+      "source_index": 389
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -3.2697306910625614,
+      "row_key": "6NMS:H:102:R>A:390",
+      "source_index": 390
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -3.288659512896298,
+      "row_key": "6NMS:H:102:R>D:391",
+      "source_index": 391
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.9801393627000039,
+      "row_key": "6NMS:H:103:Y>T:392",
+      "source_index": 392
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.8873697653145133,
+      "row_key": "6NMS:H:103:Y>A:393",
+      "source_index": 393
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -1.8594006857832057,
+      "row_key": "6NMS:H:103:Y>D:394",
+      "source_index": 394
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.4352036540250984,
+      "row_key": "6NMS:H:104:R>T:395",
+      "source_index": 395
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.43545954331292325,
+      "row_key": "6NMS:H:104:R>A:396",
+      "source_index": 396
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.5181469417169786,
+      "row_key": "6NMS:H:104:R>D:397",
+      "source_index": 397
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -1.340728031829151,
+      "row_key": "6NMS:H:99:E>D:398",
+      "source_index": 398
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.7730543666656916,
+      "row_key": "6NMS:H:99:E>V:399",
+      "source_index": 399
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -1.0075801300164655,
+      "row_key": "6NMS:H:99:E>G:400",
+      "source_index": 400
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -3.251253430143307,
+      "row_key": "6NMS:H:102:R>E:401",
+      "source_index": 401
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -3.3424448714484476,
+      "row_key": "6NMS:H:102:R>V:402",
+      "source_index": 402
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -3.3974865397232072,
+      "row_key": "6NMS:H:102:R>G:403",
+      "source_index": 403
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -1.3219226065844585,
+      "row_key": "6NMS:H:103:Y>E:404",
+      "source_index": 404
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.8136488588121947,
+      "row_key": "6NMS:H:103:Y>V:405",
+      "source_index": 405
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.7671845257469883,
+      "row_key": "6NMS:H:103:Y>G:406",
+      "source_index": 406
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.4540820333251484,
+      "row_key": "6NMS:H:104:R>E:407",
+      "source_index": 407
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.43699876755992084,
+      "row_key": "6NMS:H:104:R>V:408",
+      "source_index": 408
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.35816583589706186,
+      "row_key": "6NMS:H:104:R>G:409",
+      "source_index": 409
+    },
+    {
+      "antigen_cluster": "04e65405af25eb8513edfa8c057312a8b60e4215817f7d0722ecae018a213b0f",
+      "pdb_name": "6NMS",
+      "prediction": -0.8759562525750262,
+      "row_key": "6NMS:H:99:E>H:410",
+      "source_index": 410
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.6070214106961929,
+      "row_key": "6NMU:H:100:Y>W:411",
+      "source_index": 411
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.6178857291166041,
+      "row_key": "6NMU:H:100:Y>G:412",
+      "source_index": 412
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.5782839314785443,
+      "row_key": "6NMU:H:100:Y>I:413",
+      "source_index": 413
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.31360312879954166,
+      "row_key": "6NMU:H:101:D>Y:414",
+      "source_index": 414
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.437470925347584,
+      "row_key": "6NMU:H:101:D>G:415",
+      "source_index": 415
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.3931464327642088,
+      "row_key": "6NMU:H:101:D>I:416",
+      "source_index": 416
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.2998190494159743,
+      "row_key": "6NMU:H:102:W>Y:417",
+      "source_index": 417
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.35398267548479134,
+      "row_key": "6NMU:H:102:W>G:418",
+      "source_index": 418
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.5115171095458979,
+      "row_key": "6NMU:H:102:W>I:419",
+      "source_index": 419
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.6029055672462752,
+      "row_key": "6NMU:H:103:N>Y:420",
+      "source_index": 420
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.5706155299832447,
+      "row_key": "6NMU:H:100:Y>H:421",
+      "source_index": 421
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.5384515006512667,
+      "row_key": "6NMU:H:100:Y>R:422",
+      "source_index": 422
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.9151396229894537,
+      "row_key": "6NMU:H:100:Y>K:423",
+      "source_index": 423
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.38371838471903663,
+      "row_key": "6NMU:H:101:D>W:424",
+      "source_index": 424
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.24450600743497689,
+      "row_key": "6NMU:H:101:D>H:425",
+      "source_index": 425
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.5301754763694824,
+      "row_key": "6NMU:H:101:D>R:426",
+      "source_index": 426
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.32786758808588823,
+      "row_key": "6NMU:H:102:W>H:427",
+      "source_index": 427
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.5445587103127281,
+      "row_key": "6NMU:H:102:W>R:428",
+      "source_index": 428
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.5470477034073855,
+      "row_key": "6NMU:H:102:W>K:429",
+      "source_index": 429
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.5947806210097346,
+      "row_key": "6NMU:H:103:N>W:430",
+      "source_index": 430
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.3121623545561947,
+      "row_key": "6NMU:H:103:N>H:431",
+      "source_index": 431
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.37439087023638923,
+      "row_key": "6NMU:H:103:N>R:432",
+      "source_index": 432
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.6881309391328368,
+      "row_key": "6NMU:H:100:Y>S:433",
+      "source_index": 433
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.6048229094424593,
+      "row_key": "6NMU:H:100:Y>T:434",
+      "source_index": 434
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.7943483257409047,
+      "row_key": "6NMU:H:100:Y>A:435",
+      "source_index": 435
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.3977383583520012,
+      "row_key": "6NMU:H:101:D>S:436",
+      "source_index": 436
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.3091222666261397,
+      "row_key": "6NMU:H:101:D>T:437",
+      "source_index": 437
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.3983438048717157,
+      "row_key": "6NMU:H:102:W>S:438",
+      "source_index": 438
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.3661930504899279,
+      "row_key": "6NMU:H:102:W>T:439",
+      "source_index": 439
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.34313543968943033,
+      "row_key": "6NMU:H:102:W>A:440",
+      "source_index": 440
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.5253891507186753,
+      "row_key": "6NMU:H:103:N>K:441",
+      "source_index": 441
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.7051785252026586,
+      "row_key": "6NMU:H:103:N>S:442",
+      "source_index": 442
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.6488162795989332,
+      "row_key": "6NMU:H:103:N>T:443",
+      "source_index": 443
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.823925761277945,
+      "row_key": "6NMU:H:100:Y>D:444",
+      "source_index": 444
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.8970825424802278,
+      "row_key": "6NMU:H:100:Y>E:445",
+      "source_index": 445
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.4154236258265426,
+      "row_key": "6NMU:H:100:Y>V:446",
+      "source_index": 446
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.3982418197261599,
+      "row_key": "6NMU:H:101:D>A:447",
+      "source_index": 447
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.715250840366205,
+      "row_key": "6NMU:H:101:D>E:448",
+      "source_index": 448
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.7008289219916898,
+      "row_key": "6NMU:H:101:D>V:449",
+      "source_index": 449
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.4122306219183446,
+      "row_key": "6NMU:H:102:W>D:450",
+      "source_index": 450
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.5088177967648723,
+      "row_key": "6NMU:H:102:W>E:451",
+      "source_index": 451
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.3699869130213008,
+      "row_key": "6NMU:H:102:W>V:452",
+      "source_index": 452
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.5208246424896821,
+      "row_key": "6NMU:H:103:N>A:453",
+      "source_index": 453
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.5716623189924157,
+      "row_key": "6NMU:H:103:N>D:454",
+      "source_index": 454
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.8326141836560792,
+      "row_key": "6NMU:H:103:N>E:455",
+      "source_index": 455
+    },
+    {
+      "antigen_cluster": "5b3dbdf9d7ee35c85daa9c0686168306a3bf60376b2aac1a3ab198421e1cb207",
+      "pdb_name": "6NMU",
+      "prediction": -0.5978921943382213,
+      "row_key": "6NMU:H:101:D>K:456",
+      "source_index": 456
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -2.0349994612512505,
+      "row_key": "6RP8:H:101:W>Y:457",
+      "source_index": 457
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -1.9753642077195512,
+      "row_key": "6RP8:H:101:W>H:458",
+      "source_index": 458
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -1.956044546643536,
+      "row_key": "6RP8:H:101:W>I:459",
+      "source_index": 459
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -1.9441635103386083,
+      "row_key": "6RP8:H:101:W>L:460",
+      "source_index": 460
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -1.947331059923322,
+      "row_key": "6RP8:H:101:W>N:461",
+      "source_index": 461
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -0.14171484356700048,
+      "row_key": "6RP8:H:102:L>E:462",
+      "source_index": 462
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -0.0014756364118393075,
+      "row_key": "6RP8:H:102:L>V:463",
+      "source_index": 463
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -0.20914754358969606,
+      "row_key": "6RP8:H:102:L>G:464",
+      "source_index": 464
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -2.2519600801721436,
+      "row_key": "6RP8:H:101:W>R:465",
+      "source_index": 465
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -2.204477979345854,
+      "row_key": "6RP8:H:101:W>K:466",
+      "source_index": 466
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -2.0384214583808546,
+      "row_key": "6RP8:H:101:W>S:467",
+      "source_index": 467
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -0.14254181613379385,
+      "row_key": "6RP8:H:102:L>Y:468",
+      "source_index": 468
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -0.11563868867415301,
+      "row_key": "6RP8:H:102:L>W:469",
+      "source_index": 469
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -0.05015757764851125,
+      "row_key": "6RP8:H:102:L>H:470",
+      "source_index": 470
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -0.21877525401664047,
+      "row_key": "6RP8:H:102:L>I:471",
+      "source_index": 471
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -0.3052183670571388,
+      "row_key": "6RP8:H:102:L>N:472",
+      "source_index": 472
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -1.9787697709213905,
+      "row_key": "6RP8:H:101:W>T:473",
+      "source_index": 473
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -1.9674763104955528,
+      "row_key": "6RP8:H:101:W>A:474",
+      "source_index": 474
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -2.2273717356381533,
+      "row_key": "6RP8:H:101:W>D:475",
+      "source_index": 475
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -0.3389300420190544,
+      "row_key": "6RP8:H:102:L>R:476",
+      "source_index": 476
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -0.3032102273971657,
+      "row_key": "6RP8:H:102:L>K:477",
+      "source_index": 477
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -0.07464082351680376,
+      "row_key": "6RP8:H:102:L>S:478",
+      "source_index": 478
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -2.0901225115874214,
+      "row_key": "6RP8:H:101:W>E:479",
+      "source_index": 479
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -2.0240376410943997,
+      "row_key": "6RP8:H:101:W>V:480",
+      "source_index": 480
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -2.054299295815299,
+      "row_key": "6RP8:H:101:W>G:481",
+      "source_index": 481
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -0.07574812013898691,
+      "row_key": "6RP8:H:102:L>T:482",
+      "source_index": 482
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -0.06630078430869332,
+      "row_key": "6RP8:H:102:L>A:483",
+      "source_index": 483
+    },
+    {
+      "antigen_cluster": "b2e639e640b13a5598fade654449a7e56758e320487dd2e0d572b201ca5c4682",
+      "pdb_name": "6RP8",
+      "prediction": -0.14699712100732126,
+      "row_key": "6RP8:H:102:L>D:484",
+      "source_index": 484
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.5005483238004708,
+      "row_key": "6XKR:H:101:T>D:485",
+      "source_index": 485
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -1.452305907099083,
+      "row_key": "6XKR:H:103:T>E:486",
+      "source_index": 486
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.913881113126737,
+      "row_key": "6XKR:H:104:F>E:487",
+      "source_index": 487
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.5036535022548614,
+      "row_key": "6XKR:H:101:T>E:488",
+      "source_index": 488
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -1.1500751927026696,
+      "row_key": "6XKR:H:103:T>V:489",
+      "source_index": 489
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.6037438795901122,
+      "row_key": "6XKR:H:104:F>V:490",
+      "source_index": 490
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.3392366996196511,
+      "row_key": "6XKR:H:101:T>V:491",
+      "source_index": 491
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -1.1996260605911182,
+      "row_key": "6XKR:H:103:T>G:492",
+      "source_index": 492
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.6713058747479457,
+      "row_key": "6XKR:H:104:F>G:493",
+      "source_index": 493
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.38969196793842137,
+      "row_key": "6XKR:H:101:T>G:494",
+      "source_index": 494
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.7891132345714287,
+      "row_key": "6XKR:H:104:F>Y:495",
+      "source_index": 495
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.9014636493377124,
+      "row_key": "6XKR:H:106:Y>W:496",
+      "source_index": 496
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -1.240598024774782,
+      "row_key": "6XKR:H:103:T>Y:497",
+      "source_index": 497
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.7534706296046654,
+      "row_key": "6XKR:H:104:F>W:498",
+      "source_index": 498
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.7426655747456253,
+      "row_key": "6XKR:H:106:Y>H:499",
+      "source_index": 499
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.4588672129834852,
+      "row_key": "6XKR:H:101:T>Y:500",
+      "source_index": 500
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -1.2234168578398374,
+      "row_key": "6XKR:H:103:T>W:501",
+      "source_index": 501
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.7678611048146433,
+      "row_key": "6XKR:H:104:F>H:502",
+      "source_index": 502
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -1.1311032002506107,
+      "row_key": "6XKR:H:106:Y>R:503",
+      "source_index": 503
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.43607541912540554,
+      "row_key": "6XKR:H:101:T>W:504",
+      "source_index": 504
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -1.1526306848922858,
+      "row_key": "6XKR:H:103:T>H:505",
+      "source_index": 505
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -1.164484669617893,
+      "row_key": "6XKR:H:104:F>R:506",
+      "source_index": 506
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -1.042193309074261,
+      "row_key": "6XKR:H:106:Y>K:507",
+      "source_index": 507
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.4117319223264392,
+      "row_key": "6XKR:H:101:T>H:508",
+      "source_index": 508
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -1.4629030374727403,
+      "row_key": "6XKR:H:103:T>R:509",
+      "source_index": 509
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.937492137636357,
+      "row_key": "6XKR:H:104:F>K:510",
+      "source_index": 510
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.8810487770452669,
+      "row_key": "6XKR:H:106:Y>S:511",
+      "source_index": 511
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.868498604152855,
+      "row_key": "6XKR:H:101:T>R:512",
+      "source_index": 512
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -1.4131596159219308,
+      "row_key": "6XKR:H:103:T>K:513",
+      "source_index": 513
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.7767344763525424,
+      "row_key": "6XKR:H:104:F>S:514",
+      "source_index": 514
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.8221398884787288,
+      "row_key": "6XKR:H:106:Y>T:515",
+      "source_index": 515
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.6292134514625918,
+      "row_key": "6XKR:H:101:T>K:516",
+      "source_index": 516
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -1.2466047446926596,
+      "row_key": "6XKR:H:103:T>S:517",
+      "source_index": 517
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.631321244607765,
+      "row_key": "6XKR:H:104:F>T:518",
+      "source_index": 518
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.9231288163541287,
+      "row_key": "6XKR:H:106:Y>A:519",
+      "source_index": 519
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.4347192865010367,
+      "row_key": "6XKR:H:101:T>S:520",
+      "source_index": 520
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -1.2401645912962642,
+      "row_key": "6XKR:H:103:T>A:521",
+      "source_index": 521
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.7682980195140527,
+      "row_key": "6XKR:H:104:F>A:522",
+      "source_index": 522
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -1.0296656694034265,
+      "row_key": "6XKR:H:106:Y>D:523",
+      "source_index": 523
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -0.40676743939907123,
+      "row_key": "6XKR:H:101:T>A:524",
+      "source_index": 524
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -1.4986469657979022,
+      "row_key": "6XKR:H:103:T>D:525",
+      "source_index": 525
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -1.0549283536655376,
+      "row_key": "6XKR:H:104:F>D:526",
+      "source_index": 526
+    },
+    {
+      "antigen_cluster": "6df61cedadb868331bdbaf4b5aed0f9065eefcdfa68187fd37c06fbcdc9833e8",
+      "pdb_name": "6XKR",
+      "prediction": -1.0407154942832744,
+      "row_key": "6XKR:H:106:Y>E:527",
+      "source_index": 527
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.7501013798776799,
+      "row_key": "7BEJ:H:97:R>Y:528",
+      "source_index": 528
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.7501013798776803,
+      "row_key": "7BEJ:H:97:R>W:529",
+      "source_index": 529
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -0.5987320235989433,
+      "row_key": "7BEJ:H:99:L>Y:530",
+      "source_index": 530
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -0.8024907432616114,
+      "row_key": "7BEJ:H:99:L>W:531",
+      "source_index": 531
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -0.6177136806056971,
+      "row_key": "7BEJ:H:99:L>H:532",
+      "source_index": 532
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.5126260339801616,
+      "row_key": "7BEJ:H:105:D>Y:533",
+      "source_index": 533
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.4590706232549726,
+      "row_key": "7BEJ:H:105:D>W:534",
+      "source_index": 534
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.216869720088877,
+      "row_key": "7BEJ:H:105:D>H:535",
+      "source_index": 535
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.927542105328645,
+      "row_key": "7BEJ:H:97:R>H:536",
+      "source_index": 536
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.989308020362143,
+      "row_key": "7BEJ:H:97:R>K:537",
+      "source_index": 537
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.9598413112280588,
+      "row_key": "7BEJ:H:97:R>S:538",
+      "source_index": 538
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -0.8125639436929752,
+      "row_key": "7BEJ:H:99:L>R:539",
+      "source_index": 539
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -0.7751622711841439,
+      "row_key": "7BEJ:H:99:L>K:540",
+      "source_index": 540
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -0.5700565608481751,
+      "row_key": "7BEJ:H:99:L>S:541",
+      "source_index": 541
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.5352859847820428,
+      "row_key": "7BEJ:H:105:D>R:542",
+      "source_index": 542
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.4292771327779463,
+      "row_key": "7BEJ:H:105:D>K:543",
+      "source_index": 543
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.1536179330473546,
+      "row_key": "7BEJ:H:105:D>S:544",
+      "source_index": 544
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.95706661365276,
+      "row_key": "7BEJ:H:97:R>T:545",
+      "source_index": 545
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.9511006200122623,
+      "row_key": "7BEJ:H:97:R>A:546",
+      "source_index": 546
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.8709242645996738,
+      "row_key": "7BEJ:H:97:R>D:547",
+      "source_index": 547
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -0.50854715420408,
+      "row_key": "7BEJ:H:99:L>T:548",
+      "source_index": 548
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -0.5647944342653387,
+      "row_key": "7BEJ:H:99:L>A:549",
+      "source_index": 549
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -0.7653829703479402,
+      "row_key": "7BEJ:H:99:L>D:550",
+      "source_index": 550
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.309788654325292,
+      "row_key": "7BEJ:H:105:D>T:551",
+      "source_index": 551
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.1542591555629307,
+      "row_key": "7BEJ:H:105:D>A:552",
+      "source_index": 552
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.2443563263850586,
+      "row_key": "7BEJ:H:105:D>E:553",
+      "source_index": 553
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.9534892732161768,
+      "row_key": "7BEJ:H:97:R>E:554",
+      "source_index": 554
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.9275215502215388,
+      "row_key": "7BEJ:H:97:R>V:555",
+      "source_index": 555
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.9248285813878627,
+      "row_key": "7BEJ:H:97:R>G:556",
+      "source_index": 556
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -0.9575170513516721,
+      "row_key": "7BEJ:H:99:L>E:557",
+      "source_index": 557
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -0.6568166366222707,
+      "row_key": "7BEJ:H:99:L>V:558",
+      "source_index": 558
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -0.9172353591407113,
+      "row_key": "7BEJ:H:99:L>G:559",
+      "source_index": 559
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.3321948236370351,
+      "row_key": "7BEJ:H:105:D>V:560",
+      "source_index": 560
+    },
+    {
+      "antigen_cluster": "ae2a2f03fa89596f57ee3861884caf1f2aaa7230ec2a24f2ed7b44752ce31547",
+      "pdb_name": "7BEJ",
+      "prediction": -1.204455894922029,
+      "row_key": "7BEJ:H:105:D>G:561",
+      "source_index": 561
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.37999277371957324,
+      "row_key": "7JMO:H:97:R>Y:562",
+      "source_index": 562
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.4138045579117243,
+      "row_key": "7JMO:H:97:R>W:563",
+      "source_index": 563
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.38446928954667997,
+      "row_key": "7JMO:H:97:R>H:564",
+      "source_index": 564
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.292000209711189,
+      "row_key": "7JMO:H:99:L>H:565",
+      "source_index": 565
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.369405732539274,
+      "row_key": "7JMO:H:99:L>R:566",
+      "source_index": 566
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.292000209711189,
+      "row_key": "7JMO:H:99:L>K:567",
+      "source_index": 567
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.23403439102513604,
+      "row_key": "7JMO:H:100:E>R:568",
+      "source_index": 568
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.14478779539531758,
+      "row_key": "7JMO:H:100:E>K:569",
+      "source_index": 569
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.13496938788217921,
+      "row_key": "7JMO:H:100:E>S:570",
+      "source_index": 570
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.44835188700457707,
+      "row_key": "7JMO:H:101:R>T:571",
+      "source_index": 571
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.4523401956961468,
+      "row_key": "7JMO:H:101:R>A:572",
+      "source_index": 572
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.5451974269511274,
+      "row_key": "7JMO:H:101:R>D:573",
+      "source_index": 573
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -2.3225325772822094,
+      "row_key": "7JMO:H:102:A>D:574",
+      "source_index": 574
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -2.984131343265078,
+      "row_key": "7JMO:H:102:A>E:575",
+      "source_index": 575
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -2.8940107049656305,
+      "row_key": "7JMO:H:102:A>V:576",
+      "source_index": 576
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.3988212256737369,
+      "row_key": "7JMO:H:97:R>K:577",
+      "source_index": 577
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.42961622332039423,
+      "row_key": "7JMO:H:97:R>S:578",
+      "source_index": 578
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.4224297154808288,
+      "row_key": "7JMO:H:97:R>T:579",
+      "source_index": 579
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.292000209711189,
+      "row_key": "7JMO:H:99:L>S:580",
+      "source_index": 580
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.2915129239298272,
+      "row_key": "7JMO:H:99:L>T:581",
+      "source_index": 581
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.29700220118248516,
+      "row_key": "7JMO:H:99:L>A:582",
+      "source_index": 582
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.1441063506005164,
+      "row_key": "7JMO:H:100:E>T:583",
+      "source_index": 583
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.1473137226980246,
+      "row_key": "7JMO:H:100:E>A:584",
+      "source_index": 584
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.1473137226980246,
+      "row_key": "7JMO:H:100:E>D:585",
+      "source_index": 585
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.4569538131480956,
+      "row_key": "7JMO:H:101:R>E:586",
+      "source_index": 586
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.449324881818988,
+      "row_key": "7JMO:H:101:R>V:587",
+      "source_index": 587
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -1.1729206577783564,
+      "row_key": "7JMO:H:102:A>Y:588",
+      "source_index": 588
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.3499644556879168,
+      "row_key": "7JMO:H:106:D>Y:589",
+      "source_index": 589
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.3442558621186685,
+      "row_key": "7JMO:H:106:D>W:590",
+      "source_index": 590
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.3485739812494224,
+      "row_key": "7JMO:H:106:D>H:591",
+      "source_index": 591
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.4625295101679251,
+      "row_key": "7JMO:H:97:R>A:592",
+      "source_index": 592
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.39003116762228407,
+      "row_key": "7JMO:H:97:R>D:593",
+      "source_index": 593
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.5042943688149613,
+      "row_key": "7JMO:H:97:R>E:594",
+      "source_index": 594
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.8020184296869146,
+      "row_key": "7JMO:H:99:L>D:595",
+      "source_index": 595
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.292000209711189,
+      "row_key": "7JMO:H:99:L>E:596",
+      "source_index": 596
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.292000209711189,
+      "row_key": "7JMO:H:99:L>V:597",
+      "source_index": 597
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.14731372269802456,
+      "row_key": "7JMO:H:100:E>V:598",
+      "source_index": 598
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.5208482345587331,
+      "row_key": "7JMO:H:101:R>Y:599",
+      "source_index": 599
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.3163332982027004,
+      "row_key": "7JMO:H:101:R>W:600",
+      "source_index": 600
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -2.797760769683564,
+      "row_key": "7JMO:H:102:A>W:601",
+      "source_index": 601
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -2.886486032015788,
+      "row_key": "7JMO:H:102:A>H:602",
+      "source_index": 602
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -3.1883294928866577,
+      "row_key": "7JMO:H:102:A>R:603",
+      "source_index": 603
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.34624348208082933,
+      "row_key": "7JMO:H:106:D>R:604",
+      "source_index": 604
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.34808088164793693,
+      "row_key": "7JMO:H:106:D>K:605",
+      "source_index": 605
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.3472812330589746,
+      "row_key": "7JMO:H:106:D>S:606",
+      "source_index": 606
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.383748388543718,
+      "row_key": "7JMO:H:97:R>V:607",
+      "source_index": 607
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.7236689566234029,
+      "row_key": "7JMO:H:99:L>Y:608",
+      "source_index": 608
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.29441880599652637,
+      "row_key": "7JMO:H:99:L>W:609",
+      "source_index": 609
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.35409822623006776,
+      "row_key": "7JMO:H:100:E>Y:610",
+      "source_index": 610
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.14731372269802454,
+      "row_key": "7JMO:H:100:E>W:611",
+      "source_index": 611
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.1446779947175695,
+      "row_key": "7JMO:H:100:E>H:612",
+      "source_index": 612
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.44329394383584353,
+      "row_key": "7JMO:H:101:R>H:613",
+      "source_index": 613
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.44612510335439204,
+      "row_key": "7JMO:H:101:R>K:614",
+      "source_index": 614
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.41260398542984866,
+      "row_key": "7JMO:H:101:R>S:615",
+      "source_index": 615
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -2.930342983214081,
+      "row_key": "7JMO:H:102:A>K:616",
+      "source_index": 616
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -2.795739975724085,
+      "row_key": "7JMO:H:102:A>S:617",
+      "source_index": 617
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -2.8344367680229023,
+      "row_key": "7JMO:H:102:A>T:618",
+      "source_index": 618
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.3483356772245648,
+      "row_key": "7JMO:H:106:D>T:619",
+      "source_index": 619
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.04795976242564518,
+      "row_key": "7JMO:H:106:D>A:620",
+      "source_index": 620
+    },
+    {
+      "antigen_cluster": "66eda7d312ba20a0c4ec7aad4f0ada886dcfcff601382377170ca0a976514362",
+      "pdb_name": "7JMO",
+      "prediction": -0.3442558621186685,
+      "row_key": "7JMO:H:106:D>E:621",
+      "source_index": 621
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.6760540535836337,
+      "row_key": "7KF0:H:102:Y>W:622",
+      "source_index": 622
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.5926358481387155,
+      "row_key": "7KF0:H:102:Y>H:623",
+      "source_index": 623
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.3905393459068015,
+      "row_key": "7KF0:H:103:Y>W:624",
+      "source_index": 624
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.3050316454534813,
+      "row_key": "7KF0:H:103:Y>H:625",
+      "source_index": 625
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.7191786572777142,
+      "row_key": "7KF0:H:104:Y>W:626",
+      "source_index": 626
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.6184850493593274,
+      "row_key": "7KF0:H:104:Y>H:627",
+      "source_index": 627
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.664649943704301,
+      "row_key": "7KF0:H:104:Y>I:628",
+      "source_index": 628
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.8094594379485859,
+      "row_key": "7KF0:H:102:Y>R:629",
+      "source_index": 629
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.7592549110342889,
+      "row_key": "7KF0:H:102:Y>K:630",
+      "source_index": 630
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.7968325907009018,
+      "row_key": "7KF0:H:102:Y>S:631",
+      "source_index": 631
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.24795452762600348,
+      "row_key": "7KF0:H:103:Y>R:632",
+      "source_index": 632
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.30416305698131507,
+      "row_key": "7KF0:H:103:Y>K:633",
+      "source_index": 633
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.391888937614589,
+      "row_key": "7KF0:H:103:Y>S:634",
+      "source_index": 634
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.7638658876417638,
+      "row_key": "7KF0:H:104:Y>K:635",
+      "source_index": 635
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.7513525895342659,
+      "row_key": "7KF0:H:104:Y>S:636",
+      "source_index": 636
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.6514169311794544,
+      "row_key": "7KF0:H:102:Y>T:637",
+      "source_index": 637
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.7184311473597331,
+      "row_key": "7KF0:H:102:Y>A:638",
+      "source_index": 638
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.35485247324805635,
+      "row_key": "7KF0:H:103:Y>T:639",
+      "source_index": 639
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.3937341940655851,
+      "row_key": "7KF0:H:103:Y>A:640",
+      "source_index": 640
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.4284651581216769,
+      "row_key": "7KF0:H:103:Y>D:641",
+      "source_index": 641
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.7201791380907847,
+      "row_key": "7KF0:H:104:Y>T:642",
+      "source_index": 642
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.7524024575407255,
+      "row_key": "7KF0:H:104:Y>A:643",
+      "source_index": 643
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -1.0150142956264898,
+      "row_key": "7KF0:H:104:Y>D:644",
+      "source_index": 644
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.7689132819668563,
+      "row_key": "7KF0:H:102:Y>E:645",
+      "source_index": 645
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.7152023380355257,
+      "row_key": "7KF0:H:102:Y>V:646",
+      "source_index": 646
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.6939646280519297,
+      "row_key": "7KF0:H:102:Y>G:647",
+      "source_index": 647
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.4346074929526015,
+      "row_key": "7KF0:H:103:Y>E:648",
+      "source_index": 648
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.406654699255723,
+      "row_key": "7KF0:H:103:Y>V:649",
+      "source_index": 649
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.44766997404267794,
+      "row_key": "7KF0:H:103:Y>G:650",
+      "source_index": 650
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -1.067700892372921,
+      "row_key": "7KF0:H:104:Y>E:651",
+      "source_index": 651
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.75096291541147,
+      "row_key": "7KF0:H:104:Y>V:652",
+      "source_index": 652
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.8346676086960516,
+      "row_key": "7KF0:H:102:Y>D:653",
+      "source_index": 653
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.690494012273489,
+      "row_key": "7KF0:H:102:Y>I:654",
+      "source_index": 654
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.31876512437809235,
+      "row_key": "7KF0:H:103:Y>I:655",
+      "source_index": 655
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.6285389890700653,
+      "row_key": "7KF0:H:104:Y>R:656",
+      "source_index": 656
+    },
+    {
+      "antigen_cluster": "5b91faef704948ac63caf901b496ec7383e61bf63a9b517857c2aea51722606d",
+      "pdb_name": "7KF0",
+      "prediction": -0.7704948127988924,
+      "row_key": "7KF0:H:104:Y>G:657",
+      "source_index": 657
+    }
+  ],
+  "rows_evaluated": 658,
+  "schema_version": 1,
+  "source_table_sha256": "a7f0c8b8284f5f16d14ab75096c1bd25b2e4eac6a55bcc964bcc5424fbde5f6e"
+}
