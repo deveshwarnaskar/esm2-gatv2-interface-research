@@ -1,5 +1,7 @@
 # Current architecture decision — V14 — 2026-10-08
 
+**Latest empirical decision:** the triadic route published a negative smoke at 2c5711d8218efa6dc465d75e5ed3e4cd6f7d4de2. Its frozen do-not-escalate decision is independently reproduced. See [V14_TRIADIC_SMOKE_INDEPENDENT_VERDICT_20261008.md](V14_TRIADIC_SMOKE_INDEPENDENT_VERDICT_20261008.md). The local-swap route below remains separate; no successful successor is cleared.
+
 **Continuation update:** a distinct triadic V14 route now has production code at 5fdacbe97a739c1d93cddcef7669ed33612d1f75, following its initial proposal at b9d5d7bcbaf5ace31cbe0c855207a2b17ad198f5. Its extra category centering is equivalent to a common score shift under restricted category normalization; full-vocabulary loss is a separate qualification. See [V14_TRIADIC_EQUIVALENCE_VERDICT_20261008.md](V14_TRIADIC_EQUIVALENCE_VERDICT_20261008.md). The local-swap implementation described below remains a separate route. Both have production components; neither has a saved successful empirical result at the inspected heads.
 
 **Concrete current candidate: V14 local-swap registration evidence. Code exists. Historical novelty and practical benefit are unproved. This is a sequence-scoring component that requires supplied geometry; it is not a complete de novo generator or docking engine.**

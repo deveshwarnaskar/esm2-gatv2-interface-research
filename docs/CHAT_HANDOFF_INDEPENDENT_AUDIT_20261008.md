@@ -240,4 +240,14 @@ Pinned concurrent sanity source blob 1fd4f097a0768557a2e281dd0fa06a48cd9a4561 wa
 
 Concurrent implementation update: the triadic branch advanced during audit readback to 5fdacbe97a739c1d93cddcef7669ed33612d1f75. Source triadic_logits.py (blob 9c43ea4545bbbb8204efbf4122d3a70f61a62fe1) was inspected and still satisfies the theorem's category-centering, shared scalar-gate and diagonal-pooling conditions. Both V14 routes now have production components. The triadic gate reports seven focused/160 regression tests with three skips, not independently rerun here. No fitted performance result is saved at the inspected new head. This implementation update is preserved and does not clear the extra-axis novelty rationale.
 
+## Triadic V14 negative empirical checkpoint — 2026-10-08
+
+Triadic branch advanced to 2c5711d8218efa6dc465d75e5ed3e4cd6f7d4de2 with a completed negative smoke. Independent verifier: scripts/research_audit/verify_triadic_smoke_arithmetic.py. Result: results/evidence_identifiability_audit_20261008/triadic_smoke_verification.json. Report: docs/V14_TRIADIC_SMOKE_INDEPENDENT_VERDICT_20261008.md.
+
+Source result blob ef1e1af7c657a6dc105c6693154eab598d4cca7c; SHA-256 82b2635bc8ad91926b9dcc5389b6f33bdcd86fd287f914ab8c8dc1f53a758e9c. Frozen protocol at b3b70e3384771b7c2010067609876f5b029c6c4b, blob b112e4ba6166f47f9888278a16121c29197f5a69. The new split is 234/58, manifest cd6a83b1d2fedac1aedc71efd97e1f938690e2f6528373ed94916b079d39cc13; 49 evaluation families, 153 masks. Do not compare raw losses with the older V12 split.
+
+NLL delta versus standard +0.000845019509 passes <=+0.02; utility delta -0.000025829490351 fails >=+0.005. Both required, so do not escalate. V14 versus base top-1/top-5 are unchanged; base NLL delta ~+4.87e-9, reported CI includes zero. All five saved macro metrics and the rule are independently reconstructed. No fit/bootstrap rerun/split-membership certification/holdout access occurred.
+
+The triadic route is implemented and empirically negative under the frozen recipe. Local-swap V14 is a separate branch; its own outcome is not decided by this result. Category-centering equivalence is a separate mathematical result, not proven cause of the negative smoke. Preserve every prior failure and do not tune this negative result into a claimed original success.
+
 

@@ -2433,4 +2433,14 @@ See [V14_TRIADIC_EQUIVALENCE_VERDICT_20261008.md](docs/V14_TRIADIC_EQUIVALENCE_V
 
 Concurrent implementation update: the triadic branch advanced during audit readback to 5fdacbe97a739c1d93cddcef7669ed33612d1f75. Source triadic_logits.py (blob 9c43ea4545bbbb8204efbf4122d3a70f61a62fe1) was inspected and still satisfies the theorem's category-centering, shared scalar-gate and diagonal-pooling conditions. Both V14 routes now have production components. The triadic gate reports seven focused/160 regression tests with three skips, not independently rerun here. No fitted performance result is saved at the inspected new head. This implementation update is preserved and does not clear the extra-axis novelty rationale.
 
+## 36. Triadic V14 frozen smoke fails independent gate verification (2026-10-08)
+
+The concurrent triadic route published its negative smoke at 2c5711d8218efa6dc465d75e5ed3e4cd6f7d4de2. The exact result blob ef1e1af7c657a6dc105c6693154eab598d4cca7c and SHA-256 82b2635bc8ad91926b9dcc5389b6f33bdcd86fd287f914ab8c8dc1f53a758e9c were verified. All five saved NLL/top-1/top-5 family macros, perplexity conventions, utilities and the frozen rule reproduce.
+
+V14 minus standard actual NLL is +0.000845019509 (passes <=+0.02); registration-utility gain is -0.000025829490351 (fails >=+0.005). Therefore DO_NOT_ESCALATE_UNDER_FROZEN_RULE. V14 versus frozen base top-1/top-5 are unchanged; NLL difference is approximately +4.87e-9 with a reported family interval including zero. The gate moved from zero without demonstrating the required benefit.
+
+This is one seed/one epoch on a newly frozen 234/58 train-derived split (49 family aggregates, 153 masked positions), not the earlier V12 cohort and not independent confirmation. Bootstrap and split membership were not independently certified. This audit performed no fit, new domain predictions or protected-data access. The triadic result does not decide the separate local-swap V14 branch and does not establish why training failed.
+
+See [V14_TRIADIC_SMOKE_INDEPENDENT_VERDICT_20261008.md](docs/V14_TRIADIC_SMOKE_INDEPENDENT_VERDICT_20261008.md), [verify_triadic_smoke_arithmetic.py](scripts/research_audit/verify_triadic_smoke_arithmetic.py) and [triadic_smoke_verification.json](results/evidence_identifiability_audit_20261008/triadic_smoke_verification.json). Preserve the failed rule, the category-centering equivalence qualification, both V14 routes and every earlier negative checkpoint. No novel or empirically successful successor is cleared.
+
 

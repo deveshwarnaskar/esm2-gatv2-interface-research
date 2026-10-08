@@ -87,3 +87,9 @@ Do not advance the triadic route on the rationale that the extra category-axis c
 Both routes now have implemented components under assessment. The local-swap route retains its preceding local-normalization, antisymmetric-kernel and prior-operator qualifications; the triadic route retains the category-centering equivalence qualification. There is still no saved successful V14 performance result at either inspected head. V12's failed advancement rule and V13's rejected exact normalizer remain preserved.
 
 No model fit, new domain prediction, sequence generation, dataset acquisition or protected holdout access occurred in this continuation. Torch production suites were not rerun. This checkpoint completes the mathematical evidence gap identified here; it does not complete scientific validation of an architecture.
+
+## Triadic empirical update — 2026-10-08
+
+The triadic route subsequently published a negative smoke at 2c5711d8218efa6dc465d75e5ed3e4cd6f7d4de2. Independent hash-pinned arithmetic reproduces its frozen do-not-escalate decision: V14 minus standard actual NLL +0.000845019509 passes the +0.02 maximum, but registration-utility gain -0.000025829490351 fails the required +0.005 minimum. V14 versus base top-1/top-5 are unchanged; base NLL difference is approximately +4.87e-9 with a reported interval including zero. The source uses a separate 234/58 train-derived split and 49 evaluation family groups. No bootstrap or split-membership certification was performed here.
+
+The triadic route is now implemented but empirically rejected for escalation under its frozen recipe. The category-centering equivalence remains a separate mathematical finding and is not established as the cause of failure. The local-swap V14 route remains distinct. See [V14_TRIADIC_SMOKE_INDEPENDENT_VERDICT_20261008.md](V14_TRIADIC_SMOKE_INDEPENDENT_VERDICT_20261008.md).
