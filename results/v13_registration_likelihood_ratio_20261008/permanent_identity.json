@@ -1,0 +1,67 @@
+{
+  "all_identity_checks_pass": true,
+  "biological_model_fit": false,
+  "checks": [
+    {
+      "abs_error": 1.1102230246251565e-16,
+      "brute_logmeanexp": 0.02493631089192272,
+      "m": 2,
+      "permanent_identity": 0.02493631089192283,
+      "permutations": 2
+    },
+    {
+      "abs_error": 4.440892098500626e-16,
+      "brute_logmeanexp": 0.6028309926251456,
+      "m": 3,
+      "permanent_identity": 0.6028309926251452,
+      "permutations": 6
+    },
+    {
+      "abs_error": 5.551115123125783e-16,
+      "brute_logmeanexp": -0.29573364186154294,
+      "m": 4,
+      "permanent_identity": -0.2957336418615424,
+      "permutations": 24
+    },
+    {
+      "abs_error": 3.3306690738754696e-16,
+      "brute_logmeanexp": -0.1309305235525159,
+      "m": 5,
+      "permanent_identity": -0.13093052355251622,
+      "permutations": 120
+    },
+    {
+      "abs_error": 6.661338147750939e-16,
+      "brute_logmeanexp": 0.03929996198238839,
+      "m": 6,
+      "permanent_identity": 0.03929996198238772,
+      "permutations": 720
+    },
+    {
+      "abs_error": 5.551115123125783e-16,
+      "brute_logmeanexp": 0.04423365678213165,
+      "m": 7,
+      "permanent_identity": 0.04423365678213109,
+      "permutations": 5040
+    }
+  ],
+  "decision": "EXACT_FULL_PERMUTATION_LOG_PARTITION_IS_A_PERMANENT_PROBLEM",
+  "factorial_orbit_sizes": {
+    "10": 3628800,
+    "12": 479001600,
+    "15": 1307674368000,
+    "20": 2432902008176640000,
+    "6": 720,
+    "8": 40320
+  },
+  "identity": "Z = mean_pi exp(mean_k A[pi(k),k]) = perm(exp(A/M))/M!",
+  "interpretation": [
+    "The exact V13 one-to-one matched-registration null is a matrix permanent partition function.",
+    "Exact brute-force permutation enumeration grows factorially; standard exact permanent algorithms remain exponential in neighbourhood size.",
+    "Approximating or replacing this null would define a different computational architecture and must be audited separately before fitting."
+  ],
+  "max_abs_identity_error": 6.661338147750939e-16,
+  "novelty_claim": "NONE",
+  "schema_version": 1,
+  "seed": 31
+}
