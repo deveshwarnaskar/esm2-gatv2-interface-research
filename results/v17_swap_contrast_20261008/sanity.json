@@ -1,0 +1,44 @@
+{
+  "all_assertions_pass": true,
+  "assertions": {
+    "additive_pair_representation_annihilated": true,
+    "both_gates_have_first_step_signal": true,
+    "genuine_interaction_survives": true,
+    "joint_edge_relabeling_invariant": true,
+    "one_edge_swap_zero_base_can_survive": true,
+    "quadratic_pair_count": true,
+    "swap_gate_zero_exact_base_fallback": true,
+    "swap_vector_not_just_base_rescaling": true,
+    "two_edge_target_swap_flips_vector_exactly": true,
+    "zero_start_identity": true
+  },
+  "biological_model_fit": false,
+  "checks": {
+    "additive_aggregate_norm": 2.6347702906598503e-16,
+    "additive_max_abs_pair_contrast": 8.881784197001252e-16,
+    "base_gate_first_step_gradient_proxy_norm": 2.767161847477064,
+    "base_swap_cosine_abs": 0.2493655888511406,
+    "expected_unordered_pair_count": 10,
+    "genuine_interaction_aggregate_norm": 0.5885307858973977,
+    "joint_relabel_aggregate_error": 5.551115123125783e-17,
+    "neighborhood_size": 5,
+    "one_edge_base_norm": 1.962085794852195,
+    "one_edge_swap_norm": 0.0,
+    "swap_gate_first_step_gradient_proxy_norm": 0.5885307858973977,
+    "swap_gate_zero_base_recovery_error": 0.0,
+    "swap_orthogonal_fraction_to_base": 0.9684094191492171,
+    "two_edge_contrast_norm": 1.3041252622496073,
+    "two_edge_swap_sign_flip_error": 2.220446049250313e-16,
+    "unordered_pair_count": 10,
+    "zero_start_identity_error": 0.0
+  },
+  "interpretation": [
+    "The local vector swap contrast cancels additive feature-only and geometry-only pair representations exactly.",
+    "The M=2 interaction survives and flips sign under the only nontrivial target-feature swap, avoiding V15's diagonal-softmax blindness.",
+    "The vector branch can add a direction not obtainable by scalar rescaling of the ordinary base vector.",
+    "Mixed finite differences and interaction contrasts are generic prior art; this verifier establishes neither protein-design usefulness nor historical novelty."
+  ],
+  "novelty_claim": "NONE",
+  "schema_version": 1,
+  "seed": 17
+}
