@@ -9,11 +9,15 @@ This finding is an operator-level equivalence, not a biological result. It does 
 | Route | Pinned branch/head | Actual state |
 |---|---|---|
 | Local-swap registration evidence | `research/v14-local-swap-registration-20261008`, `8a44de502119654b30028454c8ee7cdb70938169` | Production component and separately frozen smoke protocol; no new saved performance result at inspected head |
-| Triadic registration logits | `research/v14-triadic-registration-logits-20261008`, `b9d5d7bcbaf5ace31cbe0c855207a2b17ad198f5` | Architecture note, NumPy verifier and synthetic sanity result; no production component or fitted result present in that route's tree |
+| Triadic registration logits | `research/v14-triadic-registration-logits-20261008`, `5fdacbe97a739c1d93cddcef7669ed33612d1f75` | Production component now added; reported software passes, no saved fitted performance result at inspected head |
 
 The earlier current-architecture document describes the local-swap route. A newer commit on the triadic route does not establish that it replaces the local-swap implementation. Preserve both branches and describe them explicitly.
 
-Triadic source pins:
+The initial proposal and verifier were audited at `b9d5d7bcbaf5ace31cbe0c855207a2b17ad198f5`. During readback, the concurrent route advanced to `5fdacbe97a739c1d93cddcef7669ed33612d1f75`. Source inspection of `src/interface_esm/triadic_logits.py`, blob `9c43ea4545bbbb8204efbf4122d3a70f61a62fe1`, confirms category centering, diagonal mean pooling and one shared scalar gate, followed by a second redundant subtraction of the residual category mean. The equivalence conditions still apply. The wrapper returns vocabulary logits and takes a supplied graph.
+
+The new implementation-gate document, blob `fe7414d70d17c510afd492d0e714bc46f315bfe7`, reports seven focused tests and 160 repository tests with three skips. These are concurrent reports, not independently rerun here. Adding production code changes the route's implementation status; it does not remove the mathematical qualification or establish practical benefit.
+
+Initial triadic proposal/verifier source pins:
 - `docs/V14_TRIADIC_REGISTRATION_LOGIT_AUDIT_20261008.md`: Git blob `b9e4279157718d2fcfcbd84b47021997edb5cdf0`.
 - `scripts/research_audit/verify_v14_triadic_registration_logits.py`: Git blob `1fd4f097a0768557a2e281dd0fa06a48cd9a4561`, SHA-256 `0b61b5460bd4c7bc7b377dc5fb34ec1cb1fb4e182c5506b61c62ac124a7e23ed`.
 - `results/v14_triadic_registration_logits_20261008/sanity.json`: Git blob `70f9fe1589d79d2dd5cf96188e604b742a364820`.
@@ -78,8 +82,8 @@ python scripts/research_audit/audit_category_centering_equivalence.py \
 
 Generic interaction purification is prior art: Lengerich et al., AISTATS 2020, [Purifying Interaction Effects with the Functional ANOVA](https://proceedings.mlr.press/v108/lengerich20a/lengerich20a.pdf), Sections 3–5. The category-centering equivalence above is an independent deduction from the proposal's linear pooling and the softmax definition; it is not a theorem claimed from that paper. Neither establishes an identical historical domain-specific composition.
 
-Do not advance the triadic route on the rationale that the extra category-axis centering alone creates a stronger relative-category predictor. Retain its source and positive mathematical results with this qualification. It is a proposal, not a completed new model.
+Do not advance the triadic route on the rationale that the extra category-axis centering alone creates a stronger relative-category predictor. Retain its source and positive mathematical results with this qualification. Its specification and production component now exist; validated historical originality and practical benefit remain unproved.
 
-The separately implemented local-swap route remains the current implemented candidate under assessment, with its preceding local-normalization, antisymmetric-kernel and prior-operator qualifications. There is still no saved successful V14 performance result at either inspected head. V12's failed advancement rule and V13's rejected exact normalizer remain preserved.
+Both routes now have implemented components under assessment. The local-swap route retains its preceding local-normalization, antisymmetric-kernel and prior-operator qualifications; the triadic route retains the category-centering equivalence qualification. There is still no saved successful V14 performance result at either inspected head. V12's failed advancement rule and V13's rejected exact normalizer remain preserved.
 
 No model fit, new domain prediction, sequence generation, dataset acquisition or protected holdout access occurred in this continuation. Torch production suites were not rerun. This checkpoint completes the mathematical evidence gap identified here; it does not complete scientific validation of an architecture.

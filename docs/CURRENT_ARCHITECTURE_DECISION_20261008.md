@@ -1,6 +1,6 @@
 # Current architecture decision — V14 — 2026-10-08
 
-**Continuation update:** a separate triadic V14 proposal now exists at b9d5d7bcbaf5ace31cbe0c855207a2b17ad198f5. Its extra category centering is equivalent to a common score shift under restricted category normalization; full-vocabulary loss is a separate qualification. See [V14_TRIADIC_EQUIVALENCE_VERDICT_20261008.md](V14_TRIADIC_EQUIVALENCE_VERDICT_20261008.md). The implemented local-swap route described below remains distinct. Neither route has a saved successful empirical result at the inspected heads.
+**Continuation update:** a distinct triadic V14 route now has production code at 5fdacbe97a739c1d93cddcef7669ed33612d1f75, following its initial proposal at b9d5d7bcbaf5ace31cbe0c855207a2b17ad198f5. Its extra category centering is equivalent to a common score shift under restricted category normalization; full-vocabulary loss is a separate qualification. See [V14_TRIADIC_EQUIVALENCE_VERDICT_20261008.md](V14_TRIADIC_EQUIVALENCE_VERDICT_20261008.md). The local-swap implementation described below remains a separate route. Both have production components; neither has a saved successful empirical result at the inspected heads.
 
 **Concrete current candidate: V14 local-swap registration evidence. Code exists. Historical novelty and practical benefit are unproved. This is a sequence-scoring component that requires supplied geometry; it is not a complete de novo generator or docking engine.**
 

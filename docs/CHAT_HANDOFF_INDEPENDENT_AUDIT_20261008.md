@@ -238,4 +238,6 @@ Crucial boundary: objectives.py masked_loss is full-vocabulary cross entropy; ba
 
 Pinned concurrent sanity source blob 1fd4f097a0768557a2e281dd0fa06a48cd9a4561 was hash-verified and executed. All saved assertions reproduced with max numeric difference 2.78e-17, not byte-identical numerical output. Generic fANOVA prior paper was checked. Neither route has proved originality or practical benefit. No new fit, domain predictions or holdout access; Torch suite not rerun. Preserve both branches and their separate stage meanings.
 
+Concurrent implementation update: the triadic branch advanced during audit readback to 5fdacbe97a739c1d93cddcef7669ed33612d1f75. Source triadic_logits.py (blob 9c43ea4545bbbb8204efbf4122d3a70f61a62fe1) was inspected and still satisfies the theorem's category-centering, shared scalar-gate and diagonal-pooling conditions. Both V14 routes now have production components. The triadic gate reports seven focused/160 regression tests with three skips, not independently rerun here. No fitted performance result is saved at the inspected new head. This implementation update is preserved and does not clear the extra-axis novelty rationale.
+
 

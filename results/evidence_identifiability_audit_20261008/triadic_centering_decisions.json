@@ -51,7 +51,7 @@
     "all_genuine_three_way_terms_survive_pooling": "false; explicit nonzero pure-tensor null witness",
     "exact_composition_historical_priority": "unproved",
     "domain_benefit": "not tested",
-    "production_stage": "triadic proposal and mathematical verifier only at pinned head",
+    "production_stage": "production component added at latest observed head; no saved fitted performance result",
     "promotion_on_extra_axis_novelty_alone": "do not promote"
   },
   "preserved_implemented_route": {
@@ -71,5 +71,25 @@
   "new_fit": false,
   "new_domain_predictions": false,
   "holdout_access": false,
-  "production_torch_suite_rerun": false
+  "production_torch_suite_rerun": false,
+  "latest_observed_head": "5fdacbe97a739c1d93cddcef7669ed33612d1f75",
+  "latest_source_pins": [
+    {
+      "commit": "5fdacbe97a739c1d93cddcef7669ed33612d1f75",
+      "path": "src/interface_esm/triadic_logits.py",
+      "git_blob_sha": "9c43ea4545bbbb8204efbf4122d3a70f61a62fe1"
+    },
+    {
+      "commit": "5fdacbe97a739c1d93cddcef7669ed33612d1f75",
+      "path": "docs/V14_PRODUCTION_IMPLEMENTATION_GATE_20261008.md",
+      "git_blob_sha": "fe7414d70d17c510afd492d0e714bc46f315bfe7"
+    }
+  ],
+  "latest_reported_software_checks": {
+    "focused_pass": 7,
+    "regression_pass": 160,
+    "skipped": 3,
+    "independently_rerun": false
+  },
+  "latest_source_preserves_equivalence_conditions": true
 }

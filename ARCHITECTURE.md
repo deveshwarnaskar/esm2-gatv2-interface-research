@@ -2431,4 +2431,6 @@ Independent anonymous checks: 360 probability cases, 12 rank checks and five fin
 
 See [V14_TRIADIC_EQUIVALENCE_VERDICT_20261008.md](docs/V14_TRIADIC_EQUIVALENCE_VERDICT_20261008.md), [audit_category_centering_equivalence.py](scripts/research_audit/audit_category_centering_equivalence.py) and [category_centering_equivalence.json](results/evidence_identifiability_audit_20261008/category_centering_equivalence.json). Preserve both concurrent branches, previous failures and all sealed data. No new fitting or domain predictions occurred. The implemented local-swap route remains an assessment candidate; the triadic route is not promoted on extra-centering novelty alone.
 
+Concurrent implementation update: the triadic branch advanced during audit readback to 5fdacbe97a739c1d93cddcef7669ed33612d1f75. Source triadic_logits.py (blob 9c43ea4545bbbb8204efbf4122d3a70f61a62fe1) was inspected and still satisfies the theorem's category-centering, shared scalar-gate and diagonal-pooling conditions. Both V14 routes now have production components. The triadic gate reports seven focused/160 regression tests with three skips, not independently rerun here. No fitted performance result is saved at the inspected new head. This implementation update is preserved and does not clear the extra-axis novelty rationale.
+
 
