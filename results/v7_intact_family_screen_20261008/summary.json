@@ -1,0 +1,58 @@
+{
+  "counts": {
+    "anchor_alignments_run": 500631,
+    "anchor_clean_accessions": 267,
+    "anchor_pair_checks": 1189625,
+    "anchor_sequence_count": 3875,
+    "anchor_tainted_accessions": 40,
+    "candidate_sign_reversal_units": 526,
+    "clean_mutated_protein_family_components": 57,
+    "clean_mutated_proteins": 59,
+    "clean_mutation_publication_cases": 87,
+    "clean_partner_family_components": 124,
+    "clean_partner_proteins": 151,
+    "clean_sign_reversal_units": 167,
+    "data_connected_components": 41,
+    "excluded_cases": 31,
+    "mutation_family_alignments_run": 1112,
+    "mutation_family_pair_checks": 1711,
+    "needed_resolved_accessions": 307,
+    "partner_family_alignments_run": 6954,
+    "partner_family_pair_checks": 11325,
+    "resolved_all_uniprot_cases": 126,
+    "source_cases": 157
+  },
+  "decision": "family-separated sign-reversal benchmark is feasible; structure and exact-collision gates remain",
+  "gate_conditions": {
+    "at_least_12_partner_family_components": true,
+    "at_least_20_clean_cases": true,
+    "at_least_8_mutated_family_components": true,
+    "confirmation_split_feasible": true
+  },
+  "homology_rule": {
+    "embedded_domain_identity": 0.4,
+    "embedded_domain_longer_coverage": 0.4,
+    "embedded_domain_min_aligned": 40,
+    "embedded_domain_shorter_coverage": 0.8,
+    "gap_extension": -0.5,
+    "gap_open": -10.0,
+    "length_ratio_prefilter": 0.4,
+    "matrix": "BLOSUM62",
+    "whole_chain_coverage_both": 0.8,
+    "whole_chain_identity": 0.3
+  },
+  "minimums": {
+    "clean_cases": 20,
+    "confirmation_mutated_families": 3,
+    "confirmation_partner_families": 4,
+    "mutated_family_components": 8,
+    "partner_family_components": 12,
+    "remaining_mutated_families": 5,
+    "remaining_partner_families": 8
+  },
+  "model_outputs_read": false,
+  "novelty_claim": "NONE",
+  "schema_version": 1,
+  "score_blind_family_screen": true,
+  "status": "V7_INTACT_FAMILY_GATE_PASS"
+}

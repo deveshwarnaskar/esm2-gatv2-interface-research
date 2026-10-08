@@ -5,6 +5,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import multiprocessing as mp
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -86,6 +87,46 @@ def homologous(a: str, b: str, aligner: PairwiseAligner):
         "whole_chain": bool(whole_chain),
         "embedded_domain": bool(embedded_domain),
     }
+
+
+_WORKER_ANCHORS = None
+_WORKER_ALIGNER = None
+
+
+def _init_anchor_worker(anchor_items):
+    global _WORKER_ANCHORS, _WORKER_ALIGNER
+    _WORKER_ANCHORS = anchor_items
+    _WORKER_ALIGNER = PairwiseAligner(
+        mode="local",
+        substitution_matrix=substitution_matrices.load("BLOSUM62"),
+        open_gap_score=-10,
+        extend_gap_score=-0.5,
+    )
+
+
+def _screen_accession(item):
+    accession, sequence = item
+    hits = []
+    alignments = 0
+    for anchor_sequence, labels in _WORKER_ANCHORS:
+        if min(len(sequence), len(anchor_sequence)) / max(len(sequence), len(anchor_sequence)) < 0.40:
+            continue
+        alignments += 1
+        stats = homologous(sequence, anchor_sequence, _WORKER_ALIGNER)
+        if stats:
+            hits.append(
+                {
+                    "anchor_labels": labels,
+                    "anchor_sequence_sha256": hashlib.sha256(anchor_sequence.encode()).hexdigest(),
+                    **stats,
+                }
+            )
+    return accession, {
+        "sequence_sha256": hashlib.sha256(sequence.encode()).hexdigest(),
+        "length": len(sequence),
+        "anchor_tainted": bool(hits),
+        "anchor_hits": hits,
+    }, alignments
 
 
 class DSU:
@@ -179,6 +220,7 @@ def main() -> None:
     parser.add_argument("--cases", required=True)
     parser.add_argument("--sequences", required=True)
     parser.add_argument("--outdir", required=True)
+    parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
 
     cases = json.loads(Path(args.cases).read_text())["examples"]
@@ -269,31 +311,25 @@ def main() -> None:
         needed_accessions.update(accessions)
 
     # Screen each unique candidate sequence exactly once against the protected history.
+    # Multiprocessing only changes runtime; every worker uses the same frozen homology function.
     sequence_screen = {}
-    anchor_pair_checks = anchor_alignments = 0
-    for accession in sorted(needed_accessions):
-        sequence = sequences[accession]
-        hits = []
-        for anchor_sequence, labels in anchor_items:
-            anchor_pair_checks += 1
-            if min(len(sequence), len(anchor_sequence)) / max(len(sequence), len(anchor_sequence)) < 0.40:
-                continue
-            anchor_alignments += 1
-            stats = homologous(sequence, anchor_sequence, aligner)
-            if stats:
-                hits.append(
-                    {
-                        "anchor_labels": labels,
-                        "anchor_sequence_sha256": hashlib.sha256(anchor_sequence.encode()).hexdigest(),
-                        **stats,
-                    }
-                )
-        sequence_screen[accession] = {
-            "sequence_sha256": hashlib.sha256(sequence.encode()).hexdigest(),
-            "length": len(sequence),
-            "anchor_tainted": bool(hits),
-            "anchor_hits": hits,
-        }
+    anchor_pair_checks = len(needed_accessions) * len(anchor_items)
+    anchor_alignments = 0
+    screen_items = [(accession, sequences[accession]) for accession in sorted(needed_accessions)]
+    if args.workers > 1:
+        context = mp.get_context("fork")
+        with context.Pool(
+            processes=args.workers,
+            initializer=_init_anchor_worker,
+            initargs=(anchor_items,),
+        ) as pool:
+            screened_rows = pool.map(_screen_accession, screen_items)
+    else:
+        _init_anchor_worker(anchor_items)
+        screened_rows = [_screen_accession(item) for item in screen_items]
+    for accession, row, alignments in screened_rows:
+        sequence_screen[accession] = row
+        anchor_alignments += alignments
 
     units = []
     clean_case_keys = set()
