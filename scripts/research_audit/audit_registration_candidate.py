@@ -148,6 +148,15 @@ def boundary_checks():
         return float(contrast(silu(a[:, None]+b[None, :])[:, :, None])[0])
     small, large = scalar_nonlinear(1., 1.), scalar_nonlinear(2., 2.)
     assert abs(large-4*small)>0.1
+    # A zero-mean hidden correction need not have a zero-mean probability effect.
+    two = np.array([[1., -1.], [-1., 1.]])[:, :, None]
+    corrections = [float(contrast(two[np.array(p)])[0])
+                   for p in itertools.permutations(range(2))]
+    sigmoid = lambda x: float(1/(1+np.exp(-x)))
+    base_probability = sigmoid(1.)
+    mean_probability = float(np.mean([sigmoid(1.+c) for c in corrections]))
+    assert abs(np.mean(corrections))<1e-12
+    assert abs(mean_probability-base_probability)>0.01
     return {
         "nonzero_centered_interaction_can_have_zero_observed_readout": {"matrix_norm": float(np.linalg.norm(hidden)), "observed_readout": invisible.tolist(), "reassigned_readout": changed.tolist()},
         "readout_dimension_checks": ranks,
@@ -155,6 +164,7 @@ def boundary_checks():
         "independent_binary_sample": {"slots": 3, "enumerated_samples": len(independent), "mean": float(np.mean(independent)), "standard_deviation": float(np.std(independent)), "maximum_absolute_realization": float(np.max(np.abs(independent)))},
         "normalized_attention_boundary": {"mean_of_ratios": mean_ratios, "ratio_of_means": ratio_means, "difference": abs(mean_ratios-ratio_means), "pair_pooling_is_full_normalized_attention_orbit": False},
         "nonlinear_not_fixed_scalar_bilinear": {"small_input_contrast": small, "doubled_input_contrast": large, "bilinear_prediction": 4*small, "fixed_raw_scalar_bilinear_equivalence": False},
+        "downstream_probability_boundary": {"orbit_mean_correction": float(np.mean(corrections)), "base_probability": base_probability, "orbit_mean_probability": mean_probability, "probability_change": abs(mean_probability-base_probability), "zero_mean_hidden_implies_zero_mean_probability_effect": False},
     }
 
 

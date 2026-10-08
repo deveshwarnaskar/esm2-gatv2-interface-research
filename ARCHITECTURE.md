@@ -2363,3 +2363,42 @@ No domain model fitting, domain predictions, original holdout or V8 confirmation
 evaluation occurred. The remaining need is an explicit nontrivial
 feature-sharing or learning rule and its exact closest-method comparison.
 
+## 32. Concurrent registration candidate independently reviewed, 8 October 2026
+
+The four-operator result above remains valid for its own checkpoint. A live
+branch inspection subsequently found newer V9/V10/V11 eliminations and the
+V12 registration-constrained candidate at
+research/v12-counterfactual-geometry-residual-20261008,
+b8f9242c08dce76b08c271bada8e03ced0b8bc77. This independent branch has not
+copied, changed or trained that production block.
+
+The current concrete composition uses a shared nonlinear incoming-feature by
+geometry-slot pair matrix. Its residual is the observed pair diagonal mean
+minus the all-pair mean, with a zero-start gate inside the existing model.
+Additive feature-only and geometry-only messages cancel exactly.
+Read [the independent verdict](docs/REGISTRATION_CANDIDATE_INDEPENDENT_VERDICT_20261008.md).
+
+The O(M^2) identity is exact for the production mean-pooled pair function.
+It is not a general replacement for a full normalized-attention permutation
+orbit. The readout can miss nonzero interactions; uniform empirical centering
+is not statistical independence, probability calibration or a causal guarantee.
+An independent five-seed NumPy audit verifies the stated identities and these
+boundary witnesses. Production Torch tests were inspected as reported by the
+concurrent branch, not rerun here.
+
+New primary comparisons include neural double-centering disclosure
+US20240362420A1 and pinned official Deep Graph Infomax code, alongside functional
+ANOVA, HSIC and LM-Design. Generic operator, neural-centering and feature-shuffle
+priority are rejected. No identical narrow composition was found in this
+bounded inspected set; retain V12 as a research hypothesis, not novelty clearance
+or demonstrated empirical benefit. During verification the concurrent branch
+advanced to 3530b3bc7e813a160fba223321f9a0b662b0aa22 with a negative frozen smoke.
+Independent saved-mean/gate arithmetic agrees: registration-utility difference
+is 0.0000004579591 versus the required 0.005. Escalation is blocked under that
+recipe. No run or threshold was changed by this audit. No empirically supported
+successor is cleared; historical composition originality remains unproved.
+
+Original negative studies, protected holds and all concurrent branches remain
+preserved. Historical originality and benchmark usefulness are separate claims.
+
+

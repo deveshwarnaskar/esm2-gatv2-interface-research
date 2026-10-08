@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-08",
+  "status": "saved_smoke_arithmetic_verified",
+  "source_commit": "3530b3bc7e813a160fba223321f9a0b662b0aa22",
+  "result_path": "results/v12_nested_smoke_20261008_3196a8ba/result.json",
+  "result_blob_sha": "e1bdf0868e2cd4ca82ee8090300052f8b52f89b3",
+  "config_blob_sha": "ae6c51bae0210ea4fcf1b04cc196c2964e99d2ba",
+  "checks": [
+    {
+      "metric": "base",
+      "n_families": 43,
+      "recomputed": 2.779962079271526,
+      "reported": 2.7799620792715256,
+      "error": 4.440892098500626e-16
+    },
+    {
+      "metric": "standard_actual",
+      "n_families": 43,
+      "recomputed": 2.7799630149258334,
+      "reported": 2.7799630149258334,
+      "error": 0
+    },
+    {
+      "metric": "standard_rolled",
+      "n_families": 43,
+      "recomputed": 2.7799634019929838,
+      "reported": 2.7799634019929838,
+      "error": 0
+    },
+    {
+      "metric": "v12_actual",
+      "n_families": 43,
+      "recomputed": 2.7799609299513985,
+      "reported": 2.7799609299513985,
+      "error": 0
+    },
+    {
+      "metric": "v12_rolled",
+      "n_families": 43,
+      "recomputed": 2.7799617749776027,
+      "reported": 2.7799617749776027,
+      "error": 0
+    }
+  ],
+  "v12_minus_standard_actual_family_nll": -0.0000020849744348794275,
+  "registration_utilities": {
+    "standard": 3.870671503314327e-7,
+    "v12": 8.45026204121524e-7
+  },
+  "v12_minus_standard_registration_utility": 4.579590537900913e-7,
+  "escalation_thresholds": {
+    "maximum_nll_delta": 0.02,
+    "minimum_utility_delta": 0.005
+  },
+  "decision": {
+    "first": true,
+    "second": false,
+    "escalate": false
+  },
+  "scope": "recompute saved family-macro means and gate arithmetic only; do not rerun fitting or certify split membership from aggregate flags",
+  "new_fit": false,
+  "new_predictions": false,
+  "holdout_access": false
+}

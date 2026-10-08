@@ -165,3 +165,49 @@ resolve the failed structure gate, probability anchor or unseen-input panel
 contract. Do not treat query-plan rank as evidence of empirical support in an
 unseen group, or repeat domain experiments to prove historical originality.
 
+## Concurrent V12 candidate independently audited, 2026-10-08
+
+Live branch inventory now includes V9/V10/V11 eliminations plus production V12
+at research/v12-counterfactual-geometry-residual-20261008,
+b8f9242c08dce76b08c271bada8e03ced0b8bc77. Inspect fresh heads before continuing.
+Do not treat Section 31's prior four-operator checkpoint as the end of all
+concurrent mechanism work.
+
+Read docs/REGISTRATION_CANDIDATE_INDEPENDENT_VERDICT_20261008.md and Section 32
+of ARCHITECTURE.md. V12 is the inspected concrete composition candidate, with
+a shared nonlinear feature-by-slot pair function and observed-diagonal-minus-
+all-pair-mean residual. It has concurrent production implementation/test evidence;
+this branch only adds independent generic NumPy probes and claim review.
+
+Five anonymous seeds passed exhaustive permutation identities for sizes 2–5,
+additive nulls, signed-measure equivalence, ordering invariance and finite-
+difference formula comparisons. First independent checkpoint:
+1c101f88bd99f0fb9d179f8caa84a6f71bcb0b19. The final result also checks decoded
+probability nonlinearity. It does not execute production Torch or score domain data.
+
+New neural prior: US20240362420A1 double-centers distance matrices inside an
+attention construction; not an identical registration decoder. Pinned DGI
+PetarV-/DGI@61baf67d7052905c77bdeb28c22926f04e182362 shares one encoder for
+actual/shuffled features on fixed adjacency but uses contrastive training, not
+hard orbit subtraction at inference. HSIC/fANOVA and LM-Design comparisons
+are scoped in registration_candidate_prior_art.json.
+
+Preserve these limits: fast production pair pooling is not equivalent to full
+normalized-attention orbit; zero readout can miss interactions; empirical
+uniform centering is neither statistical independence nor probability calibration.
+Generic operator/neural-centering/feature-shuffle novelty is rejected. Exact
+local composition remains a hypothesis; global priority and usefulness unproved.
+
+During verification the concurrent branch advanced to
+3530b3bc7e813a160fba223321f9a0b662b0aa22 with completed negative smoke evidence.
+Production source/tests are unchanged. All five saved macro means and escalation
+arithmetic are independently reconstructed in registration_candidate_smoke_arithmetic.json.
+NLL delta passes, utility delta 0.0000004579591 fails the required 0.005, so the
+frozen conjunction is false. No immediate escalation is supported. This check
+does not rerun training/bootstrap or independently certify split membership.
+Do not duplicate or rescue the completed run or change its thresholds. A later
+attribution study would need same-pair-function uncentered and bilinear controls;
+those do not retroactively change this freeze. No production code, domain
+training, new prediction or protected holdout access was added by this audit.
+
+
