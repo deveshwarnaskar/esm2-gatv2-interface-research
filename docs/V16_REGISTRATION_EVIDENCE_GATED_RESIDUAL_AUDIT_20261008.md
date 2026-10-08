@@ -32,9 +32,9 @@ Define the observed-assignment interaction statistic
 
 Normalize it only by the magnitude of the same centered interaction table:
 
-`z_i = e_i / sqrt(mean(C_i^2) + eps)`,
+`rho_i = tanh(e_i / (1 + sqrt(mean(C_i^2))))`.
 
-`rho_i = tanh(z_i)`.
+This is the pre-fit amended normalization recorded in `V16_EVIDENCE_NORMALIZATION_AMENDMENT_20261008.md`; it preserves weak-interaction magnitude instead of collapsing every nonzero two-edge interaction to nearly the same normalized strength.
 
 The V16 update is
 

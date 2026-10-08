@@ -19,11 +19,11 @@ def double_center(s):
     return s - s.mean(1, keepdims=True) - s.mean(0, keepdims=True) + s.mean()
 
 
-def evidence(s, eps=1e-8):
+def evidence(s):
     c = double_center(s)
     e = float(np.diag(c).mean())
-    rms = float(np.sqrt(np.mean(c * c) + eps))
-    z = e / rms
+    rms = float(np.sqrt(np.mean(c * c)))
+    z = e / (1.0 + rms)
     return float(np.tanh(z)), e, rms, c
 
 

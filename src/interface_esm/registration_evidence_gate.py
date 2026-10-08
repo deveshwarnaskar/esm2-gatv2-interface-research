@@ -25,15 +25,11 @@ class RegistrationEvidenceGatedAdapter(nn.Module):
         edge_dim: int = 16,
         hidden_dim: int = 64,
         mode: str = "evidence",
-        evidence_eps: float = 1e-8,
     ):
         super().__init__()
         if mode not in {"evidence", "constant"}:
             raise ValueError("mode must be evidence or constant")
-        if evidence_eps <= 0:
-            raise ValueError("evidence_eps must be positive")
         self.mode = mode
-        self.evidence_eps = float(evidence_eps)
         self.query = nn.Linear(dim, hidden_dim, bias=False)
         self.key = nn.Linear(dim, hidden_dim, bias=False)
         self.edge = nn.Linear(edge_dim, hidden_dim, bias=False)
@@ -61,13 +57,13 @@ class RegistrationEvidenceGatedAdapter(nn.Module):
         return self.score(F.leaky_relu(joint, negative_slope=0.2)).squeeze(-1)
 
     def _evidence_from_matrix(self, matrix: Tensor) -> Tensor:
-        """Bounded observed-assignment interaction evidence in [-1,1]."""
+        """Bounded assignment evidence that preserves weak-interaction magnitude."""
         if matrix.shape[0] < 2:
             return matrix.new_zeros(())
         centered = double_center_scores(matrix)
         observed = centered.diagonal().mean()
-        rms = (centered.square().mean() + self.evidence_eps).sqrt()
-        return (observed / rms).tanh()
+        rms = centered.square().mean().sqrt()
+        return (observed / (1.0 + rms)).tanh()
 
     def registration_evidence(
         self,

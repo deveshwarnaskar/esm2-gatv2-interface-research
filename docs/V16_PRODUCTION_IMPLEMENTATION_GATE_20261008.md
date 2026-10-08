@@ -13,7 +13,7 @@ For each receiving binder residue:
 1. construct the ordinary local GATv2 compatibility matrix over every target-feature x geometry-slot pairing;
 2. use the observed diagonal for the **ordinary** GATv2 softmax/message;
 3. double-center the same matrix;
-4. compute normalized observed-assignment evidence `rho = tanh(mean(diag(C)) / sqrt(mean(C^2)+eps))`;
+4. compute normalized observed-assignment evidence `rho = tanh(mean(diag(C)) / (1 + sqrt(mean(C^2))))`;
 5. update with `tanh(base_gate)*delta + tanh(evidence_gate)*rho*delta`.
 
 The ordinary path is therefore never replaced by the counterfactual statistic. Setting the evidence gate to zero exactly recovers the existing GATv2 adapter under copied weights.
