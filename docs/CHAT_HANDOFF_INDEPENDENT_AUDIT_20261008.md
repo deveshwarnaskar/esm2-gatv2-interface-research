@@ -87,3 +87,40 @@ New primary-source collision: Chau et al. AISTATS 2022 Section 3.1 explicitly co
 New audit discrepancy: split orientation claims outcome-blindness but hashes named increase/decrease roles. All 33 development orders are reproduced; 11 change if only outcome roles are exchanged. Generic anonymous tests demonstrate the same dependency (519/1000), while an unordered-pair control is invariant. No model-exploited leakage is demonstrated: the inspected features do not include role metadata, row IDs or the hash. Also the runner replaces length-normalized position with bounded log absolute position without an amendment in the freeze file. Preserve the negative result with these qualifications; do not rescue it retrospectively.
 
 Novelty remains unproved. Next method search must articulate a defensible nontrivial difference and audit it before another expensive fit. No successor was invented or trained in this audit. PR #5/#6, concurrent results, original sealed holdout and V8 unscored confirmation remain preserved.
+
+## Completed category-head mechanism audit, 2026-10-08
+
+Read docs/CATEGORY_HEAD_MECHANISM_VERDICT_20261008.md and Section 30 of
+ARCHITECTURE.md. The original baseline, incomplete full structural
+prior/correction proposal and rejected V8 sequence-only head are now explicitly
+distinguished in the canonical status. No successor was invented or trained.
+
+New scoped result: a category field and unrestricted scalar fixed-reference
+scores can represent the same table under matching inputs. Finite-network
+capacity, optimization and sharing-rule equivalence are not proved. New crossed
+operator result: rank is (T-c_context)(K-c_category) for Cartesian designs;
+arbitrary missing rows require direct rank. Three anonymous contexts and four
+categories give rank six/nullity six; a true calibrated three-log-odds anchor
+raises rank to nine, leaving only category-common softmax gauges. Such an anchor
+has not been measured in this project. Probability-changing nullspace and
+decoder-scale witnesses remain separate from historical originality.
+
+New primary-source lead: Rijal et al. arXiv 2504.10388v1 and official notebook
+GenoPhenoMapAttention@7cd6b516cc2097c1b89046db200f82c911fdef79 explicitly use context
+tokens in shared attention. Transfer uses observations in the new context; do
+not equate it with zero-shot physical-context transfer. MoCHI and DSSA-PPI
+official code locations are pinned in mechanism_prior_art_sources.json.
+DSSA-PPI publisher open failed this turn; the new claim relies on inspected
+official code, not a newly opened full paper.
+
+Reproducer scripts/research_audit/check_category_head_mechanism.py passed five
+anonymous seeds plus Cartesian/disconnected/missing-row checks. Results and
+source/claim/validation ledgers are committed under
+results/evidence_identifiability_audit_20261008/. No new domain data, predictions,
+model fitting, protected holdout or V8 confirmation access occurred.
+
+Current verdict remains novelty unproved; no defensible successor mechanism
+cleared. Next work must supply a precise nontrivial operator or sharing rule and
+compare that rule with its closest implementation before another fit. Do not
+present output width, normalized prior corrections, shared-effect heads,
+generic context attention or swap subtraction as the invention.

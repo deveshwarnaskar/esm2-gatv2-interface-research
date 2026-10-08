@@ -1,5 +1,7 @@
 # CIGAT-ESM2 Research Architecture and Non-de-novo MVP
 
+> **Current state, 2026-10-08:** implemented original baseline; later structural prior/correction proposal incomplete; V8 comparison head rejected; no novel successor established. See Section 30 for the current audit. Earlier dated checkpoints below remain historical records.
+
 > **Canonical architecture document.**
 >
 > This file is the single source of truth for the research architecture. Do not create additional "final plan", "v2 architecture", or duplicate roadmap documents. If the architecture changes because an experiment falsifies an assumption, update this file and record the reason in git history.
@@ -2285,3 +2287,41 @@ new mechanism or that the model improves binder design.
 The exact frozen manifest and A/B archives were hash-verified on GitHub Actions run 36583500981. The unchanged diagnosis driver completed 18 Stage C replications on three seeds for cross/intra/both × CA/frames, yielding 31 unique A/B/C runs. The registered `decision.json` is negative: no cross/both group met the criterion that every seed improve validation NLL and every family-bootstrap 95% upper bound be below zero. Each of the six group intervals crosses zero. The most favorable pooled family-macro validation NLL (both/frames) was 2.71606, with paired delta −0.01149 and interval [−0.04663, 0.02267]. This does not validate target geometry. Full score and checkpoint evidence is at `results/diagnosis_stage_c_20260929_446644d3018d/`.
 
 The final holdout is still reserved; it was not used for model selection. The precondition for the proposed matched G+/G− counterfactual architecture is **not met**. That proposal must not be reinterpreted as completed or as an automatic fix. Any successor is a new exploratory study on a separate branch: first determine whether target messages carry a pose-dependent signal beyond target sequence and graph-density artifacts, then compare a predeclared mechanism against capacity-matched mean, intra-only and structural-adapter controls and close primary prior art. Fresh train/validation splits or a nested selection scheme are needed before another architecture search; repeated tuning on these 58 validation examples would overfit the gate. The current implementation remains a diagnostic baseline without demonstrated original architecture or biological utility.
+
+## 30. Current architecture and category-head audit, 8 October 2026
+
+The original CIGAT implementation remains a diagnostic baseline after its negative
+geometry results. Later work on separate branches proposed a fixed-backbone
+structural prior plus a context-dependent categorical correction. That complete
+proposal has not become an implemented, independently validated successor.
+The latest V8 experiment on the exact-mechanism branch was a sequence-only
+joint comparison head, not an implementation of the whole structural proposal.
+Its frozen development gate failed; its confirmation remains unscored.
+
+The generic joint mapping minus swapped mapping has explicit prior art.
+The new audit additionally shows that, for a fixed background/reference and
+matching information, a categorical field and an unrestricted scalar scorer
+evaluated for each category can represent the same comparison table. This is
+not a proof of equal finite-network inductive bias, efficiency or optimization.
+A particular novel sharing rule remains possible in principle, but none has
+been specified and cleared here.
+
+Crossed comparisons leave shared category fields unidentified. The exact rank
+for Cartesian context/category comparison graphs is the product of the two
+incidence ranks. Missing crossed observations require the actual matrix rank.
+Centering chooses a convention; an independent probability anchor and a
+measurement-to-probability bridge are separate requirements. Generic
+measurement adapters and context-conditioned attention also have direct prior
+art. Adding these components does not supply the missing new mechanism.
+
+Read [the completed mechanism verdict](docs/CATEGORY_HEAD_MECHANISM_VERDICT_20261008.md)
+and its pinned primary-source registry. Five anonymous numerical seeds and
+connected/disconnected rank witnesses passed. No domain model was fitted,
+no new predictions were made, and no holdout was opened.
+
+**Current architectural novelty verdict: unproved. No new successor cleared.**
+The next proposed method must state an explicit operator or feature-sharing
+constraint that differs from its closest implementation, with an equivalence
+or inductive-bias argument under matched inputs. Historical originality,
+implementation correctness, endpoint identification and empirical usefulness
+remain separate decisions. A benchmark cannot establish historical absence.
