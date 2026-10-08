@@ -57,3 +57,9 @@ New prior-art lead DGIF assessed via publisher full text and official source at 
 Next: integrate one explicit inference/contact/regularization contract and source adapters; finish the transitive protected-family/structure cohort and runnable matched baselines; freeze an additional endpoint that can observe the prior/distribution/quality contribution before architecture training. The eight-family inventory remains provisional and training_authorized=false. KRAS has five passing structural contexts; SOS1's seven-clash failure remains excluded. SH3 adds dense repeated-partner data but only one family and lacks pinned partner complexes.
 
 No extra plugin required. PR #5/#6, negative results and sealed original final holdout remain untouched. Novelty remains unproved; empirical benefit and family generalization remain unproved.
+
+## Latest concurrent narrowing and independent review
+
+Parallel exact branch advanced through 66b810437a3c310518f532f5528cdf9eea2556e7 to 435a8a8a6928059161bbdfd0613195f1210e96f9. Read docs/CONCURRENT_SIGN_REVERSAL_COLLISION_REVIEW_20261008.md for independent checks of DSSA-PPI, PLM-interact and SynFit plus ordinal-identifiability limits. The core prior/residual framework persists, but the concurrent leading supervision is now same-study same-mutation cross-partner sign reversal. The reported 157 cases/90 proteins are NOT a completed clean-family gate. Frozen IntAct family-screen outcomes remain pending; do not duplicate the concurrent screen or loosen it.
+
+DSSA-PPI official code verifies 20-category logits to mutation log odds. PLM-interact publisher methods verify IntAct direction supervision. Broad novelty claims are rejected. Exact sign-reversal residual hypothesis remains conditional/unproved; ordinal contrast alone cannot calibrate the sequence distribution, test P0/q contributions or prove quality separation. All prior contract requirements continue to apply. No architecture training authorized.
