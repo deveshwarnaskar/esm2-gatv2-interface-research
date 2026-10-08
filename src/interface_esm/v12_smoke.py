@@ -104,7 +104,7 @@ def _make_arm(backbone, arm: str, config: SmokeConfig) -> InterfaceESM:
     return InterfaceESM(backbone, adapter, after_layer=config.after_layer).to(config.device)
 
 
-def _fit_one_epoch(model, train_data, config: SmokeConfig, epoch: int) -> float:
+def _fit_one_epoch(model, train_data, config: SmokeConfig, epoch: int) -> tuple[float, int, int]:
     model.train()
     train_data.epoch = epoch
     loader = make_loader(train_data, config.batch_size, shuffle=True,
@@ -117,6 +117,8 @@ def _fit_one_epoch(model, train_data, config: SmokeConfig, epoch: int) -> float:
         model._v12_optimizer = optimizer
     total_loss = 0.0
     total_masks = 0
+    no_grad_samples = 0
+    no_grad_masks = 0
     for batch in loader:
         denominator = sum(int(s.example.mask.sum()) for s in batch)
         optimizer.zero_grad(set_to_none=True)
@@ -127,13 +129,22 @@ def _fit_one_epoch(model, train_data, config: SmokeConfig, epoch: int) -> float:
             if not torch.isfinite(loss):
                 raise FloatingPointError("Nonfinite V12 smoke training loss")
             count = int(x.mask.sum())
-            (loss * count / denominator).backward()
+            term = loss * count / denominator
+            # V12 is exactly constant on examples with no receiver having at
+            # least two incoming interface slots. Such a term has zero
+            # derivative by construction; skipping backward is mathematically
+            # identical to differentiating the full batch objective.
+            if term.requires_grad:
+                term.backward()
+            else:
+                no_grad_samples += 1
+                no_grad_masks += count
             total_loss += loss.item() * count
             total_masks += count
         torch.nn.utils.clip_grad_norm_(model.adapter.parameters(), config.clip_norm,
                                       error_if_nonfinite=True)
         optimizer.step()
-    return total_loss / total_masks
+    return total_loss / total_masks, no_grad_samples, no_grad_masks
 
 
 def run(manifest: str | Path, output: str | Path, config: SmokeConfig = SmokeConfig()):
@@ -165,13 +176,16 @@ def run(manifest: str | Path, output: str | Path, config: SmokeConfig = SmokeCon
                                     cutoff=config.cutoff, geometry="ca")
         history = []
         for epoch in range(config.epochs):
-            train_nll = _fit_one_epoch(model, train_data, config, epoch)
+            train_nll, no_grad_samples, no_grad_masks = _fit_one_epoch(
+                model, train_data, config, epoch)
             current_val = evaluate(model, make_loader(val_data, config.batch_size),
                                    alphabet, device=config.device)
             history.append({"epoch": epoch + 1,
                             "train_full_vocab_nll": train_nll,
                             "validation_family_nll": current_val["family_macro"]["nll"],
-                            "gate": float(model.adapter.gate.detach().cpu())})
+                            "gate": float(model.adapter.gate.detach().cpu()),
+                            "structural_zero_grad_samples": no_grad_samples,
+                            "structural_zero_grad_masks": no_grad_masks})
 
         actual = evaluate(model, make_loader(val_data, config.batch_size),
                           alphabet, device=config.device)
