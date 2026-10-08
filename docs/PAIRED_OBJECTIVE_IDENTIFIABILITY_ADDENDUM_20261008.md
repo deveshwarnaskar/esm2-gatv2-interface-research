@@ -77,10 +77,10 @@ Already established:
 - BA-DDG: experimental binding-effect supervision of inverse-folding likelihoods with an explicit bound/unbound thermodynamic cycle. ICLR 2025, https://proceedings.iclr.cc/paper_files/paper/2025/hash/2e10d50dfd2a9d52c06fbcd4ed89a022-Abstract-Conference.html .
 - MoCHI: shared folding and partner-specific binding traits with nonlinear assay observation maps, including abundance and six-partner KRAS measurements. Genome Biology 2024, https://doi.org/10.1186/s13059-024-03444-y .
 - MAVE-NN: latent genotype-phenotype models plus learned measurement processes, including thermodynamic folding/binding models. https://pmc.ncbi.nlm.nih.gov/articles/PMC9011994/ .
-- DGIF: property-guided inverse folding using an auxiliary discriminator to alter internal states. Advanced Science 2026, https://doi.org/10.1002/advs.75988 . The current retrieval confirms this broad mechanism, not same-substitution multi-partner quality disentanglement.
+- DGIF: property-guided inverse folding using an auxiliary discriminator to alter internal states. Advanced Science 2026, https://doi.org/10.1002/advs.75988 . Publisher full text confirms independently trained thermostability/solubility predictors guiding frozen ESM-IF1 history states. Its discussion treats protein-complex guidance as a future extension. Official code README at aweqardf/ESM-IF1-DG@8c360a14d26d45c10c6c0f2a42115b6e17c5f48f exposes those property controls. This establishes the broad property-guidance collision; it does not establish the project's exact repeated-partner mechanism.
 - Existing audit collisions (StaB-ddG, DETANGO, BlendAndDisentangle, ProteinGuide, specificity/multistate design and old target-aware CIGAT) remain in force.
 
-The joint search used variants of inverse folding + multi-partner mutation measurements + shared folding/abundance + latent measurement model + category probabilities. It did not verify one source containing every proposed constraint. That absence provides no novelty clearance. Complete full-text/code assessment of the new DGIF lead remains open; generic property guidance is already excluded as novelty regardless.
+The joint search used variants of inverse folding + multi-partner mutation measurements + shared folding/abundance + latent measurement model + category probabilities. It did not verify one source containing every proposed constraint. That absence provides no novelty clearance. The new DGIF lead was assessed using the publisher full text and pinned official README; deeper executable baseline integration remains open. Generic property guidance is already excluded as novelty.
 
 Next narrower testable hypothesis: a structural residual predicts partner-specific latent effects across new families while a source-native observation adapter accounts for nonlinear assay quality coupling, compared with an information-matched scalar predictor using the identical adapter. This is a prospective empirical hypothesis; MoCHI/MAVE-NN already supply the adapter idea. Do not rebrand the adapter as a new architecture or assert causal identification without validating its assumptions.
 
@@ -97,3 +97,17 @@ Three unresolved blocks remain: (1) integrate an explicit inference/regularizati
 The next highest-value action is contract integration plus a score-blind, per-position mutation-transition coverage/rank manifest on already materialized human-protein sources. Rank coverage is a supervision diagnostic, not a reason to select sources after model performance. Full architecture training remains blocked by the existing repository gates, not by a request for new plugins.
 
 AbDist is completed and negative under the frozen protocol; do not rerun just because chat restarted. All prior negatives and the original final holdout remain preserved.
+
+## Completed per-position label-support audit
+
+The score-blind human-PDZ coverage audit is now committed in scripts/research_audit/audit_pdz_transition_support.py and results/pdz_measured_control_diagnostic_20261008/transition_support.json. All mutation identities match the pinned physical WT and canonical alphabet. No individual mutation rankings or scores are redistributed.
+
+| Supervision tier | PSD95-PDZ2 full 19-transition positions / 90 | NHERF3-PDZ1 full 19-transition positions / 106 | Distinct non-WT transitions, both domains |
+| --- | --- | --- | --- |
+| Direct original-background paired targets | 9 | 14 | 2029 |
+| Direct paired targets plus direct quality | 2 | 14 | 1578 |
+| Source-inferred paired energies plus folding labels | 83 | 102 | 3695 |
+
+For the two-context WT-star design, direct paired-target contrasts span 2029 of 3724 possible position/category interaction directions. Requiring direct quality leaves 1578. Inferred energy labels span 3695, leaving 29 unobserved directions. These are algebraic coverage counts, not confidence estimates. Source energy inference uses a broader experimental context than the original-single-mutant archive, so its larger coverage is not an error.
+
+Position/category coverage and family generalization are separate gates: both domains still contribute one PDZ component. Structure and protected-family eligibility remain unverified here.
