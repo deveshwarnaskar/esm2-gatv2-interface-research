@@ -2419,4 +2419,16 @@ Independent anonymous NumPy probes pass 30 configurations and seven centered-spa
 
 See [CURRENT_ARCHITECTURE_DECISION_20261008.md](docs/CURRENT_ARCHITECTURE_DECISION_20261008.md), [audit_local_neighborhood_limits.py](scripts/research_audit/audit_local_neighborhood_limits.py) and [local_neighborhood_limits.json](results/evidence_identifiability_audit_20261008/local_neighborhood_limits.json). No production Torch rerun, new fit, domain prediction or holdout access occurred. The concurrent implementation document reports software passes; no saved V14 performance result exists at the inspected head. Preserve the separate frozen screen and all negative histories.
 
+## 35. Distinct triadic V14 route and category-centering equivalence (2026-10-08)
+
+A new concurrent branch, research/v14-triadic-registration-logits-20261008 at b9d5d7bcbaf5ace31cbe0c855207a2b17ad198f5, proposes a three-axis tensor-centering readout. It is separate from the implemented local-swap V14 branch at 8a44de502119654b30028454c8ee7cdb70938169. Both names must be qualified by route. No new saved empirical result appears at either inspected head.
+
+The pinned triadic NumPy source and its seven saved assertions reproduce within 2.78e-17. A new independent proof finds that category centering commutes with its shared linear pooling: r3 = r2 - mean_categories(r2). With the same tensor, a scalar gate shared across categories and normalization restricted to those categories, the three-axis and two-axis readouts yield exactly the same probabilities and NLL. The extra category centering therefore does not establish a stronger relative-category prediction mechanism.
+
+This does not identify the proposal with hidden-state V12. Nor does it prove identical training under the repository's full-vocabulary masked_loss: centering only the corrected subset can alter group mass against uncorrected vocabulary entries. canonical_log_probs uses restricted normalization, while masked_loss retains the full vocabulary. The qualification is essential.
+
+Independent anonymous checks: 360 probability cases, 12 rank checks and five finite directional derivatives pass; max probability error 2.22e-16 and max log-probability/NLL error 8.88e-16. A genuine nonzero pure tensor can still pool to zero. Generic fANOVA purification is established prior work; exact historical composition and domain utility remain unproved.
+
+See [V14_TRIADIC_EQUIVALENCE_VERDICT_20261008.md](docs/V14_TRIADIC_EQUIVALENCE_VERDICT_20261008.md), [audit_category_centering_equivalence.py](scripts/research_audit/audit_category_centering_equivalence.py) and [category_centering_equivalence.json](results/evidence_identifiability_audit_20261008/category_centering_equivalence.json). Preserve both concurrent branches, previous failures and all sealed data. No new fitting or domain predictions occurred. The implemented local-swap route remains an assessment candidate; the triadic route is not promoted on extra-centering novelty alone.
+
 

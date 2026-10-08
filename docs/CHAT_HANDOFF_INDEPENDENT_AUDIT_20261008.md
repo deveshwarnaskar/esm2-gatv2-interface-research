@@ -228,4 +228,14 @@ The generic local contrast is log K plus neighborhood conditional log probabilit
 
 A frozen smoke runner/protocol exists on V14, but no saved performance result is present at the inspected head. Report software test counts as concurrent claims at the implementation checkpoint, not an independently rerun suite including later smoke tests. Originality, practical benefit and complete de novo/docking capability remain unproved. Do not change frozen rules to satisfy time pressure or overwrite concurrent branches.
 
+## Triadic V14 continuation and normalization qualification — 2026-10-08
+
+New concurrent branch: research/v14-triadic-registration-logits-20261008 at b9d5d7bcbaf5ace31cbe0c855207a2b17ad198f5. This is a proposal plus NumPy sanity check, distinct from implemented local-swap V14 at 8a44de502119654b30028454c8ee7cdb70938169. Do not conflate either route with a validated full generator or docking system. No new saved empirical result is present at either inspected head.
+
+New report: docs/V14_TRIADIC_EQUIVALENCE_VERDICT_20261008.md. New generic script/output: scripts/research_audit/audit_category_centering_equivalence.py; results/evidence_identifiability_audit_20261008/category_centering_equivalence.json. Same-tensor linear pooling gives r3 = r2 - mean(r2); scalar-gated restricted softmax probabilities/NLL are identical. The extra centering changes representation but not relative-category function under this contract. 360 probability cases, 12 ranks, five finite-directional derivatives and deterministic repeat pass. Max probability error 2.22e-16.
+
+Crucial boundary: objectives.py masked_loss is full-vocabulary cross entropy; baselines.py canonical_log_probs restricts normalization. A correction-wide common shift can change corrected-group mass in the full vocabulary. Therefore do not claim identical full-vocabulary training, original hidden V12 identity or rejection of every possible entire composition. A genuine pure three-way tensor can pool to zero; the positive saved example is only existential.
+
+Pinned concurrent sanity source blob 1fd4f097a0768557a2e281dd0fa06a48cd9a4561 was hash-verified and executed. All saved assertions reproduced with max numeric difference 2.78e-17, not byte-identical numerical output. Generic fANOVA prior paper was checked. Neither route has proved originality or practical benefit. No new fit, domain predictions or holdout access; Torch suite not rerun. Preserve both branches and their separate stage meanings.
+
 
