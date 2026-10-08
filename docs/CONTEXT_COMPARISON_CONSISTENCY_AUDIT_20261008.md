@@ -18,7 +18,7 @@ Run against the two original files from the pinned commit:
 python scripts/research_audit/verify_v7_family_aggregate.py --source-directory /path/to/pinned/files --output /tmp/family_validation.json
 ```
 
-This audit did not rerun alignments, certify distant homology absence, verify original annotations, or validate paired structures. The experimental structure gate at `68d4ef7` remains a separate prerequisite. Its frozen thresholds are unchanged. No model or original holdout scores were read.
+This audit did not rerun alignments, certify distant homology absence, verify original annotations, or validate coordinates. The experimental structure gate at `68d4ef7` is a separate prerequisite. Its later result at `5fc706e2ab0214fe852a921a63dd95351693f951` fails, as independently checked below. Its frozen thresholds are unchanged. No model or original holdout scores were read.
 
 ## A consistent change field is a difference of ordinary fields
 
@@ -96,4 +96,22 @@ Reject identity, swap sign reversal, generic paired inputs, and path consistency
 
 The next narrower question is whether joint input processing improves held-out comparisons over a matched ordinary-score difference with the same inputs and supervision. Any gain would first establish an empirical result; it would not automatically prove a new output function, calibrated probabilities, or quality separation. Comparison graph coverage and source-specific measurement scales must be recorded before interpreting that result.
 
-Highest-value remaining steps: obtain the concurrent frozen structure-gate outcome; settle the absolute-versus-relative output contract and measured endpoint; complete the exact implementation-level comparison; then use prospectively frozen matched controls if eligibility permits. Preserve a negative structural outcome if it fails. This audit changes no thresholds and does not silently implement or train a replacement architecture.
+Highest-value remaining steps: preserve the failed experimental structure gate; settle the absolute-versus-relative output contract and measured endpoint; complete the exact implementation-level comparison; then use prospectively frozen matched controls only if a separately declared route meets eligibility. This audit changes no thresholds and does not silently implement or train a replacement architecture.
+
+## Independently verified experimental structure upper-bound failure
+
+During checkpoint verification, the concurrent exact branch advanced to `5fc706e2ab0214fe852a921a63dd95351693f951`. Its saved discovery artifact SHA256 is `a55407df869bd6d72125ea76b33c2f8659fcb4b5a88a36cca019aefe978e767b`.
+
+`scripts/research_audit/verify_v7_structure_upper_bound.py` independently recomputes the unique pair pool from the already verified clean units, checks every saved entry count, reconstructs paired availability, matches the seven saved units, recomputes their distinct cases/families, and evaluates the frozen minima. Result: `results/evidence_identifiability_audit_20261008/v7_structure_upper_bound_validation.json`.
+
+Verified: 162 unique pairs, 20 with any saved entry, only seven units with both contexts available, spanning six cases, four first-side families and eight partner-side families. The required minima are 20, eight and 12 respectively. All three optimistic upper bounds already fall short; downstream assembly, method, residue, interface or alignment filters can only remove units. Therefore this experimental-complex route cannot pass from the fixed pool. Reserve feasibility need not be evaluated to establish failure.
+
+```
+python scripts/research_audit/verify_v7_structure_upper_bound.py --source-directory /path/to/pinned/files --output /tmp/structure_validation.json
+```
+
+The directory must contain the two family files from `743cd0b` and the structure discovery file from `5fc706e`. This verification does not repeat discovery queries or claim current database completeness. It validates the pinned protocol outcome and the monotone upper-bound argument. Predicted coordinates cannot silently repair an experimental-source gate.
+
+The independently verified family pass remains valid. A sequence-only comparison benchmark remains feasible in principle, with an explicitly ordinal claim and established partner-conditioned methods as controls. It cannot validate the rejected experimental-structure route or the final sequence distribution.
+
+Before evaluating such a benchmark, audit outcome-dependent pair ordering: tuples identified as increasing-versus-decreasing are selected from labels. Supplying that order or annotation-role metadata at test time can make an always-positive comparator appear successful. Outcome-blind ordering, reciprocal checks, and removal of annotation-role inputs are prerequisites for an interpretable evaluation. That is an evaluation-contract requirement, not a new architecture or a completed experiment. A modeled-coordinate route requires its own prospective freeze and remains unapproved here.
