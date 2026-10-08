@@ -1,0 +1,43 @@
+{
+  "all_assertions_pass": true,
+  "architecture": "candidate-aware complete single-transposition registration likelihood ratio",
+  "assertions": {
+    "additive_target_geometry_main_effects_cancel": true,
+    "candidate_common_shift_cancels": true,
+    "cycle_witness_global_assignment_changes": true,
+    "cycle_witness_local_evidence_zero": true,
+    "fast_swap_delta_matches_explicit_assignments": true,
+    "final_distribution_normalized": true,
+    "final_distribution_positive": true,
+    "identity_included_upper_bound_holds": true,
+    "joint_relabeling_invariant": true,
+    "null_size_is_quadratic": true
+  },
+  "biological_model_fit": false,
+  "checks": {
+    "amino_acids": 20,
+    "candidate_shift_invariance_max_abs": 1.942890293094024e-16,
+    "cycle_global_three_cycle_score": 1.0,
+    "cycle_identity_score": 0.0,
+    "cycle_local_evidence": 0.0,
+    "final_probability_sum": 1.0,
+    "full_permutation_registrations": 5040,
+    "joint_relabeling_max_abs": 4.440892098500626e-16,
+    "local_null_registrations": 22,
+    "log_local_null_size": 3.091042453358316,
+    "m": 7,
+    "max_additive_evidence_abs": 2.220446049250313e-16,
+    "max_evidence": 0.17507832874841478,
+    "max_fast_vs_explicit_swap_error": 2.220446049250313e-16,
+    "upper_bound_margin": 2.9159641246099013
+  },
+  "interpretation": [
+    "V14 preserves target-feature and geometry-slot multiplicities exactly in every one-swap counterfactual.",
+    "All one-swap scores are computable from the pair matrix in quadratic time after shared pair scoring.",
+    "The cycle witness proves V14 is deliberately local registration evidence, not the full permutation partition.",
+    "No biological usefulness or historical novelty is established by this verifier."
+  ],
+  "novelty_claim": "NONE",
+  "schema_version": 1,
+  "seed": 41
+}
