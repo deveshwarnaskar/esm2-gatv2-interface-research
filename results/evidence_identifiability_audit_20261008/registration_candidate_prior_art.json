@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-08",
+  "scope": "bounded independent mathematical and prior-method audit of the concurrent registration candidate",
+  "candidate": {
+    "branch": "research/v12-counterfactual-geometry-residual-20261008",
+    "commit": "b8f9242c08dce76b08c271bada8e03ced0b8bc77",
+    "files": [
+      {
+        "path": "src/interface_esm/registration_interaction.py",
+        "blob_sha": "b1defd85fde700e907555cea3567cc7d48bc7dc7"
+      },
+      {
+        "path": "tests/test_registration_interaction.py",
+        "blob_sha": "f0471b0e1334e150b7c99287e7daf563b6f8f5d5"
+      }
+    ],
+    "production_source_executed": false
+  },
+  "primary_sources": [
+    {
+      "id": "lengerich_fanova",
+      "url": "https://proceedings.mlr.press/v108/lengerich20a/lengerich20a.pdf",
+      "reviewed": "Sections 3–5, Eq. 6, Theorem 1, distribution qualification",
+      "supports": "uniform two-way centering/purification established",
+      "limitation": "post-hoc additive-model analysis; not identical internal registration decoder"
+    },
+    {
+      "id": "gretton_hsic",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2007/file/d5cfead94f5350c12c322b5b664544c1-Paper.pdf",
+      "reviewed": "Section 2, Eqs. 1–4",
+      "supports": "centered cross-covariance and biased/unbiased dependence estimates established",
+      "limitation": "HSIC is squared RKHS operator norm; generic learned signed readout is not identical HSIC or a calibrated independence test"
+    },
+    {
+      "id": "differential_attention_publication",
+      "url": "https://patents.google.com/patent/US20240362420A1/en",
+      "publication_date": "2024-10-31",
+      "reviewed": "Detailed description Fig. 6/8/9, Eqs. 2–3",
+      "supports": "two-way double centering within a neural attention construction",
+      "limitation": "centered distance matrices and covariance/context readout differ from observed cross-modal pair diagonal minus all-pair mean; technical comparison only"
+    },
+    {
+      "id": "dgi_official",
+      "paper": "https://arxiv.org/abs/1809.10341",
+      "repository": "PetarV-/DGI",
+      "commit": "61baf67d7052905c77bdeb28c22926f04e182362",
+      "files": [
+        {
+          "path": "models/dgi.py",
+          "blob_sha": "3c962ebac3f5341e927bc15bb5d68882540b0c81"
+        },
+        {
+          "path": "execute.py",
+          "blob_sha": "26d31bf975e78a84cdc86c845fce73fc4e233ee7"
+        }
+      ],
+      "reviewed": "shared GCN for actual/shuffled features on fixed adjacency, training BCE discriminator, embed() actual path",
+      "supports": "fixed-graph feature shuffling with a shared neural encoder",
+      "limitation": "global training corruption/contrastive objective; no hard orbit-centered residual at inference. Full paper fetch failed; new exact implementation claim rests on pinned official code."
+    },
+    {
+      "id": "lm_design",
+      "url": "https://proceedings.mlr.press/v202/zheng23a/zheng23a.pdf",
+      "reviewed": "Section 3 and Appendix B, Fig. 11",
+      "supports": "structural adapter inside pLM and native sequence decoding established",
+      "limitation": "inspected instantiation uses structural cross-attention and bottleneck FFN; does not establish the matched local registration centering composition"
+    }
+  ],
+  "excluded_or_incomplete": [
+    {
+      "id": "logica",
+      "url": "https://arxiv.org/abs/2606.18703",
+      "reason": "new full-text attempts failed; existing concurrent discussion and search abstract are context only, not a newly completed exact comparison"
+    },
+    {
+      "id": "dgi_paper",
+      "url": "https://openreview.net/pdf?id=rklz9iAcKQ",
+      "reason": "verification wall; paper arithmetic not used to infer exact equivalence"
+    }
+  ],
+  "verdicts": {
+    "generic_centering_originality": "rejected",
+    "generic_neural_centering_originality": "rejected",
+    "generic_shared_encoder_feature_shuffle_originality": "rejected",
+    "exact_domain_composition": "not_found_in_this_bounded_inspected_set_priority_unproved",
+    "empirical_benefit": "unproved",
+    "groundbreaking_claim": "unsupported",
+    "candidate_disposition": "retain_as_narrow_composition_hypothesis_with_contract_limits"
+  }
+}
