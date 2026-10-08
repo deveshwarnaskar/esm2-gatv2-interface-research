@@ -1,0 +1,81 @@
+{
+  "all_equivalent": true,
+  "all_nontrivial": true,
+  "assumption": "M_i^a changes only position i; Q_i removes position i.",
+  "biological_model_fit": false,
+  "decision": "REJECT_V11B_AS_DISTINCT_OPERATOR",
+  "identity": "Q_i[A_T(M_i^a H)-M_i^a(A_T H)] = Q_i[A_T(M_i^a H)-A_T(H)]",
+  "interpretation": [
+    "After removing the intervened site, the V11b composition defect is exactly the target-conditioned off-site finite-difference perturbation field.",
+    "The commutator notation does not create a distinct operator class in this construction.",
+    "This is a mathematical equivalence check only; it uses no protein labels and no model fitting."
+  ],
+  "max_abs_error_across_seeds": 0.0,
+  "novelty_claim": "NONE",
+  "schema_version": 1,
+  "seeds": [
+    {
+      "equivalence_error_norm": 0.0,
+      "equivalent": true,
+      "lhs_norm": 0.6380057761775408,
+      "max_abs_equivalence_error": 0.0,
+      "nontrivial_signal": true,
+      "rhs_norm": 0.6380057761775408,
+      "seed": 3
+    },
+    {
+      "equivalence_error_norm": 0.0,
+      "equivalent": true,
+      "lhs_norm": 2.1326269409123335,
+      "max_abs_equivalence_error": 0.0,
+      "nontrivial_signal": true,
+      "rhs_norm": 2.1326269409123335,
+      "seed": 7
+    },
+    {
+      "equivalence_error_norm": 0.0,
+      "equivalent": true,
+      "lhs_norm": 0.31720938676541555,
+      "max_abs_equivalence_error": 0.0,
+      "nontrivial_signal": true,
+      "rhs_norm": 0.31720938676541555,
+      "seed": 11
+    },
+    {
+      "equivalence_error_norm": 0.0,
+      "equivalent": true,
+      "lhs_norm": 0.765389550433242,
+      "max_abs_equivalence_error": 0.0,
+      "nontrivial_signal": true,
+      "rhs_norm": 0.765389550433242,
+      "seed": 17
+    },
+    {
+      "equivalence_error_norm": 0.0,
+      "equivalent": true,
+      "lhs_norm": 1.0713698277721087,
+      "max_abs_equivalence_error": 0.0,
+      "nontrivial_signal": true,
+      "rhs_norm": 1.0713698277721087,
+      "seed": 29
+    },
+    {
+      "equivalence_error_norm": 0.0,
+      "equivalent": true,
+      "lhs_norm": 2.6387467783973038,
+      "max_abs_equivalence_error": 0.0,
+      "nontrivial_signal": true,
+      "rhs_norm": 2.6387467783973038,
+      "seed": 43
+    },
+    {
+      "equivalence_error_norm": 0.0,
+      "equivalent": true,
+      "lhs_norm": 1.255262665140005,
+      "max_abs_equivalence_error": 0.0,
+      "nontrivial_signal": true,
+      "rhs_norm": 1.255262665140005,
+      "seed": 101
+    }
+  ]
+}

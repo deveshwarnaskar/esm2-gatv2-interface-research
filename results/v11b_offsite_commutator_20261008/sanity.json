@@ -1,0 +1,28 @@
+{
+  "all_assertions_pass": true,
+  "assertions": {
+    "different_target_kernels_can_change_offsite_defect": true,
+    "identical_context_zero_offsite_contrast": true,
+    "nonlocal_target_adapter_creates_offsite_defect": true,
+    "offsite_projection_kills_separable_adapter_defect": true,
+    "raw_local_v11_can_be_nonzero_for_separable_adapter": true
+  },
+  "biological_model_fit": false,
+  "checks": {
+    "different_context_offsite_contrast_norm": 0.2831883967159167,
+    "same_context_offsite_contrast_norm": 0.0,
+    "separable_full_defect_norm": 0.7467076910839738,
+    "separable_offsite_defect_norm": 0.0,
+    "target0_offsite_defect_norm": 0.874581438880843,
+    "target1_offsite_defect_norm": 1.107597912975537
+  },
+  "interpretation": [
+    "The raw V11 local commutator is not sufficient: for a position-separable adapter it can reduce to the ordinary adapter response at the replaced site.",
+    "Projecting away the intervened site removes that trivial local term exactly for position-separable adapters.",
+    "A nonzero V11b off-site defect therefore requires cross-position coupling in the target-conditioned operator.",
+    "This is an algebraic sanity check only; it does not establish historical novelty or biological usefulness."
+  ],
+  "novelty_claim": "NONE",
+  "schema_version": 1,
+  "seed": 17
+}
