@@ -2325,3 +2325,41 @@ constraint that differs from its closest implementation, with an equivalence
 or inductive-bias argument under matched inputs. Historical originality,
 implementation correctness, endpoint identification and empirical usefulness
 remain separate decisions. A benchmark cannot establish historical absence.
+
+## 31. Four concrete successor operators and retained contract prototype, 8 October 2026
+
+A new search round specified and probed four concrete corrections: observable
+projection, support-restricted projection, scalar-plus-cycle comparison, and
+spectral shrinkage. The executable specification and first probe checkpoint are
+at 542a6437878baca7501a6a58a3cd94c46664c999. Read
+[the completed operator decision](docs/SUCCESSOR_OPERATOR_SEARCH_RESULT_20261008.md).
+
+The support-restricted construction u=(A M)+ (A M) v is retained as a generic
+engineering contract option. Its reusable NumPy implementation is
+scripts/research_audit/fixed_support_projection.py. It preserves fixed support
+zeros and, for the exact operator, every comparison of the raw masked field.
+It resolves the earlier support/centering conflict by choosing a representative
+inside the supported subspace instead of enforcing across-context centering.
+It is not integrated into the domain model or a replacement for the frozen study.
+
+For fixed operators and comparison-only losses, both projection constructions
+leave the corresponding recorded scores and raw-field gradients unchanged.
+Other outputs, queries or coupled losses may differ. The numerical prototype
+uses a fixed singular-value cutoff, so tiny discarded directions are explicitly
+qualified. Cycles survive only in pair outputs and vanish in a scalar node
+decoder. Spectral shrinkage is equivalent to classical ridge regularization.
+Positive row weights or duplicated rows do not change hard row-space projection.
+
+Primary comparisons now include deep null-space networks, RegNets, DDN
+(official paper and pinned neural source), and the covariate-assisted
+intransitive Hodge model. Generic decomposition, projection, cycle and spectral
+operators are established. An identical full domain composition was not proved
+present or absent, and no novel successor is cleared. The retained operator is
+a contract repair, not an architectural priority claim.
+
+Five anonymous seeds, finite-difference gradient checks, independent
+pseudoinverse/spectral comparisons and implementation edge cases passed.
+No domain model fitting, domain predictions, original holdout or V8 confirmation
+evaluation occurred. The remaining need is an explicit nontrivial
+feature-sharing or learning rule and its exact closest-method comparison.
+

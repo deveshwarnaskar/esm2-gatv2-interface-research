@@ -1,0 +1,32 @@
+{
+  "checks": {
+    "anonymous_seeds": 5,
+    "domain_fit_predictions_holdout_access": false,
+    "exact_identity_tolerance": 1e-10,
+    "finite_difference_tolerance": 1e-07,
+    "implementation_edge_cases_passed": true,
+    "json_files": 4,
+    "novelty_claim_none": true,
+    "primary_method_families": 4,
+    "python_ast_files": 2
+  },
+  "date": "2026-10-08",
+  "notes": [
+    "Hashes exclude this validation file to avoid a self-reference.",
+    "Numerical probes establish scoped operator contracts, not historical novelty or domain performance.",
+    "Protected remote heads and byte-for-byte remote readback are checked after saving."
+  ],
+  "schema_version": 1,
+  "sha256": {
+    "ARCHITECTURE.md": "b651bf0eeb055aa2cde637538b270683503d9fa9d89d6291816f7a2f928c01ff",
+    "docs/CHAT_HANDOFF_INDEPENDENT_AUDIT_20261008.md": "78918c228f98cf6db36a21f6c3cf030d504db55ba43b637ae1e9029bfe00bf27",
+    "docs/SUCCESSOR_OPERATOR_SEARCH_RESULT_20261008.md": "1eb2d908e21188ce0ab1302d8338aae485b49b2fcc14df5994dc82f3b59ca711",
+    "results/evidence_identifiability_audit_20261008/successor_operator_decisions.json": "dd3fd775323db56949602c4e6d414066263d51aedf777d1541aa747495b2c74e",
+    "results/evidence_identifiability_audit_20261008/successor_operator_prior_art.json": "ba2703c4cd51128484f7615220d1fe57198210715fa5e25930622adec0ae8c6d",
+    "results/evidence_identifiability_audit_20261008/successor_operator_probes.json": "275720dafab174103727acfa02282de3afe9dbba495aa15eb76497980494d3ee",
+    "results/evidence_identifiability_audit_20261008/successor_operator_search_spec.json": "010dcd3f1b9aeec98b804fedcd6716e04f2fb390cbeeeb5e002ab7c1ce1ca0db",
+    "scripts/research_audit/fixed_support_projection.py": "640a92595d88e0111856a8f77631eb95a7d17ffbc6f8a4cbebc7365c1dceb0eb",
+    "scripts/research_audit/probe_successor_operator_search.py": "c2421a95db231c6d4e96dd563cc7db2faea77cb18acc65c0cc2ae79706b25e68"
+  },
+  "status": "checkpoint_validation_passed"
+}

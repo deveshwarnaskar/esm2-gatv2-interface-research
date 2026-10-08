@@ -124,3 +124,44 @@ cleared. Next work must supply a precise nontrivial operator or sharing rule and
 compare that rule with its closest implementation before another fit. Do not
 present output width, normalized prior corrections, shared-effect heads,
 generic context attention or swap subtraction as the invention.
+
+## Four successor operators tested and one contract option implemented, 2026-10-08
+
+Read docs/SUCCESSOR_OPERATOR_SEARCH_RESULT_20261008.md and Section 31 of
+ARCHITECTURE.md. First code/specification/probe checkpoint:
+542a6437878baca7501a6a58a3cd94c46664c999. The final decision is recorded in
+successor_operator_decisions.json with primary pins in successor_operator_prior_art.json.
+
+The search explicitly attempted observable projection, support-restricted
+projection, scalar-plus-cycle comparison and spectral shrinkage. Each has an
+implemented anonymous probe. Fixed observable projection leaves primary scores
+and gradients unchanged. Support-restricted u=(A M)+ (A M) v preserves masked
+scores and support zeros, selecting a different representative than full
+centering. Retain it as an engineering contract option, not new operator priority.
+
+Reusable generic NumPy prototype:
+scripts/research_audit/fixed_support_projection.py. No PyTorch installation,
+domain integration or fitting was performed. Batched fields, zero support,
+zero observations, invalid input handling and a singular-cutoff boundary are
+checked. Its rank tolerance is frozen at 1e-12; do not describe truncated tiny
+directions as exactly preserved for every matrix.
+
+New exact neural prior: DDN official source
+edongdongchen/DDN@9b838effb8af5ed77485005d3c1fd75342a36127,
+network_arch.py DDN.forward, explicitly routes range/null residual branches.
+Correct conference PDF ends 123730511.pdf. A search-linked 123460001.pdf was
+a different capsule-network paper and is excluded. The official image
+sampling operator was not assumed to be an exact orthogonal projector.
+
+Five anonymous seeds and independent finite-difference/spectral identities pass.
+No novel architecture is cleared. S3 cycles disappear in a scalar decoder;
+S4 is known ridge/Tikhonov regularization. Positive row weights and duplicate
+rows do not make hard projection an uncertainty estimate. All protected heads,
+negative domain studies, original holdout and V8 confirmation remain preserved.
+
+The remaining architecture task is a concrete nontrivial feature-sharing or
+learning mechanism beyond these known constructions. The prototype does not
+resolve the failed structure gate, probability anchor or unseen-input panel
+contract. Do not treat query-plan rank as evidence of empirical support in an
+unseen group, or repeat domain experiments to prove historical originality.
+

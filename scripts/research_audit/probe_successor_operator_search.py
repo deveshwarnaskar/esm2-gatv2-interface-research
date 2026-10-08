@@ -11,6 +11,8 @@ from pathlib import Path
 
 import numpy as np
 
+from fixed_support_projection import FixedSupportProjection
+
 
 def incidence(n, edges):
     matrix = np.zeros((len(edges), n))
@@ -83,9 +85,10 @@ def probe_seed(seed):
     # First context has zero support at every category, fixed before any values.
     mask = np.diag(np.repeat([0.0, 1.0, 1.0], k))
     restricted = a @ mask
-    r_mask = row_projector(restricted)
+    support_block = FixedSupportProjection(a, np.diag(mask))
+    r_mask = support_block.projector
     masked = mask @ v
-    u_mask = r_mask @ v
+    u_mask = support_block.correct(v)
     centered_masked = r @ masked
     masked_gradient = restricted.T @ (restricted @ v - observed)
     restricted_gradient = (a @ r_mask).T @ (a @ r_mask @ v - observed)
@@ -98,6 +101,9 @@ def probe_seed(seed):
     u_intersection = intersection @ v
     s2 = {
         "restricted_projector_rank": int(np.linalg.matrix_rank(r_mask)),
+        "implementation_metadata": support_block.metadata(),
+        "independent_pseudoinverse_projector_error": error(
+            r_mask, row_projector(restricted)),
         "restricted_idempotence_error": error(r_mask @ r_mask, r_mask),
         "support_zero_error": error((np.eye(n) - mask) @ u_mask),
         "masked_observed_score_error": error(a @ u_mask, a @ masked),
@@ -170,6 +176,7 @@ def probe_seed(seed):
         s1["projector_idempotence_error"], s1["projector_symmetry_error"],
         s1["observed_score_error"], s1["primary_gradient_error"],
         s2["restricted_idempotence_error"], s2["support_zero_error"],
+        s2["independent_pseudoinverse_projector_error"],
         s2["masked_observed_score_error"], s2["masked_primary_gradient_error"],
         s2["full_centering_projector_equivalence_error"],
         s2["restricted_versus_centered_observed_error"],
@@ -198,6 +205,46 @@ def probe_seed(seed):
             "extra": extra, "largest_exact_identity_error": max(exact_checks)}
 
 
+def implementation_contract_checks():
+    a = np.array([[1.0, -1.0, 0.0], [0.0, 1.0, -1.0]])
+    block = FixedSupportProjection(a, [1, 0, 1])
+    batch = np.array([[0.2, 0.3, 0.4], [1.0, -2.0, 3.0]])
+    corrected = block.correct(batch)
+    expected_scores = (batch * block.support) @ a.T
+    assert error(block.compare(corrected), expected_scores) < 1e-12
+    assert error(corrected[:, 1]) < 1e-12
+    zero_support = FixedSupportProjection(a, [0, 0, 0])
+    assert error(zero_support.correct(batch)) == 0
+    no_observations = FixedSupportProjection(np.zeros((0, 3)), [1, 1, 1])
+    assert error(no_observations.correct(batch)) == 0
+    near_cutoff = FixedSupportProjection(np.diag([1.0, 1e-14, 0.0]), [1, 1, 1])
+    cutoff_field = np.ones(3)
+    cutoff_score_change = error(near_cutoff.compare(near_cutoff.correct(cutoff_field)),
+                               near_cutoff.compare(cutoff_field))
+    assert near_cutoff.rank == 1
+    assert abs(cutoff_score_change - 1e-14) < 1e-25
+    invalid_inputs = [
+        lambda: FixedSupportProjection(a, [1, 0.5, 1]),
+        lambda: FixedSupportProjection(a, [1, 0]),
+        lambda: FixedSupportProjection([[np.nan, 0, 1]], [1, 1, 1]),
+        lambda: block.correct([1, 2]),
+        lambda: block.correct([np.inf, 0, 0]),
+    ]
+    for operation in invalid_inputs:
+        try:
+            operation()
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("invalid input accepted")
+    return {"batched_supported_score_error": error(block.compare(corrected), expected_scores),
+            "zero_support_returns_zero": True, "zero_rows_returns_zero": True,
+            "invalid_input_checks": len(invalid_inputs), "dtype": str(corrected.dtype),
+            "near_cutoff_rank": near_cutoff.rank,
+            "near_cutoff_discarded_score_change": cutoff_score_change,
+            "numerical_cutoff_is_exact_observation_preservation": False}
+
+
 def run():
     return {
         "schema_version": 1,
@@ -206,6 +253,7 @@ def run():
         "novelty_claim": "none",
         "numpy_version": np.__version__,
         "seed_results": [probe_seed(s) for s in [0, 7, 17, 27, 20261008]],
+        "implementation_contract_checks": implementation_contract_checks(),
         "interpretation_limits": [
             "primary-gradient identities exclude changing operators and extra coupled losses",
             "same recorded contrasts do not imply same unobserved outputs",
