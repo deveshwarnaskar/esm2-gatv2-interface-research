@@ -1,0 +1,47 @@
+{
+  "all_assertions_pass": true,
+  "assertions": {
+    "additive_null_exact": true,
+    "additive_null_preserves_base_path": true,
+    "both_gates_have_nonzero_first_step_signal_on_witness": true,
+    "evidence_path_can_be_disabled_exactly": true,
+    "joint_relabel_invariant": true,
+    "normalized_evidence_is_bounded": true,
+    "one_edge_preserves_base_path": true,
+    "two_edge_assignment_evidence_survives_v15_collapse": true,
+    "two_edge_swap_changes_gain_and_output": true,
+    "two_edge_swap_flips_evidence": true
+  },
+  "biological_model_fit": false,
+  "checks": {
+    "additive_candidate_base_recovery_error": 2.373101715136272e-13,
+    "additive_centered_max_abs": 2.220446049250313e-16,
+    "additive_rho_abs": 8.881784197001252e-13,
+    "base_gate_first_step_gradient_norm_proxy": 1.761869173010114,
+    "evidence_gate_first_step_gradient_norm_proxy": 1.3418292559539013,
+    "evidence_gate_zero_gain_error": 0.0,
+    "evidence_gate_zero_raw_recovery_error": 0.0,
+    "joint_relabel_output_error": 1.1102230246251565e-16,
+    "joint_relabel_rho_error": 8.326672684688674e-17,
+    "one_edge_base_recovery_error": 0.0,
+    "one_edge_rho_abs": 0.0,
+    "rho_generic_abs": 0.12509575529763142,
+    "two_edge_centered_diagonal_gap": 0.0,
+    "two_edge_evidence": -0.615394068031763,
+    "two_edge_evidence_sign_flip_error": 1.1102230246251565e-16,
+    "two_edge_gain_change_abs": 0.7038914475475315,
+    "two_edge_output_change_norm": 1.1423299430026463,
+    "two_edge_rho": -0.7615941504109616,
+    "two_edge_rho_sign_flip_error": 1.1102230246251565e-16,
+    "two_edge_swapped_evidence": 0.6153940680317629,
+    "two_edge_swapped_rho": 0.7615941504109615
+  },
+  "interpretation": [
+    "V16 retains the ordinary message path and uses registration interaction only as a separately gated gain.",
+    "The exact two-edge interaction discarded by V15 diagonal softmax survives as a signed neighborhood statistic.",
+    "Residual gating, normalization, counterfactual evidence and double centering are generic prior art; this is not a novelty proof."
+  ],
+  "novelty_claim": "NONE",
+  "schema_version": 1,
+  "seed": 16
+}
