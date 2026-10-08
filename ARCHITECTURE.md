@@ -2409,4 +2409,14 @@ Source inspection at V12 commit 3530b3bc7e813a160fba223321f9a0b662b0aa22 confirm
 
 See [USEFULNESS_AND_ENDPOINT_CLAIMS_20261008.md](docs/USEFULNESS_AND_ENDPOINT_CLAIMS_20261008.md), [audit_usefulness_claims.py](scripts/research_audit/audit_usefulness_claims.py) and [usefulness_claims.json](results/evidence_identifiability_audit_20261008/usefulness_claims.json). No training, new predictions or holdout access occurred. Historical novelty remains a separate unproved claim; universal lack of usefulness is also not proved by this limited smoke.
 
+## 34. Concrete current candidate: V14 local-swap evidence (2026-10-08)
+
+A fresh repository inspection found concurrent V13 and V14 work. V13's exact full-permutation score partition reduces to a matrix permanent and was rejected before production fitting. V14 is implemented at 8a44de502119654b30028454c8ee7cdb70938169; source blob 571a350fa2e1b0d5af99f66a494b013dd2763af1. It retains frozen ESM-2 predictions and applies a gated local reassignment contrast directly to category logits using a shared scorer. This remains a supplied-geometry sequence component, with no coordinate or docking-pose output.
+
+V14 is the current assessment candidate, not an established novel or successful architecture. Its generic normalization equals log K plus a neighborhood conditional log probability. Smith and Eisner (ACL 2005, Eq. 2 and transposition neighborhoods) is a concrete prior operator comparison; it does not establish the identical full domain-specific composition. Historical originality of that composition remains unproved.
+
+Independent anonymous NumPy probes pass 30 configurations and seven centered-space rank checks, with maximum error 8.88e-16. The swap-increment readout has an antisymmetric kernel of dimension (M-1)(M-2)/2 on centered tables, cannot detect all cycle changes, and is locally normalized rather than generally normalized over the full assignment orbit. These restrict the claim without rejecting every possible local use. The cycle boundary was already reported by the concurrent verifier; it is not claimed as a new discovery here.
+
+See [CURRENT_ARCHITECTURE_DECISION_20261008.md](docs/CURRENT_ARCHITECTURE_DECISION_20261008.md), [audit_local_neighborhood_limits.py](scripts/research_audit/audit_local_neighborhood_limits.py) and [local_neighborhood_limits.json](results/evidence_identifiability_audit_20261008/local_neighborhood_limits.json). No production Torch rerun, new fit, domain prediction or holdout access occurred. The concurrent implementation document reports software passes; no saved V14 performance result exists at the inspected head. Preserve the separate frozen screen and all negative histories.
+
 

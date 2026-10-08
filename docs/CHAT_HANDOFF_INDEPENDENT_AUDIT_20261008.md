@@ -218,4 +218,14 @@ The inspected InterfaceESM.forward source (3530b3bc7e813a160fba223321f9a0b662b0a
 
 New files: docs/USEFULNESS_AND_ENDPOINT_CLAIMS_20261008.md; scripts/research_audit/audit_usefulness_claims.py; results/evidence_identifiability_audit_20261008/usefulness_claims.json. The standard-library audit pins SHA-1 Git blob and SHA-256, recomputes saved NLL/top-1/top-5, verifies the perplexity convention and unchanged gate, and runs two anonymous categorical counterexamples. No fit, new predictions, data acquisition or holdout access. Split membership and bootstrap were not independently certified. Preserve all previous negative candidates and do not rescue V12 by silently changing its rule.
 
+## Concrete architecture continuation — 2026-10-08
+
+Fresh branches: V13 eedebc67241b757a45c9d177cf6a3e839aff92aa; V14 8a44de502119654b30028454c8ee7cdb70938169. V13 rejects its exact permanent normalizer. V14 is implemented and is the current bounded assessment candidate, not a validated novel successor.
+
+New architecture deliverable: docs/CURRENT_ARCHITECTURE_DECISION_20261008.md. New independent generic audit: scripts/research_audit/audit_local_neighborhood_limits.py and results/evidence_identifiability_audit_20261008/local_neighborhood_limits.json. Thirty anonymous-array cases and seven rank checks pass; maximum identity error 8.88e-16, deterministic repeat passes. No production Torch rerun (Torch absent), fitting, domain predictions or holdout access.
+
+The generic local contrast is log K plus neighborhood conditional log probability; Smith/Eisner ACL 2005 Eq. 2 and TRANS1 is a concrete operator collision, not evidence of the identical domain-specific composition. Centered-table swap-increment rank is M(M-1)/2 with antisymmetric kernel (M-1)(M-2)/2. Transpose invariance and a global-normalization counterexample qualify the operator's meaning. The cycle witness already exists in concurrent V14; do not claim this audit discovered it first.
+
+A frozen smoke runner/protocol exists on V14, but no saved performance result is present at the inspected head. Report software test counts as concurrent claims at the implementation checkpoint, not an independently rerun suite including later smoke tests. Originality, practical benefit and complete de novo/docking capability remain unproved. Do not change frozen rules to satisfy time pressure or overwrite concurrent branches.
+
 
