@@ -1,0 +1,89 @@
+{
+  "all_two_edge_centered_diagonals_equal": true,
+  "assignment_scalar_can_still_flip_sign": true,
+  "biological_model_fit": false,
+  "decision": "V15_DIAGONAL_SOFTMAX_HAS_TWO_EDGE_BLINDNESS",
+  "explanation": "For any 2x2 matrix, exact row/column centering yields [[d,-d],[-d,d]]. The observed diagonal entries are equal, so a softmax over that diagonal is exactly uniform. The scalar observed-assignment contrast d remains nonzero and flips sign under the only swap, so it can be used by a different architecture without losing the two-edge signal.",
+  "max_assignment_sign_flip_error": 1.1102230246251565e-16,
+  "max_centered_diagonal_gap": 1.6653345369377348e-16,
+  "novelty_claim": "NONE",
+  "schema_version": 1,
+  "seed": 1515,
+  "witnesses": [
+    {
+      "assignment_evidence": -0.0712117340812089,
+      "centered": [
+        [
+          -0.07121173408120884,
+          0.07121173408120884
+        ],
+        [
+          0.07121173408120884,
+          -0.07121173408120895
+        ]
+      ],
+      "diag_gap": 1.1102230246251565e-16,
+      "raw": [
+        [
+          -0.8100354820772213,
+          -0.0026329654956479577
+        ],
+        [
+          -1.3778169166860947,
+          -0.855261336429357
+        ]
+      ],
+      "swapped_evidence": 0.07121173408120884
+    },
+    {
+      "assignment_evidence": -0.22074986227690746,
+      "centered": [
+        [
+          -0.22074986227690746,
+          0.22074986227690746
+        ],
+        [
+          0.22074986227690746,
+          -0.22074986227690746
+        ]
+      ],
+      "diag_gap": 0.0,
+      "raw": [
+        [
+          0.8797916500639847,
+          1.0375384557546878
+        ],
+        [
+          0.16418327899981952,
+          -0.5610693644171072
+        ]
+      ],
+      "swapped_evidence": 0.2207498622769074
+    },
+    {
+      "assignment_evidence": -0.4428169502019466,
+      "centered": [
+        [
+          -0.44281695020194656,
+          0.44281695020194656
+        ],
+        [
+          0.4428169502019468,
+          -0.44281695020194667
+        ]
+      ],
+      "diag_gap": 1.1102230246251565e-16,
+      "raw": [
+        [
+          -1.010124296075432,
+          -0.9921575375452183
+        ],
+        [
+          0.5755187145086706,
+          -1.1777823277689021
+        ]
+      ],
+      "swapped_evidence": 0.44281695020194667
+    }
+  ]
+}
