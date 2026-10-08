@@ -1,0 +1,26 @@
+{
+  "all_assertions_pass": true,
+  "assertions": {
+    "commuting_adapter_zero_defect": true,
+    "composition_swap_exact_sign_reversal": true,
+    "free_residual_not_forced_to_zero": true,
+    "identical_context_zero_contrast": true,
+    "noncommuting_adapter_nonzero_defect": true
+  },
+  "biological_model_fit": false,
+  "checks": {
+    "commuting_defect_norm": 0.0,
+    "free_residual_norm_under_commuting_case": 4.619390111189846,
+    "identical_context_contrast_norm": 0.0,
+    "noncommuting_defect_norm": 1.7109220857831648,
+    "swap_sign_error_norm": 0.0
+  },
+  "interpretation": [
+    "This is an algebraic implementation sanity check only.",
+    "It demonstrates that the commutation null is a real constraint not shared by a free residual.",
+    "It does not establish biological usefulness, empirical superiority, or historical novelty."
+  ],
+  "novelty_claim": "NONE",
+  "schema_version": 1,
+  "seed": 11
+}
