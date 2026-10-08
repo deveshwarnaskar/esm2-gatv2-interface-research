@@ -1,0 +1,33 @@
+{
+  "all_assertions_pass": true,
+  "assertions": {
+    "additive_scores_annihilated_for_routing": true,
+    "additive_scores_give_uniform_attention": true,
+    "changing_registration_changes_message": true,
+    "genuine_interaction_changes_centered_vs_raw_message": true,
+    "genuine_interaction_changes_centered_vs_raw_routing": true,
+    "joint_relabel_is_invariant": true,
+    "one_edge_neighborhood_is_not_dead": true,
+    "unpurified_values_still_flow_under_null": true
+  },
+  "biological_model_fit": false,
+  "checks": {
+    "additive_attention_uniform_max_abs": 5.551115123125783e-17,
+    "additive_centered_max_abs": 3.3306690738754696e-16,
+    "additive_value_message_error": 1.3877787807814457e-16,
+    "interaction_attention_change_l1_raw_vs_centered": 0.6245705429504687,
+    "interaction_message_change_norm_raw_vs_centered": 0.7512806427044302,
+    "joint_relabel_message_error": 2.220446049250313e-16,
+    "one_edge_attention": 1.0,
+    "one_edge_value_error": 0.0,
+    "reregistration_message_change_norm": 1.8777248992576625
+  },
+  "interpretation": [
+    "V15 purifies only attention routing scores; ordinary value content remains available.",
+    "The mathematical restriction is real but double-centering and attention are generic prior art.",
+    "This synthetic gate establishes no protein-design usefulness or historical originality."
+  ],
+  "novelty_claim": "NONE",
+  "schema_version": 1,
+  "seed": 15
+}
