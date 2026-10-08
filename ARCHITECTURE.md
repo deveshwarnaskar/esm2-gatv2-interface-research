@@ -2401,4 +2401,12 @@ successor is cleared; historical composition originality remains unproved.
 Original negative studies, protected holds and all concurrent branches remain
 preserved. Historical originality and benchmark usefulness are separate claims.
 
+## 33. V12 usefulness and endpoint audit (2026-10-08)
+
+The current V12 smoke provides no demonstrated large practical gain. The independent saved-result audit recomputes NLL, top-1 and top-5 from the 43 family aggregates and pins the exact source bytes. V12 minus frozen-base NLL is approximately -1.14932012707e-6; this translates to approximately 0.000114931947% relative perplexity reduction, **not a protein-quality improvement percentage**. Saved macro top-1 and top-5 are unchanged, and the reported family-bootstrap interval includes zero. The original advancement rule remains failed.
+
+Source inspection at V12 commit 3530b3bc7e813a160fba223321f9a0b662b0aa22 confirms that InterfaceESM.forward takes an already supplied InterfaceGraph and returns vocabulary logits. It does not return docking coordinates or search for a pose. Reconstruction evidence therefore does not establish better design, folding, physical properties or docking. Anonymous categorical counterexamples demonstrate that equal NLL can yield different top-1 outcomes, and lower NLL can accompany worse top-1 accuracy. These are generic metric checks, not new domain experiments.
+
+See [USEFULNESS_AND_ENDPOINT_CLAIMS_20261008.md](docs/USEFULNESS_AND_ENDPOINT_CLAIMS_20261008.md), [audit_usefulness_claims.py](scripts/research_audit/audit_usefulness_claims.py) and [usefulness_claims.json](results/evidence_identifiability_audit_20261008/usefulness_claims.json). No training, new predictions or holdout access occurred. Historical novelty remains a separate unproved claim; universal lack of usefulness is also not proved by this limited smoke.
+
 

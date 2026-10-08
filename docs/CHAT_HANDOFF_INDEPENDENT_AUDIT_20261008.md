@@ -210,4 +210,12 @@ attribution study would need same-pair-function uncentered and bilinear controls
 those do not retroactively change this freeze. No production code, domain
 training, new prediction or protected holdout access was added by this audit.
 
+## Usefulness continuation — 2026-10-08
+
+The user's design/docking question has been answered through a reproducible endpoint audit rather than a new fit. At the same pinned V12 negative smoke, top-1 and top-5 are unchanged. Relative perplexity reduction versus frozen base is approximately 0.000114931947%; never describe this as a percentage improvement in a protein. The reported family interval includes zero, and the predeclared utility threshold remains failed.
+
+The inspected InterfaceESM.forward source (3530b3bc7e813a160fba223321f9a0b662b0aa22, model.py blob fd3c767cebbcdb0a7d255903cfc13b81e17b3ff9) requires a supplied graph and returns vocabulary logits. It does not generate a docking pose. No design, folding, physical-property or docking benefit is established. There is no demonstrated perfect or groundbreaking architecture.
+
+New files: docs/USEFULNESS_AND_ENDPOINT_CLAIMS_20261008.md; scripts/research_audit/audit_usefulness_claims.py; results/evidence_identifiability_audit_20261008/usefulness_claims.json. The standard-library audit pins SHA-1 Git blob and SHA-256, recomputes saved NLL/top-1/top-5, verifies the perplexity convention and unchanged gate, and runs two anonymous categorical counterexamples. No fit, new predictions, data acquisition or holdout access. Split membership and bootstrap were not independently certified. Preserve all previous negative candidates and do not rescue V12 by silently changing its rule.
+
 

@@ -1,0 +1,127 @@
+{
+  "anonymous_counterexamples": {
+    "better_nll_worse_top1": [
+      {
+        "nll_nats": 1.0498221244986778,
+        "predicted_class": 0,
+        "probabilities": [
+          0.35,
+          0.34,
+          0.2,
+          0.11
+        ],
+        "top1_correct": true,
+        "true_class": 0
+      },
+      {
+        "nll_nats": 0.916290731874155,
+        "predicted_class": 1,
+        "probabilities": [
+          0.4,
+          0.5,
+          0.05,
+          0.05
+        ],
+        "top1_correct": false,
+        "true_class": 0
+      }
+    ],
+    "same_nll_different_top1": [
+      {
+        "nll_nats": 0.916290731874155,
+        "predicted_class": 0,
+        "probabilities": [
+          0.4,
+          0.3,
+          0.2,
+          0.1
+        ],
+        "top1_correct": true,
+        "true_class": 0
+      },
+      {
+        "nll_nats": 0.916290731874155,
+        "predicted_class": 1,
+        "probabilities": [
+          0.4,
+          0.5,
+          0.05,
+          0.05
+        ],
+        "top1_correct": false,
+        "true_class": 0
+      }
+    ]
+  },
+  "ci_reproduced": false,
+  "claims": {
+    "docking_pose_generation": "not an output of the inspected InterfaceESM.forward contract",
+    "historical_originality": "separate question; this script cannot establish priority",
+    "improved_fold_or_physical_properties": "not evaluated by this smoke",
+    "improved_top1_or_top5": "absent in the saved family-macro results",
+    "large_reconstruction_gain": "unsupported; small point estimate and reported interval includes zero",
+    "perfect_de_novo_design_or_docking": "unsupported"
+  },
+  "escalate": false,
+  "family_macro_metrics": {
+    "base": {
+      "nll": 2.7799620792715256,
+      "perplexity": 16.118409714600183,
+      "top1": 0.12190845462669961,
+      "top5": 0.4928156191674974
+    },
+    "standard_actual": {
+      "nll": 2.7799630149258334,
+      "perplexity": 16.118424795866723,
+      "top1": 0.12190845462669961,
+      "top5": 0.4928156191674974
+    },
+    "standard_rolled": {
+      "nll": 2.7799634019929838,
+      "perplexity": 16.118431034780684,
+      "top1": 0.12190845462669961,
+      "top5": 0.4928156191674974
+    },
+    "v12_actual": {
+      "nll": 2.7799609299513985,
+      "perplexity": 16.118391189398128,
+      "top1": 0.12190845462669961,
+      "top5": 0.4928156191674974
+    },
+    "v12_rolled": {
+      "nll": 2.7799617749776027,
+      "perplexity": 16.118404809866806,
+      "top1": 0.12190845462669961,
+      "top5": 0.4928156191674974
+    }
+  },
+  "fraction_of_required_utility_gain": 9.159181075801826e-05,
+  "holdout_access": false,
+  "minimum_registration_utility_gain": 0.005,
+  "new_fit": false,
+  "new_predictions": false,
+  "nll_units": "natural-log loss; equal weight per family",
+  "perplexity_ratio_v12_to_base": 0.9999988506805334,
+  "registration_utility_gain": 4.579590537900913e-07,
+  "relative_perplexity_interpretation": "a reconstruction metric, not a protein-quality percentage",
+  "relative_perplexity_reduction_percent": 0.0001149319466601462,
+  "reported_base_delta_ci95": [
+    -2.8094596508993524e-06,
+    4.653502276305473e-07
+  ],
+  "reported_ci_contains_zero": true,
+  "schema_version": 1,
+  "scope": "aggregate arithmetic and anonymous categorical counterexamples only",
+  "source": {
+    "commit": "3530b3bc7e813a160fba223321f9a0b662b0aa22",
+    "git_blob_sha": "e1bdf0868e2cd4ca82ee8090300052f8b52f89b3",
+    "path": "results/v12_nested_smoke_20261008_3196a8ba/result.json",
+    "sha256": "c7a102e47d10eae12263589a176dc6d81ce01f0a324baab2707db7782a5d6de1"
+  },
+  "split_membership_certified": false,
+  "status": "saved_usefulness_claims_audited",
+  "top1_change_percentage_points_vs_base": 0.0,
+  "top5_change_percentage_points_vs_base": 0.0,
+  "v12_minus_base_nll": -1.1493201270695863e-06,
+  "v12_minus_standard_nll": -2.0849744348794275e-06
+}
