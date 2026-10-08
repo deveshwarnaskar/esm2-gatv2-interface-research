@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-08",
+  "doi": "10.1002/advs.75988",
+  "publisher_url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.75988",
+  "official_repository": "aweqardf/ESM-IF1-DG",
+  "revision": "8c360a14d26d45c10c6c0f2a42115b6e17c5f48f",
+  "inspected_files": [
+    "README.md",
+    "esm/inverse_folding/gvp_transformer.py",
+    "esm/inverse_folding/transformer_decoder.py",
+    "train/discriminator_train.py"
+  ],
+  "observed_mechanism": [
+    "ESM-IF1 frozen foundation guided by independently trained property classifiers",
+    "cache/history perturbations change subsequent category distribution",
+    "thermostability and solubility guidance combined with an unperturbed-distribution penalty"
+  ],
+  "collision_verdict": "GENERAL_PROPERTY_GUIDANCE_ALREADY_DONE; EXACT_REPEATED_PARTNER_JOINT_MECHANISM_NOT_VERIFIED_HERE",
+  "limits": [
+    "publisher discusses protein-complex guidance as a future extension",
+    "no executable baseline run, predictions, sequence generation, or experimental replication",
+    "source inspection is scoped to listed files; absence of a mechanism in these files is not proof of absence from all prior art"
+  ],
+  "novelty_claim": "NONE"
+}
