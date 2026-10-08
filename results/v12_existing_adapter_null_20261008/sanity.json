@@ -1,0 +1,33 @@
+{
+  "all_assertions_pass": true,
+  "architecture_gate": "existing CrossInterfaceAdapter registration-null compatibility",
+  "assertions": {
+    "edge_slot_expansion_preserves_gatv2_observed_path": true,
+    "edge_slot_expansion_preserves_mean_observed_path": true,
+    "gatv2_joint_registration_response_can_survive": true,
+    "mean_main_effect_control_cancels_over_registration_orbit": true,
+    "zero_start_gate_kills_registration_centered_branch": true,
+    "zero_start_gate_recovers_input_binder_exactly": true
+  },
+  "biological_model_fit": false,
+  "checks": {
+    "gatv2_centered_norm": 0.14313881285889596,
+    "gatv2_original_vs_expanded_max_abs": 0.0,
+    "mean_centered_norm": 7.259356590173522e-16,
+    "mean_original_vs_expanded_max_abs": 0.0,
+    "zero_gate_actual_vs_binder_max_abs": 0.0,
+    "zero_gate_centered_norm": 8.335919409008911e-16
+  },
+  "interpretation": [
+    "The existing CIGAT adapter can be evaluated on a matched registration-null orbit without changing the observed forward path.",
+    "With mean attention, target-value and edge-value main effects cancel exactly because each binder sees the same target-state multiset and the same geometry slots under every null permutation.",
+    "GATv2 can retain a nonzero registration-sensitive residual because its attention score couples target state, binder query and edge geometry.",
+    "The zero-start gate remains an exact identity, so adding the centered branch need not perturb frozen ESM-2 at initialization.",
+    "This is an architecture wiring/math gate only; it does not establish novelty or usefulness."
+  ],
+  "novelty_claim": "NONE",
+  "null_orbit": "independent permutations of source hidden states within each binder incoming-edge neighbourhood; edge geometry and receiver identity fixed",
+  "orbit_size": 36,
+  "schema_version": 1,
+  "seed": 37
+}
