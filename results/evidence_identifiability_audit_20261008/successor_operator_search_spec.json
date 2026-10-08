@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-08",
+  "status": "mechanism_search_specification_before_probes",
+  "novelty_claim": "none",
+  "parent_audit": "23a8949577baf662fd01af35bdd18eeda5173b06",
+  "source_exact_branch": "9615868f085030676e6c64ae84f885971c1f4b67",
+  "notation": {
+    "A": "fixed linear crossed-comparison operator",
+    "M": "fixed diagonal binary support mask",
+    "v": "raw categorical correction field",
+    "B": "context-graph incidence matrix",
+    "lambda": "strictly positive fixed regularization parameter"
+  },
+  "candidates": [
+    {
+      "id": "S1_observable_projection",
+      "operator": "u = A^+ A v",
+      "claim_to_check": "retains observed information while removing score-invisible field changes",
+      "nearest_prior": "Moore-Penrose projection; observable/null-space residual networks",
+      "probe": "A u = A v and primary-only raw-field gradients unchanged"
+    },
+    {
+      "id": "S2_support_restricted_projection",
+      "operator": "u = (A M)^+ (A M) v",
+      "claim_to_check": "preserves fixed support zeros while representing all recorded masked contrasts",
+      "nearest_prior": "constrained minimum-norm inverse problems",
+      "probe": "M u = u; A u = A M v; compare with simultaneous centering/support intersection"
+    },
+    {
+      "id": "S3_cycle_augmented_comparison",
+      "operator": "d = B s + (I - B B^+) h",
+      "claim_to_check": "separates scalar-field comparisons from cycle comparisons",
+      "nearest_prior": "Hodge ranking, preference kernels and covariate-assisted intransitive models",
+      "probe": "B^+ times cycle component = 0; cycle cannot be represented by one node distribution"
+    },
+    {
+      "id": "S4_spectral_shrinkage",
+      "operator": "u = (A^T A + lambda I)^(-1) A^T A v",
+      "claim_to_check": "changes influence of weak comparison directions",
+      "nearest_prior": "Tikhonov filtering and regularizing networks",
+      "probe": "normal equations equal known ridge objective; retained function space unchanged for positive shrinkage"
+    }
+  ],
+  "extra_checks": [
+    "positive row weighting leaves hard row-space projector unchanged",
+    "duplicate rows do not change projector despite changing possible sampling precision",
+    "query/measurement plan cannot be relabeled empirical support for an unseen group"
+  ],
+  "scope": {
+    "anonymous_only": true,
+    "domain_training": false,
+    "domain_predictions": false,
+    "holdout_access": false,
+    "statistical_uncertainty_estimation": false
+  },
+  "decision_rule": "Treat mathematical effect and historical originality separately; no candidate is called novel solely because an anonymous probe passes."
+}
