@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "seed": 14,
+  "amino_acids": 20,
+  "neighborhood_size": 5,
+  "all_assertions_pass": true,
+  "assertions": {
+    "all_lower_order_terms_annihilated": true,
+    "genuine_three_way_interaction_survives": true,
+    "residual_logits_sum_zero_over_amino_acids": true,
+    "changing_registration_changes_residual": true,
+    "joint_edge_reordering_invariant": true,
+    "zero_gate_recovers_base_probabilities": true,
+    "open_gate_changes_distribution": true
+  },
+  "checks": {
+    "lower_order_max_abs": 1.021405182655144e-15,
+    "three_way_evidence_norm": 0.2929593413811056,
+    "residual_sum": -1.5265566588595902e-16,
+    "registration_change_norm": 0.24220737426838357,
+    "joint_reorder_max_abs": 1.3877787807814457e-16,
+    "zero_gate_probability_max_abs": 0.0,
+    "open_gate_probability_max_abs": 0.009625595563067968,
+    "tensor_cells": 500
+  },
+  "biological_model_fit": false,
+  "novelty_claim": "NONE"
+}
