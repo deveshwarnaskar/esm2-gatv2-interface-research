@@ -1,0 +1,37 @@
+{
+  "actual": {
+    "linear_control": {
+      "nll": 2.889571476955803,
+      "top1": 0.11998299448465814,
+      "top5": 0.42108843734069745
+    },
+    "v18": {
+      "nll": 2.8895713934282057,
+      "top1": 0.11998299448465814,
+      "top5": 0.42108843734069745
+    }
+  },
+  "actual_nll_gap": -8.352759728325054e-08,
+  "all_assertions_pass": true,
+  "base_actual": {
+    "nll": 2.8895528794956857,
+    "top1": 0.11998299448465814,
+    "top5": 0.42335601110442156
+  },
+  "decision": "DO_NOT_ESCALATE_UNDER_FROZEN_RULE",
+  "evaluations_reconstructed": 5,
+  "examples_each": 58,
+  "fails_both_documented_thresholds": true,
+  "families_each": 49,
+  "qualification": "Saved aggregate arithmetic verified. Bootstrap RNG, training execution, source split membership, and physical benefit not independently reproduced.",
+  "required_gain_to_observed_ratio": 3736.7435636363616,
+  "schema_version": 1,
+  "source_git_blob": "23e02b3de8b19fa8820e68659583b8e79ef90325",
+  "source_sha256": "d9633480bf2cadf1827c6873dcde31234cc5ca14797ec246a7fa0f295de21a6c",
+  "utility": {
+    "linear_control": 3.096197738128455e-06,
+    "v18": 3.230004083542597e-06
+  },
+  "utility_gain": 1.338063454141423e-07,
+  "v18_actual_nll_minus_base": 1.851393251994793e-05
+}

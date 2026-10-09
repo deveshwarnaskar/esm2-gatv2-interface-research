@@ -34,3 +34,11 @@ Functional ANOVA and interaction purification are established mathematics: Lenge
 Do not fit or promote V17 as the leading novelty candidate. Preserve its specification and negative mathematical result. A concrete baseline exists; no new architecture is cleared for a novelty claim. The next work is a mechanism comparison with a demonstrable distinction, not a deadline-based novelty declaration.
 
 No protected holdout, V8 confirmation, new domain training, sequences or poses were accessed or produced by this audit. PR #5/#6 and concurrent branches must remain unchanged. Boltz or additional compute cannot fix this mathematical identity or prove historical novelty.
+
+## Independent V18 continuation
+
+V18 is implemented but its concurrent one-epoch paired smoke at `244683872160be0e328dfd407ef33fe927b6c26c` fails advancement. Independent exact-hash arithmetic reproduces all five saved evaluation aggregates and paired point estimates. Utility gain `1.338063454141423e-7` is below both preserved freeze thresholds (0.0005 and 0.005). Actual V18 NLL is slightly worse than the frozen base; top-1 is unchanged and top-5 is below the base.
+
+An independent 135-case/nine-rank audit verifies a genuine nonlinear-readout distinction from V17, including a production-form SiLU witness, and qualifies remaining information-loss limits. Generic shared nonlinear set encoding and k-order invariant pooling have established Deep Sets/Janossy precedents; exact full-composition originality remains unproved. The intact ordinary GATv2 reference is retained. No novel and successful successor has been finalized.
+
+Read `docs/V18_INDEPENDENT_MECHANISM_AND_RESULT_VERDICT_20261009.md` and `docs/CHAT_HANDOFF_V18_INDEPENDENT_AUDIT_20261009.md`. The conflicting pre-outcome freeze files are preserved; no result or rule was changed, no new fit was run, and the original protected data were not accessed. Do not rerun completed V18 or retrospectively tune its recipe to obtain a pass.
