@@ -1,0 +1,775 @@
+{
+  "counts": {
+    "all_design_names": 99,
+    "design_names_with_finite_measurement": 98,
+    "finite_prediction_measurement_pairs": 4098,
+    "partner_contexts": 54,
+    "rows": 5240,
+    "targeted_designs_with_measured_intended_target": 78
+  },
+  "intended_target_rank": {
+    "measured": {
+      "top1": {
+        "count": 33,
+        "fraction": 0.4230769230769231
+      },
+      "top10": {
+        "count": 56,
+        "fraction": 0.717948717948718
+      },
+      "top3": {
+        "count": 45,
+        "fraction": 0.5769230769230769
+      },
+      "top5": {
+        "count": 50,
+        "fraction": 0.6410256410256411
+      }
+    },
+    "predicted": {
+      "top1": {
+        "count": 72,
+        "fraction": 0.9230769230769231
+      },
+      "top10": {
+        "count": 78,
+        "fraction": 1.0
+      },
+      "top3": {
+        "count": 73,
+        "fraction": 0.9358974358974359
+      },
+      "top5": {
+        "count": 77,
+        "fraction": 0.9871794871794872
+      }
+    },
+    "predicted_rank1_but_measured_not_rank1": 39,
+    "predicted_top5_but_measured_not_top5": 27
+  },
+  "interpretation": [
+    "This is a post-hoc diagnostic on an external study, not a preregistered benchmark.",
+    "Predicted intended-target rankings are much more optimistic than measured rankings under this diagnostic.",
+    "Generic target-specific bZIP design is prior art; this dataset is evidence for a prediction-to-experiment gap, not novelty for this project."
+  ],
+  "measured_intended_target_margin": {
+    "mean": -1.2773250553205127,
+    "median": -0.7185959359999998,
+    "positive_count": 33,
+    "positive_fraction": 0.4230769230769231
+  },
+  "novelty_claim": "NONE",
+  "per_design": [
+    {
+      "measured_target_logFC": 0.89703349,
+      "measured_target_minus_best_offtarget": -5.563312967,
+      "measured_target_rank": 20,
+      "name": "ATF4_targeting_1",
+      "predicted_target_logFC": 5.9836283,
+      "predicted_target_rank": 1,
+      "target": "ATF4"
+    },
+    {
+      "measured_target_logFC": -0.26669146,
+      "measured_target_minus_best_offtarget": -6.2291218509999995,
+      "measured_target_rank": 20,
+      "name": "ATF4_targeting_10",
+      "predicted_target_logFC": 4.673069,
+      "predicted_target_rank": 1,
+      "target": "ATF4"
+    },
+    {
+      "measured_target_logFC": -0.345266946,
+      "measured_target_minus_best_offtarget": -2.827031931,
+      "measured_target_rank": 20,
+      "name": "ATF4_targeting_2",
+      "predicted_target_logFC": -0.803373,
+      "predicted_target_rank": 5,
+      "target": "ATF4"
+    },
+    {
+      "measured_target_logFC": 1.70462972,
+      "measured_target_minus_best_offtarget": -3.288413792,
+      "measured_target_rank": 11,
+      "name": "ATF4_targeting_3",
+      "predicted_target_logFC": 5.2869706,
+      "predicted_target_rank": 1,
+      "target": "ATF4"
+    },
+    {
+      "measured_target_logFC": 0.033197758,
+      "measured_target_minus_best_offtarget": -4.931705985,
+      "measured_target_rank": 22,
+      "name": "ATF4_targeting_4",
+      "predicted_target_logFC": 6.3931556,
+      "predicted_target_rank": 1,
+      "target": "ATF4"
+    },
+    {
+      "measured_target_logFC": -0.543698124,
+      "measured_target_minus_best_offtarget": -5.884129057999999,
+      "measured_target_rank": 27,
+      "name": "ATF4_targeting_5",
+      "predicted_target_logFC": -1.1649377,
+      "predicted_target_rank": 7,
+      "target": "ATF4"
+    },
+    {
+      "measured_target_logFC": -0.599589116,
+      "measured_target_minus_best_offtarget": -3.9854722000000002,
+      "measured_target_rank": 33,
+      "name": "ATF4_targeting_6",
+      "predicted_target_logFC": 6.6129656,
+      "predicted_target_rank": 1,
+      "target": "ATF4"
+    },
+    {
+      "measured_target_logFC": -0.38356112,
+      "measured_target_minus_best_offtarget": -4.666418695999999,
+      "measured_target_rank": 30,
+      "name": "ATF4_targeting_7",
+      "predicted_target_logFC": 6.7581787,
+      "predicted_target_rank": 1,
+      "target": "ATF4"
+    },
+    {
+      "measured_target_logFC": 1.601621099,
+      "measured_target_minus_best_offtarget": -4.8661548450000005,
+      "measured_target_rank": 11,
+      "name": "ATF4_targeting_8",
+      "predicted_target_logFC": 5.319267,
+      "predicted_target_rank": 1,
+      "target": "ATF4"
+    },
+    {
+      "measured_target_logFC": -0.525829017,
+      "measured_target_minus_best_offtarget": -5.170226821,
+      "measured_target_rank": 29,
+      "name": "ATF4_targeting_9",
+      "predicted_target_logFC": -0.8314844,
+      "predicted_target_rank": 4,
+      "target": "ATF4"
+    },
+    {
+      "measured_target_logFC": 8.145241018,
+      "measured_target_minus_best_offtarget": -0.5930973260000005,
+      "measured_target_rank": 2,
+      "name": "BACH2_targeting_1",
+      "predicted_target_logFC": 6.111355,
+      "predicted_target_rank": 1,
+      "target": "BACH2"
+    },
+    {
+      "measured_target_logFC": 5.392694597,
+      "measured_target_minus_best_offtarget": 0.7995199480000004,
+      "measured_target_rank": 1,
+      "name": "BACH2_targeting_10",
+      "predicted_target_logFC": 6.046547,
+      "predicted_target_rank": 1,
+      "target": "BACH2"
+    },
+    {
+      "measured_target_logFC": 7.557453308,
+      "measured_target_minus_best_offtarget": 1.393643311,
+      "measured_target_rank": 1,
+      "name": "BACH2_targeting_2",
+      "predicted_target_logFC": 5.559427,
+      "predicted_target_rank": 1,
+      "target": "BACH2"
+    },
+    {
+      "measured_target_logFC": 8.168490608,
+      "measured_target_minus_best_offtarget": 0.4867222780000011,
+      "measured_target_rank": 1,
+      "name": "BACH2_targeting_3",
+      "predicted_target_logFC": 5.678459,
+      "predicted_target_rank": 1,
+      "target": "BACH2"
+    },
+    {
+      "measured_target_logFC": 7.210054595,
+      "measured_target_minus_best_offtarget": 0.2664076460000002,
+      "measured_target_rank": 1,
+      "name": "BACH2_targeting_4",
+      "predicted_target_logFC": 6.262969,
+      "predicted_target_rank": 1,
+      "target": "BACH2"
+    },
+    {
+      "measured_target_logFC": 7.034894891,
+      "measured_target_minus_best_offtarget": -1.0304162819999991,
+      "measured_target_rank": 3,
+      "name": "BACH2_targeting_5",
+      "predicted_target_logFC": 5.846766,
+      "predicted_target_rank": 1,
+      "target": "BACH2"
+    },
+    {
+      "measured_target_logFC": 1.406535443,
+      "measured_target_minus_best_offtarget": -4.354758582,
+      "measured_target_rank": 12,
+      "name": "BACH2_targeting_6",
+      "predicted_target_logFC": 4.895377,
+      "predicted_target_rank": 1,
+      "target": "BACH2"
+    },
+    {
+      "measured_target_logFC": 8.346730756,
+      "measured_target_minus_best_offtarget": 1.5727723779999998,
+      "measured_target_rank": 1,
+      "name": "BACH2_targeting_7",
+      "predicted_target_logFC": 6.399868,
+      "predicted_target_rank": 1,
+      "target": "BACH2"
+    },
+    {
+      "measured_target_logFC": 3.388456846,
+      "measured_target_minus_best_offtarget": -0.9034750639999998,
+      "measured_target_rank": 3,
+      "name": "BACH2_targeting_8",
+      "predicted_target_logFC": 6.0947247,
+      "predicted_target_rank": 1,
+      "target": "BACH2"
+    },
+    {
+      "measured_target_logFC": 7.571091738,
+      "measured_target_minus_best_offtarget": 1.9709471330000001,
+      "measured_target_rank": 1,
+      "name": "BACH2_targeting_9",
+      "predicted_target_logFC": 5.8083014,
+      "predicted_target_rank": 1,
+      "target": "BACH2"
+    },
+    {
+      "measured_target_logFC": 0.758133455,
+      "measured_target_minus_best_offtarget": -4.9502049249999995,
+      "measured_target_rank": 12,
+      "name": "CEBPE_targeting_1",
+      "predicted_target_logFC": -1.0168605,
+      "predicted_target_rank": 4,
+      "target": "CEBPE"
+    },
+    {
+      "measured_target_logFC": 1.992701968,
+      "measured_target_minus_best_offtarget": -5.44319859,
+      "measured_target_rank": 10,
+      "name": "CEBPE_targeting_10",
+      "predicted_target_logFC": -1.4428331,
+      "predicted_target_rank": 4,
+      "target": "CEBPE"
+    },
+    {
+      "measured_target_logFC": 5.210017895,
+      "measured_target_minus_best_offtarget": -0.7160233519999997,
+      "measured_target_rank": 3,
+      "name": "CEBPE_targeting_2",
+      "predicted_target_logFC": 6.646428,
+      "predicted_target_rank": 1,
+      "target": "CEBPE"
+    },
+    {
+      "measured_target_logFC": 5.81377494,
+      "measured_target_minus_best_offtarget": -2.7334964250000002,
+      "measured_target_rank": 3,
+      "name": "CEBPE_targeting_3",
+      "predicted_target_logFC": 6.8089595,
+      "predicted_target_rank": 1,
+      "target": "CEBPE"
+    },
+    {
+      "measured_target_logFC": 0.51276298,
+      "measured_target_minus_best_offtarget": -4.984202516,
+      "measured_target_rank": 15,
+      "name": "CEBPE_targeting_4",
+      "predicted_target_logFC": 6.8260202,
+      "predicted_target_rank": 1,
+      "target": "CEBPE"
+    },
+    {
+      "measured_target_logFC": 0.94658974,
+      "measured_target_minus_best_offtarget": -5.614177637,
+      "measured_target_rank": 8,
+      "name": "CEBPE_targeting_5",
+      "predicted_target_logFC": 7.155718,
+      "predicted_target_rank": 1,
+      "target": "CEBPE"
+    },
+    {
+      "measured_target_logFC": 0.587997995,
+      "measured_target_minus_best_offtarget": -6.396148243,
+      "measured_target_rank": 14,
+      "name": "CEBPE_targeting_6",
+      "predicted_target_logFC": 6.61555,
+      "predicted_target_rank": 1,
+      "target": "CEBPE"
+    },
+    {
+      "measured_target_logFC": 0.581052638,
+      "measured_target_minus_best_offtarget": -2.579255241,
+      "measured_target_rank": 12,
+      "name": "CEBPE_targeting_7",
+      "predicted_target_logFC": -1.0832558,
+      "predicted_target_rank": 2,
+      "target": "CEBPE"
+    },
+    {
+      "measured_target_logFC": 0.808137418,
+      "measured_target_minus_best_offtarget": -5.5925156949999995,
+      "measured_target_rank": 20,
+      "name": "CEBPE_targeting_8",
+      "predicted_target_logFC": 7.2464347,
+      "predicted_target_rank": 1,
+      "target": "CEBPE"
+    },
+    {
+      "measured_target_logFC": 2.295968227,
+      "measured_target_minus_best_offtarget": -2.4765601719999997,
+      "measured_target_rank": 4,
+      "name": "CEBPE_targeting_9",
+      "predicted_target_logFC": 5.80196,
+      "predicted_target_rank": 1,
+      "target": "CEBPE"
+    },
+    {
+      "measured_target_logFC": 10.8778768,
+      "measured_target_minus_best_offtarget": 0.18756387999999902,
+      "measured_target_rank": 1,
+      "name": "CEBPG_targeting_1",
+      "predicted_target_logFC": 8.22133,
+      "predicted_target_rank": 1,
+      "target": "CEBPG"
+    },
+    {
+      "measured_target_logFC": 9.054355296,
+      "measured_target_minus_best_offtarget": 1.7944229840000006,
+      "measured_target_rank": 1,
+      "name": "CEBPG_targeting_2",
+      "predicted_target_logFC": 9.256317,
+      "predicted_target_rank": 1,
+      "target": "CEBPG"
+    },
+    {
+      "measured_target_logFC": 9.00444144,
+      "measured_target_minus_best_offtarget": 2.583853155000001,
+      "measured_target_rank": 1,
+      "name": "CEBPG_targeting_3",
+      "predicted_target_logFC": 8.231423,
+      "predicted_target_rank": 1,
+      "target": "CEBPG"
+    },
+    {
+      "measured_target_logFC": 8.925044593,
+      "measured_target_minus_best_offtarget": 3.756244058000001,
+      "measured_target_rank": 1,
+      "name": "CEBPG_targeting_4",
+      "predicted_target_logFC": 8.410741,
+      "predicted_target_rank": 1,
+      "target": "CEBPG"
+    },
+    {
+      "measured_target_logFC": 6.509593276,
+      "measured_target_minus_best_offtarget": 0.3282648660000005,
+      "measured_target_rank": 1,
+      "name": "CEBPG_targeting_5",
+      "predicted_target_logFC": 7.675379,
+      "predicted_target_rank": 1,
+      "target": "CEBPG"
+    },
+    {
+      "measured_target_logFC": 12.34352094,
+      "measured_target_minus_best_offtarget": 0.9958142099999989,
+      "measured_target_rank": 1,
+      "name": "CEBPG_targeting_6",
+      "predicted_target_logFC": 8.307748,
+      "predicted_target_rank": 1,
+      "target": "CEBPG"
+    },
+    {
+      "measured_target_logFC": 10.08834678,
+      "measured_target_minus_best_offtarget": 2.1255899550000006,
+      "measured_target_rank": 1,
+      "name": "CEBPG_targeting_7",
+      "predicted_target_logFC": 7.995718,
+      "predicted_target_rank": 1,
+      "target": "CEBPG"
+    },
+    {
+      "measured_target_logFC": 9.372875161,
+      "measured_target_minus_best_offtarget": 1.0052870049999996,
+      "measured_target_rank": 1,
+      "name": "CEBPG_targeting_8",
+      "predicted_target_logFC": 7.6127753,
+      "predicted_target_rank": 1,
+      "target": "CEBPG"
+    },
+    {
+      "measured_target_logFC": 6.250183782,
+      "measured_target_minus_best_offtarget": -0.08665013600000027,
+      "measured_target_rank": 2,
+      "name": "CEBPG_targeting_9",
+      "predicted_target_logFC": 8.9379835,
+      "predicted_target_rank": 1,
+      "target": "CEBPG"
+    },
+    {
+      "measured_target_logFC": 5.892454118,
+      "measured_target_minus_best_offtarget": -0.4410312379999999,
+      "measured_target_rank": 2,
+      "name": "DDIT3_targeting_1",
+      "predicted_target_logFC": 8.303382,
+      "predicted_target_rank": 1,
+      "target": "DDIT3"
+    },
+    {
+      "measured_target_logFC": 4.222945806,
+      "measured_target_minus_best_offtarget": -0.9767939099999996,
+      "measured_target_rank": 4,
+      "name": "DDIT3_targeting_10",
+      "predicted_target_logFC": 8.257602,
+      "predicted_target_rank": 1,
+      "target": "DDIT3"
+    },
+    {
+      "measured_target_logFC": 5.85704587,
+      "measured_target_minus_best_offtarget": -2.0632096209999995,
+      "measured_target_rank": 8,
+      "name": "DDIT3_targeting_2",
+      "predicted_target_logFC": 8.136231,
+      "predicted_target_rank": 1,
+      "target": "DDIT3"
+    },
+    {
+      "measured_target_logFC": 1.464299077,
+      "measured_target_minus_best_offtarget": -3.30248891,
+      "measured_target_rank": 10,
+      "name": "DDIT3_targeting_3",
+      "predicted_target_logFC": 8.856596,
+      "predicted_target_rank": 1,
+      "target": "DDIT3"
+    },
+    {
+      "measured_target_logFC": 4.477973231,
+      "measured_target_minus_best_offtarget": -0.5142600640000001,
+      "measured_target_rank": 2,
+      "name": "DDIT3_targeting_4",
+      "predicted_target_logFC": 8.649224,
+      "predicted_target_rank": 1,
+      "target": "DDIT3"
+    },
+    {
+      "measured_target_logFC": 3.325017713,
+      "measured_target_minus_best_offtarget": -1.3954461010000005,
+      "measured_target_rank": 4,
+      "name": "DDIT3_targeting_5",
+      "predicted_target_logFC": 8.182089,
+      "predicted_target_rank": 1,
+      "target": "DDIT3"
+    },
+    {
+      "measured_target_logFC": 6.53063804,
+      "measured_target_minus_best_offtarget": 1.5672817740000005,
+      "measured_target_rank": 1,
+      "name": "DDIT3_targeting_6",
+      "predicted_target_logFC": 8.235578,
+      "predicted_target_rank": 1,
+      "target": "DDIT3"
+    },
+    {
+      "measured_target_logFC": 3.82250465,
+      "measured_target_minus_best_offtarget": -0.7184635459999997,
+      "measured_target_rank": 2,
+      "name": "DDIT3_targeting_7",
+      "predicted_target_logFC": 8.751872,
+      "predicted_target_rank": 1,
+      "target": "DDIT3"
+    },
+    {
+      "measured_target_logFC": 1.74158768,
+      "measured_target_minus_best_offtarget": -5.952858942,
+      "measured_target_rank": 5,
+      "name": "DDIT3_targeting_8",
+      "predicted_target_logFC": 8.732667,
+      "predicted_target_rank": 1,
+      "target": "DDIT3"
+    },
+    {
+      "measured_target_logFC": 7.559559886,
+      "measured_target_minus_best_offtarget": 0.5360469329999997,
+      "measured_target_rank": 1,
+      "name": "DDIT3_targeting_9",
+      "predicted_target_logFC": 8.153609,
+      "predicted_target_rank": 1,
+      "target": "DDIT3"
+    },
+    {
+      "measured_target_logFC": 2.485760557,
+      "measured_target_minus_best_offtarget": -4.646112482,
+      "measured_target_rank": 16,
+      "name": "JDP2_targeting_1",
+      "predicted_target_logFC": 6.621126,
+      "predicted_target_rank": 1,
+      "target": "JDP2"
+    },
+    {
+      "measured_target_logFC": 1.743055959,
+      "measured_target_minus_best_offtarget": -4.083876663,
+      "measured_target_rank": 15,
+      "name": "JDP2_targeting_10",
+      "predicted_target_logFC": 6.781092,
+      "predicted_target_rank": 1,
+      "target": "JDP2"
+    },
+    {
+      "measured_target_logFC": 1.51905876,
+      "measured_target_minus_best_offtarget": -6.434186662,
+      "measured_target_rank": 21,
+      "name": "JDP2_targeting_2",
+      "predicted_target_logFC": 6.49522,
+      "predicted_target_rank": 1,
+      "target": "JDP2"
+    },
+    {
+      "measured_target_logFC": 1.698302337,
+      "measured_target_minus_best_offtarget": -6.396899586999999,
+      "measured_target_rank": 14,
+      "name": "JDP2_targeting_3",
+      "predicted_target_logFC": 7.4649787,
+      "predicted_target_rank": 1,
+      "target": "JDP2"
+    },
+    {
+      "measured_target_logFC": 2.281232861,
+      "measured_target_minus_best_offtarget": -4.571780930000001,
+      "measured_target_rank": 10,
+      "name": "JDP2_targeting_4",
+      "predicted_target_logFC": 7.454089,
+      "predicted_target_rank": 1,
+      "target": "JDP2"
+    },
+    {
+      "measured_target_logFC": 2.750318046,
+      "measured_target_minus_best_offtarget": -4.246749682000001,
+      "measured_target_rank": 11,
+      "name": "JDP2_targeting_5",
+      "predicted_target_logFC": 6.769038,
+      "predicted_target_rank": 1,
+      "target": "JDP2"
+    },
+    {
+      "measured_target_logFC": 6.213416583,
+      "measured_target_minus_best_offtarget": -0.9527328520000005,
+      "measured_target_rank": 2,
+      "name": "JDP2_targeting_6",
+      "predicted_target_logFC": 7.5121584,
+      "predicted_target_rank": 1,
+      "target": "JDP2"
+    },
+    {
+      "measured_target_logFC": 5.618085249,
+      "measured_target_minus_best_offtarget": -0.7187283259999999,
+      "measured_target_rank": 3,
+      "name": "JDP2_targeting_7",
+      "predicted_target_logFC": 6.9974184,
+      "predicted_target_rank": 1,
+      "target": "JDP2"
+    },
+    {
+      "measured_target_logFC": -0.452288636,
+      "measured_target_minus_best_offtarget": -6.219380301999999,
+      "measured_target_rank": 31,
+      "name": "JDP2_targeting_8",
+      "predicted_target_logFC": 7.4207067,
+      "predicted_target_rank": 1,
+      "target": "JDP2"
+    },
+    {
+      "measured_target_logFC": 3.159458313,
+      "measured_target_minus_best_offtarget": -2.267342758,
+      "measured_target_rank": 7,
+      "name": "JDP2_targeting_9",
+      "predicted_target_logFC": 6.7550907,
+      "predicted_target_rank": 1,
+      "target": "JDP2"
+    },
+    {
+      "measured_target_logFC": 10.03450323,
+      "measured_target_minus_best_offtarget": 0.2631816950000001,
+      "measured_target_rank": 1,
+      "name": "JUN_targeting_1",
+      "predicted_target_logFC": 7.6946545,
+      "predicted_target_rank": 1,
+      "target": "JUN"
+    },
+    {
+      "measured_target_logFC": 4.67788841,
+      "measured_target_minus_best_offtarget": -1.1018427069999994,
+      "measured_target_rank": 5,
+      "name": "JUN_targeting_10",
+      "predicted_target_logFC": 7.659609,
+      "predicted_target_rank": 1,
+      "target": "JUN"
+    },
+    {
+      "measured_target_logFC": 7.535618796,
+      "measured_target_minus_best_offtarget": 1.2075166569999993,
+      "measured_target_rank": 1,
+      "name": "JUN_targeting_2",
+      "predicted_target_logFC": 7.5864105,
+      "predicted_target_rank": 1,
+      "target": "JUN"
+    },
+    {
+      "measured_target_logFC": 9.254959812,
+      "measured_target_minus_best_offtarget": -0.7876512180000006,
+      "measured_target_rank": 2,
+      "name": "JUN_targeting_3",
+      "predicted_target_logFC": 7.9262633,
+      "predicted_target_rank": 1,
+      "target": "JUN"
+    },
+    {
+      "measured_target_logFC": 7.945297949,
+      "measured_target_minus_best_offtarget": 1.1407916730000007,
+      "measured_target_rank": 1,
+      "name": "JUN_targeting_4",
+      "predicted_target_logFC": 7.652733,
+      "predicted_target_rank": 1,
+      "target": "JUN"
+    },
+    {
+      "measured_target_logFC": 9.375156611,
+      "measured_target_minus_best_offtarget": 0.6980784910000004,
+      "measured_target_rank": 1,
+      "name": "JUN_targeting_5",
+      "predicted_target_logFC": 7.0037966,
+      "predicted_target_rank": 1,
+      "target": "JUN"
+    },
+    {
+      "measured_target_logFC": 9.304061616,
+      "measured_target_minus_best_offtarget": 1.5093178310000006,
+      "measured_target_rank": 1,
+      "name": "JUN_targeting_6",
+      "predicted_target_logFC": 7.2619925,
+      "predicted_target_rank": 1,
+      "target": "JUN"
+    },
+    {
+      "measured_target_logFC": 8.664935135,
+      "measured_target_minus_best_offtarget": 1.0883635400000005,
+      "measured_target_rank": 1,
+      "name": "JUN_targeting_7",
+      "predicted_target_logFC": 7.697112,
+      "predicted_target_rank": 1,
+      "target": "JUN"
+    },
+    {
+      "measured_target_logFC": 7.761512754,
+      "measured_target_minus_best_offtarget": 1.5656502019999996,
+      "measured_target_rank": 1,
+      "name": "JUN_targeting_8",
+      "predicted_target_logFC": 7.3440933,
+      "predicted_target_rank": 1,
+      "target": "JUN"
+    },
+    {
+      "measured_target_logFC": 8.834014813,
+      "measured_target_minus_best_offtarget": 0.1931215660000003,
+      "measured_target_rank": 1,
+      "name": "JUN_targeting_9",
+      "predicted_target_logFC": 8.146869,
+      "predicted_target_rank": 1,
+      "target": "JUN"
+    },
+    {
+      "measured_target_logFC": 4.918266956,
+      "measured_target_minus_best_offtarget": 0.9789494370000003,
+      "measured_target_rank": 1,
+      "name": "MAFF_targeting_1",
+      "predicted_target_logFC": 8.3556185,
+      "predicted_target_rank": 1,
+      "target": "MAFF"
+    },
+    {
+      "measured_target_logFC": 8.904111175,
+      "measured_target_minus_best_offtarget": 4.572132146,
+      "measured_target_rank": 1,
+      "name": "MAFF_targeting_10",
+      "predicted_target_logFC": 8.161559,
+      "predicted_target_rank": 1,
+      "target": "MAFF"
+    },
+    {
+      "measured_target_logFC": 11.55028505,
+      "measured_target_minus_best_offtarget": 3.602167442999999,
+      "measured_target_rank": 1,
+      "name": "MAFF_targeting_3",
+      "predicted_target_logFC": 8.703929,
+      "predicted_target_rank": 1,
+      "target": "MAFF"
+    },
+    {
+      "measured_target_logFC": 11.36748403,
+      "measured_target_minus_best_offtarget": 2.085661281,
+      "measured_target_rank": 1,
+      "name": "MAFF_targeting_4",
+      "predicted_target_logFC": 8.754384,
+      "predicted_target_rank": 1,
+      "target": "MAFF"
+    },
+    {
+      "measured_target_logFC": 4.315987958,
+      "measured_target_minus_best_offtarget": 1.0549741950000002,
+      "measured_target_rank": 1,
+      "name": "MAFF_targeting_5",
+      "predicted_target_logFC": 8.61073,
+      "predicted_target_rank": 1,
+      "target": "MAFF"
+    },
+    {
+      "measured_target_logFC": 4.838703628,
+      "measured_target_minus_best_offtarget": 0.6000107699999999,
+      "measured_target_rank": 1,
+      "name": "MAFF_targeting_6",
+      "predicted_target_logFC": 8.577811,
+      "predicted_target_rank": 1,
+      "target": "MAFF"
+    },
+    {
+      "measured_target_logFC": 10.27749388,
+      "measured_target_minus_best_offtarget": 4.759213342,
+      "measured_target_rank": 1,
+      "name": "MAFF_targeting_7",
+      "predicted_target_logFC": 8.573917,
+      "predicted_target_rank": 1,
+      "target": "MAFF"
+    },
+    {
+      "measured_target_logFC": 10.20052281,
+      "measured_target_minus_best_offtarget": 3.2303541860000005,
+      "measured_target_rank": 1,
+      "name": "MAFF_targeting_8",
+      "predicted_target_logFC": 8.444928,
+      "predicted_target_rank": 1,
+      "target": "MAFF"
+    },
+    {
+      "measured_target_logFC": 10.04837604,
+      "measured_target_minus_best_offtarget": 4.106784549000001,
+      "measured_target_rank": 1,
+      "name": "MAFF_targeting_9",
+      "predicted_target_logFC": 9.0819235,
+      "predicted_target_rank": 1,
+      "target": "MAFF"
+    }
+  ],
+  "prediction_measurement_pearson": 0.5770295488721545,
+  "schema_version": 1,
+  "source": {
+    "dataset": "GSE306110 TableS3 synthetic bZIP validation",
+    "source_code_repo": "gdiss/bZIP",
+    "source_code_revision": "7421f522c7efb050d9cd636516c58d1f2ac88f1c",
+    "table_sha256": "1ef699ff6c9e58715eb2e05be367651a6087ba65c9cb9d69c3b30d3887dcd93e"
+  },
+  "status": "RETROSPECTIVE_EXTERNAL_REALITY_GAP_DIAGNOSTIC"
+}
