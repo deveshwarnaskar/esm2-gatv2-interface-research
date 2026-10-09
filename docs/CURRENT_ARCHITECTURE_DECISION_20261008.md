@@ -1,3 +1,5 @@
+> **2026-10-09 status correction:** V17 was concurrently rejected for exact linear aggregation collapse, now independently verified on 135 anonymous cases. V14 triadic follow-up failed, V15 was rejected before fit, and V16 was downscoped. No validated novel successor is finalized. The separate local-swap V14 route remains unvalidated. Read [ARCHITECTURE_VERDICT_20261009.md](ARCHITECTURE_VERDICT_20261009.md). The older checkpoint below is preserved as history.
+
 # Current architecture decision — V14 — 2026-10-08
 
 **Latest empirical decision:** the triadic route published a negative smoke at 2c5711d8218efa6dc465d75e5ed3e4cd6f7d4de2. Its frozen do-not-escalate decision is independently reproduced. See [V14_TRIADIC_SMOKE_INDEPENDENT_VERDICT_20261008.md](V14_TRIADIC_SMOKE_INDEPENDENT_VERDICT_20261008.md). The local-swap route below remains separate; no successful successor is cleared.
