@@ -42,3 +42,9 @@ V18 is implemented but its concurrent one-epoch paired smoke at `244683872160be0
 An independent 135-case/nine-rank audit verifies a genuine nonlinear-readout distinction from V17, including a production-form SiLU witness, and qualifies remaining information-loss limits. Generic shared nonlinear set encoding and k-order invariant pooling have established Deep Sets/Janossy precedents; exact full-composition originality remains unproved. The intact ordinary GATv2 reference is retained. No novel and successful successor has been finalized.
 
 Read `docs/V18_INDEPENDENT_MECHANISM_AND_RESULT_VERDICT_20261009.md` and `docs/CHAT_HANDOFF_V18_INDEPENDENT_AUDIT_20261009.md`. The conflicting pre-outcome freeze files are preserved; no result or rule was changed, no new fit was run, and the original protected data were not accessed. Do not rerun completed V18 or retrospectively tune its recipe to obtain a pass.
+
+## Fresh V19 objective audit
+
+Concurrent V19 at `72d5b747c14ad76b5b797d7de6b82df5e715f74a` is a specified prior/energy conditional model with tied context-choice training; no saved V19 trained result exists at that inspected head. Independent 135-case checks verify that the common reference ratio subtraction cancels from context choice and its gradients. The source's six sanity checks reproduce.
+
+Primary AAAI 2006 multi-conditional learning already combines generation and classification likelihoods with shared parameters. Reject that generic objective as an architectural invention; exact full domain composition remains unproved. Anonymous counterexamples qualify nuisance shortcuts and exact-joint versus pseudo-likelihood semantics. Read `docs/V19_INDEPENDENT_LIKELIHOOD_VERDICT_20261009.md` before fitting. The legitimate alternative-context data gate remains unresolved; V18's negative screen is not a causal diagnosis of its failure. No new fit or protected-data access occurred.
