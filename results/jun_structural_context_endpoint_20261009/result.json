@@ -1,0 +1,188 @@
+{
+  "architecture_fit_performed": false,
+  "assay_qc": {
+    "finite_single_specificity_rows": 2707,
+    "rows_qc": 26648,
+    "rows_total": 30180
+  },
+  "cohort": {
+    "eligible_position_numbers": [
+      28,
+      31,
+      32,
+      34,
+      35,
+      38,
+      41,
+      42,
+      45,
+      48,
+      49,
+      52,
+      55,
+      56
+    ],
+    "eligible_positions": 14,
+    "measured_positions_with_any_finite_specificity": 31,
+    "partner_pairs_per_position": 10,
+    "targets": [
+      "FOS",
+      "JUN",
+      "BATF2",
+      "MAF",
+      "DDIT3"
+    ]
+  },
+  "decision": "do not fit a new structure-conditioned architecture on this JUN endpoint under the current frozen route",
+  "novelty_claim": "NONE",
+  "passed": false,
+  "predicted_structure_provenance": true,
+  "primary": {
+    "bootstrap_ci95": [
+      0.1404601891919071,
+      0.4730726853194357
+    ],
+    "bootstrap_repeats": 20000,
+    "bootstrap_seed": 20261009,
+    "equal_position_mean_spearman": 0.3073795995239757,
+    "per_position": {
+      "28": {
+        "pair_count": 10,
+        "rho": 0.22510994381306007,
+        "shared_mutants_min_across_eligible_pairs": 19
+      },
+      "31": {
+        "pair_count": 10,
+        "rho": -0.03039527718400323,
+        "shared_mutants_min_across_eligible_pairs": 19
+      },
+      "32": {
+        "pair_count": 10,
+        "rho": 0.21320071635561041,
+        "shared_mutants_min_across_eligible_pairs": 19
+      },
+      "34": {
+        "pair_count": 6,
+        "rho": 0.39279220242478635,
+        "shared_mutants_min_across_eligible_pairs": 18
+      },
+      "35": {
+        "pair_count": 10,
+        "rho": 0.7212121212121211,
+        "shared_mutants_min_across_eligible_pairs": 15
+      },
+      "38": {
+        "pair_count": 10,
+        "rho": 0.17575757575757575,
+        "shared_mutants_min_across_eligible_pairs": 16
+      },
+      "41": {
+        "pair_count": 10,
+        "rho": 0.41785544701867244,
+        "shared_mutants_min_across_eligible_pairs": 16
+      },
+      "42": {
+        "pair_count": 10,
+        "rho": 0.4545454545454545,
+        "shared_mutants_min_across_eligible_pairs": 19
+      },
+      "45": {
+        "pair_count": 10,
+        "rho": 0.18787878787878787,
+        "shared_mutants_min_across_eligible_pairs": 19
+      },
+      "48": {
+        "pair_count": 10,
+        "rho": 0.8528028654224417,
+        "shared_mutants_min_across_eligible_pairs": 17
+      },
+      "49": {
+        "pair_count": 10,
+        "rho": 0.6606060606060605,
+        "shared_mutants_min_across_eligible_pairs": 17
+      },
+      "52": {
+        "pair_count": 10,
+        "rho": -0.16363636363636364,
+        "shared_mutants_min_across_eligible_pairs": 15
+      },
+      "55": {
+        "pair_count": 10,
+        "rho": -0.2901294265928297,
+        "shared_mutants_min_across_eligible_pairs": 15
+      },
+      "56": {
+        "pair_count": 6,
+        "rho": 0.48571428571428577,
+        "shared_mutants_min_across_eligible_pairs": 16
+      }
+    },
+    "permutation_degenerate_redraws": 3396,
+    "permutation_p_one_sided": 0.001799640071985603,
+    "permutation_seed": 20261011,
+    "permutations": 5000
+  },
+  "schema_version": 1,
+  "source_hashes": {
+    "BATF2_ma-dv38s.cif": "af7cb8c4e73df0cb42f8309bb87ad6d5916c7e6efa2fb95dae5dfd634a87b328",
+    "DDIT3_ma-fruyw.cif": "14eecdabd3f073240df6dab690b0d728e1b1c8b553a85ebe5670890c5d11e2b7",
+    "FOS_ma-umsl9.cif": "cdddc6cfbd1aa37f1cab6679e8a4dccfc40a3a2957a4937ca790bcf940de7d4f",
+    "JUN_ma-pvzu3.cif": "02ba0fb6239c8bbe02d8056798ae67812a0ef0dc434e595417e12aa253a3cda4",
+    "MAF_ma-stsaw.cif": "77e8ebba7cea7faafa4881c1d5d65b5a5f02517caaf06c524bf4ce8cb8ddf37c",
+    "TableS1_wt_partners_barcodes.txt": "681c0b921564964edd05b3fcfcd04260784908d725593bdfcc722cd2c05fa2da",
+    "supp_data3.xlsx": "05a1bb524290bd5f9c85c3cb6db6654f831b7207e397feca7fdd2cbf59b7f236"
+  },
+  "status": "JUN_STRUCTURAL_CONTEXT_ENDPOINT_FAIL",
+  "structure_qc": {
+    "BATF2": {
+      "accession": "ma-dv38s",
+      "jun_ca_rmsd_to_fos_A": 0.40069401614373756,
+      "jun_positions_partner_ca_within_8A": 18,
+      "jun_sequence_exact": true,
+      "matched_jun_ca": 62,
+      "minimum_interchain_heavy_atom_distance_A": 2.5931747579859965,
+      "partner_sequence_exact": true,
+      "passed": true
+    },
+    "DDIT3": {
+      "accession": "ma-fruyw",
+      "jun_ca_rmsd_to_fos_A": 1.0421457364102977,
+      "jun_positions_partner_ca_within_8A": 19,
+      "jun_sequence_exact": true,
+      "matched_jun_ca": 62,
+      "minimum_interchain_heavy_atom_distance_A": 2.5593753899088143,
+      "partner_sequence_exact": true,
+      "passed": true
+    },
+    "FOS": {
+      "accession": "ma-umsl9",
+      "jun_ca_rmsd_to_fos_A": 0.0,
+      "jun_positions_partner_ca_within_8A": 20,
+      "jun_sequence_exact": true,
+      "matched_jun_ca": 62,
+      "minimum_interchain_heavy_atom_distance_A": 2.6237846882367006,
+      "partner_sequence_exact": true,
+      "passed": true
+    },
+    "JUN": {
+      "accession": "ma-pvzu3",
+      "jun_ca_rmsd_to_fos_A": 0.48954668553818337,
+      "jun_positions_partner_ca_within_8A": 19,
+      "jun_sequence_exact": true,
+      "matched_jun_ca": 62,
+      "minimum_interchain_heavy_atom_distance_A": 2.6236450916582243,
+      "partner_sequence_exact": true,
+      "passed": true
+    },
+    "MAF": {
+      "accession": "ma-stsaw",
+      "jun_ca_rmsd_to_fos_A": 0.6656346665659769,
+      "jun_positions_partner_ca_within_8A": 19,
+      "jun_sequence_exact": true,
+      "matched_jun_ca": 62,
+      "minimum_interchain_heavy_atom_distance_A": 2.6334276896659827,
+      "partner_sequence_exact": true,
+      "passed": true
+    }
+  }
+}
