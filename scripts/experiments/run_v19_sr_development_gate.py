@@ -244,8 +244,8 @@ def main() -> None:
         "schema_version": 1,
         "status": "V19_SR_DEV_PASS_CONFIRMATION_STILL_SEALED" if development_pass else "V19_SR_DEV_FAIL_CONFIRMATION_NOT_EVALUATED",
         "novelty_claim": "NONE",
-        "biological_validation": false,
-        "confirmation_evaluated": false,
+        "biological_validation": False,
+        "confirmation_evaluated": False,
         "sanity": sanity,
         "config": {
             "seeds": list(V8.SEEDS),
@@ -281,7 +281,7 @@ def main() -> None:
 
     if baseline_reproduction_error > 1e-7:
         output["status"] = "V19_SR_GATE_INVALID_BASELINE_REPRODUCTION_MISMATCH"
-        output["development_pass"] = false
+        output["development_pass"] = False
         output["decision"] = "invalidate gate because the frozen V8-B baseline did not reproduce closely enough"
 
     out = Path(args.output)
