@@ -1,0 +1,627 @@
+{
+  "C_minus_B_bootstrap": {
+    "ci95": [
+      -0.028378405256737488,
+      -0.010592946712663398
+    ],
+    "observed_mean": -0.018699644646173214,
+    "repeats": 20000,
+    "seed": 20261009,
+    "team_count": 28
+  },
+  "C_minus_B_per_team": {
+    "AIBI": -0.011587690297792996,
+    "Amigo Acids": -0.002707511583541128,
+    "Antigeniuses": -0.018783890690462046,
+    "Binder Bot Engineers": -0.005335231733720441,
+    "Binder Builder": -0.021032150751798512,
+    "Binding Illini": -0.026063601481141896,
+    "Bionova": -0.007785590189796049,
+    "Bryant Lab": -0.008871561725328242,
+    "CAD Pro": -0.06794998040591704,
+    "CIIRC": -0.00209185275433843,
+    "D12": 0.004468660988999756,
+    "Evaneil": -0.01994669670948712,
+    "Foldsmiths": -0.002518827157352077,
+    "Furman Lab": -0.024032538028532002,
+    "LBM": -0.0021833805826245445,
+    "Molecule Masters": -0.006615689790128998,
+    "Nucleate UK London": -0.06984972413660895,
+    "Perez Lab Gators": -0.011862530417056205,
+    "Perforators": -0.020129422665097648,
+    "Picaso Protein": -0.06505732120525734,
+    "SNU LCDD": -0.01408369255898928,
+    "Schoeder Lab": -0.00760591422408699,
+    "Team Anonymous": 0.000568981432384652,
+    "The Physicist": -0.007971654011576734,
+    "Tumor Inhibitors": 0.00013647391580123847,
+    "Undergraduate Design": -5.514198709949403e-06,
+    "Virtue Therapeutics": -0.09194297223918724,
+    "Zist Rayanesh": -0.012749226891503818
+  },
+  "arms": {
+    "A_direct_linear": {
+      "row_auc": 0.686965755460187,
+      "row_log_loss": 0.21267438336189406,
+      "team_macro_log_loss": 0.21414752328028777,
+      "teams": {
+        "AIBI": {
+          "auc": 0.6071072567783095,
+          "log_loss": 0.36520760269332525,
+          "n": 466,
+          "positives": 48
+        },
+        "Amigo Acids": {
+          "auc": 0.5051652892561983,
+          "log_loss": 0.23491614727002041,
+          "n": 187,
+          "positives": 11
+        },
+        "Antigeniuses": {
+          "auc": 0.6418746816097809,
+          "log_loss": 0.14478798000522936,
+          "n": 466,
+          "positives": 13
+        },
+        "Binder Bot Engineers": {
+          "auc": 0.7843262341741093,
+          "log_loss": 0.172128065731766,
+          "n": 466,
+          "positives": 23
+        },
+        "Binder Builder": {
+          "auc": 0.5034810663949737,
+          "log_loss": 0.14209486591333703,
+          "n": 466,
+          "positives": 13
+        },
+        "Binding Illini": {
+          "auc": 0.6277151096995582,
+          "log_loss": 0.4094764030260448,
+          "n": 466,
+          "positives": 69
+        },
+        "Bionova": {
+          "auc": 0.5952915997859818,
+          "log_loss": 0.18327759957662543,
+          "n": 466,
+          "positives": 21
+        },
+        "Bryant Lab": {
+          "auc": 0.5036231884057971,
+          "log_loss": 0.08905226011248263,
+          "n": 466,
+          "positives": 6
+        },
+        "CAD Pro": {
+          "auc": 0.5844155844155844,
+          "log_loss": 0.07421548538570463,
+          "n": 466,
+          "positives": 4
+        },
+        "CIIRC": {
+          "auc": 0.5588411588411588,
+          "log_loss": 0.11589665218401904,
+          "n": 466,
+          "positives": 11
+        },
+        "D12": {
+          "auc": 0.49168085942617584,
+          "log_loss": 0.1658322155367486,
+          "n": 466,
+          "positives": 17
+        },
+        "Evaneil": {
+          "auc": 0.7673231218088986,
+          "log_loss": 0.09633492571204752,
+          "n": 466,
+          "positives": 9
+        },
+        "Foldsmiths": {
+          "auc": 0.4569972657220979,
+          "log_loss": 0.16475450656156698,
+          "n": 465,
+          "positives": 18
+        },
+        "Furman Lab": {
+          "auc": 0.5458333333333333,
+          "log_loss": 0.364673533488286,
+          "n": 433,
+          "positives": 48
+        },
+        "LBM": {
+          "auc": 0.5041761579347,
+          "log_loss": 0.23628301195512205,
+          "n": 466,
+          "positives": 27
+        },
+        "Molecule Masters": {
+          "auc": 0.555,
+          "log_loss": 0.153916150881821,
+          "n": 466,
+          "positives": 16
+        },
+        "Nucleate UK London": {
+          "auc": 0.5560981625354544,
+          "log_loss": 0.9182785457518752,
+          "n": 414,
+          "positives": 159
+        },
+        "Perez Lab Gators": {
+          "auc": 0.6280127889818002,
+          "log_loss": 0.2830209302075571,
+          "n": 466,
+          "positives": 38
+        },
+        "Perforators": {
+          "auc": 0.8929618768328446,
+          "log_loss": 0.05221347495764951,
+          "n": 343,
+          "positives": 2
+        },
+        "Picaso Protein": {
+          "auc": 0.5120473022912048,
+          "log_loss": 0.15451530078795248,
+          "n": 466,
+          "positives": 15
+        },
+        "SNU LCDD": {
+          "auc": 0.5394702842377261,
+          "log_loss": 0.28551577375825665,
+          "n": 466,
+          "positives": 36
+        },
+        "Schoeder Lab": {
+          "auc": 0.5600945857795173,
+          "log_loss": 0.24247879559859548,
+          "n": 466,
+          "positives": 28
+        },
+        "Team Anonymous": {
+          "auc": 0.4752567693744164,
+          "log_loss": 0.0899558700495521,
+          "n": 466,
+          "positives": 7
+        },
+        "The Physicist": {
+          "auc": 0.6588194444444444,
+          "log_loss": 0.14966879678071132,
+          "n": 466,
+          "positives": 16
+        },
+        "Tumor Inhibitors": {
+          "auc": 0.5385219354205516,
+          "log_loss": 0.19799176949965133,
+          "n": 466,
+          "positives": 23
+        },
+        "Undergraduate Design": {
+          "auc": 0.6080910240202275,
+          "log_loss": 0.13998855482410663,
+          "n": 466,
+          "positives": 14
+        },
+        "Virtue Therapeutics": {
+          "auc": 0.3804347826086957,
+          "log_loss": 0.21226225786489503,
+          "n": 48,
+          "positives": 2
+        },
+        "Zist Rayanesh": {
+          "auc": 0.3409395973154362,
+          "log_loss": 0.15739317573310815,
+          "n": 308,
+          "positives": 10
+        }
+      }
+    },
+    "B_direct_capacity": {
+      "row_auc": 0.641614469999194,
+      "row_log_loss": 0.2180520463343946,
+      "team_macro_log_loss": 0.22063793903192172,
+      "teams": {
+        "AIBI": {
+          "auc": 0.58856658692185,
+          "log_loss": 0.3442084464667745,
+          "n": 466,
+          "positives": 48
+        },
+        "Amigo Acids": {
+          "auc": 0.48708677685950413,
+          "log_loss": 0.23393783178063118,
+          "n": 187,
+          "positives": 11
+        },
+        "Antigeniuses": {
+          "auc": 0.6401766004415012,
+          "log_loss": 0.14908562733996045,
+          "n": 466,
+          "positives": 13
+        },
+        "Binder Bot Engineers": {
+          "auc": 0.7751987437432525,
+          "log_loss": 0.18507144571653072,
+          "n": 466,
+          "positives": 23
+        },
+        "Binder Builder": {
+          "auc": 0.46459500764136524,
+          "log_loss": 0.15501804627684967,
+          "n": 466,
+          "positives": 13
+        },
+        "Binding Illini": {
+          "auc": 0.6030737779724747,
+          "log_loss": 0.41592970526463385,
+          "n": 466,
+          "positives": 69
+        },
+        "Bionova": {
+          "auc": 0.6010700909577315,
+          "log_loss": 0.1827542775464727,
+          "n": 466,
+          "positives": 21
+        },
+        "Bryant Lab": {
+          "auc": 0.4351449275362319,
+          "log_loss": 0.07994307081023536,
+          "n": 466,
+          "positives": 6
+        },
+        "CAD Pro": {
+          "auc": 0.22997835497835498,
+          "log_loss": 0.130091156597687,
+          "n": 466,
+          "positives": 4
+        },
+        "CIIRC": {
+          "auc": 0.5988011988011988,
+          "log_loss": 0.11595711627116131,
+          "n": 466,
+          "positives": 11
+        },
+        "D12": {
+          "auc": 0.5146076247871086,
+          "log_loss": 0.16187416734683518,
+          "n": 466,
+          "positives": 17
+        },
+        "Evaneil": {
+          "auc": 0.7028932652565038,
+          "log_loss": 0.09850074517446217,
+          "n": 466,
+          "positives": 9
+        },
+        "Foldsmiths": {
+          "auc": 0.3769574944071588,
+          "log_loss": 0.16778185894816247,
+          "n": 465,
+          "positives": 18
+        },
+        "Furman Lab": {
+          "auc": 0.5500541125541125,
+          "log_loss": 0.37624093035234213,
+          "n": 433,
+          "positives": 48
+        },
+        "LBM": {
+          "auc": 0.5283894372732642,
+          "log_loss": 0.22833816575985114,
+          "n": 466,
+          "positives": 27
+        },
+        "Molecule Masters": {
+          "auc": 0.5318055555555555,
+          "log_loss": 0.15278692410108777,
+          "n": 466,
+          "positives": 16
+        },
+        "Nucleate UK London": {
+          "auc": 0.5404858798865458,
+          "log_loss": 0.9336328211547874,
+          "n": 414,
+          "positives": 159
+        },
+        "Perez Lab Gators": {
+          "auc": 0.6194663059517954,
+          "log_loss": 0.2894938863553745,
+          "n": 466,
+          "positives": 38
+        },
+        "Perforators": {
+          "auc": 0.9765395894428153,
+          "log_loss": 0.051180007283347574,
+          "n": 343,
+          "positives": 2
+        },
+        "Picaso Protein": {
+          "auc": 0.2923872875092387,
+          "log_loss": 0.20336574462643675,
+          "n": 466,
+          "positives": 15
+        },
+        "SNU LCDD": {
+          "auc": 0.5385658914728683,
+          "log_loss": 0.28837927261367685,
+          "n": 466,
+          "positives": 36
+        },
+        "Schoeder Lab": {
+          "auc": 0.4919275929549902,
+          "log_loss": 0.23789738157327098,
+          "n": 466,
+          "positives": 28
+        },
+        "Team Anonymous": {
+          "auc": 0.47836912542794896,
+          "log_loss": 0.08656351985774487,
+          "n": 466,
+          "positives": 7
+        },
+        "The Physicist": {
+          "auc": 0.5421527777777778,
+          "log_loss": 0.15534804763289123,
+          "n": 466,
+          "positives": 16
+        },
+        "Tumor Inhibitors": {
+          "auc": 0.5682598881146335,
+          "log_loss": 0.1970225472606856,
+          "n": 466,
+          "positives": 23
+        },
+        "Undergraduate Design": {
+          "auc": 0.5828065739570164,
+          "log_loss": 0.1369020918900181,
+          "n": 466,
+          "positives": 14
+        },
+        "Virtue Therapeutics": {
+          "auc": 0.20652173913043478,
+          "log_loss": 0.25616766078822417,
+          "n": 48,
+          "positives": 2
+        },
+        "Zist Rayanesh": {
+          "auc": 0.311744966442953,
+          "log_loss": 0.1643897961036736,
+          "n": 308,
+          "positives": 10
+        }
+      }
+    },
+    "C_sequential_survival": {
+      "row_auc": 0.7453640040699548,
+      "row_log_loss": 0.2017063078379316,
+      "team_macro_log_loss": 0.20193829438574856,
+      "teams": {
+        "AIBI": {
+          "auc": 0.6738437001594896,
+          "log_loss": 0.3326207561689815,
+          "n": 466,
+          "positives": 48
+        },
+        "Amigo Acids": {
+          "auc": 0.5366735537190083,
+          "log_loss": 0.23123032019709006,
+          "n": 187,
+          "positives": 11
+        },
+        "Antigeniuses": {
+          "auc": 0.6775343861436577,
+          "log_loss": 0.1303017366494984,
+          "n": 466,
+          "positives": 13
+        },
+        "Binder Bot Engineers": {
+          "auc": 0.8246638531749927,
+          "log_loss": 0.17973621398281028,
+          "n": 466,
+          "positives": 23
+        },
+        "Binder Builder": {
+          "auc": 0.6620818475123111,
+          "log_loss": 0.13398589552505116,
+          "n": 466,
+          "positives": 13
+        },
+        "Binding Illini": {
+          "auc": 0.7208045851129851,
+          "log_loss": 0.38986610378349196,
+          "n": 466,
+          "positives": 69
+        },
+        "Bionova": {
+          "auc": 0.677581594435527,
+          "log_loss": 0.17496868735667664,
+          "n": 466,
+          "positives": 21
+        },
+        "Bryant Lab": {
+          "auc": 0.4757246376811594,
+          "log_loss": 0.07107150908490711,
+          "n": 466,
+          "positives": 6
+        },
+        "CAD Pro": {
+          "auc": 0.6260822510822511,
+          "log_loss": 0.06214117619176995,
+          "n": 466,
+          "positives": 4
+        },
+        "CIIRC": {
+          "auc": 0.61998001998002,
+          "log_loss": 0.11386526351682288,
+          "n": 466,
+          "positives": 11
+        },
+        "D12": {
+          "auc": 0.550242368662387,
+          "log_loss": 0.16634282833583494,
+          "n": 466,
+          "positives": 17
+        },
+        "Evaneil": {
+          "auc": 0.8708971553610503,
+          "log_loss": 0.07855404846497505,
+          "n": 466,
+          "positives": 9
+        },
+        "Foldsmiths": {
+          "auc": 0.604772557792692,
+          "log_loss": 0.1652630317908104,
+          "n": 465,
+          "positives": 18
+        },
+        "Furman Lab": {
+          "auc": 0.5651515151515152,
+          "log_loss": 0.3522083923238101,
+          "n": 433,
+          "positives": 48
+        },
+        "LBM": {
+          "auc": 0.5693073483506286,
+          "log_loss": 0.2261547851772266,
+          "n": 466,
+          "positives": 27
+        },
+        "Molecule Masters": {
+          "auc": 0.6898611111111111,
+          "log_loss": 0.14617123431095877,
+          "n": 466,
+          "positives": 16
+        },
+        "Nucleate UK London": {
+          "auc": 0.6145517326427427,
+          "log_loss": 0.8637830970181785,
+          "n": 414,
+          "positives": 159
+        },
+        "Perez Lab Gators": {
+          "auc": 0.6115346778160354,
+          "log_loss": 0.2776313559383183,
+          "n": 466,
+          "positives": 38
+        },
+        "Perforators": {
+          "auc": 0.9824046920821115,
+          "log_loss": 0.031050584618249926,
+          "n": 343,
+          "positives": 2
+        },
+        "Picaso Protein": {
+          "auc": 0.6787878787878788,
+          "log_loss": 0.1383084234211794,
+          "n": 466,
+          "positives": 15
+        },
+        "SNU LCDD": {
+          "auc": 0.6127260981912145,
+          "log_loss": 0.27429558005468757,
+          "n": 466,
+          "positives": 36
+        },
+        "Schoeder Lab": {
+          "auc": 0.5503913894324853,
+          "log_loss": 0.230291467349184,
+          "n": 466,
+          "positives": 28
+        },
+        "Team Anonymous": {
+          "auc": 0.5885465297230004,
+          "log_loss": 0.08713250129012952,
+          "n": 466,
+          "positives": 7
+        },
+        "The Physicist": {
+          "auc": 0.6336805555555556,
+          "log_loss": 0.1473763936213145,
+          "n": 466,
+          "positives": 16
+        },
+        "Tumor Inhibitors": {
+          "auc": 0.5466679752674453,
+          "log_loss": 0.19715902117648684,
+          "n": 466,
+          "positives": 23
+        },
+        "Undergraduate Design": {
+          "auc": 0.7049620733249052,
+          "log_loss": 0.13689657769130814,
+          "n": 466,
+          "positives": 14
+        },
+        "Virtue Therapeutics": {
+          "auc": 0.7391304347826086,
+          "log_loss": 0.16422468854903693,
+          "n": 48,
+          "positives": 2
+        },
+        "Zist Rayanesh": {
+          "auc": 0.4369127516778524,
+          "log_loss": 0.15164056921216978,
+          "n": 308,
+          "positives": 10
+        }
+      }
+    }
+  },
+  "checks": {
+    "C_beats_A_macro": true,
+    "C_beats_B_macro": true,
+    "at_least_60pct_teams_improve": true,
+    "bootstrap_upper_below_zero": true
+  },
+  "config": {
+    "feature_dim": 29,
+    "learning_rate": 0.01,
+    "min_team_rows": 20,
+    "seed": 20261009,
+    "steps": 2000,
+    "weight_decay": 0.001
+  },
+  "decision": "advance only to exact mechanism/prior-art audit and independent-target confirmation",
+  "eligible_rows": 11984,
+  "eligible_teams": 28,
+  "fraction_teams_C_beats_B": 0.8928571428571429,
+  "novelty_claim": "NONE",
+  "passed": true,
+  "protected_holdout_opened": false,
+  "raw_counts_by_team": {
+    "AIBI": 466,
+    "Amigo Acids": 187,
+    "Antigeniuses": 466,
+    "Binder Bot Engineers": 466,
+    "Binder Builder": 466,
+    "Binding Illini": 466,
+    "Bionova": 466,
+    "Bryant Lab": 466,
+    "CAD Pro": 466,
+    "CIIRC": 466,
+    "D12": 466,
+    "Evaneil": 466,
+    "Foldsmiths": 465,
+    "Furman Lab": 433,
+    "LBM": 466,
+    "Leah_labs": 16,
+    "Molecule Masters": 466,
+    "Nucleate UK London": 414,
+    "Perez Lab Gators": 466,
+    "Perforators": 343,
+    "Picaso Protein": 466,
+    "SNU LCDD": 466,
+    "Schoeder Lab": 466,
+    "Team Anonymous": 466,
+    "The Physicist": 466,
+    "Tumor Inhibitors": 466,
+    "Undergraduate Design": 466,
+    "Virtue Therapeutics": 48,
+    "Zist Rayanesh": 308
+  },
+  "schema_version": 1,
+  "source": {
+    "path": ".scratch/bits12k/12k_all_results.csv",
+    "sha256": "de271331891d3c0a1830ca387ea4c17b8e252c745a8d961474297e64b9d598e6"
+  },
+  "status": "SEQUENTIAL_EXPERIMENTAL_SURVIVAL_GATE_PASS"
+}
