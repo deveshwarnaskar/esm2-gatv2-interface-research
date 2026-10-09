@@ -1,0 +1,40 @@
+{
+  "biological_model_fit": false,
+  "checks": [
+    {
+      "m": 2,
+      "max_abs_error": 8.881784197001252e-16
+    },
+    {
+      "m": 3,
+      "max_abs_error": 8.881784197001252e-16
+    },
+    {
+      "m": 4,
+      "max_abs_error": 1.3322676295501878e-15
+    },
+    {
+      "m": 5,
+      "max_abs_error": 1.3322676295501878e-15
+    },
+    {
+      "m": 6,
+      "max_abs_error": 1.3322676295501878e-15
+    },
+    {
+      "m": 7,
+      "max_abs_error": 1.3322676295501878e-15
+    },
+    {
+      "m": 8,
+      "max_abs_error": 1.3322676295501878e-15
+    }
+  ],
+  "decision": "V17_LINEAR_PAIR_AGGREGATION_COLLAPSES_TO_V12_STYLE_CENTERED_REGISTRATION_RESIDUAL",
+  "equivalent_to_double_centered_diagonal_pooling": true,
+  "identity": "mean_{j<k}(Ujj+Ukk-Ujk-Ukj) = 2M/(M-1) * (mean_j Ujj - mean_{j,k} Ujk)",
+  "max_abs_error": 1.3322676295501878e-15,
+  "novelty_claim": "NONE",
+  "schema_version": 1,
+  "seed": 1717
+}
