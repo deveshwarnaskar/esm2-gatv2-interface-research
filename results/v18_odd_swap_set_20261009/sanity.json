@@ -1,0 +1,33 @@
+{
+  "all_assertions_pass": true,
+  "assertions": {
+    "additive_null_exact": true,
+    "genuine_interaction_survives": true,
+    "joint_edge_relabel_invariant": true,
+    "nonlinear_not_linear_rescaling": true,
+    "not_determined_by_v17_linear_summary": true,
+    "one_edge_swap_path_zero": true,
+    "two_edge_swap_antisymmetry": true
+  },
+  "biological_model_fit": false,
+  "candidate": "V18 odd nonlinear set encoder over pairwise swap-contrast vectors",
+  "checks": {
+    "additive_output_norm": 3.1226827722227517e-16,
+    "different_v18_output_norm": 1.1844463580018492,
+    "genuine_output_norm": 0.5625094610361747,
+    "joint_relabel_error": 2.7755575615628914e-17,
+    "nonlinearity_gap": 0.4207171192308719,
+    "one_edge_output_norm": 0.0,
+    "same_v17_linear_summary_error": 4.440892098500626e-16,
+    "two_edge_output_norm": 1.5079761612363034,
+    "two_edge_sign_flip_error": 1.3877787807814457e-16
+  },
+  "interpretation": [
+    "The shared odd nonlinear map preserves exact additive-null and two-edge swap antisymmetry.",
+    "Unlike V17 linear averaging, V18 can distinguish pair tensors with the same diagonal-minus-grand-mean statistic.",
+    "Odd MLPs, DeepSets, mixed finite differences, hyperedge encoders and residual branches are generic prior art; only the exact protein-interface composition is under consideration."
+  ],
+  "novelty_claim": "NONE",
+  "schema_version": 1,
+  "seed": 1818
+}
