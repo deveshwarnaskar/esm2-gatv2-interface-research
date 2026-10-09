@@ -1,0 +1,159 @@
+{
+  "architecture_fit_performed": false,
+  "assay_scaling": {
+    "formula": "block-WT-centered effect divided by 1.4826*MAD; no post-WT recentering",
+    "raw_effect_medians_diagnostic_only": {
+      "DARPin_K27": -0.2696257127302053,
+      "DARPin_K55": -0.2696257127302053,
+      "PIK3CG": -0.1709761168360303,
+      "RAF1": -0.08230309628277463,
+      "RALGDS": -0.10603667351635812
+    },
+    "scales": {
+      "DARPin_K27": 0.40070289459291636,
+      "DARPin_K55": 0.40070289459291636,
+      "PIK3CG": 0.2774002852270812,
+      "RAF1": 0.13235070530675014,
+      "RALGDS": 0.17532605978118576
+    }
+  },
+  "cohort": {
+    "common_canonical_mutations": 2374,
+    "eligible_contact_switch_positions": 18,
+    "eligible_positions": [
+      2,
+      20,
+      26,
+      28,
+      29,
+      31,
+      33,
+      34,
+      41,
+      42,
+      51,
+      53,
+      55,
+      62,
+      65,
+      69,
+      72,
+      73
+    ],
+    "mapped_positions": 156,
+    "substitutions_per_position_max": 19,
+    "substitutions_per_position_min": 1
+  },
+  "contact_counts_over_mapped_positions": {
+    "DARPin_K27": 22,
+    "DARPin_K55": 22,
+    "PIK3CG": 16,
+    "RAF1": 16,
+    "RALGDS": 17
+  },
+  "decision": "do not fit a new structure-conditioned architecture on this KRAS endpoint under the current frozen route",
+  "extraction": {
+    "duplicate_block_observations_collapsed": {
+      "DARPin_K27": 57,
+      "DARPin_K55": 57,
+      "PIK3CG": 59,
+      "RAF1": 72,
+      "RALGDS": 54
+    },
+    "malformed_rows": {},
+    "single_rows_used": {
+      "DARPin_K27": 2709,
+      "DARPin_K55": 2709,
+      "PIK3CG": 2853,
+      "RAF1": 3151,
+      "RALGDS": 2692
+    },
+    "unique_mutations_per_context": {
+      "DARPin_K27": 2652,
+      "DARPin_K55": 2652,
+      "PIK3CG": 2794,
+      "RAF1": 3079,
+      "RALGDS": 2638
+    }
+  },
+  "mapping": {
+    "aligned_identity_mismatches_excluded": 0,
+    "alignment_score": 286,
+    "incomplete_backbone_positions_excluded": 0,
+    "mapped_complete_exact_positions": 166
+  },
+  "novelty_claim": "NONE",
+  "passed": false,
+  "primary": {
+    "bootstrap_ci95": [
+      -0.034566788676621905,
+      0.5287192529684639
+    ],
+    "bootstrap_repeats": 20000,
+    "bootstrap_seed": 20261009,
+    "pair_counts": {
+      "2": 4,
+      "20": 4,
+      "26": 4,
+      "28": 6,
+      "29": 4,
+      "31": 4,
+      "33": 4,
+      "34": 4,
+      "41": 6,
+      "42": 4,
+      "51": 4,
+      "53": 4,
+      "55": 4,
+      "62": 4,
+      "65": 4,
+      "69": 6,
+      "72": 4,
+      "73": 4
+    },
+    "permutation_p_one_sided": 0.05818836232753449,
+    "permutation_seed": 20261010,
+    "permutations": 5000,
+    "position_macro_contact_minus_noncontact_abs_scaled_effect": 0.22795452552321738,
+    "position_scores": {
+      "2": 0.1103800375350713,
+      "20": 0.6655244354417563,
+      "26": -0.20137708705389495,
+      "28": 0.3821351263012545,
+      "29": 0.012066026474087235,
+      "31": -0.2996877551416418,
+      "33": -1.0912313996357583,
+      "34": 2.214024182951877,
+      "41": 0.15582726535537098,
+      "42": 0.701647434176959,
+      "51": 0.14472124761217248,
+      "53": 0.3661396786973965,
+      "55": -0.03558342391645852,
+      "62": -0.020685244328880026,
+      "65": 0.3464036344738728,
+      "69": 0.21216332977334565,
+      "72": 0.21720043748121542,
+      "73": 0.22351353322016754
+    },
+    "raw_unscaled_position_macro_contact_minus_noncontact_abs_effect": 0.13037354715391097
+  },
+  "schema_version": 1,
+  "source": {
+    "contexts": [
+      "RAF1",
+      "PIK3CG",
+      "RALGDS",
+      "DARPin_K27",
+      "DARPin_K55"
+    ],
+    "pdb_hashes": {
+      "1HE8.pdb": "1814c7e5e4a5104301564d41d01d82482958bf20b46ef9eab16021feebc4b489",
+      "1LFD.pdb": "005cb2d0b934fed9615fc1192d41d82c02c66e687cc1e83a794dbe602d3fa7cf",
+      "5O2S.pdb": "c0a4c5237f8fbfa3ad63f0c4675d28aa0a3aac8fedde3f07e6c8ca7b288af7c1",
+      "5O2T.pdb": "f257824209dc658a995cd98b51c1cfb1ac1936391f38abbc4458224a93d8949b",
+      "6VJJ.pdb": "6937115ed3e1658bcbc95d3ef91c72ba2b8bd2b1acee4888dcac814fbaac5116"
+    },
+    "table4_sha256": "10dd1e5f2c32f1d7dd02c0da514dc12c32084659fe7d7e3f1df702c7eec5a4a3"
+  },
+  "status": "KRAS_STRUCTURAL_ENDPOINT_SIGNAL_FAIL"
+}
