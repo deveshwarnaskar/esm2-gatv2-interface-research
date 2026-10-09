@@ -1,0 +1,657 @@
+{
+  "checks": {
+    "C_beats_B_bindcraft": true,
+    "C_beats_B_boltzgen": false,
+    "C_not_worse_A_bindcraft": false,
+    "C_not_worse_A_boltzgen": false,
+    "combined_bootstrap_upper_below_zero": false
+  },
+  "combined_C_minus_B_bootstrap": {
+    "ci95": [
+      -0.025984471369384598,
+      0.01722160734605907
+    ],
+    "observed_mean": -0.005417028199448714,
+    "repeats": 20000,
+    "seed": 20261009,
+    "target_count": 23
+  },
+  "config": {
+    "features": [
+      "af3_iptm_avg",
+      "boltz_iptm_avg",
+      "colab_iptm_avg"
+    ],
+    "l2": 0.01,
+    "learning_rate": 0.05,
+    "max_steps": 5000,
+    "min_target_rows": 5,
+    "tolerance": 1e-10
+  },
+  "decision": "do not create a disagreement-gated sequence architecture from this evidence",
+  "novelty_claim": "NONE",
+  "passed": false,
+  "protected_holdout_opened": false,
+  "schema_version": 1,
+  "sources": {
+    "bindcraft": {
+      "C_minus_B_bootstrap": {
+        "ci95": [
+          -0.06274885278794025,
+          0.03203255882478921
+        ],
+        "observed_mean": -0.019741541775222173,
+        "repeats": 20000,
+        "seed": 20261009,
+        "target_count": 10
+      },
+      "C_minus_B_per_target": {
+        "bbf_14": -0.06682048892390535,
+        "betv1": -0.09359913427701916,
+        "cd45": -0.030660428809704876,
+        "cldn1": -0.11209207105503394,
+        "derf21": -0.03302142877506575,
+        "derf7": 0.16773571924152597,
+        "ifnar2": 0.047770614046661275,
+        "pd1": -0.0034256341649445687,
+        "pd_l1": -0.0031250685727073346,
+        "spcas9": -0.07017749646202798
+      },
+      "arms": {
+        "A_af3": {
+          "row_auc": 0.5252118644067797,
+          "row_log_loss": 0.7119255432018619,
+          "target_macro_log_loss": 0.7234741284222853,
+          "targets": {
+            "bbf_14": {
+              "auc": 0.5,
+              "fit_steps": 1194,
+              "log_loss": 0.9190646501749978,
+              "n": 11,
+              "positives": 6
+            },
+            "betv1": {
+              "auc": 1.0,
+              "fit_steps": 881,
+              "log_loss": 0.5415771317932604,
+              "n": 7,
+              "positives": 2
+            },
+            "cd45": {
+              "auc": 0.7291666666666666,
+              "fit_steps": 944,
+              "log_loss": 0.6781325910334881,
+              "n": 16,
+              "positives": 4
+            },
+            "cldn1": {
+              "auc": 0.8333333333333334,
+              "fit_steps": 1053,
+              "log_loss": 0.9563187628131773,
+              "n": 7,
+              "positives": 6
+            },
+            "derf21": {
+              "auc": 0.4583333333333333,
+              "fit_steps": 916,
+              "log_loss": 0.6639860718452252,
+              "n": 7,
+              "positives": 4
+            },
+            "derf7": {
+              "auc": 0.6666666666666666,
+              "fit_steps": 903,
+              "log_loss": 0.6370736797543215,
+              "n": 10,
+              "positives": 4
+            },
+            "ifnar2": {
+              "auc": 0.6666666666666666,
+              "fit_steps": 938,
+              "log_loss": 0.6223953068360363,
+              "n": 9,
+              "positives": 3
+            },
+            "pd1": {
+              "auc": 0.8471153846153846,
+              "fit_steps": 664,
+              "log_loss": 0.6924205866072247,
+              "n": 53,
+              "positives": 13
+            },
+            "pd_l1": {
+              "auc": 0.5909090909090909,
+              "fit_steps": 881,
+              "log_loss": 0.7216319231421681,
+              "n": 13,
+              "positives": 11
+            },
+            "spcas9": {
+              "auc": null,
+              "fit_steps": 938,
+              "log_loss": 0.8021405802229533,
+              "n": 6,
+              "positives": 6
+            }
+          }
+        },
+        "B_mean": {
+          "row_auc": 0.4457627118644068,
+          "row_log_loss": 0.7590691091606762,
+          "target_macro_log_loss": 0.7539604058624955,
+          "targets": {
+            "bbf_14": {
+              "auc": 0.43333333333333335,
+              "fit_steps": 841,
+              "log_loss": 0.9444631297037195,
+              "n": 11,
+              "positives": 6
+            },
+            "betv1": {
+              "auc": 1.0,
+              "fit_steps": 673,
+              "log_loss": 0.6136046818806881,
+              "n": 7,
+              "positives": 2
+            },
+            "cd45": {
+              "auc": 0.6666666666666666,
+              "fit_steps": 667,
+              "log_loss": 0.6388338992053316,
+              "n": 16,
+              "positives": 4
+            },
+            "cldn1": {
+              "auc": 0.8333333333333334,
+              "fit_steps": 756,
+              "log_loss": 0.9215832954708209,
+              "n": 7,
+              "positives": 6
+            },
+            "derf21": {
+              "auc": 0.9166666666666666,
+              "fit_steps": 682,
+              "log_loss": 0.668232060587577,
+              "n": 7,
+              "positives": 4
+            },
+            "derf7": {
+              "auc": 0.625,
+              "fit_steps": 697,
+              "log_loss": 0.6624060774683931,
+              "n": 10,
+              "positives": 4
+            },
+            "ifnar2": {
+              "auc": 0.5,
+              "fit_steps": 693,
+              "log_loss": 0.6556166488536755,
+              "n": 9,
+              "positives": 3
+            },
+            "pd1": {
+              "auc": 0.8923076923076924,
+              "fit_steps": 636,
+              "log_loss": 0.7797349497747262,
+              "n": 53,
+              "positives": 13
+            },
+            "pd_l1": {
+              "auc": 0.5454545454545454,
+              "fit_steps": 689,
+              "log_loss": 0.8135557496037915,
+              "n": 13,
+              "positives": 11
+            },
+            "spcas9": {
+              "auc": null,
+              "fit_steps": 704,
+              "log_loss": 0.841573566076232,
+              "n": 6,
+              "positives": 6
+            }
+          }
+        },
+        "C_mean_disagreement": {
+          "row_auc": 0.5072033898305085,
+          "row_log_loss": 0.7487630844125304,
+          "target_macro_log_loss": 0.7342188640872733,
+          "targets": {
+            "bbf_14": {
+              "auc": 0.5333333333333333,
+              "fit_steps": 1303,
+              "log_loss": 0.8776426407798141,
+              "n": 11,
+              "positives": 6
+            },
+            "betv1": {
+              "auc": 0.9,
+              "fit_steps": 1154,
+              "log_loss": 0.5200055476036689,
+              "n": 7,
+              "positives": 2
+            },
+            "cd45": {
+              "auc": 0.75,
+              "fit_steps": 1186,
+              "log_loss": 0.6081734703956267,
+              "n": 16,
+              "positives": 4
+            },
+            "cldn1": {
+              "auc": 0.8333333333333334,
+              "fit_steps": 1158,
+              "log_loss": 0.8094912244157869,
+              "n": 7,
+              "positives": 6
+            },
+            "derf21": {
+              "auc": 0.8333333333333334,
+              "fit_steps": 1268,
+              "log_loss": 0.6352106318125113,
+              "n": 7,
+              "positives": 4
+            },
+            "derf7": {
+              "auc": 0.375,
+              "fit_steps": 1411,
+              "log_loss": 0.830141796709919,
+              "n": 10,
+              "positives": 4
+            },
+            "ifnar2": {
+              "auc": 0.3888888888888889,
+              "fit_steps": 1280,
+              "log_loss": 0.7033872629003368,
+              "n": 9,
+              "positives": 3
+            },
+            "pd1": {
+              "auc": 0.8692307692307693,
+              "fit_steps": 908,
+              "log_loss": 0.7763093156097817,
+              "n": 53,
+              "positives": 13
+            },
+            "pd_l1": {
+              "auc": 0.6363636363636364,
+              "fit_steps": 1269,
+              "log_loss": 0.8104306810310842,
+              "n": 13,
+              "positives": 11
+            },
+            "spcas9": {
+              "auc": null,
+              "fit_steps": 1211,
+              "log_loss": 0.771396069614204,
+              "n": 6,
+              "positives": 6
+            }
+          }
+        }
+      },
+      "eligible_rows": 139,
+      "eligible_targets": 10,
+      "path": ".scratch/binder_success/bindcraft.csv",
+      "raw_finite_triple_counts_by_target": {
+        "bbf_14": 11,
+        "betv1": 7,
+        "cbago": 2,
+        "cd45": 16,
+        "cldn1": 7,
+        "derf21": 7,
+        "derf7": 10,
+        "her2": 1,
+        "ifnar2": 9,
+        "pd1": 53,
+        "pd_l1": 13,
+        "sas6": 3,
+        "spcas9": 6
+      },
+      "sha256": "1dbf54542315a52a6592a22fe34476b65ff4ef261621b8c08f6d05e819d6bda3"
+    },
+    "boltzgen": {
+      "C_minus_B_bootstrap": {
+        "ci95": [
+          0.002420005512085711,
+          0.009094776863927845
+        ],
+        "observed_mean": 0.0056018283973001,
+        "repeats": 20000,
+        "seed": 20261009,
+        "target_count": 13
+      },
+      "C_minus_B_per_target": {
+        "1g13": 0.0005258549054317219,
+        "1jqd": 1.3276271754181224e-05,
+        "1nb0": 0.013972082678260778,
+        "2a1x": 2.9219979409411678e-05,
+        "2pny": 0.001143299716228452,
+        "3apu": 3.0340578585419387e-05,
+        "3ch4": 0.0008940874315728209,
+        "7aah": 0.0050056492680944364,
+        "il7ra": 0.013950516399209745,
+        "insulin": 0.016822773850363792,
+        "pdgfr": 0.00010023749295595685,
+        "pdl1": 0.00961198815349984,
+        "tnfalpha": 0.010724442439534743
+      },
+      "arms": {
+        "A_af3": {
+          "row_auc": 0.5815744548770079,
+          "row_log_loss": 0.5651673883321305,
+          "target_macro_log_loss": 0.5562129682286517,
+          "targets": {
+            "1g13": {
+              "auc": null,
+              "fit_steps": 1204,
+              "log_loss": 0.2662842386604362,
+              "n": 25,
+              "positives": 0
+            },
+            "1jqd": {
+              "auc": 0.5192307692307693,
+              "fit_steps": 1293,
+              "log_loss": 0.45016766408607417,
+              "n": 28,
+              "positives": 2
+            },
+            "1nb0": {
+              "auc": 0.19318181818181818,
+              "fit_steps": 1312,
+              "log_loss": 0.4204789064760966,
+              "n": 24,
+              "positives": 2
+            },
+            "2a1x": {
+              "auc": 0.75,
+              "fit_steps": 1314,
+              "log_loss": 0.7207154595155849,
+              "n": 12,
+              "positives": 6
+            },
+            "2pny": {
+              "auc": 0.9333333333333333,
+              "fit_steps": 1208,
+              "log_loss": 0.37785345259064307,
+              "n": 23,
+              "positives": 5
+            },
+            "3apu": {
+              "auc": null,
+              "fit_steps": 1244,
+              "log_loss": 0.3260319034461496,
+              "n": 23,
+              "positives": 0
+            },
+            "3ch4": {
+              "auc": 0.2026315789473684,
+              "fit_steps": 1510,
+              "log_loss": 0.7864984993770838,
+              "n": 29,
+              "positives": 10
+            },
+            "7aah": {
+              "auc": 0.9555555555555556,
+              "fit_steps": 1263,
+              "log_loss": 0.6619868154715913,
+              "n": 30,
+              "positives": 15
+            },
+            "il7ra": {
+              "auc": 0.7803030303030303,
+              "fit_steps": 1278,
+              "log_loss": 0.575664274665329,
+              "n": 35,
+              "positives": 11
+            },
+            "insulin": {
+              "auc": 0.8469387755102041,
+              "fit_steps": 1387,
+              "log_loss": 0.8432519009951953,
+              "n": 35,
+              "positives": 21
+            },
+            "pdgfr": {
+              "auc": 0.5555555555555556,
+              "fit_steps": 1452,
+              "log_loss": 0.9039706067601823,
+              "n": 30,
+              "positives": 18
+            },
+            "pdl1": {
+              "auc": 0.5300925925925926,
+              "fit_steps": 1351,
+              "log_loss": 0.551087731270722,
+              "n": 35,
+              "positives": 8
+            },
+            "tnfalpha": {
+              "auc": null,
+              "fit_steps": 1207,
+              "log_loss": 0.34677713365738494,
+              "n": 32,
+              "positives": 0
+            }
+          }
+        },
+        "B_mean": {
+          "row_auc": 0.59544502211531,
+          "row_log_loss": 0.5737548558310022,
+          "target_macro_log_loss": 0.5642044850081341,
+          "targets": {
+            "1g13": {
+              "auc": null,
+              "fit_steps": 1113,
+              "log_loss": 0.27960347515130896,
+              "n": 25,
+              "positives": 0
+            },
+            "1jqd": {
+              "auc": 0.5769230769230769,
+              "fit_steps": 1188,
+              "log_loss": 0.42522929485083644,
+              "n": 28,
+              "positives": 2
+            },
+            "1nb0": {
+              "auc": 0.1590909090909091,
+              "fit_steps": 1169,
+              "log_loss": 0.38446142866651023,
+              "n": 24,
+              "positives": 2
+            },
+            "2a1x": {
+              "auc": 0.6944444444444444,
+              "fit_steps": 1215,
+              "log_loss": 0.7471896392571927,
+              "n": 12,
+              "positives": 6
+            },
+            "2pny": {
+              "auc": 0.8888888888888888,
+              "fit_steps": 1140,
+              "log_loss": 0.41360267907222975,
+              "n": 23,
+              "positives": 5
+            },
+            "3apu": {
+              "auc": null,
+              "fit_steps": 1144,
+              "log_loss": 0.3376591653100546,
+              "n": 23,
+              "positives": 0
+            },
+            "3ch4": {
+              "auc": 0.2631578947368421,
+              "fit_steps": 1276,
+              "log_loss": 0.6984857030050181,
+              "n": 29,
+              "positives": 10
+            },
+            "7aah": {
+              "auc": 0.96,
+              "fit_steps": 1119,
+              "log_loss": 0.6387930731940173,
+              "n": 30,
+              "positives": 15
+            },
+            "il7ra": {
+              "auc": 0.5795454545454546,
+              "fit_steps": 1219,
+              "log_loss": 0.6165008249694153,
+              "n": 35,
+              "positives": 11
+            },
+            "insulin": {
+              "auc": 0.8401360544217688,
+              "fit_steps": 1237,
+              "log_loss": 0.8261074842462962,
+              "n": 35,
+              "positives": 21
+            },
+            "pdgfr": {
+              "auc": 0.5601851851851852,
+              "fit_steps": 1384,
+              "log_loss": 0.9502902136381384,
+              "n": 30,
+              "positives": 18
+            },
+            "pdl1": {
+              "auc": 0.4027777777777778,
+              "fit_steps": 1289,
+              "log_loss": 0.6004060886730661,
+              "n": 35,
+              "positives": 8
+            },
+            "tnfalpha": {
+              "auc": null,
+              "fit_steps": 1145,
+              "log_loss": 0.4163292350716612,
+              "n": 32,
+              "positives": 0
+            }
+          }
+        },
+        "C_mean_disagreement": {
+          "row_auc": 0.5808178784821914,
+          "row_log_loss": 0.5801591896248433,
+          "target_macro_log_loss": 0.5698063134054342,
+          "targets": {
+            "1g13": {
+              "auc": null,
+              "fit_steps": 1570,
+              "log_loss": 0.2801293300567407,
+              "n": 25,
+              "positives": 0
+            },
+            "1jqd": {
+              "auc": 0.5769230769230769,
+              "fit_steps": 1658,
+              "log_loss": 0.4252425711225906,
+              "n": 28,
+              "positives": 2
+            },
+            "1nb0": {
+              "auc": 0.1590909090909091,
+              "fit_steps": 1914,
+              "log_loss": 0.398433511344771,
+              "n": 24,
+              "positives": 2
+            },
+            "2a1x": {
+              "auc": 0.6944444444444444,
+              "fit_steps": 1687,
+              "log_loss": 0.7472188592366021,
+              "n": 12,
+              "positives": 6
+            },
+            "2pny": {
+              "auc": 0.8888888888888888,
+              "fit_steps": 1597,
+              "log_loss": 0.4147459787884582,
+              "n": 23,
+              "positives": 5
+            },
+            "3apu": {
+              "auc": null,
+              "fit_steps": 1645,
+              "log_loss": 0.33768950588864,
+              "n": 23,
+              "positives": 0
+            },
+            "3ch4": {
+              "auc": 0.2578947368421053,
+              "fit_steps": 1761,
+              "log_loss": 0.6993797904365909,
+              "n": 29,
+              "positives": 10
+            },
+            "7aah": {
+              "auc": 0.9644444444444444,
+              "fit_steps": 1555,
+              "log_loss": 0.6437987224621118,
+              "n": 30,
+              "positives": 15
+            },
+            "il7ra": {
+              "auc": 0.5340909090909091,
+              "fit_steps": 1617,
+              "log_loss": 0.630451341368625,
+              "n": 35,
+              "positives": 11
+            },
+            "insulin": {
+              "auc": 0.8401360544217688,
+              "fit_steps": 1779,
+              "log_loss": 0.84293025809666,
+              "n": 35,
+              "positives": 21
+            },
+            "pdgfr": {
+              "auc": 0.5601851851851852,
+              "fit_steps": 1841,
+              "log_loss": 0.9503904511310943,
+              "n": 30,
+              "positives": 18
+            },
+            "pdl1": {
+              "auc": 0.39814814814814814,
+              "fit_steps": 1711,
+              "log_loss": 0.610018076826566,
+              "n": 35,
+              "positives": 8
+            },
+            "tnfalpha": {
+              "auc": null,
+              "fit_steps": 1512,
+              "log_loss": 0.42705367751119594,
+              "n": 32,
+              "positives": 0
+            }
+          }
+        }
+      },
+      "eligible_rows": 361,
+      "eligible_targets": 13,
+      "path": ".scratch/binder_success/boltzgen.csv",
+      "raw_finite_triple_counts_by_target": {
+        "1g13": 25,
+        "1jqd": 28,
+        "1nb0": 24,
+        "2a1x": 12,
+        "2pny": 23,
+        "3apu": 23,
+        "3ch4": 29,
+        "7aah": 30,
+        "il7ra": 35,
+        "insulin": 35,
+        "pdgfr": 30,
+        "pdl1": 35,
+        "tnfalpha": 32
+      },
+      "sha256": "8a298016731f99f259615bab5bcb044a9daa4f8f83e26b7af920c526db8a6d11"
+    }
+  },
+  "status": "CROSS_PREDICTOR_DISAGREEMENT_GATE_FAIL"
+}
