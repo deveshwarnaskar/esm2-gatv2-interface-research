@@ -63,7 +63,7 @@ Primary statistic: equal-position mean Spearman correlation.
 
 Uncertainty: 20,000 deterministic bootstrap resamples of eligible positions, seed `20261009`.
 
-Null: 5,000 deterministic permutations, seed `20261011`. Within each position independently permute the five partner labels attached to the structural environments, recompute all pairwise structural distances and the equal-position mean Spearman statistic, while leaving measured profiles fixed.
+Null: 5,000 deterministic permutations, seed `20261011`. Within each position independently permute the five partner labels attached to the structural environments, recompute all pairwise structural distances and the equal-position mean Spearman statistic, while leaving measured profiles fixed. **Implementation clarification added after an initial execution aborted without writing any result:** if a particular within-position label permutation makes the structural distances constant on that position's measured-pair subset so Spearman is undefined, redraw that position's partner permutation from the same seeded RNG until the statistic is defined (maximum 1,000 redraws, otherwise abort). This conditions the null on the statistic's predeclared domain and does not alter the observed cohort or statistic.
 
 The gate passes only if all are true:
 

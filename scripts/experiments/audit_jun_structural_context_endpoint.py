@@ -478,13 +478,19 @@ def main() -> None:
 
     permutation_rng = np.random.default_rng(PERMUTATION_SEED)
     null = np.empty(PERMUTATIONS, dtype=float)
+    permutation_degenerate_redraws = 0
     for repeat in range(PERMUTATIONS):
         rhos = []
         for _, structural, measured in matrices:
-            permutation = permutation_rng.permutation(len(TARGETS))
-            rho, _ = rho_from_matrices(structural, measured, permutation)
+            rho = float("nan")
+            for _attempt in range(1000):
+                permutation = permutation_rng.permutation(len(TARGETS))
+                rho, _ = rho_from_matrices(structural, measured, permutation)
+                if np.isfinite(rho):
+                    break
+                permutation_degenerate_redraws += 1
             if not np.isfinite(rho):
-                raise RuntimeError("eligible position became undefined under target permutation")
+                raise RuntimeError("could not draw a defined within-position null statistic after 1000 attempts")
             rhos.append(rho)
         null[repeat] = float(np.mean(rhos))
     p_value = float((1 + np.sum(null >= observed)) / (PERMUTATIONS + 1))
@@ -519,6 +525,7 @@ def main() -> None:
             "permutation_p_one_sided": p_value,
             "permutations": PERMUTATIONS,
             "permutation_seed": PERMUTATION_SEED,
+            "permutation_degenerate_redraws": permutation_degenerate_redraws,
             "per_position": per_position,
         },
         "passed": passed,
