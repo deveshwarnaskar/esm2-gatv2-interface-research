@@ -1,0 +1,48 @@
+{
+  "checks": [
+    {
+      "families": 43,
+      "mean_error": 0.0,
+      "metric": "base"
+    },
+    {
+      "families": 43,
+      "mean_error": 0.0,
+      "metric": "standard_actual"
+    },
+    {
+      "families": 43,
+      "mean_error": 0.0,
+      "metric": "standard_rolled"
+    },
+    {
+      "families": 43,
+      "mean_error": 0.0,
+      "metric": "v12_actual"
+    },
+    {
+      "families": 43,
+      "mean_error": 0.0,
+      "metric": "v12_rolled"
+    }
+  ],
+  "escalate": false,
+  "holdout_access": false,
+  "input_git_blob_sha": "e1bdf0868e2cd4ca82ee8090300052f8b52f89b3",
+  "input_sha256": "c7a102e47d10eae12263589a176dc6d81ce01f0a324baab2707db7782a5d6de1",
+  "new_fit": false,
+  "new_predictions": false,
+  "registration_utilities": {
+    "standard": 3.870671503314327e-07,
+    "v12": 8.45026204121524e-07
+  },
+  "schema_version": 1,
+  "scope": "saved means and gate only; no training, bootstrap or independent split certification",
+  "status": "pinned_smoke_arithmetic_verified",
+  "thresholds": {
+    "maximum_nll_delta": 0.02,
+    "minimum_utility_delta": 0.005
+  },
+  "utility_delta": 4.579590537900913e-07,
+  "v12_minus_standard_nll": -2.0849744348794275e-06
+}

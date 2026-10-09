@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-10-08",
+  "audit_scope": "primary papers and selected official source locations; no full repository reproduction",
+  "sources": [
+    {
+      "id": "dssa",
+      "title": "DSSA-PPI",
+      "paper_url": "https://pubs.rsc.org/en/content/articlehtml/2026/sc/d5sc08898d",
+      "paper_open_this_turn": "publisher open failed; no newly verified full-text claim",
+      "repository": "Agitw/DSSA-PPI",
+      "commit": "3a40a5cf157d1ced18082b6f09b0ea3dd20d0018",
+      "path": "Leave_one_complex_out/model.py",
+      "blob_sha": "94f8d21c61897ad623b71b1466c3c33fc2dcbfad",
+      "reviewed_symbols": [
+        "PPIformer.forward",
+        "PPIformer.calc_log_odds",
+        "PPIformer.predict_log_odds",
+        "PPIformer.predict_ddg"
+      ],
+      "verified_scope": "classifier logits feed category probabilities and reference-category log odds; scores selected for observed changes",
+      "not_established": "exact joint prior/residual repeated-context generator"
+    },
+    {
+      "id": "mochi",
+      "title": "MoCHI",
+      "doi": "10.1186/s13059-024-03444-y",
+      "paper_url": "https://link.springer.com/article/10.1186/s13059-024-03444-y",
+      "reviewed_paper_sections": [
+        "Neural network architecture",
+        "Uncertainties in model coefficients"
+      ],
+      "repository": "lehner-lab/MoCHI",
+      "commit": "ad6c1e152799b5c323c80dcac99872fe4d4fbb16",
+      "path": "pymochi/models.py",
+      "blob_sha": "608e6bd90e3ec8481e6534f79540a09b61932bfd",
+      "reviewed_symbols": [
+        "MochiModel.__init__",
+        "MochiModel.forward"
+      ],
+      "verified_scope": "shared/additive traits, transformations and phenotype-selection observations",
+      "not_established": "inspected current code equals 2024 publication release; exact structural categorical generator"
+    },
+    {
+      "id": "mavenn",
+      "title": "MAVE-NN",
+      "doi": "10.1186/s13059-022-02661-7",
+      "paper_url": "https://link.springer.com/article/10.1186/s13059-022-02661-7",
+      "reviewed_paper_sections": [
+        "Latent phenotype modeling strategy",
+        "Gauge modes and diffeomorphic modes"
+      ],
+      "verified_scope": "latent model, stochastic measurement process and compensating latent/decoder transformations",
+      "official_code_inspected_this_turn": false,
+      "not_established": "this project's output probabilities calibrated by observed response"
+    },
+    {
+      "id": "multi_environment_attention",
+      "title": "Inferring genotype-phenotype maps using attention models",
+      "paper_version": "2504.10388v1",
+      "paper_url": "https://arxiv.org/html/2504.10388v1",
+      "reviewed_paper_sections": [
+        "IV Multi-environment attention-based architecture",
+        "IV.3 Transfer learning to new environments",
+        "Appendix D"
+      ],
+      "repository": "Emergent-Behaviors-in-Biology/GenoPhenoMapAttention",
+      "commit": "7cd6b516cc2097c1b89046db200f82c911fdef79",
+      "path": "experiment/multi_env_attention_QTL_yeast_data.ipynb",
+      "blob_sha": "0ff07ca2ac968c4f8689b386e8eaf729650c638b",
+      "reviewed_symbols": [
+        "ThreeLayerAttention.forward",
+        "env_embed",
+        "environment token concatenation"
+      ],
+      "verified_scope": "one-hot contexts with input representations in shared attention and scalar prediction; transfer uses new-context training observations",
+      "not_established": "zero-shot physical-context transfer, group-disjoint structural categorical generator",
+      "notebook_executed": false
+    },
+    {
+      "id": "chau",
+      "title": "Learning Inconsistent Preferences with Gaussian Processes",
+      "paper_url": "https://proceedings.mlr.press/v151/lun-chau22a/lun-chau22a.pdf",
+      "reviewed_paper_sections": [
+        "3.1 Generalised preferential kernels, printed page 4"
+      ],
+      "verified_scope": "pair mapping minus swapped pair mapping; nonpotential comparison functions",
+      "not_established": "identical full neural/domain implementation"
+    }
+  ]
+}

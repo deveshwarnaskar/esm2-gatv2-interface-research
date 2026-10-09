@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-08",
+  "status": "primary_methods_compared",
+  "scope": "operator-level comparisons, not identical full-domain architecture matches",
+  "sources": [
+    {
+      "id": "null_space_networks",
+      "paper": "https://arxiv.org/pdf/1806.06137v3",
+      "doi": "10.1088/1361-6420/aaf14a",
+      "reviewed": [
+        "Section 1.3, equation 1.3",
+        "Definition 3.2"
+      ],
+      "supports": "residual neural correction projected onto measurement null space",
+      "limitation": "learns null-space additions; S1 retains observable part, so not an identical architecture"
+    },
+    {
+      "id": "regnets",
+      "paper": "https://link.springer.com/article/10.1007/s10851-019-00911-1",
+      "doi": "10.1007/s10851-019-00911-1",
+      "reviewed": [
+        "Section 1.1",
+        "Section 2.1",
+        "Section 4.1"
+      ],
+      "supports": "operator-aware learning beyond null space; classical spectral and Tikhonov regularization",
+      "limitation": "not an inspected full context/category prior-correction system"
+    },
+    {
+      "id": "ca_bibt",
+      "paper": "https://arxiv.org/html/2601.07158v3",
+      "version": "2601.07158v3",
+      "reviewed": [
+        "Combinatorial Hodge Decomposition",
+        "Identifiability constraints and posterior attribution",
+        "Supplementary projection identities"
+      ],
+      "supports": "covariate, gradient and cycle decomposition of comparison flows",
+      "limitation": "Bayesian model, not identical neural generator; no official code inspected here"
+    },
+    {
+      "id": "ddn",
+      "paper": "https://arxiv.org/html/1911.11028v3",
+      "conference_pdf": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123730511.pdf",
+      "doi": "10.1007/978-3-030-58604-1_31",
+      "reviewed": [
+        "Section 2.2",
+        "Section 3"
+      ],
+      "repository": "edongdongchen/DDN",
+      "commit": "9b838effb8af5ed77485005d3c1fd75342a36127",
+      "files": [
+        {
+          "path": "README.md",
+          "blob_sha": "5dccc167a6cd346de7969fcb6c4452c95890820c"
+        },
+        {
+          "path": "network_arch.py",
+          "blob_sha": "fa8a07bdbd63ed21ff6f54f180b46f5824cbc525",
+          "reviewed_symbol": "DDN.forward"
+        },
+        {
+          "path": "operators.py",
+          "blob_sha": "8e520adb7ec79e05237a3ef96286a085ed7f8252",
+          "reviewed_symbol": "SR.Pr/SR.Pn"
+        }
+      ],
+      "supports": "learned range and null-space residual branches; independent/cascade configurations",
+      "limitation": "image interpolation implementation not checked as exact Moore-Penrose orthogonal projection; no benchmark reproduced"
+    }
+  ],
+  "excluded_leads": [
+    {
+      "url": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123460001.pdf",
+      "reason": "retrieved title is Quaternion Equivariant Capsule Networks for 3D Point Clouds, not DDN; excluded after title check"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/acb1891d79e617134ed604084ebbc919-Abstract-Conference.html",
+      "reason": "NPN full primary method not inspected; no verdict depends on it"
+    },
+    {
+      "url": "https://arxiv.org/abs/1901.09036",
+      "reason": "orthogonal statistical learning is a future lead only; not a completed exact-method comparison in this round"
+    }
+  ]
+}

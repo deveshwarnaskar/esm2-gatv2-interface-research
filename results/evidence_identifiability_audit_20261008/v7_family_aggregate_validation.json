@@ -1,0 +1,100 @@
+{
+  "all_checks_passed": true,
+  "feasible_reserve_count_pairs": 1950,
+  "gate_conditions": {
+    "at_least_12_partner_family_components": true,
+    "at_least_20_clean_cases": true,
+    "at_least_8_mutated_family_components": true,
+    "confirmation_split_feasible": true
+  },
+  "homology_alignments_reproduced": false,
+  "joint_component_size_histogram": [
+    {
+      "components": 3,
+      "mutated_families": 1,
+      "partner_families": 1
+    },
+    {
+      "components": 24,
+      "mutated_families": 1,
+      "partner_families": 2
+    },
+    {
+      "components": 2,
+      "mutated_families": 1,
+      "partner_families": 3
+    },
+    {
+      "components": 2,
+      "mutated_families": 1,
+      "partner_families": 4
+    },
+    {
+      "components": 1,
+      "mutated_families": 1,
+      "partner_families": 7
+    },
+    {
+      "components": 3,
+      "mutated_families": 2,
+      "partner_families": 2
+    },
+    {
+      "components": 1,
+      "mutated_families": 2,
+      "partner_families": 3
+    },
+    {
+      "components": 1,
+      "mutated_families": 2,
+      "partner_families": 4
+    },
+    {
+      "components": 1,
+      "mutated_families": 2,
+      "partner_families": 7
+    },
+    {
+      "components": 1,
+      "mutated_families": 4,
+      "partner_families": 4
+    },
+    {
+      "components": 1,
+      "mutated_families": 4,
+      "partner_families": 21
+    },
+    {
+      "components": 1,
+      "mutated_families": 5,
+      "partner_families": 7
+    }
+  ],
+  "pinned_commit": "743cd0b8ba73334a2d01497295b5cb0e433acfe6",
+  "schema_version": 1,
+  "scope": "committed_aggregate_validation_only",
+  "smallest_feasible_reserve_counts": [
+    3,
+    4
+  ],
+  "source_sha256": {
+    "screen.json": "91c2cf8f812b6d0c8a9bd44e2bb2fb1ba69f817ed56caf4ae5c57d3b9f8290fa",
+    "summary.json": "07e72319fb3f2d5fb901e244524793e668ff5d4628925ba065d29ccb78fb21c6"
+  },
+  "structure_eligibility_verified": false,
+  "verified_counts": {
+    "anchor_clean_accessions": 267,
+    "anchor_tainted_accessions": 40,
+    "candidate_sign_reversal_units": 526,
+    "clean_mutated_protein_family_components": 57,
+    "clean_mutated_proteins": 59,
+    "clean_mutation_publication_cases": 87,
+    "clean_partner_family_components": 124,
+    "clean_partner_proteins": 151,
+    "clean_sign_reversal_units": 167,
+    "data_connected_components": 41,
+    "excluded_cases": 31,
+    "needed_resolved_accessions": 307,
+    "resolved_all_uniprot_cases": 126
+  }
+}

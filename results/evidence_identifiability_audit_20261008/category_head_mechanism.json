@@ -1,0 +1,167 @@
+{
+  "equivalence_scope": {
+    "arbitrary_pair_scores_equivalent_to_category_field": false,
+    "fixed_background_reference": true,
+    "identical_available_input_information": true,
+    "neural_parameter_or_optimization_equivalence_proved": false,
+    "real_measurement_to_probability_bridge_established": false,
+    "unrestricted_finite_table_function_classes": true
+  },
+  "graph_design_checks": {
+    "arbitrary_pair_cycle_least_squares_residual": 1.7320508075688774,
+    "cartesian_designs": [
+      {
+        "categories": 4,
+        "category_components": 1,
+        "context_components": 1,
+        "contexts": 3,
+        "expected_rank": 6,
+        "nullity": 6,
+        "rank": 6,
+        "rows": 6
+      },
+      {
+        "categories": 5,
+        "category_components": 2,
+        "context_components": 2,
+        "contexts": 4,
+        "expected_rank": 6,
+        "nullity": 14,
+        "rank": 6,
+        "rows": 6
+      },
+      {
+        "categories": 4,
+        "category_components": 2,
+        "context_components": 2,
+        "contexts": 5,
+        "expected_rank": 6,
+        "nullity": 14,
+        "rank": 6,
+        "rows": 8
+      }
+    ],
+    "cartesian_formula_applies_to_incomplete_rows": false,
+    "one_missing_crossed_row_rank": 5
+  },
+  "nonlinear_measurement_checks": {
+    "interpretation": "measurement fit alone does not calibrate latent softmax",
+    "latent_scale_category_probability_change": 0.21372410407872777,
+    "latent_scale_decoder_compensation_error": 0.0,
+    "pure_common_change_after_additive_decoder": 0.0,
+    "pure_common_change_after_nonlinear_decoder": 0.013988947815226471,
+    "same_common_change_different_baseline": -0.12308866109209671
+  },
+  "novelty_claim": "none",
+  "numpy_version": "2.3.5",
+  "schema_version": 1,
+  "scope": "anonymous categories; no domain predictions or training",
+  "seed_checks": [
+    {
+      "category_path_error": 0.0,
+      "complete_crossed_operator_nullity": 6,
+      "complete_crossed_operator_rank": 6,
+      "nonzero_singular_values": [
+        3.464101615137754,
+        2.0000000000000004,
+        1.7320508075688774,
+        1.7320508075688774,
+        1.0000000000000002,
+        0.9999999999999998
+      ],
+      "nullity_with_anchor": 3,
+      "product_form_error": 5.551115123125783e-17,
+      "rank_with_one_context_log_odds_anchor": 9,
+      "scalar_to_vector_error": 2.220446049250313e-16,
+      "seed": 0,
+      "shared_field_contrast_error": 2.220446049250313e-16,
+      "shared_field_probability_change": 0.07845065640190119,
+      "vector_to_scalar_error": 6.661338147750939e-16
+    },
+    {
+      "category_path_error": 0.0,
+      "complete_crossed_operator_nullity": 6,
+      "complete_crossed_operator_rank": 6,
+      "nonzero_singular_values": [
+        3.464101615137754,
+        2.0000000000000004,
+        1.7320508075688774,
+        1.7320508075688774,
+        1.0000000000000002,
+        0.9999999999999998
+      ],
+      "nullity_with_anchor": 3,
+      "product_form_error": 1.1102230246251565e-16,
+      "rank_with_one_context_log_odds_anchor": 9,
+      "scalar_to_vector_error": 2.220446049250313e-16,
+      "seed": 7,
+      "shared_field_contrast_error": 4.440892098500626e-16,
+      "shared_field_probability_change": 0.1461982841176076,
+      "vector_to_scalar_error": 3.885780586188048e-16
+    },
+    {
+      "category_path_error": 4.440892098500626e-16,
+      "complete_crossed_operator_nullity": 6,
+      "complete_crossed_operator_rank": 6,
+      "nonzero_singular_values": [
+        3.464101615137754,
+        2.0000000000000004,
+        1.7320508075688774,
+        1.7320508075688774,
+        1.0000000000000002,
+        0.9999999999999998
+      ],
+      "nullity_with_anchor": 3,
+      "product_form_error": 2.220446049250313e-16,
+      "rank_with_one_context_log_odds_anchor": 9,
+      "scalar_to_vector_error": 3.122502256758253e-16,
+      "seed": 17,
+      "shared_field_contrast_error": 8.881784197001252e-16,
+      "shared_field_probability_change": 0.7900876777192519,
+      "vector_to_scalar_error": 1.1102230246251565e-15
+    },
+    {
+      "category_path_error": 2.220446049250313e-16,
+      "complete_crossed_operator_nullity": 6,
+      "complete_crossed_operator_rank": 6,
+      "nonzero_singular_values": [
+        3.464101615137754,
+        2.0000000000000004,
+        1.7320508075688774,
+        1.7320508075688774,
+        1.0000000000000002,
+        0.9999999999999998
+      ],
+      "nullity_with_anchor": 3,
+      "product_form_error": 1.1102230246251565e-16,
+      "rank_with_one_context_log_odds_anchor": 9,
+      "scalar_to_vector_error": 4.440892098500626e-16,
+      "seed": 27,
+      "shared_field_contrast_error": 2.220446049250313e-16,
+      "shared_field_probability_change": 0.26552495785029073,
+      "vector_to_scalar_error": 4.440892098500626e-16
+    },
+    {
+      "category_path_error": 4.440892098500626e-16,
+      "complete_crossed_operator_nullity": 6,
+      "complete_crossed_operator_rank": 6,
+      "nonzero_singular_values": [
+        3.464101615137754,
+        2.0000000000000004,
+        1.7320508075688774,
+        1.7320508075688774,
+        1.0000000000000002,
+        0.9999999999999998
+      ],
+      "nullity_with_anchor": 3,
+      "product_form_error": 1.3877787807814457e-17,
+      "rank_with_one_context_log_odds_anchor": 9,
+      "scalar_to_vector_error": 4.440892098500626e-16,
+      "seed": 20261008,
+      "shared_field_contrast_error": 6.661338147750939e-16,
+      "shared_field_probability_change": 0.20130111323224742,
+      "vector_to_scalar_error": 3.3306690738754696e-16
+    }
+  ],
+  "status": "all_anonymous_mechanism_checks_passed"
+}

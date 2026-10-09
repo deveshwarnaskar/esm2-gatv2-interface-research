@@ -1,0 +1,131 @@
+{
+  "all_assertions_pass": true,
+  "anonymous_only": true,
+  "array_cases": 135,
+  "centrally_symmetric_token_witness": {
+    "output": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "tokens": [
+      [
+        2.0,
+        -1.0
+      ],
+      [
+        -2.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "cycle_witness": {
+    "cycle_scores": [
+      3.0,
+      -3.0
+    ],
+    "pair_contrasts": [
+      [
+        0.0
+      ],
+      [
+        0.0
+      ],
+      [
+        0.0
+      ]
+    ]
+  },
+  "empirical_benefit": "NOT_TESTED",
+  "max_errors": {
+    "additive": 1.3322676295501878e-15,
+    "linear_identity": 8.881784197001252e-16,
+    "relabel": 3.5041414214731503e-16,
+    "skew": 4.440892098500626e-16,
+    "transpose": 7.771561172376096e-16,
+    "two_row_sign": 8.81239525796218e-16
+  },
+  "novelty": "UNPROVED",
+  "production_form_anti_collapse_witness": {
+    "formula": "SiLU(q+x_j+y_k)",
+    "nonlinear_output_gap": 0.3613573845130645,
+    "queries": [
+      -1.1337313818047687,
+      2.7200413343396646
+    ],
+    "same_linear_summary_error": 0.0,
+    "x": [
+      -0.21430608722450828,
+      0.07443602007982365,
+      -4.117385291051583
+    ],
+    "y": [
+      2.8661369774424283,
+      0.7522869062201895,
+      0.3549920031196842
+    ]
+  },
+  "qualification": "Arbitrary-array blind spots do not certify realizability by the production pair encoder or failure of its intact base path.",
+  "rank_checks": [
+    {
+      "kernel_dimension": 3,
+      "m": 2,
+      "rank": 1
+    },
+    {
+      "kernel_dimension": 6,
+      "m": 3,
+      "rank": 3
+    },
+    {
+      "kernel_dimension": 10,
+      "m": 4,
+      "rank": 6
+    },
+    {
+      "kernel_dimension": 15,
+      "m": 5,
+      "rank": 10
+    },
+    {
+      "kernel_dimension": 21,
+      "m": 6,
+      "rank": 15
+    },
+    {
+      "kernel_dimension": 28,
+      "m": 7,
+      "rank": 21
+    },
+    {
+      "kernel_dimension": 36,
+      "m": 8,
+      "rank": 28
+    },
+    {
+      "kernel_dimension": 45,
+      "m": 9,
+      "rank": 36
+    },
+    {
+      "kernel_dimension": 55,
+      "m": 10,
+      "rank": 45
+    }
+  ],
+  "replicated_multiset_error": 1.1102230246251565e-16,
+  "schema_version": 1,
+  "utility_gate_can_pass_with_worse_actual_nll": {
+    "actual_nll_gap": 0.010000000000000009,
+    "candidate_actual_nll": 1.01,
+    "candidate_roll_nll": 1.116,
+    "control_actual_nll": 1.0,
+    "control_roll_nll": 1.1,
+    "passes_0p005_rule": true,
+    "utility_gain": 0.006000000000000005
+  }
+}

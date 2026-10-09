@@ -1,5 +1,7 @@
 # CIGAT-ESM2 Research Architecture and Non-de-novo MVP
 
+> **Current state, 2026-10-08:** implemented original baseline; later structural prior/correction proposal incomplete; V8 comparison head rejected; no novel successor established. See Section 30 for the current audit. Earlier dated checkpoints below remain historical records.
+
 > **Canonical architecture document.**
 >
 > This file is the single source of truth for the research architecture. Do not create additional "final plan", "v2 architecture", or duplicate roadmap documents. If the architecture changes because an experiment falsifies an assumption, update this file and record the reason in git history.
@@ -2285,3 +2287,160 @@ new mechanism or that the model improves binder design.
 The exact frozen manifest and A/B archives were hash-verified on GitHub Actions run 36583500981. The unchanged diagnosis driver completed 18 Stage C replications on three seeds for cross/intra/both × CA/frames, yielding 31 unique A/B/C runs. The registered `decision.json` is negative: no cross/both group met the criterion that every seed improve validation NLL and every family-bootstrap 95% upper bound be below zero. Each of the six group intervals crosses zero. The most favorable pooled family-macro validation NLL (both/frames) was 2.71606, with paired delta −0.01149 and interval [−0.04663, 0.02267]. This does not validate target geometry. Full score and checkpoint evidence is at `results/diagnosis_stage_c_20260929_446644d3018d/`.
 
 The final holdout is still reserved; it was not used for model selection. The precondition for the proposed matched G+/G− counterfactual architecture is **not met**. That proposal must not be reinterpreted as completed or as an automatic fix. Any successor is a new exploratory study on a separate branch: first determine whether target messages carry a pose-dependent signal beyond target sequence and graph-density artifacts, then compare a predeclared mechanism against capacity-matched mean, intra-only and structural-adapter controls and close primary prior art. Fresh train/validation splits or a nested selection scheme are needed before another architecture search; repeated tuning on these 58 validation examples would overfit the gate. The current implementation remains a diagnostic baseline without demonstrated original architecture or biological utility.
+
+## 30. Current architecture and category-head audit, 8 October 2026
+
+The original CIGAT implementation remains a diagnostic baseline after its negative
+geometry results. Later work on separate branches proposed a fixed-backbone
+structural prior plus a context-dependent categorical correction. That complete
+proposal has not become an implemented, independently validated successor.
+The latest V8 experiment on the exact-mechanism branch was a sequence-only
+joint comparison head, not an implementation of the whole structural proposal.
+Its frozen development gate failed; its confirmation remains unscored.
+
+The generic joint mapping minus swapped mapping has explicit prior art.
+The new audit additionally shows that, for a fixed background/reference and
+matching information, a categorical field and an unrestricted scalar scorer
+evaluated for each category can represent the same comparison table. This is
+not a proof of equal finite-network inductive bias, efficiency or optimization.
+A particular novel sharing rule remains possible in principle, but none has
+been specified and cleared here.
+
+Crossed comparisons leave shared category fields unidentified. The exact rank
+for Cartesian context/category comparison graphs is the product of the two
+incidence ranks. Missing crossed observations require the actual matrix rank.
+Centering chooses a convention; an independent probability anchor and a
+measurement-to-probability bridge are separate requirements. Generic
+measurement adapters and context-conditioned attention also have direct prior
+art. Adding these components does not supply the missing new mechanism.
+
+Read [the completed mechanism verdict](docs/CATEGORY_HEAD_MECHANISM_VERDICT_20261008.md)
+and its pinned primary-source registry. Five anonymous numerical seeds and
+connected/disconnected rank witnesses passed. No domain model was fitted,
+no new predictions were made, and no holdout was opened.
+
+**Current architectural novelty verdict: unproved. No new successor cleared.**
+The next proposed method must state an explicit operator or feature-sharing
+constraint that differs from its closest implementation, with an equivalence
+or inductive-bias argument under matched inputs. Historical originality,
+implementation correctness, endpoint identification and empirical usefulness
+remain separate decisions. A benchmark cannot establish historical absence.
+
+## 31. Four concrete successor operators and retained contract prototype, 8 October 2026
+
+A new search round specified and probed four concrete corrections: observable
+projection, support-restricted projection, scalar-plus-cycle comparison, and
+spectral shrinkage. The executable specification and first probe checkpoint are
+at 542a6437878baca7501a6a58a3cd94c46664c999. Read
+[the completed operator decision](docs/SUCCESSOR_OPERATOR_SEARCH_RESULT_20261008.md).
+
+The support-restricted construction u=(A M)+ (A M) v is retained as a generic
+engineering contract option. Its reusable NumPy implementation is
+scripts/research_audit/fixed_support_projection.py. It preserves fixed support
+zeros and, for the exact operator, every comparison of the raw masked field.
+It resolves the earlier support/centering conflict by choosing a representative
+inside the supported subspace instead of enforcing across-context centering.
+It is not integrated into the domain model or a replacement for the frozen study.
+
+For fixed operators and comparison-only losses, both projection constructions
+leave the corresponding recorded scores and raw-field gradients unchanged.
+Other outputs, queries or coupled losses may differ. The numerical prototype
+uses a fixed singular-value cutoff, so tiny discarded directions are explicitly
+qualified. Cycles survive only in pair outputs and vanish in a scalar node
+decoder. Spectral shrinkage is equivalent to classical ridge regularization.
+Positive row weights or duplicated rows do not change hard row-space projection.
+
+Primary comparisons now include deep null-space networks, RegNets, DDN
+(official paper and pinned neural source), and the covariate-assisted
+intransitive Hodge model. Generic decomposition, projection, cycle and spectral
+operators are established. An identical full domain composition was not proved
+present or absent, and no novel successor is cleared. The retained operator is
+a contract repair, not an architectural priority claim.
+
+Five anonymous seeds, finite-difference gradient checks, independent
+pseudoinverse/spectral comparisons and implementation edge cases passed.
+No domain model fitting, domain predictions, original holdout or V8 confirmation
+evaluation occurred. The remaining need is an explicit nontrivial
+feature-sharing or learning rule and its exact closest-method comparison.
+
+## 32. Concurrent registration candidate independently reviewed, 8 October 2026
+
+The four-operator result above remains valid for its own checkpoint. A live
+branch inspection subsequently found newer V9/V10/V11 eliminations and the
+V12 registration-constrained candidate at
+research/v12-counterfactual-geometry-residual-20261008,
+b8f9242c08dce76b08c271bada8e03ced0b8bc77. This independent branch has not
+copied, changed or trained that production block.
+
+The current concrete composition uses a shared nonlinear incoming-feature by
+geometry-slot pair matrix. Its residual is the observed pair diagonal mean
+minus the all-pair mean, with a zero-start gate inside the existing model.
+Additive feature-only and geometry-only messages cancel exactly.
+Read [the independent verdict](docs/REGISTRATION_CANDIDATE_INDEPENDENT_VERDICT_20261008.md).
+
+The O(M^2) identity is exact for the production mean-pooled pair function.
+It is not a general replacement for a full normalized-attention permutation
+orbit. The readout can miss nonzero interactions; uniform empirical centering
+is not statistical independence, probability calibration or a causal guarantee.
+An independent five-seed NumPy audit verifies the stated identities and these
+boundary witnesses. Production Torch tests were inspected as reported by the
+concurrent branch, not rerun here.
+
+New primary comparisons include neural double-centering disclosure
+US20240362420A1 and pinned official Deep Graph Infomax code, alongside functional
+ANOVA, HSIC and LM-Design. Generic operator, neural-centering and feature-shuffle
+priority are rejected. No identical narrow composition was found in this
+bounded inspected set; retain V12 as a research hypothesis, not novelty clearance
+or demonstrated empirical benefit. During verification the concurrent branch
+advanced to 3530b3bc7e813a160fba223321f9a0b662b0aa22 with a negative frozen smoke.
+Independent saved-mean/gate arithmetic agrees: registration-utility difference
+is 0.0000004579591 versus the required 0.005. Escalation is blocked under that
+recipe. No run or threshold was changed by this audit. No empirically supported
+successor is cleared; historical composition originality remains unproved.
+
+Original negative studies, protected holds and all concurrent branches remain
+preserved. Historical originality and benchmark usefulness are separate claims.
+
+## 33. V12 usefulness and endpoint audit (2026-10-08)
+
+The current V12 smoke provides no demonstrated large practical gain. The independent saved-result audit recomputes NLL, top-1 and top-5 from the 43 family aggregates and pins the exact source bytes. V12 minus frozen-base NLL is approximately -1.14932012707e-6; this translates to approximately 0.000114931947% relative perplexity reduction, **not a protein-quality improvement percentage**. Saved macro top-1 and top-5 are unchanged, and the reported family-bootstrap interval includes zero. The original advancement rule remains failed.
+
+Source inspection at V12 commit 3530b3bc7e813a160fba223321f9a0b662b0aa22 confirms that InterfaceESM.forward takes an already supplied InterfaceGraph and returns vocabulary logits. It does not return docking coordinates or search for a pose. Reconstruction evidence therefore does not establish better design, folding, physical properties or docking. Anonymous categorical counterexamples demonstrate that equal NLL can yield different top-1 outcomes, and lower NLL can accompany worse top-1 accuracy. These are generic metric checks, not new domain experiments.
+
+See [USEFULNESS_AND_ENDPOINT_CLAIMS_20261008.md](docs/USEFULNESS_AND_ENDPOINT_CLAIMS_20261008.md), [audit_usefulness_claims.py](scripts/research_audit/audit_usefulness_claims.py) and [usefulness_claims.json](results/evidence_identifiability_audit_20261008/usefulness_claims.json). No training, new predictions or holdout access occurred. Historical novelty remains a separate unproved claim; universal lack of usefulness is also not proved by this limited smoke.
+
+## 34. Concrete current candidate: V14 local-swap evidence (2026-10-08)
+
+A fresh repository inspection found concurrent V13 and V14 work. V13's exact full-permutation score partition reduces to a matrix permanent and was rejected before production fitting. V14 is implemented at 8a44de502119654b30028454c8ee7cdb70938169; source blob 571a350fa2e1b0d5af99f66a494b013dd2763af1. It retains frozen ESM-2 predictions and applies a gated local reassignment contrast directly to category logits using a shared scorer. This remains a supplied-geometry sequence component, with no coordinate or docking-pose output.
+
+V14 is the current assessment candidate, not an established novel or successful architecture. Its generic normalization equals log K plus a neighborhood conditional log probability. Smith and Eisner (ACL 2005, Eq. 2 and transposition neighborhoods) is a concrete prior operator comparison; it does not establish the identical full domain-specific composition. Historical originality of that composition remains unproved.
+
+Independent anonymous NumPy probes pass 30 configurations and seven centered-space rank checks, with maximum error 8.88e-16. The swap-increment readout has an antisymmetric kernel of dimension (M-1)(M-2)/2 on centered tables, cannot detect all cycle changes, and is locally normalized rather than generally normalized over the full assignment orbit. These restrict the claim without rejecting every possible local use. The cycle boundary was already reported by the concurrent verifier; it is not claimed as a new discovery here.
+
+See [CURRENT_ARCHITECTURE_DECISION_20261008.md](docs/CURRENT_ARCHITECTURE_DECISION_20261008.md), [audit_local_neighborhood_limits.py](scripts/research_audit/audit_local_neighborhood_limits.py) and [local_neighborhood_limits.json](results/evidence_identifiability_audit_20261008/local_neighborhood_limits.json). No production Torch rerun, new fit, domain prediction or holdout access occurred. The concurrent implementation document reports software passes; no saved V14 performance result exists at the inspected head. Preserve the separate frozen screen and all negative histories.
+
+## 35. Distinct triadic V14 route and category-centering equivalence (2026-10-08)
+
+A new concurrent branch, research/v14-triadic-registration-logits-20261008 at b9d5d7bcbaf5ace31cbe0c855207a2b17ad198f5, proposes a three-axis tensor-centering readout. It is separate from the implemented local-swap V14 branch at 8a44de502119654b30028454c8ee7cdb70938169. Both names must be qualified by route. No new saved empirical result appears at either inspected head.
+
+The pinned triadic NumPy source and its seven saved assertions reproduce within 2.78e-17. A new independent proof finds that category centering commutes with its shared linear pooling: r3 = r2 - mean_categories(r2). With the same tensor, a scalar gate shared across categories and normalization restricted to those categories, the three-axis and two-axis readouts yield exactly the same probabilities and NLL. The extra category centering therefore does not establish a stronger relative-category prediction mechanism.
+
+This does not identify the proposal with hidden-state V12. Nor does it prove identical training under the repository's full-vocabulary masked_loss: centering only the corrected subset can alter group mass against uncorrected vocabulary entries. canonical_log_probs uses restricted normalization, while masked_loss retains the full vocabulary. The qualification is essential.
+
+Independent anonymous checks: 360 probability cases, 12 rank checks and five finite directional derivatives pass; max probability error 2.22e-16 and max log-probability/NLL error 8.88e-16. A genuine nonzero pure tensor can still pool to zero. Generic fANOVA purification is established prior work; exact historical composition and domain utility remain unproved.
+
+See [V14_TRIADIC_EQUIVALENCE_VERDICT_20261008.md](docs/V14_TRIADIC_EQUIVALENCE_VERDICT_20261008.md), [audit_category_centering_equivalence.py](scripts/research_audit/audit_category_centering_equivalence.py) and [category_centering_equivalence.json](results/evidence_identifiability_audit_20261008/category_centering_equivalence.json). Preserve both concurrent branches, previous failures and all sealed data. No new fitting or domain predictions occurred. The implemented local-swap route remains an assessment candidate; the triadic route is not promoted on extra-centering novelty alone.
+
+Concurrent implementation update: the triadic branch advanced during audit readback to 5fdacbe97a739c1d93cddcef7669ed33612d1f75. Source triadic_logits.py (blob 9c43ea4545bbbb8204efbf4122d3a70f61a62fe1) was inspected and still satisfies the theorem's category-centering, shared scalar-gate and diagonal-pooling conditions. Both V14 routes now have production components. The triadic gate reports seven focused/160 regression tests with three skips, not independently rerun here. No fitted performance result is saved at the inspected new head. This implementation update is preserved and does not clear the extra-axis novelty rationale.
+
+## 36. Triadic V14 frozen smoke fails independent gate verification (2026-10-08)
+
+The concurrent triadic route published its negative smoke at 2c5711d8218efa6dc465d75e5ed3e4cd6f7d4de2. The exact result blob ef1e1af7c657a6dc105c6693154eab598d4cca7c and SHA-256 82b2635bc8ad91926b9dcc5389b6f33bdcd86fd287f914ab8c8dc1f53a758e9c were verified. All five saved NLL/top-1/top-5 family macros, perplexity conventions, utilities and the frozen rule reproduce.
+
+V14 minus standard actual NLL is +0.000845019509 (passes <=+0.02); registration-utility gain is -0.000025829490351 (fails >=+0.005). Therefore DO_NOT_ESCALATE_UNDER_FROZEN_RULE. V14 versus frozen base top-1/top-5 are unchanged; NLL difference is approximately +4.87e-9 with a reported family interval including zero. The gate moved from zero without demonstrating the required benefit.
+
+This is one seed/one epoch on a newly frozen 234/58 train-derived split (49 family aggregates, 153 masked positions), not the earlier V12 cohort and not independent confirmation. Bootstrap and split membership were not independently certified. This audit performed no fit, new domain predictions or protected-data access. The triadic result does not decide the separate local-swap V14 branch and does not establish why training failed.
+
+See [V14_TRIADIC_SMOKE_INDEPENDENT_VERDICT_20261008.md](docs/V14_TRIADIC_SMOKE_INDEPENDENT_VERDICT_20261008.md), [verify_triadic_smoke_arithmetic.py](scripts/research_audit/verify_triadic_smoke_arithmetic.py) and [triadic_smoke_verification.json](results/evidence_identifiability_audit_20261008/triadic_smoke_verification.json). Preserve the failed rule, the category-centering equivalence qualification, both V14 routes and every earlier negative checkpoint. No novel or empirically successful successor is cleared.
+
+

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-08",
+  "inspected_heads": {
+    "pr5": "87ec8ce2ec70de49ffc02d271fef691c14a876ce",
+    "pr6": "5c1506afcc4ffd5f239c577b8974f1b42965a323",
+    "pr7_parent": "0d58a779c86bc5a0abeb2fab150d089a65e06211",
+    "v6": "6ef5153a1a5033fd2a701a7949f6ed5bf971844d",
+    "exact": "9615868f085030676e6c64ae84f885971c1f4b67"
+  },
+  "architecture_states": {
+    "original_cigat": "implemented_diagnostic_baseline",
+    "full_prior_plus_residual": "conditional_proposal_not_completed_architecture",
+    "v8_joint_head": "frozen_development_failure",
+    "new_successor": "none_cleared_or_implemented"
+  },
+  "verdicts": [
+    {
+      "claim": "category head adds expressive power to fixed-reference comparison",
+      "status": "rejected_as_automatic_claim",
+      "scope": "unrestricted finite score tables, fixed reference and matching input information",
+      "limitation": "not a neural parameter/optimization equivalence theorem"
+    },
+    {
+      "claim": "paired comparisons identify absolute categorical probabilities",
+      "status": "rejected_without_anchor_and_measurement_bridge",
+      "evidence": "crossed-operator nullspace and probability-changing witness"
+    },
+    {
+      "claim": "differences automatically remove shared latent effects",
+      "status": "rejected_without_observation_assumptions",
+      "evidence": "nonlinear decoder counterexample"
+    },
+    {
+      "claim": "learned measurement fit calibrates latent categorical softmax",
+      "status": "rejected_without_scale_bridge",
+      "evidence": "decoder-compensated latent scaling"
+    },
+    {
+      "claim": "generic multi-context attention or transfer is new",
+      "status": "prior_art_collision",
+      "source": "multi_environment_attention",
+      "scope": "one-hot contexts, shared attention, transfer with new-context observations"
+    },
+    {
+      "claim": "generic logits to scalar category-change predictor is new",
+      "status": "official_implementation_collision",
+      "source": "dssa",
+      "scope": "classifier probabilities to reference-category log odds"
+    },
+    {
+      "claim": "exact full structural prior/residual composition has been published identically",
+      "status": "not_established"
+    },
+    {
+      "claim": "exact full structural prior/residual composition is historically original",
+      "status": "not_established"
+    },
+    {
+      "claim": "new original successor is ready to train",
+      "status": "not_established"
+    }
+  ],
+  "completed_this_checkpoint": [
+    "primary-source and selected official-code audit",
+    "scoped category-score equivalence derivation",
+    "crossed-operator rank/nullspace derivation",
+    "anonymous numerical witnesses",
+    "canonical status and recovery handoff updates"
+  ],
+  "remaining": {
+    "mechanism": "explicit nontrivial operator or sharing rule still missing",
+    "originality": "exact closest-method comparison for that rule",
+    "probability_claim": "independent anchor and justified observation-to-probability bridge",
+    "empirical_claim": "separate frozen eligible evaluation after mechanism specification"
+  },
+  "protected_data_actions": {
+    "original_holdout_scored": false,
+    "v8_confirmation_scored": false,
+    "new_domain_predictions": false,
+    "new_fit": false
+  },
+  "novelty_claim": "none"
+}

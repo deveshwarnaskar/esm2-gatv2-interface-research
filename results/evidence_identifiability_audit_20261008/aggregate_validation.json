@@ -1,0 +1,128 @@
+{
+  "abdist_mean_spearman": -0.07289120829612668,
+  "artifact_checks_passed": true,
+  "exact_antigen_clusters": 13,
+  "input_sha256": {
+    "abdist": "45626bf15d0f38b8dd3420a3fc4538f044f7a9ceb98992b1ccf032700d13c9cc",
+    "manifest": "da33fa7ccce03b4557d5f6871aba2376f8849575b518b2d849886e7096a7529b",
+    "mpnn": "085d8daa1150f9e9a69d2cdb2eed5b593d0df5874f2409b9da8084402afd89d9"
+  },
+  "not_verified": [
+    "raw predictions recomputed",
+    "CV fitting rerun",
+    "bootstrap intervals recomputed",
+    "biological independence of exact-sequence clusters"
+  ],
+  "panels": 14,
+  "posthoc_direction_diagnostic": {
+    "caveat": "A constant sign comparator; equality of accuracies does not prove identical predictions.",
+    "changes_frozen_primary_result": false,
+    "equal_panel_abdist_accuracy": 0.7351759119968369,
+    "equal_panel_always_negative_accuracy": 0.738870493277625,
+    "panels": [
+      {
+        "abdist_accuracy": 0.4482758620689655,
+        "always_negative_accuracy": 0.4827586206896552,
+        "nonneutral": 58,
+        "panel": "1BJ1",
+        "positive": 30
+      },
+      {
+        "abdist_accuracy": 1.0,
+        "always_negative_accuracy": 1.0,
+        "nonneutral": 38,
+        "panel": "1BVK",
+        "positive": 0
+      },
+      {
+        "abdist_accuracy": 0.6607142857142857,
+        "always_negative_accuracy": 0.6607142857142857,
+        "nonneutral": 56,
+        "panel": "2YSS",
+        "positive": 19
+      },
+      {
+        "abdist_accuracy": 0.9827586206896551,
+        "always_negative_accuracy": 1.0,
+        "nonneutral": 58,
+        "panel": "5F9W",
+        "positive": 0
+      },
+      {
+        "abdist_accuracy": 0.7254901960784313,
+        "always_negative_accuracy": 0.7254901960784313,
+        "nonneutral": 51,
+        "panel": "5GGS",
+        "positive": 14
+      },
+      {
+        "abdist_accuracy": 0.7878787878787878,
+        "always_negative_accuracy": 0.7878787878787878,
+        "nonneutral": 66,
+        "panel": "5GGV",
+        "positive": 14
+      },
+      {
+        "abdist_accuracy": 0.9722222222222222,
+        "always_negative_accuracy": 0.9722222222222222,
+        "nonneutral": 36,
+        "panel": "6MFP",
+        "positive": 1
+      },
+      {
+        "abdist_accuracy": 0.75,
+        "always_negative_accuracy": 0.75,
+        "nonneutral": 48,
+        "panel": "6NMS",
+        "positive": 12
+      },
+      {
+        "abdist_accuracy": 0.5777777777777777,
+        "always_negative_accuracy": 0.5777777777777777,
+        "nonneutral": 45,
+        "panel": "6NMU",
+        "positive": 19
+      },
+      {
+        "abdist_accuracy": 0.35714285714285715,
+        "always_negative_accuracy": 0.35714285714285715,
+        "nonneutral": 28,
+        "panel": "6RP8",
+        "positive": 18
+      },
+      {
+        "abdist_accuracy": 0.4883720930232558,
+        "always_negative_accuracy": 0.4883720930232558,
+        "nonneutral": 43,
+        "panel": "6XKR",
+        "positive": 22
+      },
+      {
+        "abdist_accuracy": 0.8529411764705882,
+        "always_negative_accuracy": 0.8529411764705882,
+        "nonneutral": 34,
+        "panel": "7BEJ",
+        "positive": 5
+      },
+      {
+        "abdist_accuracy": 0.8833333333333333,
+        "always_negative_accuracy": 0.8833333333333333,
+        "nonneutral": 60,
+        "panel": "7JMO",
+        "positive": 7
+      },
+      {
+        "abdist_accuracy": 0.8055555555555556,
+        "always_negative_accuracy": 0.8055555555555556,
+        "nonneutral": 36,
+        "panel": "7KF0",
+        "positive": 7
+      }
+    ],
+    "panels_with_same_accuracy": 12
+  },
+  "protected_split_use_reported": false,
+  "rows": 658,
+  "schema_version": 1,
+  "scope": "artifact consistency and post-hoc aggregate sign diagnostic; not raw CV reproduction"
+}

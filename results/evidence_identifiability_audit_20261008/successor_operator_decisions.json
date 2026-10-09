@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-08",
+  "status": "four_operator_round_completed",
+  "novelty_claim": "none",
+  "first_checkpoint": "542a6437878baca7501a6a58a3cd94c46664c999",
+  "parent_before_round": "23a8949577baf662fd01af35bdd18eeda5173b06",
+  "decisions": [
+    {
+      "id": "S1_observable_projection",
+      "implementation": "anonymous_probe",
+      "recorded_score_effect": "none_for_fixed_A",
+      "primary_only_gradient_effect": "none_for_fixed_A",
+      "unobserved_output_effect": "can_change",
+      "novelty": "generic_operator_established",
+      "disposition": "do_not_promote_as_new_mechanism"
+    },
+    {
+      "id": "S2_support_restricted_projection",
+      "implementation": "reusable_numpy_prototype_and_anonymous_probe",
+      "recorded_score_effect": "same_as_raw_masked_head_for_exact_operator",
+      "primary_only_gradient_effect": "same_as_raw_masked_head_for_exact_operator",
+      "probability_contract_effect": "different_representative_than_across_context_centering",
+      "novelty": "generic_constrained_projection_established_exact_full_composition_unproved",
+      "disposition": "retain_as_engineering_contract_option",
+      "integrated_into_domain_model": false,
+      "rank_cutoff_note": "small_discarded_singular_directions_can_change_tiny_recorded_scores"
+    },
+    {
+      "id": "S3_cycle_augmented_comparison",
+      "implementation": "anonymous_probe",
+      "pair_score_effect": "nonzero",
+      "scalar_node_decoder_effect": "cycle_eliminated",
+      "novelty": "generic_Hodge_preference_decomposition_established",
+      "disposition": "not_a_new_single_distribution_mechanism"
+    },
+    {
+      "id": "S4_spectral_shrinkage",
+      "implementation": "anonymous_probe",
+      "recorded_score_effect": "nonzero",
+      "equivalence": "classical_ridge_Tikhonov_minimizer",
+      "novelty": "generic_filter_established",
+      "disposition": "known_regularization_control"
+    },
+    {
+      "id": "positive_row_weighting",
+      "implementation": "anonymous_probe",
+      "hard_projector_effect": "none_for_invertible_weights",
+      "disposition": "not_an_uncertainty_operator"
+    },
+    {
+      "id": "duplicate_rows",
+      "implementation": "anonymous_probe",
+      "hard_projector_effect": "none",
+      "disposition": "rank_not_a_sampling_precision_measure"
+    }
+  ],
+  "exact_full_domain_composition_priority": "not_established_present_or_absent",
+  "new_architecture_cleared": false,
+  "tested_scope": {
+    "anonymous_seeds": 5,
+    "domain_data_read": false,
+    "new_domain_predictions": false,
+    "new_fit": false,
+    "holdout_access": false,
+    "statistical_performance_estimated": false
+  },
+  "next_unresolved": {
+    "mechanism": "nontrivial_feature_sharing_or_learning_rule_beyond_audited_operators",
+    "inference": "fixed_panel_and_support_rule_for_unseen_inputs",
+    "measurement": "probability_anchor_and_observation_bridge_if_distribution_claimed",
+    "domain_validation": "existing_source_family_structure_gates_remain_binding"
+  },
+  "protected_heads_at_start": {
+    "pr5": "87ec8ce2ec70de49ffc02d271fef691c14a876ce",
+    "pr6": "5c1506afcc4ffd5f239c577b8974f1b42965a323",
+    "v6": "6ef5153a1a5033fd2a701a7949f6ed5bf971844d",
+    "exact": "9615868f085030676e6c64ae84f885971c1f4b67"
+  }
+}

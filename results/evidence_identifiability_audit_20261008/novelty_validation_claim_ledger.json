@@ -1,0 +1,51 @@
+{
+  "architecture_novelty_established": false,
+  "audited_exact_branch_sha": "9615868f085030676e6c64ae84f885971c1f4b67",
+  "benchmark_result_proves_prior_art": false,
+  "benchmark_success_required_for_originality": false,
+  "claims": [
+    {
+      "claim": "generic joint swapped-pair subtraction is a new operator",
+      "evidence": "Chau et al., AISTATS 2022, Section 3.1; explicit pair-map antisymmetrization",
+      "scope_limit": "does not establish identical neural or domain implementation",
+      "url": "https://proceedings.mlr.press/v151/lun-chau22a/lun-chau22a.pdf",
+      "verdict": "REJECTED_PRIOR_OPERATOR"
+    },
+    {
+      "claim": "exact additive path consistency adds a nonseparable output class",
+      "evidence": "anchored potential reconstruction proof in CONTEXT_COMPARISON_CONSISTENCY_AUDIT_20261008.md",
+      "verdict": "REJECTED_EQUIVALENCE"
+    },
+    {
+      "claim": "full conditional domain system is historically absent",
+      "evidence": "no universal absence claim is supported",
+      "verdict": "UNESTABLISHED"
+    },
+    {
+      "claim": "V8 joint scorer passes the frozen development benefit gate",
+      "evidence": "v8_novelty_validation_audit.json",
+      "scope_limit": "seven development components; selected epochs; no independent confirmation",
+      "verdict": "FAILED_PRIMARY_METRIC"
+    },
+    {
+      "claim": "V8 ordering does not depend on outcome roles",
+      "evidence": "519/1000 anonymous role exchanges and 11/33 development exchanges change input order",
+      "scope_limit": "model-exploited prediction leakage not demonstrated",
+      "verdict": "LITERAL_CONTRACT_FALSE"
+    },
+    {
+      "claim": "V8 evaluates calibrated final category probabilities or quality separation",
+      "evidence": "ordinal comparison diagnostic only",
+      "verdict": "UNSUPPORTED_ENDPOINT"
+    },
+    {
+      "claim": "V8 confirmation was scored",
+      "evidence": "saved result is null; no confirmation evaluation rerun in this audit",
+      "verdict": "FALSE"
+    }
+  ],
+  "next_novelty_action": "articulate and compare a nontrivial mechanism difference before another experiment",
+  "original_holdout_scored_in_audit": false,
+  "preserve_negative_results": true,
+  "schema_version": 1
+}

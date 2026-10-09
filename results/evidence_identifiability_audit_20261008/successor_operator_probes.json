@@ -1,0 +1,330 @@
+{
+  "implementation_contract_checks": {
+    "batched_supported_score_error": 0.0,
+    "dtype": "float64",
+    "invalid_input_checks": 5,
+    "near_cutoff_discarded_score_change": 1e-14,
+    "near_cutoff_rank": 1,
+    "numerical_cutoff_is_exact_observation_preservation": false,
+    "zero_rows_returns_zero": true,
+    "zero_support_returns_zero": true
+  },
+  "interpretation_limits": [
+    "primary-gradient identities exclude changing operators and extra coupled losses",
+    "same recorded contrasts do not imply same unobserved outputs",
+    "rank and projection do not establish sampling precision or calibration",
+    "anonymous operator effects do not establish historical originality or domain benefit"
+  ],
+  "novelty_claim": "none",
+  "numpy_version": "2.3.5",
+  "schema_version": 1,
+  "scope": "linear-algebra witnesses only; no domain data, prediction or fitting",
+  "seed_results": [
+    {
+      "S1": {
+        "finite_difference_gradient_error": 3.0467006695289456e-10,
+        "observed_score_error": 1.1102230246251565e-15,
+        "primary_gradient_error": 7.105427357601002e-15,
+        "probability_change": 0.13927895971895732,
+        "projector_idempotence_error": 4.440892098500626e-16,
+        "projector_symmetry_error": 2.7755575615628914e-16,
+        "rank": 6
+      },
+      "S2": {
+        "centering_breaks_zero_support_magnitude": 0.3736266613197514,
+        "full_centering_projector_equivalence_error": 3.3306690738754696e-16,
+        "implementation_metadata": {
+          "field_dimension": 12,
+          "operator_rank": 6,
+          "probability_calibration": "not supplied",
+          "rank_is_uncertainty": false,
+          "rank_relative_tolerance": 1e-12,
+          "rows": 6,
+          "supported_coordinates": 8
+        },
+        "independent_pseudoinverse_projector_error": 2.7755575615628914e-16,
+        "intersection_centering_error": 2.8449465006019636e-16,
+        "intersection_changes_masked_observed_scores": 1.1139057757222952,
+        "intersection_dimension": 3,
+        "intersection_support_error": 1.9781094118465e-16,
+        "masked_observed_score_error": 6.661338147750939e-16,
+        "masked_primary_gradient_error": 3.552713678800501e-15,
+        "restricted_idempotence_error": 4.440892098500626e-16,
+        "restricted_projector_rank": 6,
+        "restricted_versus_centered_observed_error": 8.881784197001252e-16,
+        "restricted_versus_centered_probability_change": 0.13739257474107303,
+        "support_zero_error": 1.8360479298982658e-16
+      },
+      "S3": {
+        "cycle_component_norm": 1.7320508075688772,
+        "cycle_node_decoder_error": 5.551115123125783e-17,
+        "cycle_orthogonality_error": 8.881784197001252e-16,
+        "cycle_pair_score_change": 1.0000000000000004,
+        "cycle_sum": 3.0,
+        "node_distribution_change_after_cycle_decode": 0.0
+      },
+      "S4": {
+        "lambda": 0.5,
+        "normal_equation_error": 8.881784197001252e-16,
+        "observed_score_change": 0.1518318486166928,
+        "ridge_gradient_stationarity_error": 3.3306690738754696e-16,
+        "ridge_spectral_equivalence_error": 4.996003610813204e-16,
+        "shrinkage_rank": 6,
+        "unshrunk_row_space_rank": 6
+      },
+      "extra": {
+        "all_zero_support_projector_error": 0.0,
+        "fivefold_duplicate_projector_error": 7.91033905045424e-16,
+        "positive_row_weight_projector_error": 7.13318293321663e-15,
+        "rank_is_sampling_uncertainty": false
+      },
+      "largest_exact_identity_error": 7.13318293321663e-15,
+      "seed": 0
+    },
+    {
+      "S1": {
+        "finite_difference_gradient_error": 2.2303547897450926e-10,
+        "observed_score_error": 1.2212453270876722e-15,
+        "primary_gradient_error": 7.993605777301127e-15,
+        "probability_change": 0.12099396316029815,
+        "projector_idempotence_error": 4.440892098500626e-16,
+        "projector_symmetry_error": 2.7755575615628914e-16,
+        "rank": 6
+      },
+      "S2": {
+        "centering_breaks_zero_support_magnitude": 0.591693322241717,
+        "full_centering_projector_equivalence_error": 3.3306690738754696e-16,
+        "implementation_metadata": {
+          "field_dimension": 12,
+          "operator_rank": 6,
+          "probability_calibration": "not supplied",
+          "rank_is_uncertainty": false,
+          "rank_relative_tolerance": 1e-12,
+          "rows": 6,
+          "supported_coordinates": 8
+        },
+        "independent_pseudoinverse_projector_error": 2.7755575615628914e-16,
+        "intersection_centering_error": 3.608224830031759e-16,
+        "intersection_changes_masked_observed_scores": 1.3219897787188233,
+        "intersection_dimension": 3,
+        "intersection_support_error": 1.5442158881915513e-16,
+        "masked_observed_score_error": 4.440892098500626e-16,
+        "masked_primary_gradient_error": 1.7763568394002505e-15,
+        "restricted_idempotence_error": 4.440892098500626e-16,
+        "restricted_projector_rank": 6,
+        "restricted_versus_centered_observed_error": 8.881784197001252e-16,
+        "restricted_versus_centered_probability_change": 0.218258424887319,
+        "support_zero_error": 2.0737383220116648e-16
+      },
+      "S3": {
+        "cycle_component_norm": 1.7320508075688772,
+        "cycle_node_decoder_error": 5.551115123125783e-17,
+        "cycle_orthogonality_error": 8.881784197001252e-16,
+        "cycle_pair_score_change": 1.0000000000000004,
+        "cycle_sum": 3.0,
+        "node_distribution_change_after_cycle_decode": 5.551115123125783e-17
+      },
+      "S4": {
+        "lambda": 0.5,
+        "normal_equation_error": 1.7763568394002505e-15,
+        "observed_score_change": 0.3819047351100133,
+        "ridge_gradient_stationarity_error": 4.440892098500626e-16,
+        "ridge_spectral_equivalence_error": 4.440892098500626e-16,
+        "shrinkage_rank": 6,
+        "unshrunk_row_space_rank": 6
+      },
+      "extra": {
+        "all_zero_support_projector_error": 0.0,
+        "fivefold_duplicate_projector_error": 7.91033905045424e-16,
+        "positive_row_weight_projector_error": 7.13318293321663e-15,
+        "rank_is_sampling_uncertainty": false
+      },
+      "largest_exact_identity_error": 7.993605777301127e-15,
+      "seed": 7
+    },
+    {
+      "S1": {
+        "finite_difference_gradient_error": 4.772084949422606e-10,
+        "observed_score_error": 2.6645352591003757e-15,
+        "primary_gradient_error": 1.4210854715202004e-14,
+        "probability_change": 0.24330105237304234,
+        "projector_idempotence_error": 4.440892098500626e-16,
+        "projector_symmetry_error": 2.7755575615628914e-16,
+        "rank": 6
+      },
+      "S2": {
+        "centering_breaks_zero_support_magnitude": 0.5971034885360276,
+        "full_centering_projector_equivalence_error": 3.3306690738754696e-16,
+        "implementation_metadata": {
+          "field_dimension": 12,
+          "operator_rank": 6,
+          "probability_calibration": "not supplied",
+          "rank_is_uncertainty": false,
+          "rank_relative_tolerance": 1e-12,
+          "rows": 6,
+          "supported_coordinates": 8
+        },
+        "independent_pseudoinverse_projector_error": 2.7755575615628914e-16,
+        "intersection_centering_error": 6.522560269672795e-16,
+        "intersection_changes_masked_observed_scores": 1.0847907037825304,
+        "intersection_dimension": 3,
+        "intersection_support_error": 2.1654913123412065e-16,
+        "masked_observed_score_error": 8.881784197001252e-16,
+        "masked_primary_gradient_error": 2.6645352591003757e-15,
+        "restricted_idempotence_error": 4.440892098500626e-16,
+        "restricted_projector_rank": 6,
+        "restricted_versus_centered_observed_error": 1.7763568394002505e-15,
+        "restricted_versus_centered_probability_change": 0.2237885261280207,
+        "support_zero_error": 1.4496624237323977e-16
+      },
+      "S3": {
+        "cycle_component_norm": 1.7320508075688772,
+        "cycle_node_decoder_error": 5.551115123125783e-17,
+        "cycle_orthogonality_error": 8.881784197001252e-16,
+        "cycle_pair_score_change": 1.0000000000000004,
+        "cycle_sum": 3.0,
+        "node_distribution_change_after_cycle_decode": 2.7755575615628914e-17
+      },
+      "S4": {
+        "lambda": 0.5,
+        "normal_equation_error": 8.881784197001252e-16,
+        "observed_score_change": 0.4696439118107554,
+        "ridge_gradient_stationarity_error": 1.7763568394002505e-15,
+        "ridge_spectral_equivalence_error": 9.992007221626409e-16,
+        "shrinkage_rank": 6,
+        "unshrunk_row_space_rank": 6
+      },
+      "extra": {
+        "all_zero_support_projector_error": 0.0,
+        "fivefold_duplicate_projector_error": 7.91033905045424e-16,
+        "positive_row_weight_projector_error": 7.13318293321663e-15,
+        "rank_is_sampling_uncertainty": false
+      },
+      "largest_exact_identity_error": 1.4210854715202004e-14,
+      "seed": 17
+    },
+    {
+      "S1": {
+        "finite_difference_gradient_error": 8.023359754361081e-11,
+        "observed_score_error": 1.7763568394002505e-15,
+        "primary_gradient_error": 7.105427357601002e-15,
+        "probability_change": 0.19487504157736163,
+        "projector_idempotence_error": 4.440892098500626e-16,
+        "projector_symmetry_error": 2.7755575615628914e-16,
+        "rank": 6
+      },
+      "S2": {
+        "centering_breaks_zero_support_magnitude": 0.33651959992000346,
+        "full_centering_projector_equivalence_error": 3.3306690738754696e-16,
+        "implementation_metadata": {
+          "field_dimension": 12,
+          "operator_rank": 6,
+          "probability_calibration": "not supplied",
+          "rank_is_uncertainty": false,
+          "rank_relative_tolerance": 1e-12,
+          "rows": 6,
+          "supported_coordinates": 8
+        },
+        "independent_pseudoinverse_projector_error": 2.7755575615628914e-16,
+        "intersection_centering_error": 3.9117929287301417e-16,
+        "intersection_changes_masked_observed_scores": 0.9390222079907717,
+        "intersection_dimension": 3,
+        "intersection_support_error": 1.470172083686791e-16,
+        "masked_observed_score_error": 6.661338147750939e-16,
+        "masked_primary_gradient_error": 1.7208456881689926e-15,
+        "restricted_idempotence_error": 4.440892098500626e-16,
+        "restricted_projector_rank": 6,
+        "restricted_versus_centered_observed_error": 6.661338147750939e-16,
+        "restricted_versus_centered_probability_change": 0.0831217948092019,
+        "support_zero_error": 5.4631955095056284e-17
+      },
+      "S3": {
+        "cycle_component_norm": 1.7320508075688772,
+        "cycle_node_decoder_error": 5.551115123125783e-17,
+        "cycle_orthogonality_error": 8.881784197001252e-16,
+        "cycle_pair_score_change": 1.0000000000000004,
+        "cycle_sum": 3.0,
+        "node_distribution_change_after_cycle_decode": 1.1102230246251565e-16
+      },
+      "S4": {
+        "lambda": 0.5,
+        "normal_equation_error": 4.440892098500626e-16,
+        "observed_score_change": 0.4272039080774457,
+        "ridge_gradient_stationarity_error": 5.967448757360216e-16,
+        "ridge_spectral_equivalence_error": 4.718447854656915e-16,
+        "shrinkage_rank": 6,
+        "unshrunk_row_space_rank": 6
+      },
+      "extra": {
+        "all_zero_support_projector_error": 0.0,
+        "fivefold_duplicate_projector_error": 7.91033905045424e-16,
+        "positive_row_weight_projector_error": 7.13318293321663e-15,
+        "rank_is_sampling_uncertainty": false
+      },
+      "largest_exact_identity_error": 7.13318293321663e-15,
+      "seed": 27
+    },
+    {
+      "S1": {
+        "finite_difference_gradient_error": 7.543998759018677e-11,
+        "observed_score_error": 8.881784197001252e-16,
+        "primary_gradient_error": 2.4424906541753444e-15,
+        "probability_change": 0.31490278899224156,
+        "projector_idempotence_error": 4.440892098500626e-16,
+        "projector_symmetry_error": 2.7755575615628914e-16,
+        "rank": 6
+      },
+      "S2": {
+        "centering_breaks_zero_support_magnitude": 0.3410407767820598,
+        "full_centering_projector_equivalence_error": 3.3306690738754696e-16,
+        "implementation_metadata": {
+          "field_dimension": 12,
+          "operator_rank": 6,
+          "probability_calibration": "not supplied",
+          "rank_is_uncertainty": false,
+          "rank_relative_tolerance": 1e-12,
+          "rows": 6,
+          "supported_coordinates": 8
+        },
+        "independent_pseudoinverse_projector_error": 2.7755575615628914e-16,
+        "intersection_centering_error": 4.996003610813204e-16,
+        "intersection_changes_masked_observed_scores": 0.6780345307018398,
+        "intersection_dimension": 3,
+        "intersection_support_error": 3.054096017704365e-16,
+        "masked_observed_score_error": 6.661338147750939e-16,
+        "masked_primary_gradient_error": 2.220446049250313e-15,
+        "restricted_idempotence_error": 4.440892098500626e-16,
+        "restricted_projector_rank": 6,
+        "restricted_versus_centered_observed_error": 6.661338147750939e-16,
+        "restricted_versus_centered_probability_change": 0.10446359930541677,
+        "support_zero_error": 1.6167128968231157e-16
+      },
+      "S3": {
+        "cycle_component_norm": 1.7320508075688772,
+        "cycle_node_decoder_error": 5.551115123125783e-17,
+        "cycle_orthogonality_error": 8.881784197001252e-16,
+        "cycle_pair_score_change": 1.0000000000000004,
+        "cycle_sum": 3.0,
+        "node_distribution_change_after_cycle_decode": 0.0
+      },
+      "S4": {
+        "lambda": 0.5,
+        "normal_equation_error": 2.6645352591003757e-15,
+        "observed_score_change": 0.37617388155348275,
+        "ridge_gradient_stationarity_error": 1.7208456881689926e-15,
+        "ridge_spectral_equivalence_error": 7.771561172376096e-16,
+        "shrinkage_rank": 6,
+        "unshrunk_row_space_rank": 6
+      },
+      "extra": {
+        "all_zero_support_projector_error": 0.0,
+        "fivefold_duplicate_projector_error": 7.91033905045424e-16,
+        "positive_row_weight_projector_error": 7.13318293321663e-15,
+        "rank_is_sampling_uncertainty": false
+      },
+      "largest_exact_identity_error": 7.13318293321663e-15,
+      "seed": 20261008
+    }
+  ],
+  "status": "all_anonymous_operator_probes_passed"
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "current_candidate": "V14 local-swap registration evidence",
+  "candidate_commit": "8a44de502119654b30028454c8ee7cdb70938169",
+  "source_pins": [
+    {
+      "path": "src/interface_esm/local_swap_registration.py",
+      "git_blob_sha": "571a350fa2e1b0d5af99f66a494b013dd2763af1"
+    },
+    {
+      "path": "docs/V14_LOCAL_SWAP_REGISTRATION_EVIDENCE_AUDIT_20261008.md",
+      "git_blob_sha": "21141c6b7af6fea4482f2d28a4a74e1c25853298"
+    },
+    {
+      "path": "results/v14_local_swap_registration_20261008/sanity.json",
+      "git_blob_sha": "b9e7eba6becea7440e52f3ad57ed6271426b1a65"
+    },
+    {
+      "path": "tests/test_local_swap_registration.py",
+      "git_blob_sha": "9db3974363f20400ae1cf65990e87cc4bd1b294f"
+    },
+    {
+      "path": "docs/V14_PRODUCTION_IMPLEMENTATION_GATE_20261008.md",
+      "git_blob_sha": "a2d13dd231c8159fb6fd2fae43eed5d1641d683f"
+    },
+    {
+      "path": "docs/V14_NESTED_OPTIMIZATION_SMOKE_FREEZE_20261008.md",
+      "git_blob_sha": "b231132d14e1c60788d7510de1e67a11533c2d0e"
+    }
+  ],
+  "prior_art": [
+    {
+      "title": "Contrastive Estimation: Training Log-Linear Models on Unlabeled Data",
+      "authors": [
+        "Noah A. Smith",
+        "Jason Eisner"
+      ],
+      "year": 2005,
+      "url": "https://aclanthology.org/P05-1044.pdf",
+      "locations": [
+        "Equation 2",
+        "Sections 2.2 and 3",
+        "Section 4 TRANS1"
+      ],
+      "comparison": "generic neighborhood-conditioned exponential score is prior art; adjacent transpositions are explicit; not an identical complete domain-specific system"
+    }
+  ],
+  "decisions": {
+    "specification": "concrete implemented candidate identified",
+    "generic_operator_priority": "not new",
+    "exact_composition_priority": "unproved",
+    "independent_generic_checks": "pass within local scope",
+    "independent_production_suite": "not rerun; Torch unavailable",
+    "empirical_improvement": "no saved result at pinned candidate head",
+    "complete_generator_or_docking_engine": "not established"
+  },
+  "qualifications": [
+    "Local neighborhood does not exhaust full permutation orbit.",
+    "Three-cycle witness already reported concurrently.",
+    "Swap-increment rank result and global-normalization witness are generic independent derivations, not historical novelty claims.",
+    "Reported production counts precede later smoke additions and are not independent current-suite validation."
+  ],
+  "no_new_fit": true,
+  "no_new_domain_predictions": true,
+  "holdout_access": false
+}

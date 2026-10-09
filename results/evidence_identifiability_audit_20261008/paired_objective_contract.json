@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-08",
+  "scope": "anonymous categorical contract checks; not biological validation or architecture training",
+  "seed": 20261008,
+  "assay_labels_read": false,
+  "protected_holdout_read": false,
+  "algebraic_invariances": {
+    "prior_addition_contrast_max_abs_error": 4.440892098500626e-16,
+    "prior_change_contrast_max_abs_error": 4.440892098500626e-16,
+    "target_centering_contrast_max_abs_error": 4.440892098500626e-16,
+    "target_centering_squared_loss_gradient_max_abs_error": 1.4210854715202004e-14
+  },
+  "prior_can_change_probabilities_without_changing_primary_score": {
+    "max_probability_change": 0.4457256513262444,
+    "scope": "same fixed residual parameters; changing regularization or inputs can change fitted parameters"
+  },
+  "label_identifiability": {
+    "categories": 20,
+    "targets": 3,
+    "interaction_degrees_of_freedom_after_two_gauges": 38,
+    "complete_reference_transition_contrast_rank": 38,
+    "five_observed_reference_transitions_rank": 10,
+    "unidentified_interaction_dimensions_in_sparse_case": 28,
+    "scope": "one position, same background, contrasts to a common reference category and target"
+  },
+  "interface_zero_conflict": {
+    "zero_message_target_residual_before_centering": 0.0,
+    "max_abs_residual_after_across_target_centering": 1.122717598561021,
+    "max_contrast_change_if_contact_mask_reapplied": 1.780708604423505
+  },
+  "single_context_panel": {
+    "centered_residual_exactly_zero": true
+  },
+  "checks_passed": true
+}

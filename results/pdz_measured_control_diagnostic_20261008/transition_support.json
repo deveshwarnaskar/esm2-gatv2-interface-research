@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-08",
+  "novelty_claim": "NONE",
+  "scope": "aggregate label support, not architecture performance or statistical precision",
+  "family_components": 1,
+  "target_contexts_per_domain": 2,
+  "source_inferred_workbook_sha256": "49e3bfacb44ba4206c8dba72d6e6202e38a97a90ec0d7ce4a270ba13bb36c1cc",
+  "direct_member_sha256": {
+    "tmp_tables/singles_fitness/singles_original_background_psd95_pdz2.csv": "838786b2eb14baa51ca0773ef4481efde17b6da17c99482aabd5f9da708300a9",
+    "tmp_tables/singles_fitness/singles_original_background_psd95_pdz2_cript.csv": "74d6535f4bd90534229ddff4783106a934efc0048b4873d64ba8180ef6c638ad",
+    "tmp_tables/singles_fitness/singles_original_background_psd95_pdz2_nmdar2a.csv": "1212595a86e5d484609baf05eb57a6f8c31afdd298d3e0e1a671440a202c4ab2",
+    "tmp_tables/singles_fitness/singles_original_background_nherf3_pdz1.csv": "c77a04866853571452bfc4748ec5780cfab2613470cd08dcbb353dffeeb5102d",
+    "tmp_tables/singles_fitness/singles_original_background_nherf3_pdz1_dap-1.csv": "b8791ef46902c7dcd9a9a3408de60d82925f38a14c7173683d17771ee5518316",
+    "tmp_tables/singles_fitness/singles_original_background_nherf3_pdz1_uhmk1.csv": "3b8e6254fe951eabd7c562785d5ded6b0c69840c2d6a6f2acc824e2f2318917a",
+    "tmp_tables/fitness_tables_modifications.csv": "a2b643ab13f58132c40ee2ca091685a8e2e6fb20cfaad0a4390dc048775e7033",
+    "data/fasta_sequences/fasta_sequences.fasta": "cc1ac3426ae0f78bdc259349bc061b450452780f7581258a3a9f8df71345d294",
+    "data/MoCHI/nherf3_pdz1/mochi_771_b1_b2_model_design.txt": "7800ba433545d506573e1c38e5c289ade51532e5e58cba4f1436d77c9fcbd577",
+    "data/MoCHI/psd95_pdz2/mochi_762_b1_b2_model_design.txt": "32d9fbf9fbf297aef6be3d4215ac8761f982eeb2d8e812ac943f950f1353541d"
+  },
+  "model_outputs_read": false,
+  "training_run": false,
+  "protected_data_read": false,
+  "individual_mutations_or_scores_redistributed": false,
+  "rank_assumptions": [
+    "one fixed WT/background and one WT-to-nonWT edge per observed category",
+    "two target contexts, common reference target, both centering gauges fixed",
+    "each observed substitution supplies one independent interaction contrast",
+    "algebraic rank does not establish measurement certainty or causal quality separation",
+    "shared network parameters may extrapolate to unobserved categories without adding direct label identification"
+  ],
+  "domains": [
+    {
+      "domain": "psd95_pdz2",
+      "direct_original_background_two_target": {
+        "distinct_nonwt_substitutions": 687,
+        "position_count": 90,
+        "positions_with_any_measured_contrast": 49,
+        "positions_with_all_19_nonwt_transitions": 9,
+        "nonwt_transition_count_histogram": {
+          "0": 41,
+          "1": 1,
+          "3": 1,
+          "5": 3,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "11": 3,
+          "12": 2,
+          "13": 4,
+          "14": 7,
+          "15": 2,
+          "16": 2,
+          "17": 4,
+          "18": 7,
+          "19": 9
+        },
+        "sum_identified_interaction_dimensions": 687,
+        "sum_possible_interaction_dimensions": 1710,
+        "sum_unidentified_interaction_dimensions": 1023
+      },
+      "direct_original_background_two_target_plus_quality": {
+        "distinct_nonwt_substitutions": 378,
+        "position_count": 90,
+        "positions_with_any_measured_contrast": 43,
+        "positions_with_all_19_nonwt_transitions": 2,
+        "nonwt_transition_count_histogram": {
+          "0": 47,
+          "1": 3,
+          "2": 5,
+          "3": 3,
+          "4": 5,
+          "5": 2,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 3,
+          "10": 3,
+          "11": 1,
+          "12": 2,
+          "13": 1,
+          "14": 1,
+          "15": 4,
+          "17": 2,
+          "18": 3,
+          "19": 2
+        },
+        "sum_identified_interaction_dimensions": 378,
+        "sum_possible_interaction_dimensions": 1710,
+        "sum_unidentified_interaction_dimensions": 1332
+      },
+      "source_inferred_two_target": {
+        "distinct_nonwt_substitutions": 1686,
+        "position_count": 90,
+        "positions_with_any_measured_contrast": 90,
+        "positions_with_all_19_nonwt_transitions": 83,
+        "nonwt_transition_count_histogram": {
+          "6": 1,
+          "14": 1,
+          "17": 1,
+          "18": 4,
+          "19": 83
+        },
+        "sum_identified_interaction_dimensions": 1686,
+        "sum_possible_interaction_dimensions": 1710,
+        "sum_unidentified_interaction_dimensions": 24
+      },
+      "source_inferred_two_target_plus_folding_label": {
+        "distinct_nonwt_substitutions": 1686,
+        "position_count": 90,
+        "positions_with_any_measured_contrast": 90,
+        "positions_with_all_19_nonwt_transitions": 83,
+        "nonwt_transition_count_histogram": {
+          "6": 1,
+          "14": 1,
+          "17": 1,
+          "18": 4,
+          "19": 83
+        },
+        "sum_identified_interaction_dimensions": 1686,
+        "sum_possible_interaction_dimensions": 1710,
+        "sum_unidentified_interaction_dimensions": 24
+      }
+    },
+    {
+      "domain": "nherf3_pdz1",
+      "direct_original_background_two_target": {
+        "distinct_nonwt_substitutions": 1342,
+        "position_count": 106,
+        "positions_with_any_measured_contrast": 106,
+        "positions_with_all_19_nonwt_transitions": 14,
+        "nonwt_transition_count_histogram": {
+          "1": 2,
+          "3": 3,
+          "4": 3,
+          "5": 5,
+          "6": 4,
+          "7": 5,
+          "8": 11,
+          "9": 4,
+          "10": 5,
+          "11": 3,
+          "12": 2,
+          "13": 2,
+          "14": 4,
+          "15": 6,
+          "16": 9,
+          "17": 10,
+          "18": 14,
+          "19": 14
+        },
+        "sum_identified_interaction_dimensions": 1342,
+        "sum_possible_interaction_dimensions": 2014,
+        "sum_unidentified_interaction_dimensions": 672
+      },
+      "direct_original_background_two_target_plus_quality": {
+        "distinct_nonwt_substitutions": 1200,
+        "position_count": 106,
+        "positions_with_any_measured_contrast": 104,
+        "positions_with_all_19_nonwt_transitions": 14,
+        "nonwt_transition_count_histogram": {
+          "0": 2,
+          "1": 3,
+          "2": 4,
+          "3": 5,
+          "4": 11,
+          "5": 3,
+          "6": 8,
+          "7": 4,
+          "8": 4,
+          "9": 4,
+          "10": 1,
+          "11": 2,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "15": 3,
+          "16": 9,
+          "17": 11,
+          "18": 12,
+          "19": 14
+        },
+        "sum_identified_interaction_dimensions": 1200,
+        "sum_possible_interaction_dimensions": 2014,
+        "sum_unidentified_interaction_dimensions": 814
+      },
+      "source_inferred_two_target": {
+        "distinct_nonwt_substitutions": 2009,
+        "position_count": 106,
+        "positions_with_any_measured_contrast": 106,
+        "positions_with_all_19_nonwt_transitions": 102,
+        "nonwt_transition_count_histogram": {
+          "17": 1,
+          "18": 3,
+          "19": 102
+        },
+        "sum_identified_interaction_dimensions": 2009,
+        "sum_possible_interaction_dimensions": 2014,
+        "sum_unidentified_interaction_dimensions": 5
+      },
+      "source_inferred_two_target_plus_folding_label": {
+        "distinct_nonwt_substitutions": 2009,
+        "position_count": 106,
+        "positions_with_any_measured_contrast": 106,
+        "positions_with_all_19_nonwt_transitions": 102,
+        "nonwt_transition_count_histogram": {
+          "17": 1,
+          "18": 3,
+          "19": 102
+        },
+        "sum_identified_interaction_dimensions": 2009,
+        "sum_possible_interaction_dimensions": 2014,
+        "sum_unidentified_interaction_dimensions": 5
+      }
+    }
+  ],
+  "checks_passed": true
+}

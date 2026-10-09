@@ -1,0 +1,39 @@
+{
+  "C_minus_B": 0.03023289970159478,
+  "all_requested_audit_checks_completed": true,
+  "bootstrap_accounts_for_model_selection": false,
+  "ci95": [
+    0.0019595209299818417,
+    0.06708332141037698
+  ],
+  "confirmation_result_is_null": true,
+  "development_components": 7,
+  "development_gate_pass": false,
+  "development_rows": 33,
+  "family_metadata_disjoint": true,
+  "max_metric_reproduction_error": 0.0,
+  "model_training_repeated": false,
+  "novelty_verdict_from_metrics": "NOT_INFERABLE",
+  "ordering_contract": {
+    "declared_orientation_uses_outcome": false,
+    "development_orders_changed_by_role_exchange": 11,
+    "development_orders_reproduced": 33,
+    "literal_outcome_blind_contract_pass": false,
+    "outcome_blind_control_changes": 0,
+    "prediction_leakage_demonstrated": false,
+    "role_keyed_order_changes": 519,
+    "synthetic_cases": 1000
+  },
+  "pinned_commit": "9615868f085030676e6c64ae84f885971c1f4b67",
+  "schema_version": 1,
+  "scope": "saved_development_arithmetic_and_generic_ordering_contract",
+  "seed_mean_primary_losses": {
+    "A_partner_blind": 0.6950537637123029,
+    "B_independent_partner": 0.4919603930004221,
+    "C_joint_target_switch": 0.5221932927020169
+  },
+  "source_sha256": {
+    "evaluation.json": "347f18153d69deddba3263580d5277e914a87b0fc8a0e4d46bbb39ca096ae2f0",
+    "split_manifest.json": "b7e33745f41a774dccded264aa309e3ad1cc458991c92abc9d1e3af625d80256"
+  }
+}
