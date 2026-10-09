@@ -1,0 +1,18 @@
+{
+  "all_assertions_pass": true,
+  "biological_fit": false,
+  "candidate": "V19 sign-reversal identifiable normalized partner residual",
+  "checks": {
+    "cross_partner_cancellation_max_abs_error": 4.440892098500626e-16,
+    "partner_centering_max_abs_error": 1.2688263138573217e-16,
+    "partner_independent_gauge_invariance_max_abs_error": 1.1102230246251565e-15,
+    "probability_normalization_max_abs_error": 2.220446049250313e-16,
+    "single_partner_decomposition_max_abs_error": 3.3306690738754696e-16
+  },
+  "interpretation": [
+    "Within-partner mutant-vs-WT log odds cancel the softmax partition exactly.",
+    "Taking the same mutation contrast across two partners cancels frozen base and target-independent quality terms exactly.",
+    "Partner-panel centering fixes the additive residual gauge without inventing assay magnitudes."
+  ],
+  "novelty_claim": "NONE"
+}
