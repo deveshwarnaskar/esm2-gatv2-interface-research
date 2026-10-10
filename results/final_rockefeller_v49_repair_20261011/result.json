@@ -1,0 +1,86 @@
+{
+  "acst": {
+    "centered_rmse": 0.1045070549866008,
+    "spearman": 0.41087443383105116,
+    "top50_overlap": 0.68
+  },
+  "acst_inner": {
+    "candidate": [
+      "KNN",
+      2.0
+    ],
+    "score": 0.26095105536769564
+  },
+  "bootstrap": {
+    "ra_minus_acst_ci95": [
+      0.0,
+      0.0
+    ],
+    "ra_spearman_ci95": [
+      0.33157029755668427,
+      0.48830304759308873
+    ],
+    "repetitions": 20000,
+    "seed": 20261011,
+    "unit": "RBD_position"
+  },
+  "candidate": "V49 RA-SACT",
+  "evaluation_mutations": 1927,
+  "evaluation_positions": 174,
+  "gate": {
+    "eligible": false,
+    "p_one_sided": 0.40931813637272546,
+    "permutations": 5000,
+    "rho": -0.007142857142857141
+  },
+  "outcome_sha256": "45c720c9287c05d8855457447093e17b5922502e11d4a99942ccf9386714f409",
+  "post_score_tuning": false,
+  "protected_original_pinder_opened": false,
+  "ra_minus_acst_spearman": 0.0,
+  "ra_sact": {
+    "centered_rmse": 0.1045070549866008,
+    "spearman": 0.41087443383105116,
+    "top50_overlap": 0.68
+  },
+  "sact_inner": {
+    "candidate": [
+      0.1,
+      0.0
+    ],
+    "score": 0.24442740972320295
+  },
+  "schema_version": 1,
+  "selected_family": "ACST",
+  "sources": [
+    "C105",
+    "LY-CoV016",
+    "C002",
+    "C121",
+    "C135",
+    "C110"
+  ],
+  "status": "FINAL_CONFIRMATION_PASS",
+  "support_ids": [
+    "F490D",
+    "F490K",
+    "F490E",
+    "F456C",
+    "L455E",
+    "F490R",
+    "G485P",
+    "F456V",
+    "K417I",
+    "K417V",
+    "K417L",
+    "K417N",
+    "K417Y",
+    "D420Q",
+    "Y421W",
+    "K417D",
+    "K417A",
+    "K417G",
+    "D420A"
+  ],
+  "support_rule": "top source-only variance, lexicographic mutation-ID ties; skip target-missing rows without inspecting magnitude",
+  "target": "C144"
+}
