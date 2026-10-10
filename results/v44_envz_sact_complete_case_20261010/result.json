@@ -1,0 +1,257 @@
+{
+  "beta": 4.0,
+  "bootstrap": {
+    "SACT": {
+      "ci95": [
+        0.32329752506190285,
+        0.4637152213332358
+      ],
+      "mean": 0.39524869775842997,
+      "repeats": 20000,
+      "seed": 20261010
+    },
+    "SACT_minus_SACT_BETA0": {
+      "ci95": [
+        -0.022040080656574756,
+        -0.010711491807250357
+      ],
+      "mean": -0.01600562909943353,
+      "repeats": 20000,
+      "seed": 20261010
+    }
+  },
+  "candidate": "V44 EnvZ complete-case SACT independent replication",
+  "checks": {
+    "SACT_beats_beta0_at_least_2_of_3": false,
+    "SACT_minus_beta0_lower_ci_gt_0": false,
+    "SACT_positive_lower_ci_gt_0": true,
+    "exact_1109_evaluation_each_fold": true,
+    "exact_1121_complete_case_missense": true,
+    "exact_12_calibration_each_fold": true,
+    "frozen_sequence_distance_integrity": true,
+    "protected_original_final_holdout_sealed": true,
+    "source_integrity": true
+  },
+  "decision": "preserve V44 negative; retain experimental low-shot calibrated transfer as general core and V36 SACT as JUN-specific specialization",
+  "endpoint_contract": {
+    "claim_scope": "EnvZ mutation-to-reporter-response landscape completion; not direct binding affinity and not OmpR-normalized cross-talk",
+    "cohort": "V43 exact three-way shared canonical missense complete cases",
+    "contexts": [
+      "OmpR",
+      "RstA",
+      "CpxR"
+    ],
+    "n_mutations": 1121,
+    "raw_measurement": "Gaussian-fit mean_on location on log10 reporter-fluorescence axis",
+    "symmetric_endpoint": "mean_on(context, mutation) - mean_on(context, WT)"
+  },
+  "folds": {
+    "CpxR": {
+      "SACT_BETA0_weights": {
+        "OmpR": 0.32998373638277734,
+        "RstA": 0.6700162636172227
+      },
+      "SACT_weights": {
+        "OmpR": 0.43169834705214766,
+        "RstA": 0.5683016529478524
+      },
+      "anchor_mapping_indices": [
+        508,
+        970,
+        873,
+        8,
+        365,
+        367,
+        376,
+        1003,
+        1132,
+        350,
+        453,
+        124
+      ],
+      "anchor_mutation_keys": [
+        "A26K",
+        "N49L",
+        "D44Q",
+        "L1K",
+        "P19F",
+        "P19H",
+        "P19T",
+        "I51D",
+        "D57P",
+        "T18L",
+        "I23Q",
+        "L7E"
+      ],
+      "calibration_count": 12,
+      "evaluation_count": 1109,
+      "metrics": {
+        "CONSENSUS": {
+          "centered_rmse": 1.0045857767152655,
+          "spearman": 0.3935955219981874,
+          "top50_overlap": 0.32
+        },
+        "SACT": {
+          "centered_rmse": 0.9761439571868457,
+          "spearman": 0.41166439867321725,
+          "top50_overlap": 0.34
+        },
+        "SACT_BETA0": {
+          "centered_rmse": 0.9438423795558029,
+          "spearman": 0.4362098534586189,
+          "top50_overlap": 0.32
+        }
+      },
+      "sources": [
+        "OmpR",
+        "RstA"
+      ]
+    },
+    "OmpR": {
+      "SACT_BETA0_weights": {
+        "CpxR": 0.47239798972348573,
+        "RstA": 0.5276020102765142
+      },
+      "SACT_weights": {
+        "CpxR": 0.5881072342944732,
+        "RstA": 0.41189276570552674
+      },
+      "anchor_mapping_indices": [
+        899,
+        419,
+        1165,
+        551,
+        418,
+        544,
+        559,
+        485,
+        498,
+        731,
+        558,
+        1003
+      ],
+      "anchor_mutation_keys": [
+        "I45Y",
+        "T21Y",
+        "L59F",
+        "E28N",
+        "T21W",
+        "E28F",
+        "E28Y",
+        "L25F",
+        "L25W",
+        "L37N",
+        "E28W",
+        "I51D"
+      ],
+      "calibration_count": 12,
+      "evaluation_count": 1109,
+      "metrics": {
+        "CONSENSUS": {
+          "centered_rmse": 1.1936507120755342,
+          "spearman": 0.22436421481793906,
+          "top50_overlap": 0.12
+        },
+        "SACT": {
+          "centered_rmse": 1.2124357639942225,
+          "spearman": 0.20812131109456217,
+          "top50_overlap": 0.12
+        },
+        "SACT_BETA0": {
+          "centered_rmse": 1.188758714267234,
+          "spearman": 0.23106500581608494,
+          "top50_overlap": 0.12
+        }
+      },
+      "sources": [
+        "RstA",
+        "CpxR"
+      ]
+    },
+    "RstA": {
+      "SACT_BETA0_weights": {
+        "CpxR": 0.6878013093329023,
+        "OmpR": 0.3121986906670978
+      },
+      "SACT_weights": {
+        "CpxR": 0.6949138151235045,
+        "OmpR": 0.3050861848764955
+      },
+      "anchor_mapping_indices": [
+        508,
+        970,
+        1175,
+        376,
+        494,
+        443,
+        91,
+        350,
+        552,
+        873,
+        357,
+        8
+      ],
+      "anchor_mutation_keys": [
+        "A26K",
+        "N49L",
+        "L59S",
+        "P19T",
+        "L25R",
+        "I23D",
+        "R5M",
+        "T18L",
+        "E28P",
+        "D44Q",
+        "T18V",
+        "L1K"
+      ],
+      "calibration_count": 12,
+      "evaluation_count": 1109,
+      "metrics": {
+        "CONSENSUS": {
+          "centered_rmse": 0.8078523763746802,
+          "spearman": 0.5631404361427507,
+          "top50_overlap": 0.34
+        },
+        "SACT": {
+          "centered_rmse": 0.79195200125313,
+          "spearman": 0.574800946073078,
+          "top50_overlap": 0.34
+        },
+        "SACT_BETA0": {
+          "centered_rmse": 0.7910617081051555,
+          "spearman": 0.5753867297616667,
+          "top50_overlap": 0.34
+        }
+      },
+      "sources": [
+        "OmpR",
+        "CpxR"
+      ]
+    }
+  },
+  "macro": {
+    "CONSENSUS": {
+      "centered_rmse": 1.0020296217218265,
+      "spearman": 0.39370005765295907,
+      "top50_overlap": 0.26
+    },
+    "SACT": {
+      "centered_rmse": 0.9935105741447328,
+      "spearman": 0.39819555194695244,
+      "top50_overlap": 0.26666666666666666
+    },
+    "SACT_BETA0": {
+      "centered_rmse": 0.9745542673093975,
+      "spearman": 0.4142205296787902,
+      "top50_overlap": 0.26
+    }
+  },
+  "novelty_claim": "NONE",
+  "passed": false,
+  "protected_holdout_opened": false,
+  "schema_version": 1,
+  "status": "V44_ENVZ_SACT_STRICT_REPLICATION_FAIL",
+  "tau": 10.0,
+  "wins_vs_beta0": 0
+}
