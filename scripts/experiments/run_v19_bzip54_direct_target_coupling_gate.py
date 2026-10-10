@@ -116,15 +116,15 @@ def bootstrap(vals):
  q=np.quantile(reps,[.025,.975]); return {'mean':float(vals.mean()),'ci95':[float(q[0]),float(q[1])],'repeats':BOOT,'seed':SEED}
 def main():
  ap=argparse.ArgumentParser(); ap.add_argument('--data',required=True); ap.add_argument('--bait-sequences',required=True); ap.add_argument('--bait-embeddings',required=True); ap.add_argument('--partner-embeddings',required=True); ap.add_argument('--output',required=True); a=ap.parse_args(); torch.set_num_threads(8)
- baitseq=json.load(open(a.bait_sequences)); bp=np.load(a.bait_embeddings,allow_pickle=True); pp=np.load(a.partner_embeddings,allow_pickle=True); bnames=[str(x) for x in bp['names']]; pnames=[str(x) for x in pp['names']]; keys,y,npan=load_panels(a.data,pnames,baitseq); M=len(keys)
+ baitseq=json.load(open(a.bait_sequences)); bp=np.load(a.bait_embeddings,allow_pickle=True); pp=np.load(a.partner_embeddings,allow_pickle=True); bnames=[str(x) for x in bp['names']]; pnames=[str(x) for x in pp['names']]; residue_emb=np.asarray(bp['residue_embeddings'],np.float32); global_emb=np.asarray(bp['global_embeddings'],np.float32); partner_emb=np.asarray(pp['embeddings'],np.float32); keys,y,npan=load_panels(a.data,pnames,baitseq); M=len(keys)
  print(f'loaded complete_mutations={M} partners={len(pnames)}', flush=True)
  bmap={n:i for i,n in enumerate(bnames)}; # unsupervised PCA representations
  # unique site vectors for PCA
  sites=[]
- for bait,pos,w,m in keys: sites.append(bp['residue_embeddings'][bmap[bait],pos-1])
- site_all=np.asarray(sites,float); site_z,sm,sc,ssd=pca_fit_transform(site_all,32,SEED+1)
- bait_global=np.asarray([bp['global_embeddings'][bmap[k[0]]] for k in keys],float); bg_all=np.asarray(bp['global_embeddings'],float); bg_zall,bm,bc,bsd=pca_fit_transform(bg_all,16,SEED+2); bgmap={n:bg_zall[i] for i,n in enumerate(bnames)}; bg_z=np.asarray([bgmap[k[0]] for k in keys],np.float32)
- pg=np.asarray(pp['embeddings'],float); pg_z,pm,pc,psd=pca_fit_transform(pg,16,SEED+3); base_feat=np.concatenate([site_z,bg_z],1).astype(np.float32); partner_feat=pg_z.astype(np.float32)
+ for bait,pos,w,m in keys: sites.append(residue_emb[bmap[bait],pos-1])
+ site_all=np.asarray(sites,np.float32); site_z,sm,sc,ssd=pca_fit_transform(site_all,32,SEED+1)
+ bg_zall,bm,bc,bsd=pca_fit_transform(global_emb,16,SEED+2); bgmap={n:bg_zall[i] for i,n in enumerate(bnames)}; bg_z=np.asarray([bgmap[k[0]] for k in keys],np.float32)
+ pg_z,pm,pc,psd=pca_fit_transform(partner_emb,16,SEED+3); base_feat=np.concatenate([site_z,bg_z],1).astype(np.float32); partner_feat=pg_z.astype(np.float32)
  baits=sorted({k[0] for k in keys}); folds={i:[] for i in range(6)}
  for j,b in enumerate(baits): folds[j%6].append(b)
  per={}; predstore={arm:{} for arm in 'ABCD'}
