@@ -112,3 +112,25 @@ This does not reproduce ACST's biological/data setup: Pro-Maya pools protein-sta
 Consequence: any novelty wording must explicitly exclude generic collaborative filtering, sparse-label matrix completion, neighbor weighting, or ridge combination as the contribution. The only potentially differentiating claim remaining is the partner-context formulation/protocol: adapting across multiple interaction-specific mutation landscapes of the same mutable protein to a previously unseen partner from a very small calibration panel, with strict calibration/evaluation separation and cross-family validation.
 
 Reference: Bioinformatics 27(23):3286–3293 (2011), PMID 21998155.
+
+## Additional targeted equivalence checks — 2026-10-10
+
+### SynFit (2026)
+SynFit explicitly analyzes KRAS across six binding-partner assays and learns shared versus assay-specific functional structure. This is direct prior art for joint multi-partner mutation modeling of the same mutable protein. However, the audited description uses joint learned representations/predictors across assays; it does not implement the ACST access regime of holding out a partner, revealing only a tiny calibration panel on that partner, then adaptively weighting complete sibling-partner landscapes to predict the remainder. Therefore SynFit narrows the novelty boundary but is not an exact operator collision.
+
+### PIONEER / SPPIDER-seq partner-aware PPI modeling
+PIONEER and SPPIDER-seq establish that partner-specific protein interaction context itself is old territory. PIONEER predicts partner-specific interfaces and validates mutation-interaction effects at scale; SPPIDER-seq uses ESM-2/cross-attention for partner-aware interface prediction and explicitly discusses mutation-impact modeling as an extension. These works prevent any claim that partner-awareness is itself novel. Neither audited method uses sparse experimental measurements on the new partner as a calibration support set to transfer a measured sibling mutation matrix.
+
+### Matrix-completion / collaborative-filtering precedents beyond Pro-Maya
+Collaborative filtering and matrix completion have long been applied to biological missing-data problems, including genetic interaction matrices. Thus ACST cannot claim novelty from matrix completion, neighborhood weighting, low-rank completion, or recommender-system mathematics. Its only remaining candidate distinction is the specific interaction-partner DMS access regime and experimentally calibrated source-transfer protocol.
+
+### Patent search boundary
+A targeted patent search found broad few-shot protein optimization / DMS learning claims, including EVOLVE-Pro-style few-shot active learning and generic DMS-based sequence-property optimization. No searched patent was verified to disclose the exact ACST combination of complete sibling-partner mutation landscapes + tiny held-out-partner calibration panel + calibration-driven sibling weighting + completion of the remaining partner-specific mutation landscape. This is not a freedom-to-operate opinion and does not establish patent novelty.
+
+## Updated audit decision
+
+After the targeted literature, code-concept, matrix-completion, partner-aware PPI and patent searches, I still did not verify a line-for-line prior implementation of the full ACST access regime. But the mathematical ingredients and all broad conceptual components are heavily occupied. Therefore the strongest scientifically defensible novelty hypothesis is narrow:
+
+> **experimentally calibrated transfer across multiple interaction-partner mutation landscapes of the same mutable protein to complete a previously unseen partner-specific mutation landscape from a tiny support panel.**
+
+This remains a **novelty hypothesis, not a novelty claim**, until the matched matrix-completion challenge and at least one further independent-family or broad benchmark result are complete. If a standard collaborative-filtering/matrix-completion baseline matches ACST under identical access, the paper contribution must be framed primarily as the biological problem formulation, benchmark/protocol, and empirical finding rather than a new mathematical architecture.
