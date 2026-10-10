@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   frozen-v38:
-    if: ${{ !contains(github.event.head_commit.message, '[v38-result]') }}
+    if: ${{ contains(github.event.head_commit.message, '[v38-run]') && !contains(github.event.head_commit.message, '[v38-result]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
