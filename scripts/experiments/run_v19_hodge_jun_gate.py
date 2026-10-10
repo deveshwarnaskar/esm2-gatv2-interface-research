@@ -3,7 +3,8 @@ from __future__ import annotations
 import argparse,csv,hashlib,json,math,random
 from collections import defaultdict
 from pathlib import Path
-import numpy as np, openpyxl, torch
+import numpy as np, torch
+import zipfile, xml.etree.ElementTree as ET, re
 from torch import nn
 
 SEED=20261010; AA='ACDEFGHIKLMNPQRSTVWY'; AAIDX={a:i for i,a in enumerate(AA)}
@@ -20,6 +21,41 @@ def finite(x):
  try:
   v=float(x); return v if math.isfinite(v) else None
  except: return None
+def _col_index(ref):
+ m=re.match(r'([A-Z]+)',ref or '')
+ n=0
+ for ch in (m.group(1) if m else 'A'): n=n*26+ord(ch)-64
+ return n-1
+def iter_xlsx_rows(path):
+ ns='{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
+ with zipfile.ZipFile(path) as z:
+  shared=[]
+  if 'xl/sharedStrings.xml' in z.namelist():
+   root=ET.fromstring(z.read('xl/sharedStrings.xml'))
+   for si in root.findall(ns+'si'):
+    shared.append(''.join(t.text or '' for t in si.iter(ns+'t')))
+  sheet='xl/worksheets/sheet1.xml'
+  with z.open(sheet) as fh:
+   for ev,el in ET.iterparse(fh,events=('end',)):
+    if el.tag!=ns+'row': continue
+    vals={}
+    for c in el.findall(ns+'c'):
+     ci=_col_index(c.get('r')); typ=c.get('t'); v=c.find(ns+'v')
+     raw='' if v is None else (v.text or '')
+     if typ=='s': val=shared[int(raw)] if raw else ''
+     elif typ=='b': val=(raw=='1')
+     elif typ=='inlineStr': val=''.join(t.text or '' for t in c.iter(ns+'t'))
+     elif typ=='str': val=raw
+     else:
+      try: val=float(raw) if raw!='' else None
+      except: val=raw
+     vals[ci]=val
+    if vals:
+     out=[None]*(max(vals)+1)
+     for i,v in vals.items(): out[i]=v
+     yield out
+    el.clear()
+
 def load_partner_table(path):
  d={}
  with open(path,encoding='utf-8-sig',newline='') as f:
@@ -31,8 +67,7 @@ def load_jun_panels(data3,partner_table):
  if sha(data3)!=DATA_SHA: raise RuntimeError('unexpected JUN workbook hash')
  if sha(partner_table)!=PARTNER_SHA: raise RuntimeError('unexpected JUN partner-table hash')
  seqs=load_partner_table(partner_table); wt=seqs['JUN']; L=len(wt)
- wb=openpyxl.load_workbook(data3,read_only=True,data_only=True)
- ws=wb[wb.sheetnames[0]]; rows=ws.iter_rows(values_only=True); hdr=list(next(rows)); ix={x:i for i,x in enumerate(hdr)}
+ rows=iter(iter_xlsx_rows(data3)); hdr=list(next(rows)); ix={str(x):i for i,x in enumerate(hdr)}
  need={'aa_seq','bZ','STOP','filt','fitness'}
  if need-set(ix): raise RuntimeError(f'missing columns {sorted(need-set(ix))}')
  panels=defaultdict(dict); quantified=set()
