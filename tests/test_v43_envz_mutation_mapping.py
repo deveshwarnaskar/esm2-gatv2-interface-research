@@ -30,9 +30,8 @@ class V43EnvZMappingTests(unittest.TestCase):
         self.assertEqual(v43.classify_variant(wt, "CEE")["class"], "INVALID")
         self.assertEqual(v43.classify_variant(wt, "AC")["class"], "INVALID")
 
-    def test_parse_mapping_builds_classes(self):
+    def test_parse_headerless_mapping_builds_classes(self):
         raw = (
-            "index,variant\n"
             "0,ACD\n"
             "1,CCD\n"
             "2,A*D\n"
@@ -43,6 +42,13 @@ class V43EnvZMappingTests(unittest.TestCase):
         self.assertEqual(wt, "ACD")
         self.assertEqual(mapping[1], "CCD")
         self.assertEqual(classes[1]["mutation_key"], "A1C")
+        self.assertEqual(classes[2]["class"], "STOP")
+
+    def test_parse_optional_header_mapping(self):
+        raw = "index,variant\n0,ACD\n1,CCD\n2,A*D\n3,AED\n4,ACD\n".encode()
+        mapping, wt, classes = v43.parse_mapping(raw)
+        self.assertEqual(wt, "ACD")
+        self.assertEqual(mapping[0], "ACD")
         self.assertEqual(classes[2]["class"], "STOP")
 
     def test_qualify_full_panel_logic_on_small_synthetic_geometry(self):
