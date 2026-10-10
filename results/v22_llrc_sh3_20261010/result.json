@@ -1,0 +1,2637 @@
+{
+  "anchors_by_target": {
+    "Aim21": [
+      16,
+      45,
+      14,
+      32,
+      17,
+      1
+    ],
+    "Arc18": [
+      45,
+      16,
+      1,
+      10,
+      14,
+      4
+    ],
+    "Bbc1": [
+      16,
+      45,
+      32,
+      53,
+      14,
+      17
+    ],
+    "Bzz1": [
+      17,
+      32,
+      53,
+      7,
+      16,
+      54
+    ],
+    "Lsb3": [
+      16,
+      45,
+      14,
+      32,
+      17,
+      1
+    ],
+    "Osh2": [
+      45,
+      16,
+      1,
+      10,
+      14,
+      4
+    ],
+    "Pan1": [
+      16,
+      45,
+      32,
+      53,
+      14,
+      17
+    ],
+    "Srv2": [
+      17,
+      32,
+      53,
+      7,
+      16,
+      54
+    ]
+  },
+  "bootstrap": {
+    "V22": {
+      "ci95": [
+        0.754862306005398,
+        0.7866144779014844
+      ],
+      "mean": 0.7709471997300944,
+      "repeats": 20000,
+      "seed": 20261010
+    },
+    "V22_minus_CONSENSUS": {
+      "ci95": [
+        0.00786521592442645,
+        0.01867841177462887
+      ],
+      "mean": 0.013297064777327929,
+      "repeats": 20000,
+      "seed": 20261010
+    },
+    "V22_minus_P0": {
+      "ci95": [
+        0.3787280701754386,
+        0.4294877066464237
+      ],
+      "mean": 0.404069669365722,
+      "repeats": 20000,
+      "seed": 20261010
+    }
+  },
+  "candidate": "V22 Low-Shot Latent Residual Calibration (LLRC)",
+  "claim_scope": "6-site low-shot held-out-partner adaptation; not cold-start de-novo design",
+  "cohort": {
+    "calibration_fraction": 0.10344827586206896,
+    "calibration_measurements_per_target": 114,
+    "calibration_sites_per_target": 6,
+    "evaluation_sites_per_target": 52,
+    "full_measurements_per_target": 1102,
+    "row_counts": {
+      "Aim21": 1102,
+      "Arc18": 1102,
+      "Bbc1": 1102,
+      "Bzz1": 1102,
+      "Lsb3": 1102,
+      "Osh2": 1102,
+      "Pan1": 1102,
+      "Srv2": 1102
+    },
+    "sites_total": 58,
+    "targets": [
+      "Aim21",
+      "Arc18",
+      "Bbc1",
+      "Bzz1",
+      "Lsb3",
+      "Osh2",
+      "Pan1",
+      "Srv2"
+    ],
+    "wt_sequence": "PKFEAAYDFPGSGSSSELPLKKGDIVFISRDEPSGWSLAKLLDGSKEGWVPTAYMTPYK"
+  },
+  "config": {
+    "anchor_selection": "top 6 sites by source-partner mean mutation variance; ties lower site index",
+    "betas": [
+      0.0,
+      0.25,
+      0.5
+    ],
+    "bootstrap_repeats": 20000,
+    "bootstrap_seed": 20261010,
+    "candidate_count": 77,
+    "inner_selection": "leave-one-training-partner-out macro Spearman on each pseudo-held target's 52 non-anchor sites",
+    "lambdas": [
+      0.0,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "outer_folds": {
+      "0": [
+        "Aim21",
+        "Lsb3"
+      ],
+      "1": [
+        "Arc18",
+        "Osh2"
+      ],
+      "2": [
+        "Bbc1",
+        "Pan1"
+      ],
+      "3": [
+        "Bzz1",
+        "Srv2"
+      ]
+    },
+    "ranks": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "decision": "V22 strictly improves on same-site consensus with 6-site held-out-target calibration",
+  "macro": {
+    "CONSENSUS": {
+      "spearman": 0.7576501349527665,
+      "top1": 0.47596153846153844,
+      "top3": 0.7451923076923077
+    },
+    "P0": {
+      "spearman": 0.3668775303643725,
+      "top1": 0.2644230769230769,
+      "top3": 0.45913461538461536
+    },
+    "V22": {
+      "spearman": 0.7709471997300944,
+      "top1": 0.5336538461538461,
+      "top3": 0.7788461538461539
+    }
+  },
+  "novelty_claim": "NONE",
+  "per_target": {
+    "CONSENSUS": {
+      "Aim21": {
+        "spearman": 0.8285425101214574,
+        "top1": 0.4807692307692308,
+        "top3": 0.7884615384615384
+      },
+      "Arc18": {
+        "spearman": 0.8378879892037788,
+        "top1": 0.5576923076923077,
+        "top3": 0.7692307692307693
+      },
+      "Bbc1": {
+        "spearman": 0.799966261808367,
+        "top1": 0.4423076923076923,
+        "top3": 0.7884615384615384
+      },
+      "Bzz1": {
+        "spearman": 0.5736167341430499,
+        "top1": 0.3269230769230769,
+        "top3": 0.5
+      },
+      "Lsb3": {
+        "spearman": 0.6890013495276653,
+        "top1": 0.46153846153846156,
+        "top3": 0.7692307692307693
+      },
+      "Osh2": {
+        "spearman": 0.7477058029689609,
+        "top1": 0.46153846153846156,
+        "top3": 0.7884615384615384
+      },
+      "Pan1": {
+        "spearman": 0.7472672064777328,
+        "top1": 0.4230769230769231,
+        "top3": 0.7115384615384616
+      },
+      "Srv2": {
+        "spearman": 0.8372132253711201,
+        "top1": 0.6538461538461539,
+        "top3": 0.8461538461538461
+      }
+    },
+    "P0": {
+      "Aim21": {
+        "spearman": 0.4039811066126855,
+        "top1": 0.2692307692307692,
+        "top3": 0.4423076923076923
+      },
+      "Arc18": {
+        "spearman": 0.3840080971659919,
+        "top1": 0.36538461538461536,
+        "top3": 0.5769230769230769
+      },
+      "Bbc1": {
+        "spearman": 0.33073549257759777,
+        "top1": 0.2692307692307692,
+        "top3": 0.5
+      },
+      "Bzz1": {
+        "spearman": 0.2568151147098515,
+        "top1": 0.17307692307692307,
+        "top3": 0.2692307692307692
+      },
+      "Lsb3": {
+        "spearman": 0.37975708502024297,
+        "top1": 0.25,
+        "top3": 0.4423076923076923
+      },
+      "Osh2": {
+        "spearman": 0.3776990553306343,
+        "top1": 0.25,
+        "top3": 0.4807692307692308
+      },
+      "Pan1": {
+        "spearman": 0.36693657219973014,
+        "top1": 0.23076923076923078,
+        "top3": 0.4230769230769231
+      },
+      "Srv2": {
+        "spearman": 0.4350877192982457,
+        "top1": 0.3076923076923077,
+        "top3": 0.5384615384615384
+      }
+    },
+    "V22": {
+      "Aim21": {
+        "spearman": 0.8539811066126854,
+        "top1": 0.5961538461538461,
+        "top3": 0.8269230769230769
+      },
+      "Arc18": {
+        "spearman": 0.8501686909581647,
+        "top1": 0.5576923076923077,
+        "top3": 0.7884615384615384
+      },
+      "Bbc1": {
+        "spearman": 0.8298920377867746,
+        "top1": 0.6153846153846154,
+        "top3": 0.8461538461538461
+      },
+      "Bzz1": {
+        "spearman": 0.5784412955465587,
+        "top1": 0.34615384615384615,
+        "top3": 0.5192307692307693
+      },
+      "Lsb3": {
+        "spearman": 0.7047233468286099,
+        "top1": 0.46153846153846156,
+        "top3": 0.8076923076923077
+      },
+      "Osh2": {
+        "spearman": 0.7363022941970309,
+        "top1": 0.4807692307692308,
+        "top3": 0.8461538461538461
+      },
+      "Pan1": {
+        "spearman": 0.7771929824561402,
+        "top1": 0.5576923076923077,
+        "top3": 0.75
+      },
+      "Srv2": {
+        "spearman": 0.8368758434547908,
+        "top1": 0.6538461538461539,
+        "top3": 0.8461538461538461
+      }
+    }
+  },
+  "protected_holdout_opened": false,
+  "sanity": {
+    "anchor_counts": {
+      "Aim21": 6,
+      "Arc18": 6,
+      "Bbc1": 6,
+      "Bzz1": 6,
+      "Lsb3": 6,
+      "Osh2": 6,
+      "Pan1": 6,
+      "Srv2": 6
+    },
+    "anchor_eval_overlap": false,
+    "max_distribution_sum_error": 4.440892098500626e-16
+  },
+  "schema_version": 1,
+  "selection": {
+    "0": {
+      "anchors_1based": [
+        16,
+        45,
+        14,
+        32,
+        17,
+        1
+      ],
+      "chosen": {
+        "beta": 0.0,
+        "kind": "LLRC",
+        "lambda": 0.1,
+        "rank": 2
+      },
+      "inner_ranking": [
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7686515969410707,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7661999550157444,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 1
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7655645524066577,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 1
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7647323436797121,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7641756635177688,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7629498425551057,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.762533738191633,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 3
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7548414304993253,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 4
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7546390013495275,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 5
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7535650022492127,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.753463787674314,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7534244264507423,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7533457040035987,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7530083220872694,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 3
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7524910031488979,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.748993477282951,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.748959739091318,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 2
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.747857624831309,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 1
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7471603688708951,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7470310391363023,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7469916779127305,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7467330184435448,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7466205578047683,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7454116059379218,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 1
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.745338506522717,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 3
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7452991452991452,
+          "kind": "CONSENSUS",
+          "lambda": 0.0,
+          "rank": 0
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7449280251911831,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 2
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7446581196581196,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7441632928475033,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7431286549707602,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 4
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7405814215024742,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7404127305443094,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7399685110211427,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 5
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7396817363922626,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7387651821862348,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 4
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7386470985155196,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7382085020242914,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.737466261808367,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 5
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7369208277103014,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7349302744039585,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7344185784975258,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 3
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7338956365272155,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7338562753036437,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7337494376968061,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7336988304093567,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7335976158344579,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7325348627980207,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7293915879442195,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 4
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7263382816014394,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 5
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.725089968511021,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7215755735492577,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7137089518668466,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 2
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7123481781376518,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7118477282950968,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 3
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7114541160593791,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 2
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7108636977058029,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7099696356275303,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7096097615834458,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7087944219523167,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 4
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7087438146648674,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7085188933873144,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7076023391812866,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7072986954565901,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7071524966261808,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 5
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7059604138551506,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7035256410256411,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7035200179937021,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7032894736842105,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7032388663967611,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7030645524066578,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 3
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7028115159694106,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6996007647323436,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6967836257309941,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 4
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6940002249212776,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 5
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6935672514619883,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6906995051731893,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.3622807017543859,
+          "kind": "P0",
+          "lambda": 0.0,
+          "rank": 0
+        }
+      ],
+      "source_singular_values": [
+        13.775200666071898,
+        6.4835915853784725,
+        3.587537697699311,
+        2.789990817162112,
+        2.0785591731520667,
+        4.409833668237155e-15
+      ],
+      "test_targets": [
+        "Aim21",
+        "Lsb3"
+      ]
+    },
+    "1": {
+      "anchors_1based": [
+        45,
+        16,
+        1,
+        10,
+        14,
+        4
+      ],
+      "chosen": {
+        "beta": 0.0,
+        "kind": "LLRC",
+        "lambda": 0.1,
+        "rank": 4
+      },
+      "inner_ranking": [
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.762185110211426,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 4
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7621738641475483,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 5
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7602395411605938,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 3
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7601327035537562,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7552519118308592,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7545715249662618,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 1
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.753177013045434,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 1
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7528171390013495,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 3
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7518049932523616,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7512989203778678,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7511358524516419,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 4
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7482793522267206,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 5
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7480263157894737,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.748015069725596,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7478407557354926,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7477732793522267,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7474077822762033,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7466036887089519,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7445344129554656,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7432748538011695,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7430330634278003,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7425269905533063,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7423695456590194,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7423695456590192,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7423414304993252,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7422008547008547,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7417060278902383,
+          "kind": "CONSENSUS",
+          "lambda": 0.0,
+          "rank": 0
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7412618083670716,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 4
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7412505623031939,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 3
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7410762483130904,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 5
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.738410931174089,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 2
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7361954565901935,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 1
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7358130904183536,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7348571749887539,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 3
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7342273954116059,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 1
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7337381916329284,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7335919928025191,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 4
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7334345479082321,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 5
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7330465587044535,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.732495501574449,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7324111560953666,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7322031039136302,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7310897435897435,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7303587494376967,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7301113360323885,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7287730544309492,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7286268556005399,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7282557354925776,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7281657669815564,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7281320287899234,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7278789923526765,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7088450292397661,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 4
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7085863697705802,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 5
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7084570400359873,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 2
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.70787224471435,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 3
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7029689608636976,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 2
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7019736842105263,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 3
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.701951192082771,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7014338731443994,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.700376743139901,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 4
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7000224921277552,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 5
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.69990440845704,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6997132253711201,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6993421052631579,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6993139901034637,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6985548807917229,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6984986504723347,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6983861898335582,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.698268106162843,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6965699505173188,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6965193432298695,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6964237516869096,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6964237516869096,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.696311291048133,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6961819613135402,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6959345479082322,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.3520692757534863,
+          "kind": "P0",
+          "lambda": 0.0,
+          "rank": 0
+        }
+      ],
+      "source_singular_values": [
+        13.912610779550183,
+        4.729460311855754,
+        3.6395908112073685,
+        2.5355467342901092,
+        1.885921688064494,
+        4.165414627302667e-15
+      ],
+      "test_targets": [
+        "Arc18",
+        "Osh2"
+      ]
+    },
+    "2": {
+      "anchors_1based": [
+        16,
+        45,
+        32,
+        53,
+        14,
+        17
+      ],
+      "chosen": {
+        "beta": 0.0,
+        "kind": "LLRC",
+        "lambda": 0.1,
+        "rank": 4
+      },
+      "inner_ranking": [
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7504835807467386,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 4
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7501686909581646,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 3
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7501686909581645,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 5
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7464293747188484,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 1
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7461875843454789,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7425832208726946,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7419646873594241,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 3
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7414754835807467,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 1
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7405589293747189,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7404689608636976,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7402215474583895,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7401259559154295,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7395017993702203,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7394286999550157,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.739231893837157,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7388551506972559,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 5
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7382928475033739,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7382872244714349,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 4
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.735481331533963,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7354644624381467,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7353744939271255,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7351327035537562,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7348627980206927,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7341036887089518,
+          "kind": "CONSENSUS",
+          "lambda": 0.0,
+          "rank": 0
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7327429149797571,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7320062977957714,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.731893837156995,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 4
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7318488529014845,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 3
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7314271255060729,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 5
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7297402159244265,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 1
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7296165092217723,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 2
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7270355375618534,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 3
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7262201979307243,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7260346378767432,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 2
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7258097165991904,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7256410256410256,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 1
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7255116959064327,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7250730994152047,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7249493927125505,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7242690058479532,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7242352676563203,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7238978857399909,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7234761583445793,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 4
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.722357174988754,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 5
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.721283175888439,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7212831758884389,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.721221322537112,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7212156995051732,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7210470085470085,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7195962663067926,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7176675663517768,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7048582995951416,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 3
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7037393162393162,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 5
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.703621232568601,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 4
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7018274853801169,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 2
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7015688259109313,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7013214125056231,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7011639676113359,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.701068376068376,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7000506072874493,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6985886189833559,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6973009446693657,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.697227845254161,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.697199730094467,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 3
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6971828609986505,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6971828609986505,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6971210076473233,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6968004948268106,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 2
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6962381916329284,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6953666216824111,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6952372919478182,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6937696806117858,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6919871794871794,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 4
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6904520917678811,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 5
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6887708052181737,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.6870501574448943,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.3727282950967161,
+          "kind": "P0",
+          "lambda": 0.0,
+          "rank": 0
+        }
+      ],
+      "source_singular_values": [
+        13.511971080168236,
+        7.053998018453173,
+        3.5763953219138824,
+        2.9047820582660875,
+        1.9729279331820135,
+        3.4163205281482226e-15
+      ],
+      "test_targets": [
+        "Bbc1",
+        "Pan1"
+      ]
+    },
+    "3": {
+      "anchors_1based": [
+        17,
+        32,
+        53,
+        7,
+        16,
+        54
+      ],
+      "chosen": {
+        "beta": 0.0,
+        "kind": "LLRC",
+        "lambda": 1.0,
+        "rank": 3
+      },
+      "inner_ranking": [
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7746457489878542,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7733974358974359,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 3
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7732399910031489,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.773206252811516,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7727114260008997,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7720760233918128,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 4
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7710695006747638,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 5
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7701979307242466,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7692026540710751,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7690170940170941,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7689496176338281,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7688202878992352,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7687190733243364,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7681230319388215,
+          "kind": "CONSENSUS",
+          "lambda": 0.0,
+          "rank": 0
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7667285200179936,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7604082321187584,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 1
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.758597615834458,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 4
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7545490328385065,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7542228969860548,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 1
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7540317139001349,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 3
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7535593792172739,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.753272604588394,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 5
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7514057579847053,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 3
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.751102114260009,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 4
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.750753486279802,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7507028789923527,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 5
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.750314889788574,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7498369320737742,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 2
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7496626180836707,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.749589518668466,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7483468286099865,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7480319388214125,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.7471491228070175,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7458277103013946,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7449111560953665,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7446356275303643,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7445625281151597,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7445119208277102,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7441914080071975,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.743859649122807,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 2
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7421558704453441,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 4
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7399347728295097,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 1
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7398785425101214,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7397154745838956,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 3
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7388945119208277,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 5
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.736617183985605,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7365946918578496,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 2
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7361392262708052,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 1
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7359649122807017,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7350933423301844,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.25,
+          "inner_macro_spearman": 0.7332546108861898,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7167060278902383,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 3
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7161830859199281,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7161830859199281,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7159525416104362,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7158681961313541,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 4
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7152327935222672,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.714546783625731,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 5
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7143668466036888,
+          "kind": "LLRC",
+          "lambda": 1.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7136021142600091,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7134559154295996,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7134334233018443,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7134109311740889,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7131466486729645,
+          "kind": "LLRC",
+          "lambda": 10.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7106556455240665,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 2
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7087100764732344,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 4
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7086819613135403,
+          "kind": "LLRC",
+          "lambda": 0.1,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7070456590193432,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 3
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7061797121007647,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 4
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7058085919928024,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7055049482681062,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 3
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7051900584795322,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 1
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.705038236617184,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 5
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7035256410256411,
+          "kind": "LLRC",
+          "lambda": 0.01,
+          "rank": 2
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7019118308591993,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 5
+        },
+        {
+          "beta": 0.5,
+          "inner_macro_spearman": 0.7015350877192983,
+          "kind": "LLRC",
+          "lambda": 0.0,
+          "rank": 2
+        },
+        {
+          "beta": 0.0,
+          "inner_macro_spearman": 0.3724696356275303,
+          "kind": "P0",
+          "lambda": 0.0,
+          "rank": 0
+        }
+      ],
+      "source_singular_values": [
+        7.934211851763678,
+        4.399148044737763,
+        3.2281305537637617,
+        2.1660043426118465,
+        1.7366040556879352,
+        2.9366097310718548e-15
+      ],
+      "test_targets": [
+        "Bzz1",
+        "Srv2"
+      ]
+    }
+  },
+  "status": "V22_LLRC_SH3_STRICT_UPGRADE",
+  "strict_checks": {
+    "V22_beats_consensus_at_least_5_of_8_targets": true,
+    "V22_minus_CONSENSUS_bootstrap_lower_above_zero": true,
+    "V22_minus_P0_bootstrap_lower_above_zero": true,
+    "V22_positive_bootstrap": true,
+    "distribution_invariants": true,
+    "exactly_6_calibration_sites_per_target": true,
+    "protected_holdout_sealed": true,
+    "zero_calibration_evaluation_overlap": true
+  },
+  "strict_upgrade": true,
+  "targets_V22_beats_CONSENSUS": 6,
+  "targets_V22_beats_P0": 8,
+  "useful_checks": {
+    "V22_minus_P0_bootstrap_lower_above_zero": true,
+    "V22_no_worse_than_consensus_by_0p01": true,
+    "V22_positive_bootstrap": true,
+    "distribution_invariants": true,
+    "exactly_6_calibration_sites_per_target": true,
+    "protected_holdout_sealed": true,
+    "zero_calibration_evaluation_overlap": true
+  },
+  "useful_survival": true
+}
