@@ -1,39 +1,61 @@
-# V37 SACT SH3 independent sequence-diversity stress test — result — 2026-10-10
+# V37 SACT SH3 independent stress test — frozen result — 2026-10-10
 
 **FINAL STATUS: `V37_SACT_SH3_STRICT_REPLICATION_FAIL`. Novelty claim: NONE. Protected original final holdout remained SEALED.**
 
-## Frozen result
-| Arm | Macro Spearman | Top-1 | Top-3 |
+## Frozen question
+V36 showed a strict JUN/bZIP improvement when sparse target calibration was combined with partner-sequence distance. V37 tested the same sequence-anchored calibrated transfer mechanism on the independent MYO3 SH3 system, where the eight partner proteins are sequence-diverse and non-homologous.
+
+## Access regime
+- Exact V23/V26 MYO3 SH3 cohort: 58 sites, 19 non-WT substitutions per site, 8 partner contexts.
+- Same four frozen outer folds.
+- One training-selected calibration site = exactly 19 held-out-partner measurements.
+- Same 52 disjoint evaluation sites per partner.
+- Partner sequences from frozen `targets/uniprot.tsv`, SHA-256 `424a0d69d9cc11af20ab70bcdb7d7f5bef94a742fead18173eee58f43f980a30`.
+- No post-hoc feature/domain/motif changes.
+
+## Primary result
+| Arm | Macro panel Spearman | Top-1 | Top-3 |
 |---|---:|---:|---:|
 | SACT-SH3 | 0.758747 | 0.483173 | 0.754808 |
-| V26 SIMPLE_SELECTOR | 0.766110 | 0.514423 | 0.764423 |
+| **V26 SIMPLE_SELECTOR** | **0.766110** | **0.514423** | **0.764423** |
 | V23 LLRC | 0.765988 | 0.521635 | 0.764423 |
-| Consensus | 0.757650 | 0.475962 | 0.745192 |
+| zero-target consensus | 0.757650 | 0.475962 | 0.745192 |
 
-20,000 held-out-partner bootstrap:
-- SACT-SH3: `0.758747`, 95% CI `[0.7415651357962213, 0.7756368083670715]`.
-- SACT-SH3 − SIMPLE_SELECTOR: `-0.007363`, 95% CI `[-0.011677631578947373, -0.0031207827260458904]`.
-- SACT-SH3 − LLRC: `-0.007241`, 95% CI `[-0.014777433367071522, -5.4824561403512324e-05]`.
-- SACT-SH3 − consensus: `+0.001096`, 95% CI `[-0.007890625000000004, 0.010007801956815093]`.
+20,000 paired held-out-partner bootstrap, seed `20261010`:
+- SACT-SH3: mean `0.758747`, 95% CI `[0.741565, 0.775637]`.
+- SACT-SH3 − SIMPLE_SELECTOR: mean `-0.007363`, 95% CI **`[-0.011678, -0.003121]`**.
+- SACT-SH3 − LLRC: mean `-0.007241`, 95% CI `[-0.014777, -0.000055]`.
+- SACT-SH3 − consensus: mean `+0.001096`, 95% CI `[-0.007891, +0.010008]`.
 
-SACT-SH3 wins: `{'CONSENSUS': 5, 'LLRC': 3, 'SIMPLE_SELECTOR': 3}`. Sequence beta was selected in `2/4` folds.
+SACT-SH3 beat SIMPLE_SELECTOR on only **3/8** held-out partners, LLRC on **3/8**, and consensus on **5/8**.
 
-## Frozen checks
-```json
-{
-  "SACT_SH3_beats_SIMPLE_SELECTOR_at_least_5_of_8": false,
-  "SACT_SH3_minus_SIMPLE_SELECTOR_lower_above_zero": false,
-  "SACT_SH3_positive_bootstrap_lower_above_zero": true,
-  "exact_V26_baseline_reproductions": true,
-  "one_19AA_calibration_panel_and_52_eval_sites": true,
-  "partner_sequence_hash_and_integrity": true,
-  "protected_holdout_sealed": true,
-  "sequence_beta_selected_in_at_least_3_of_4_folds": false,
-  "zero_calibration_evaluation_overlap": true
-}
-```
+## Training-only sequence-prior selection
+- fold 0: `kappa=100`, `beta=0`
+- fold 1: `kappa=10`, `beta=16`
+- fold 2: `kappa=10`, `beta=0`
+- fold 3: `kappa=100`, `beta=0.5`
+
+Only **2/4** folds selected `beta>0`; the frozen criterion required at least 3/4.
+
+## Frozen gate decision
+- positive SACT-SH3 lower CI > 0: **PASS**.
+- SACT-SH3 − SIMPLE_SELECTOR lower CI > 0: **FAIL**.
+- SACT-SH3 beats SIMPLE_SELECTOR on >=5/8 partners: **FAIL (3/8)**.
+- sequence prior selected in >=3/4 folds: **FAIL (2/4)**.
+- exact V26 SIMPLE_SELECTOR / LLRC / consensus reproductions: **PASS**.
+- exact 19-measurement calibration / 52-site evaluation geometry with zero overlap: **PASS**.
+- partner-sequence hash/integrity: **PASS**.
+- protected original final holdout sealed: **PASS**.
+
+V37 is therefore a formal independent replication **FAIL**. Do not retune the sequence representation, distance, candidate grid, calibration rule, folds, budget, metric, or gate on this checkpoint.
 
 ## Interpretation
-This is a prospective independent-family stress test of the V36 sequence-anchored mechanism under much higher partner-sequence diversity. The preregistered pass/fail decision above is preserved exactly; no sequence representation, distance, grid, calibration rule, split, metric or threshold was retuned after scoring. A failure limits V36 to settings where partner sequence similarity is informative; a pass supports broader generalization. Worldwide mathematical novelty remains unclaimed.
+V36 remains a valid strict JUN/bZIP development result, but the full-sequence Levenshtein prior does not generalize to the sequence-diverse SH3 partner set. Sequence anchoring appears useful when partner sequence similarity is biologically meaningful (as in the homologous bZIP partner regions) and can be actively harmful or irrelevant when full-length partner sequence distance is a poor proxy for interaction-context similarity.
+
+The strongest surviving general result is still low-shot calibrated sibling-landscape transfer. The sequence prior should be treated as a **regime-dependent optional channel**, not a universal component.
+
+## Verification
+- focused V37 tests: **5 passed**.
+- full repository suite: **252 passed, 3 skipped**.
 
 Raw result: `results/v37_sact_sh3_20261010/result.json`.
