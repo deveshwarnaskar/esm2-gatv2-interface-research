@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
-import csv
 import hashlib
-import io
 import itertools
 import json
 import sys
@@ -39,57 +37,79 @@ def fetch_fasta(accession: str) -> str:
     return seq
 
 
-def candidate_bytes(rows, header, fields, newline: str, final_newline: bool) -> bytes:
-    out = io.StringIO(newline="")
-    w = csv.writer(out, delimiter="\t", lineterminator=newline)
-    w.writerow(header)
-    for gene, accession, sequence in rows:
-        mapping = {"gene": gene, "accession": accession, "sequence": sequence}
-        w.writerow([mapping[f] for f in fields])
-    s = out.getvalue()
-    if not final_newline:
-        s = s[:-len(newline)] if s.endswith(newline) else s
-    return s.encode("utf-8")
+def serialize(rows, columns, newline: str, final_newline: bool, gene_case: str, index_mode: str) -> bytes:
+    def gene_value(g):
+        return g.upper() if gene_case == "upper" else g
+
+    header = list(columns)
+    if index_mode == "blank":
+        header = [""] + header
+    elif index_mode == "index":
+        header = ["index"] + header
+    lines = ["\t".join(header)]
+    for idx, (gene, accession, sequence) in enumerate(rows):
+        values = {
+            "gene": gene_value(gene),
+            "accession": accession,
+            "sequence": sequence,
+            "length": str(len(sequence)),
+            "uniprot": accession,
+        }
+        row = [values[c] for c in columns]
+        if index_mode in ("blank", "index"):
+            row = [str(idx)] + row
+        lines.append("\t".join(row))
+    text = newline.join(lines)
+    if final_newline:
+        text += newline
+    return text.encode("utf-8")
 
 
 def main() -> None:
     out_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("targets/uniprot.tsv")
-    rows = [(gene, acc, fetch_fasta(acc)) for gene, acc in TARGETS]
-    print(json.dumps({gene: {"accession": acc, "length": len(seq)} for gene, acc, seq in rows}, sort_keys=True))
+    base_rows = [(gene, acc, fetch_fasta(acc)) for gene, acc in TARGETS]
+    metadata = {gene: {"accession": acc, "length": len(seq), "sequence_sha256": sha(seq.encode())}
+                for gene, acc, seq in base_rows}
+    print("CURRENT_UNIPROT", json.dumps(metadata, sort_keys=True))
 
-    # The frozen loader requires literal columns `gene` and `sequence`, but tolerates
-    # additional columns. Try the small, explicit family of natural TSV serializations
-    # used by the research scripts; never accept anything unless the frozen SHA matches.
     schemas = [
-        (("gene", "sequence"), ("gene", "sequence")),
-        (("gene", "accession", "sequence"), ("gene", "accession", "sequence")),
-        (("gene", "sequence", "accession"), ("gene", "sequence", "accession")),
-        (("accession", "gene", "sequence"), ("accession", "gene", "sequence")),
-    ]
-    orders = [rows]
-    # Also test case-normalized gene labels; loader uppercases them.
-    gene_variants = [
-        rows,
-        [(g.upper(), a, s) for g, a, s in rows],
+        ("gene", "sequence"),
+        ("gene", "accession", "sequence"),
+        ("gene", "sequence", "accession"),
+        ("accession", "gene", "sequence"),
+        ("gene", "uniprot", "sequence"),
+        ("gene", "sequence", "uniprot"),
+        ("gene", "sequence", "length"),
+        ("gene", "accession", "sequence", "length"),
+        ("accession", "gene", "sequence", "length"),
+        ("gene", "accession", "length", "sequence"),
     ]
 
-    tried = []
-    for rr in gene_variants:
-        for header, fields in schemas:
-            for newline in ("\n", "\r\n"):
-                for final_newline in (True, False):
-                    b = candidate_bytes(rr, header, fields, newline, final_newline)
-                    h = sha(b)
-                    tried.append((h, header, newline == "\r\n", final_newline))
-                    if h == EXPECTED:
-                        out_path.parent.mkdir(parents=True, exist_ok=True)
-                        out_path.write_bytes(b)
-                        print(f"MATCH {EXPECTED} -> {out_path}")
-                        return
-
-    print("No exact frozen-byte match from the natural schemas.")
-    for h, header, crlf, final in tried:
-        print(h, header, "CRLF" if crlf else "LF", "final-newline" if final else "no-final-newline")
+    count = 0
+    for rows in itertools.permutations(base_rows):
+        for columns in schemas:
+            for gene_case in ("mixed", "upper"):
+                for index_mode in ("none", "blank", "index"):
+                    for newline in ("\n", "\r\n"):
+                        for final_newline in (True, False):
+                            b = serialize(rows, columns, newline, final_newline, gene_case, index_mode)
+                            count += 1
+                            if sha(b) == EXPECTED:
+                                out_path.parent.mkdir(parents=True, exist_ok=True)
+                                out_path.write_bytes(b)
+                                print("MATCH", json.dumps({
+                                    "sha256": EXPECTED,
+                                    "row_order": [r[0] for r in rows],
+                                    "columns": columns,
+                                    "gene_case": gene_case,
+                                    "index_mode": index_mode,
+                                    "newline": "CRLF" if newline == "\r\n" else "LF",
+                                    "final_newline": final_newline,
+                                    "tried": count,
+                                    "path": str(out_path),
+                                }, sort_keys=True))
+                                return
+    print(f"NO_MATCH tried={count} expected={EXPECTED}")
     raise SystemExit(2)
 
 
