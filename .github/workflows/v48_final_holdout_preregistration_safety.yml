@@ -1,0 +1,31 @@
+name: V48 final-holdout preregistration safety
+
+on:
+  push:
+    branches:
+      - research/v48-final-holdout-preregistration-skeleton-20261010
+    paths:
+      - 'docs/V48_FINAL_HOLDOUT_PREREGISTRATION_SKELETON_20261010.md'
+      - 'configs/v48_final_holdout_preregistration.template.json'
+      - 'scripts/experiments/validate_v48_final_holdout_preregistration.py'
+      - 'tests/test_v48_final_holdout_preregistration.py'
+      - '.github/workflows/v48_final_holdout_preregistration_safety.yml'
+
+jobs:
+  safety:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run standalone V48 validator tests
+        run: python tests/test_v48_final_holdout_preregistration.py
+
+      - name: Prove template cannot execute
+        run: |
+          python scripts/experiments/validate_v48_final_holdout_preregistration.py \
+            configs/v48_final_holdout_preregistration.template.json \
+            --expect-invalid-template
