@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-PATH = ROOT / "scripts/experiments/run_v38_eact_pard3.py"
+PATH = ROOT / "scripts/experiments/run_v38_eact_pard3_runtime.py"
 spec = importlib.util.spec_from_file_location("v38eact", PATH)
 m = importlib.util.module_from_spec(spec)
 assert spec.loader is not None
