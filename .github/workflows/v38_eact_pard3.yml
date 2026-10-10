@@ -1,0 +1,65 @@
+name: V38 EACT ParD3 frozen gate
+
+on:
+  push:
+    branches:
+      - research/v38-esm2-anchored-calibrated-transfer-pard3-20261010
+
+permissions:
+  contents: write
+
+jobs:
+  frozen-v38:
+    if: ${{ !contains(github.event.head_commit.message, '[v38-result]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout frozen V38 branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install research dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[test,research]'
+
+      - name: Fetch pinned ParD3 source
+        run: |
+          git clone https://github.com/ddingding/coevolution_mechanism.git /tmp/v38_pard3_source
+          git -C /tmp/v38_pard3_source checkout --detach 4a03f7a105a2606e812dd8a4fa88272519ddab86
+          test "$(git -C /tmp/v38_pard3_source rev-parse HEAD)" = "4a03f7a105a2606e812dd8a4fa88272519ddab86"
+
+      - name: Focused V38 tests — must pass before scoring
+        run: python -m pytest -q tests/test_v38_eact_pard3.py
+
+      - name: Run frozen V38 outer evaluation
+        run: |
+          python scripts/experiments/run_v38_eact_pard3.py \
+            --source-repo /tmp/v38_pard3_source \
+            --output results/v38_eact_pard3_20261010/result.json \
+            --result-doc docs/V38_EACT_PARDE3_RESULT_20261010.md
+
+      - name: Full repository tests
+        run: python -m pytest -q -m 'not pretrained'
+
+      - name: Upload immutable V38 evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: v38-eact-pard3-evidence
+          path: |
+            results/v38_eact_pard3_20261010/result.json
+            docs/V38_EACT_PARDE3_RESULT_20261010.md
+
+      - name: Commit frozen V38 result
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/v38_eact_pard3_20261010/result.json docs/V38_EACT_PARDE3_RESULT_20261010.md
+          git commit -m 'Record frozen V38 EACT ParD3 result [v38-result]'
+          git push origin HEAD:research/v38-esm2-anchored-calibrated-transfer-pard3-20261010
