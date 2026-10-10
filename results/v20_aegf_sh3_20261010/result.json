@@ -1,0 +1,160 @@
+{
+  "bootstrap": {
+    "V20": {
+      "ci95": [
+        0.7386906382335148,
+        0.7684364602238355
+      ],
+      "mean": 0.7537167271627342,
+      "repeats": 20000,
+      "seed": 20261010
+    },
+    "V20_minus_CONSENSUS": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "repeats": 20000,
+      "seed": 20261010
+    },
+    "V20_minus_P0": {
+      "ci95": [
+        0.38188123865698725,
+        0.43090602313974585
+      ],
+      "mean": 0.405879461584997,
+      "repeats": 20000,
+      "seed": 20261010
+    }
+  },
+  "candidate": "V20 Adaptive Evidence-Gated Fusion (AEGF)",
+  "checks": {
+    "P0_exact_reproduction": true,
+    "V20_beats_P0_at_least_5_of_8_targets": true,
+    "V20_minus_P0_bootstrap_lower_above_zero": true,
+    "V20_no_worse_than_consensus_by_0p01": true,
+    "V20_positive_bootstrap": true,
+    "protected_holdout_sealed": true
+  },
+  "claim_scope": "data-rich cross-partner adaptation; not cold-start de-novo design",
+  "cohort": {
+    "measurements": 8816,
+    "nonwt_candidates_per_panel": 19,
+    "panels": 464,
+    "row_counts": {
+      "Aim21": 1102,
+      "Arc18": 1102,
+      "Bbc1": 1102,
+      "Bzz1": 1102,
+      "Lsb3": 1102,
+      "Osh2": 1102,
+      "Pan1": 1102,
+      "Srv2": 1102
+    },
+    "sites": 58,
+    "targets": [
+      "Aim21",
+      "Arc18",
+      "Bbc1",
+      "Bzz1",
+      "Lsb3",
+      "Osh2",
+      "Pan1",
+      "Srv2"
+    ],
+    "wt_sequence": "PKFEAAYDFPGSGSSSELPLKKGDIVFISRDEPSGWSLAKLLDGSKEGWVPTAYMTPYK"
+  },
+  "config": {
+    "betas": [0.25, 0.5, 1.0, 2.0, 4.0, 8.0],
+    "bootstrap_repeats": 20000,
+    "expert_family": [
+      ["P0", 0.0],
+      ["VAR_GATED", 0.25],
+      ["VAR_GATED", 0.5],
+      ["VAR_GATED", 1.0],
+      ["VAR_GATED", 2.0],
+      ["VAR_GATED", 4.0],
+      ["VAR_GATED", 8.0],
+      ["UNGATED", 0.25],
+      ["UNGATED", 0.5],
+      ["UNGATED", 1.0],
+      ["UNGATED", 2.0],
+      ["UNGATED", 4.0],
+      ["UNGATED", 8.0],
+      ["CONSENSUS", 0.0]
+    ],
+    "inner_selection": "leave-one-training-partner-out macro panel Spearman",
+    "outer_folds": {
+      "0": ["Aim21", "Lsb3"],
+      "1": ["Arc18", "Osh2"],
+      "2": ["Bbc1", "Pan1"],
+      "3": ["Bzz1", "Srv2"]
+    },
+    "seed_bootstrap": 20261010,
+    "variance_gate": "1/(1+variance/(panel_median_variance+1e-8))"
+  },
+  "decision": "V20 AEGF survives the frozen performance-first SH3 gate",
+  "historical_v19_k_macro_spearman": 0.322088626739262,
+  "macro": {
+    "CONSENSUS": {
+      "spearman": 0.7537167271627342,
+      "top1": 0.46120689655172414,
+      "top3": 0.7392241379310345
+    },
+    "P0": {
+      "spearman": 0.3478372655777374,
+      "top1": 0.2543103448275862,
+      "top3": 0.4504310344827586
+    },
+    "V20": {
+      "spearman": 0.7537167271627342,
+      "top1": 0.46120689655172414,
+      "top3": 0.7392241379310345
+    }
+  },
+  "novelty_claim": "NONE",
+  "passed": true,
+  "per_target": {
+    "CONSENSUS": {
+      "Aim21": {"spearman": 0.824682395644283, "top1": 0.4827586206896552, "top3": 0.7758620689655172},
+      "Arc18": {"spearman": 0.8304900181488203, "top1": 0.5689655172413793, "top3": 0.7758620689655172},
+      "Bbc1": {"spearman": 0.8035087719298246, "top1": 0.43103448275862066, "top3": 0.7931034482758621},
+      "Bzz1": {"spearman": 0.5633393829401089, "top1": 0.3103448275862069, "top3": 0.4827586206896552},
+      "Lsb3": {"spearman": 0.6892619479733818, "top1": 0.4482758620689655, "top3": 0.7931034482758621},
+      "Osh2": {"spearman": 0.7343315184513005, "top1": 0.41379310344827586, "top3": 0.7413793103448276},
+      "Pan1": {"spearman": 0.7503629764065335, "top1": 0.39655172413793105, "top3": 0.7068965517241379},
+      "Srv2": {"spearman": 0.8337568058076225, "top1": 0.6379310344827587, "top3": 0.8448275862068966}
+    },
+    "P0": {
+      "Aim21": {"spearman": 0.36639443436176644, "top1": 0.2413793103448276, "top3": 0.41379310344827586},
+      "Arc18": {"spearman": 0.373653962492438, "top1": 0.3448275862068966, "top3": 0.5689655172413793},
+      "Bbc1": {"spearman": 0.30326678765880216, "top1": 0.25862068965517243, "top3": 0.4827586206896552},
+      "Bzz1": {"spearman": 0.2544464609800363, "top1": 0.15517241379310345, "top3": 0.27586206896551724},
+      "Lsb3": {"spearman": 0.3661826981246219, "top1": 0.2413793103448276, "top3": 0.41379310344827586},
+      "Osh2": {"spearman": 0.36826981246219004, "top1": 0.2413793103448276, "top3": 0.5172413793103449},
+      "Pan1": {"spearman": 0.34909255898366603, "top1": 0.2413793103448276, "top3": 0.41379310344827586},
+      "Srv2": {"spearman": 0.4013914095583787, "top1": 0.3103448275862069, "top3": 0.5172413793103449}
+    },
+    "V20": {
+      "Aim21": {"spearman": 0.824682395644283, "top1": 0.4827586206896552, "top3": 0.7758620689655172},
+      "Arc18": {"spearman": 0.8304900181488203, "top1": 0.5689655172413793, "top3": 0.7758620689655172},
+      "Bbc1": {"spearman": 0.8035087719298246, "top1": 0.43103448275862066, "top3": 0.7931034482758621},
+      "Bzz1": {"spearman": 0.5633393829401089, "top1": 0.3103448275862069, "top3": 0.4827586206896552},
+      "Lsb3": {"spearman": 0.6892619479733818, "top1": 0.4482758620689655, "top3": 0.7931034482758621},
+      "Osh2": {"spearman": 0.7343315184513005, "top1": 0.41379310344827586, "top3": 0.7413793103448276},
+      "Pan1": {"spearman": 0.7503629764065335, "top1": 0.39655172413793105, "top3": 0.7068965517241379},
+      "Srv2": {"spearman": 0.8337568058076225, "top1": 0.6379310344827587, "top3": 0.8448275862068966}
+    }
+  },
+  "protected_holdout_opened": false,
+  "schema_version": 1,
+  "selection": {
+    "0": {"chosen": {"beta": 0.0, "kind": "CONSENSUS"}, "test_targets": ["Aim21", "Lsb3"]},
+    "1": {"chosen": {"beta": 0.0, "kind": "CONSENSUS"}, "test_targets": ["Arc18", "Osh2"]},
+    "2": {"chosen": {"beta": 0.0, "kind": "CONSENSUS"}, "test_targets": ["Bbc1", "Pan1"]},
+    "3": {"chosen": {"beta": 0.0, "kind": "CONSENSUS"}, "test_targets": ["Bzz1", "Srv2"]}
+  },
+  "status": "V20_AEGF_SH3_PASS",
+  "targets_V20_beats_P0": 8
+}
