@@ -13,15 +13,15 @@ assert spec.loader is not None
 spec.loader.exec_module(m)
 
 
-def test_context_sequences_match_labels():
+def test_context_sequences_match_source_zero_based_labels():
     wt = "MANVEKMSVAVTPQQAAVMREAVEAGEYATASEIVREAVRDWLAKRELRHDDIRRLRQLWDEGKASGRPEPVDFDALRKEARQKLTEVPPNGR"
     seqs = m.build_context_sequences(wt)
     assert set(seqs) == set(m.v29.CONTEXTS)
     for label, seq in seqs.items():
         pos = int(label[1:-1])
         assert len(seq) == len(wt)
-        assert wt[pos - 1] == label[0]
-        assert seq[pos - 1] == label[-1]
+        assert wt[pos] == label[0]
+        assert seq[pos] == label[-1]
         assert sum(a != b for a, b in zip(wt, seq)) == 1
 
 
@@ -45,8 +45,18 @@ def test_esm_ridge_beta_zero_matches_standard_full_ridge():
     cal = np.asarray([0, 3, 6, 9, 12, 15, 18])
     dist = np.linspace(0.0, 1.0, len(source))
     got = m.predict_esm_ridge(source, target[cal], cal, dist, 100.0, 0.0)
-    expert = m.v.TransferExpert("FULL_RIDGE", 100.0)
-    expected = m.v.predict_profile(source, target[cal], cal, expert)
+    expected = m.v.predict_profile(source, target[cal], cal, m.v.TransferExpert("FULL_RIDGE", 100.0))
+    np.testing.assert_allclose(got, expected, rtol=1e-11, atol=1e-11)
+
+
+def test_esm_softmax_beta_zero_matches_standard_softmax():
+    rng = np.random.default_rng(11)
+    source = rng.normal(size=(6, 24))
+    target = rng.normal(size=24)
+    cal = np.asarray([1, 4, 8, 13, 19, 22])
+    dist = np.linspace(0.0, 1.0, len(source))
+    got = m.predict_esm_softmax(source, target[cal], cal, dist, 10.0, 0.0)
+    expected = m.v.predict_profile(source, target[cal], cal, m.v.TransferExpert("SOFTMAX", 10.0))
     np.testing.assert_allclose(got, expected, rtol=1e-11, atol=1e-11)
 
 
