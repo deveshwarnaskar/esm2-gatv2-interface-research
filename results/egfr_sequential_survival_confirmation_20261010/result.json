@@ -1,0 +1,1080 @@
+{
+  "C_minus_B_bootstrap": {
+    "ci95": [
+      -0.33433362731403393,
+      0.03868637260788337
+    ],
+    "observed_mean": -0.1336344158937831,
+    "repeats": 20000,
+    "seed": 20261009,
+    "username_count": 47
+  },
+  "C_minus_B_per_username": {
+    "Akash Arunabharathi": 0.4718598668505124,
+    "Allon Goldberg": -0.04190720094391689,
+    "Ariane Krus & Christoph Gruber": -0.0020521472422034923,
+    "Aswini": 0.3092711610279953,
+    "Aurelia Bustos": -1.2099818844418104,
+    "Convexity Labs": 0.09595850603811892,
+    "Darius Szablowski": 0.1201157264566381,
+    "Elian": -0.021465581606975596,
+    "Erithacus_Rubecula": -0.27177026381622404,
+    "Filippo Stocco": -0.3468131515117414,
+    "Jean-Luc Picard": 0.013776702067988929,
+    "Jude Wells": 0.21540300560787773,
+    "Julian Faust": 0.535128024544222,
+    "Knock_on_wood": 0.3757282960032222,
+    "Lennart Nickel": -1.153287831460053,
+    "Markus Braun": -1.6017657354173167,
+    "Martin Pacesa": 0.1165267797202833,
+    "Noah Holzleitner": -0.010711172188391542,
+    "Perry The Platypus (KANS)": -0.015460431333245388,
+    "Popola": 0.12385922224005219,
+    "Tihumab": 0.26836477005504555,
+    "ZhiOuZhou": -0.1160721002716392,
+    "alex.naka": 0.040219313096650174,
+    "andrejs.tucs": -0.5604466337133077,
+    "antorsae": -1.0076180537573487,
+    "biolucasmachado": 0.3574220790418865,
+    "briannaughton": -2.903370212413978,
+    "cameronkroll": 0.0027974535127743864,
+    "ccalia": 0.12149395961341365,
+    "colby": 0.26779748804309306,
+    "duynth29": 0.04374681760684707,
+    "hugh": 0.06440820752463583,
+    "jakublala": -0.019350603821680277,
+    "jvogt4": 1.3285274100033442,
+    "klima.jason": -0.09892569296304246,
+    "latticetower": 0.033959447930064224,
+    "lkfo": -1.2961883779432273,
+    "maxall41": 0.0363071517061925,
+    "minji+yeqing": -0.054236650359807015,
+    "mk": -0.2977775518032934,
+    "nh_ai": 0.2119535529448741,
+    "ricksanchez": 0.0024596350161661847,
+    "salireza111": -0.016202102265707025,
+    "tim": 0.00403708296732834,
+    "wellswoodlab_cotimed_consensus_egf": 0.1531034242046167,
+    "x.rustamov": -0.01237288115032167,
+    "yql_cpl": -0.5372663704064191
+  },
+  "arms": {
+    "A_direct_linear": {
+      "row_auc": 0.6655321080099841,
+      "row_log_loss": 0.5356413565006812,
+      "username_macro_log_loss": 0.4975948225782284,
+      "users": {
+        "Akash Arunabharathi": {
+          "auc": null,
+          "log_loss": 1.3008103004898062,
+          "n": 5,
+          "positives": 0
+        },
+        "Allon Goldberg": {
+          "auc": null,
+          "log_loss": 0.006144272425136752,
+          "n": 6,
+          "positives": 0
+        },
+        "Ariane Krus & Christoph Gruber": {
+          "auc": null,
+          "log_loss": 0.004996354845246542,
+          "n": 5,
+          "positives": 0
+        },
+        "Aswini": {
+          "auc": null,
+          "log_loss": 0.27948771838636466,
+          "n": 5,
+          "positives": 0
+        },
+        "Aurelia Bustos": {
+          "auc": null,
+          "log_loss": 3.513807614721882,
+          "n": 8,
+          "positives": 8
+        },
+        "Convexity Labs": {
+          "auc": null,
+          "log_loss": 0.10226655759167591,
+          "n": 5,
+          "positives": 0
+        },
+        "Darius Szablowski": {
+          "auc": null,
+          "log_loss": 0.1489387603397416,
+          "n": 5,
+          "positives": 0
+        },
+        "Elian": {
+          "auc": null,
+          "log_loss": 0.005337585992233664,
+          "n": 5,
+          "positives": 0
+        },
+        "Erithacus_Rubecula": {
+          "auc": null,
+          "log_loss": 0.7665686681214015,
+          "n": 5,
+          "positives": 0
+        },
+        "Filippo Stocco": {
+          "auc": 0.3333333333333333,
+          "log_loss": 1.0883044872462098,
+          "n": 6,
+          "positives": 3
+        },
+        "Jean-Luc Picard": {
+          "auc": null,
+          "log_loss": 0.014100556045117318,
+          "n": 5,
+          "positives": 0
+        },
+        "Jude Wells": {
+          "auc": null,
+          "log_loss": 0.35206917870373944,
+          "n": 5,
+          "positives": 0
+        },
+        "Julian Faust": {
+          "auc": 1.0,
+          "log_loss": 0.5786241474744896,
+          "n": 5,
+          "positives": 2
+        },
+        "Knock_on_wood": {
+          "auc": 0.8333333333333334,
+          "log_loss": 0.3593041607905463,
+          "n": 5,
+          "positives": 2
+        },
+        "Lennart Nickel": {
+          "auc": 0.0,
+          "log_loss": 1.046904633344489,
+          "n": 5,
+          "positives": 1
+        },
+        "Markus Braun": {
+          "auc": null,
+          "log_loss": 0.5137145122661336,
+          "n": 5,
+          "positives": 0
+        },
+        "Martin Pacesa": {
+          "auc": null,
+          "log_loss": 0.53288535238606,
+          "n": 5,
+          "positives": 0
+        },
+        "Noah Holzleitner": {
+          "auc": null,
+          "log_loss": 0.0005165513691410834,
+          "n": 5,
+          "positives": 0
+        },
+        "Perry The Platypus (KANS)": {
+          "auc": null,
+          "log_loss": 0.0017714017364764349,
+          "n": 5,
+          "positives": 0
+        },
+        "Popola": {
+          "auc": 0.1111111111111111,
+          "log_loss": 0.6921199644758119,
+          "n": 10,
+          "positives": 1
+        },
+        "Tihumab": {
+          "auc": 0.6666666666666666,
+          "log_loss": 2.386246022490412,
+          "n": 5,
+          "positives": 3
+        },
+        "ZhiOuZhou": {
+          "auc": null,
+          "log_loss": 0.06191769423065602,
+          "n": 5,
+          "positives": 0
+        },
+        "alex.naka": {
+          "auc": null,
+          "log_loss": 0.055371797108121956,
+          "n": 8,
+          "positives": 0
+        },
+        "andrejs.tucs": {
+          "auc": 0.8,
+          "log_loss": 0.5739184060951877,
+          "n": 10,
+          "positives": 5
+        },
+        "antorsae": {
+          "auc": null,
+          "log_loss": 0.3863073371191632,
+          "n": 8,
+          "positives": 0
+        },
+        "biolucasmachado": {
+          "auc": 0.375,
+          "log_loss": 0.7546604380175432,
+          "n": 9,
+          "positives": 1
+        },
+        "briannaughton": {
+          "auc": null,
+          "log_loss": 3.0537656207555535,
+          "n": 5,
+          "positives": 5
+        },
+        "cameronkroll": {
+          "auc": null,
+          "log_loss": 0.0039036615836353984,
+          "n": 5,
+          "positives": 0
+        },
+        "ccalia": {
+          "auc": null,
+          "log_loss": 0.20621277456958284,
+          "n": 5,
+          "positives": 0
+        },
+        "colby": {
+          "auc": 1.0,
+          "log_loss": 0.268154013117028,
+          "n": 5,
+          "positives": 1
+        },
+        "duynth29": {
+          "auc": null,
+          "log_loss": 0.08914852396525984,
+          "n": 5,
+          "positives": 0
+        },
+        "hugh": {
+          "auc": null,
+          "log_loss": 0.07338191622755705,
+          "n": 5,
+          "positives": 0
+        },
+        "jakublala": {
+          "auc": null,
+          "log_loss": 0.0023140387356952443,
+          "n": 5,
+          "positives": 0
+        },
+        "jvogt4": {
+          "auc": null,
+          "log_loss": 1.0969617882405587,
+          "n": 5,
+          "positives": 5
+        },
+        "klima.jason": {
+          "auc": null,
+          "log_loss": 0.08864191765504008,
+          "n": 5,
+          "positives": 0
+        },
+        "latticetower": {
+          "auc": null,
+          "log_loss": 0.04833594080514056,
+          "n": 5,
+          "positives": 0
+        },
+        "lkfo": {
+          "auc": 1.0,
+          "log_loss": 0.3715689414310853,
+          "n": 5,
+          "positives": 1
+        },
+        "maxall41": {
+          "auc": null,
+          "log_loss": 0.05404708563052788,
+          "n": 5,
+          "positives": 0
+        },
+        "minji+yeqing": {
+          "auc": null,
+          "log_loss": 0.02608985317429909,
+          "n": 5,
+          "positives": 0
+        },
+        "mk": {
+          "auc": null,
+          "log_loss": 0.016909048754506738,
+          "n": 5,
+          "positives": 0
+        },
+        "nh_ai": {
+          "auc": null,
+          "log_loss": 0.30364623451228484,
+          "n": 5,
+          "positives": 0
+        },
+        "ricksanchez": {
+          "auc": null,
+          "log_loss": 0.009586998111262412,
+          "n": 5,
+          "positives": 0
+        },
+        "salireza111": {
+          "auc": null,
+          "log_loss": 0.0011857991175989915,
+          "n": 5,
+          "positives": 0
+        },
+        "tim": {
+          "auc": null,
+          "log_loss": 0.08471020613009313,
+          "n": 5,
+          "positives": 0
+        },
+        "wellswoodlab_cotimed_consensus_egf": {
+          "auc": 0.1111111111111111,
+          "log_loss": 0.5400867110705772,
+          "n": 10,
+          "positives": 1
+        },
+        "x.rustamov": {
+          "auc": null,
+          "log_loss": 0.015541449265624988,
+          "n": 5,
+          "positives": 0
+        },
+        "yql_cpl": {
+          "auc": null,
+          "log_loss": 1.5056696645110272,
+          "n": 5,
+          "positives": 0
+        }
+      }
+    },
+    "B_direct_capacity": {
+      "row_auc": 0.6731336510097572,
+      "row_log_loss": 0.7045994114419931,
+      "username_macro_log_loss": 0.6523852196093777,
+      "users": {
+        "Akash Arunabharathi": {
+          "auc": null,
+          "log_loss": 0.6814658049438395,
+          "n": 5,
+          "positives": 0
+        },
+        "Allon Goldberg": {
+          "auc": null,
+          "log_loss": 0.0492578884300506,
+          "n": 6,
+          "positives": 0
+        },
+        "Ariane Krus & Christoph Gruber": {
+          "auc": null,
+          "log_loss": 0.007936028593875277,
+          "n": 5,
+          "positives": 0
+        },
+        "Aswini": {
+          "auc": null,
+          "log_loss": 0.01974128002616355,
+          "n": 5,
+          "positives": 0
+        },
+        "Aurelia Bustos": {
+          "auc": null,
+          "log_loss": 5.158027520019239,
+          "n": 8,
+          "positives": 8
+        },
+        "Convexity Labs": {
+          "auc": null,
+          "log_loss": 0.011256218902986077,
+          "n": 5,
+          "positives": 0
+        },
+        "Darius Szablowski": {
+          "auc": null,
+          "log_loss": 0.028918147447690258,
+          "n": 5,
+          "positives": 0
+        },
+        "Elian": {
+          "auc": null,
+          "log_loss": 0.02572229599526355,
+          "n": 5,
+          "positives": 0
+        },
+        "Erithacus_Rubecula": {
+          "auc": null,
+          "log_loss": 1.0495315424348697,
+          "n": 5,
+          "positives": 0
+        },
+        "Filippo Stocco": {
+          "auc": 0.5555555555555556,
+          "log_loss": 1.3852694579778106,
+          "n": 6,
+          "positives": 3
+        },
+        "Jean-Luc Picard": {
+          "auc": null,
+          "log_loss": 0.004666110696427732,
+          "n": 5,
+          "positives": 0
+        },
+        "Jude Wells": {
+          "auc": null,
+          "log_loss": 0.10402859617012028,
+          "n": 5,
+          "positives": 0
+        },
+        "Julian Faust": {
+          "auc": 1.0,
+          "log_loss": 0.2340990382608418,
+          "n": 5,
+          "positives": 2
+        },
+        "Knock_on_wood": {
+          "auc": 1.0,
+          "log_loss": 0.02593776759055843,
+          "n": 5,
+          "positives": 2
+        },
+        "Lennart Nickel": {
+          "auc": 0.5,
+          "log_loss": 2.251832319140809,
+          "n": 5,
+          "positives": 1
+        },
+        "Markus Braun": {
+          "auc": null,
+          "log_loss": 2.1308756019870647,
+          "n": 5,
+          "positives": 0
+        },
+        "Martin Pacesa": {
+          "auc": null,
+          "log_loss": 0.454136936435041,
+          "n": 5,
+          "positives": 0
+        },
+        "Noah Holzleitner": {
+          "auc": null,
+          "log_loss": 0.011273881077145387,
+          "n": 5,
+          "positives": 0
+        },
+        "Perry The Platypus (KANS)": {
+          "auc": null,
+          "log_loss": 0.017173534611967304,
+          "n": 5,
+          "positives": 0
+        },
+        "Popola": {
+          "auc": 0.4444444444444444,
+          "log_loss": 0.6102421734179321,
+          "n": 10,
+          "positives": 1
+        },
+        "Tihumab": {
+          "auc": 0.6666666666666666,
+          "log_loss": 2.134075861847254,
+          "n": 5,
+          "positives": 3
+        },
+        "ZhiOuZhou": {
+          "auc": null,
+          "log_loss": 0.19623588130501987,
+          "n": 5,
+          "positives": 0
+        },
+        "alex.naka": {
+          "auc": null,
+          "log_loss": 0.02893819632462339,
+          "n": 8,
+          "positives": 0
+        },
+        "andrejs.tucs": {
+          "auc": 0.72,
+          "log_loss": 1.0932765548102696,
+          "n": 10,
+          "positives": 5
+        },
+        "antorsae": {
+          "auc": null,
+          "log_loss": 1.438520890835552,
+          "n": 8,
+          "positives": 0
+        },
+        "biolucasmachado": {
+          "auc": 0.75,
+          "log_loss": 0.3850257715626474,
+          "n": 9,
+          "positives": 1
+        },
+        "briannaughton": {
+          "auc": null,
+          "log_loss": 5.975937924974389,
+          "n": 5,
+          "positives": 5
+        },
+        "cameronkroll": {
+          "auc": null,
+          "log_loss": 2.932156690030167e-05,
+          "n": 5,
+          "positives": 0
+        },
+        "ccalia": {
+          "auc": null,
+          "log_loss": 0.08927302513617409,
+          "n": 5,
+          "positives": 0
+        },
+        "colby": {
+          "auc": 1.0,
+          "log_loss": 0.02886438546592137,
+          "n": 5,
+          "positives": 1
+        },
+        "duynth29": {
+          "auc": null,
+          "log_loss": 0.035394223214224675,
+          "n": 5,
+          "positives": 0
+        },
+        "hugh": {
+          "auc": null,
+          "log_loss": 0.03072965992161773,
+          "n": 5,
+          "positives": 0
+        },
+        "jakublala": {
+          "auc": null,
+          "log_loss": 0.02173643168597561,
+          "n": 5,
+          "positives": 0
+        },
+        "jvogt4": {
+          "auc": null,
+          "log_loss": 0.0678244131443124,
+          "n": 5,
+          "positives": 5
+        },
+        "klima.jason": {
+          "auc": null,
+          "log_loss": 0.20705841288860385,
+          "n": 5,
+          "positives": 0
+        },
+        "latticetower": {
+          "auc": null,
+          "log_loss": 0.01515645567389265,
+          "n": 5,
+          "positives": 0
+        },
+        "lkfo": {
+          "auc": 0.5,
+          "log_loss": 1.6799914023630034,
+          "n": 5,
+          "positives": 1
+        },
+        "maxall41": {
+          "auc": null,
+          "log_loss": 0.022395647434091105,
+          "n": 5,
+          "positives": 0
+        },
+        "minji+yeqing": {
+          "auc": null,
+          "log_loss": 0.07615346556053557,
+          "n": 5,
+          "positives": 0
+        },
+        "mk": {
+          "auc": null,
+          "log_loss": 0.30459127761232274,
+          "n": 5,
+          "positives": 0
+        },
+        "nh_ai": {
+          "auc": null,
+          "log_loss": 0.03798935381490916,
+          "n": 5,
+          "positives": 0
+        },
+        "ricksanchez": {
+          "auc": null,
+          "log_loss": 0.008255507321468293,
+          "n": 5,
+          "positives": 0
+        },
+        "salireza111": {
+          "auc": null,
+          "log_loss": 0.01722525851316358,
+          "n": 5,
+          "positives": 0
+        },
+        "tim": {
+          "auc": null,
+          "log_loss": 0.10127102164036597,
+          "n": 5,
+          "positives": 0
+        },
+        "wellswoodlab_cotimed_consensus_egf": {
+          "auc": 0.4444444444444444,
+          "log_loss": 0.4079267057173415,
+          "n": 10,
+          "positives": 1
+        },
+        "x.rustamov": {
+          "auc": null,
+          "log_loss": 0.025294073799273738,
+          "n": 5,
+          "positives": 0
+        },
+        "yql_cpl": {
+          "auc": null,
+          "log_loss": 1.9715420533472077,
+          "n": 5,
+          "positives": 0
+        }
+      }
+    },
+    "C_sequential_survival": {
+      "row_auc": 0.6421601996823236,
+      "row_log_loss": 0.5600232545250955,
+      "username_macro_log_loss": 0.5187508037155947,
+      "users": {
+        "Akash Arunabharathi": {
+          "auc": null,
+          "log_loss": 1.1533256717943519,
+          "n": 5,
+          "positives": 0
+        },
+        "Allon Goldberg": {
+          "auc": null,
+          "log_loss": 0.007350687486133711,
+          "n": 6,
+          "positives": 0
+        },
+        "Ariane Krus & Christoph Gruber": {
+          "auc": null,
+          "log_loss": 0.005883881351671784,
+          "n": 5,
+          "positives": 0
+        },
+        "Aswini": {
+          "auc": null,
+          "log_loss": 0.32901244105415883,
+          "n": 5,
+          "positives": 0
+        },
+        "Aurelia Bustos": {
+          "auc": null,
+          "log_loss": 3.9480456355774285,
+          "n": 8,
+          "positives": 8
+        },
+        "Convexity Labs": {
+          "auc": null,
+          "log_loss": 0.107214724941105,
+          "n": 5,
+          "positives": 0
+        },
+        "Darius Szablowski": {
+          "auc": null,
+          "log_loss": 0.14903387390432835,
+          "n": 5,
+          "positives": 0
+        },
+        "Elian": {
+          "auc": null,
+          "log_loss": 0.004256714388287955,
+          "n": 5,
+          "positives": 0
+        },
+        "Erithacus_Rubecula": {
+          "auc": null,
+          "log_loss": 0.7777612786186456,
+          "n": 5,
+          "positives": 0
+        },
+        "Filippo Stocco": {
+          "auc": 0.2222222222222222,
+          "log_loss": 1.0384563064660692,
+          "n": 6,
+          "positives": 3
+        },
+        "Jean-Luc Picard": {
+          "auc": null,
+          "log_loss": 0.01844281276441666,
+          "n": 5,
+          "positives": 0
+        },
+        "Jude Wells": {
+          "auc": null,
+          "log_loss": 0.319431601777998,
+          "n": 5,
+          "positives": 0
+        },
+        "Julian Faust": {
+          "auc": 0.6666666666666666,
+          "log_loss": 0.7692270628050638,
+          "n": 5,
+          "positives": 2
+        },
+        "Knock_on_wood": {
+          "auc": 0.8333333333333334,
+          "log_loss": 0.40166606359378065,
+          "n": 5,
+          "positives": 2
+        },
+        "Lennart Nickel": {
+          "auc": 0.0,
+          "log_loss": 1.0985444876807562,
+          "n": 5,
+          "positives": 1
+        },
+        "Markus Braun": {
+          "auc": null,
+          "log_loss": 0.5291098665697479,
+          "n": 5,
+          "positives": 0
+        },
+        "Martin Pacesa": {
+          "auc": null,
+          "log_loss": 0.5706637161553243,
+          "n": 5,
+          "positives": 0
+        },
+        "Noah Holzleitner": {
+          "auc": null,
+          "log_loss": 0.0005627088887538458,
+          "n": 5,
+          "positives": 0
+        },
+        "Perry The Platypus (KANS)": {
+          "auc": null,
+          "log_loss": 0.0017131032787219152,
+          "n": 5,
+          "positives": 0
+        },
+        "Popola": {
+          "auc": 0.1111111111111111,
+          "log_loss": 0.7341013956579843,
+          "n": 10,
+          "positives": 1
+        },
+        "Tihumab": {
+          "auc": 0.6666666666666666,
+          "log_loss": 2.4024406319022997,
+          "n": 5,
+          "positives": 3
+        },
+        "ZhiOuZhou": {
+          "auc": null,
+          "log_loss": 0.08016378103338068,
+          "n": 5,
+          "positives": 0
+        },
+        "alex.naka": {
+          "auc": null,
+          "log_loss": 0.06915750942127356,
+          "n": 8,
+          "positives": 0
+        },
+        "andrejs.tucs": {
+          "auc": 0.8,
+          "log_loss": 0.5328299210969619,
+          "n": 10,
+          "positives": 5
+        },
+        "antorsae": {
+          "auc": null,
+          "log_loss": 0.4309028370782034,
+          "n": 8,
+          "positives": 0
+        },
+        "biolucasmachado": {
+          "auc": 0.5,
+          "log_loss": 0.7424478506045339,
+          "n": 9,
+          "positives": 1
+        },
+        "briannaughton": {
+          "auc": null,
+          "log_loss": 3.0725677125604105,
+          "n": 5,
+          "positives": 5
+        },
+        "cameronkroll": {
+          "auc": null,
+          "log_loss": 0.002826775079674688,
+          "n": 5,
+          "positives": 0
+        },
+        "ccalia": {
+          "auc": null,
+          "log_loss": 0.21076698474958774,
+          "n": 5,
+          "positives": 0
+        },
+        "colby": {
+          "auc": 1.0,
+          "log_loss": 0.2966618735090144,
+          "n": 5,
+          "positives": 1
+        },
+        "duynth29": {
+          "auc": null,
+          "log_loss": 0.07914104082107175,
+          "n": 5,
+          "positives": 0
+        },
+        "hugh": {
+          "auc": null,
+          "log_loss": 0.09513786744625356,
+          "n": 5,
+          "positives": 0
+        },
+        "jakublala": {
+          "auc": null,
+          "log_loss": 0.002385827864295334,
+          "n": 5,
+          "positives": 0
+        },
+        "jvogt4": {
+          "auc": null,
+          "log_loss": 1.3963518231476566,
+          "n": 5,
+          "positives": 5
+        },
+        "klima.jason": {
+          "auc": null,
+          "log_loss": 0.1081327199255614,
+          "n": 5,
+          "positives": 0
+        },
+        "latticetower": {
+          "auc": null,
+          "log_loss": 0.04911590360395687,
+          "n": 5,
+          "positives": 0
+        },
+        "lkfo": {
+          "auc": 1.0,
+          "log_loss": 0.38380302441977615,
+          "n": 5,
+          "positives": 1
+        },
+        "maxall41": {
+          "auc": null,
+          "log_loss": 0.05870279914028361,
+          "n": 5,
+          "positives": 0
+        },
+        "minji+yeqing": {
+          "auc": null,
+          "log_loss": 0.021916815200728548,
+          "n": 5,
+          "positives": 0
+        },
+        "mk": {
+          "auc": null,
+          "log_loss": 0.006813725809029338,
+          "n": 5,
+          "positives": 0
+        },
+        "nh_ai": {
+          "auc": null,
+          "log_loss": 0.24994290675978328,
+          "n": 5,
+          "positives": 0
+        },
+        "ricksanchez": {
+          "auc": null,
+          "log_loss": 0.010715142337634478,
+          "n": 5,
+          "positives": 0
+        },
+        "salireza111": {
+          "auc": null,
+          "log_loss": 0.0010231562474565564,
+          "n": 5,
+          "positives": 0
+        },
+        "tim": {
+          "auc": null,
+          "log_loss": 0.10530810460769431,
+          "n": 5,
+          "positives": 0
+        },
+        "wellswoodlab_cotimed_consensus_egf": {
+          "auc": 0.2222222222222222,
+          "log_loss": 0.5610301299219582,
+          "n": 10,
+          "positives": 1
+        },
+        "x.rustamov": {
+          "auc": null,
+          "log_loss": 0.012921192648952067,
+          "n": 5,
+          "positives": 0
+        },
+        "yql_cpl": {
+          "auc": null,
+          "log_loss": 1.4342756829407886,
+          "n": 5,
+          "positives": 0
+        }
+      }
+    }
+  },
+  "binding_counts": {
+    "false": 325,
+    "true": 53,
+    "unknown": 22
+  },
+  "checks": {
+    "C_beats_A_macro": false,
+    "C_beats_B_macro": true,
+    "at_least_60pct_users_improve": false,
+    "bootstrap_upper_below_zero": false
+  },
+  "config": {
+    "feature_dim": 29,
+    "learning_rate": 0.01,
+    "min_username_rows": 5,
+    "seed": 20261009,
+    "steps": 2000,
+    "weight_decay": 0.001
+  },
+  "decision": "do not advance the sequential-survival mechanism from CD20 to architecture integration",
+  "eligible_rows": 265,
+  "eligible_usernames": 47,
+  "expression_counts": {
+    "high": 280,
+    "low": 1,
+    "medium": 97,
+    "none": 22
+  },
+  "fraction_users_C_beats_B": 0.46808510638297873,
+  "novelty_claim": "NONE",
+  "passed": false,
+  "protected_holdout_opened": false,
+  "raw_counts_by_username": {
+    "Akash Arunabharathi": 5,
+    "Alan Blakely": 3,
+    "Alessio D'Addio": 3,
+    "Ali_Rasouli": 1,
+    "Allon Goldberg": 6,
+    "Amelie Schreiber": 3,
+    "Ariane Krus & Christoph Gruber": 5,
+    "Aswini": 5,
+    "Aswini_Javvadi": 1,
+    "Aurelia Bustos": 8,
+    "Baptiste Roelens": 1,
+    "Chence Shi": 3,
+    "Convexity Labs": 5,
+    "Cradle": 1,
+    "Darius Szablowski": 5,
+    "EM_EGFR_binder": 3,
+    "Elian": 5,
+    "Erithacus_Rubecula": 5,
+    "Filippo Stocco": 6,
+    "Jack.Li": 1,
+    "Jean-Luc Picard": 5,
+    "John": 3,
+    "Jude Wells": 5,
+    "Julian Faust": 5,
+    "Knock_on_wood": 5,
+    "Lennart Nickel": 5,
+    "Markus Braun": 5,
+    "Martin Pacesa": 5,
+    "Michael Lange": 3,
+    "Noah Holzleitner": 5,
+    "Perry The Platypus (KANS)": 5,
+    "Popola": 10,
+    "Shosuke Suzuki": 3,
+    "TJ_Wei": 1,
+    "Tadas Kluonis": 3,
+    "Tihumab": 5,
+    "Toluwase Fatoki": 3,
+    "Yoichi Kurumida": 1,
+    "ZM": 3,
+    "ZhiOuZhou": 5,
+    "ZhouZhouZhou": 3,
+    "acorron": 3,
+    "alecl": 2,
+    "alex.naka": 8,
+    "amir.mhosseini": 4,
+    "andrejs.tucs": 10,
+    "antorsae": 8,
+    "areddy": 1,
+    "biolucasmachado": 9,
+    "blyncha": 1,
+    "briannaughton": 5,
+    "calmdownkarm": 3,
+    "cameronkroll": 5,
+    "cbrown": 1,
+    "ccalia": 5,
+    "cchallacombe": 3,
+    "colby": 5,
+    "coreyhowe99": 1,
+    "cpl_yqw": 1,
+    "deepsatflow": 3,
+    "duynth29": 5,
+    "eureka": 3,
+    "fernando.meireles": 3,
+    "fgndd": 1,
+    "florianwuennemann": 3,
+    "friedchicken": 1,
+    "gitter": 3,
+    "hoyin": 3,
+    "hugh": 5,
+    "jakublala": 5,
+    "joaosartori2": 4,
+    "joel-boltz": 1,
+    "julie.zhang": 3,
+    "jvogt4": 5,
+    "klima.jason": 5,
+    "latticetower": 5,
+    "lei.yu": 3,
+    "lhallee": 4,
+    "lkfo": 5,
+    "lucky_stark": 1,
+    "manbaritone": 3,
+    "marta_chronowska": 1,
+    "maxall41": 5,
+    "minji+yeqing": 5,
+    "mk": 5,
+    "mmh": 1,
+    "nanogenomic": 2,
+    "nh_ai": 5,
+    "nmishra93": 3,
+    "nrafaili": 1,
+    "nschnick": 1,
+    "park-protein-design": 3,
+    "pastei5": 1,
+    "protein-design-cv": 1,
+    "revo": 3,
+    "rharrison": 1,
+    "ricksanchez": 5,
+    "rohith.mohan": 1,
+    "salireza111": 5,
+    "silviatoscani": 1,
+    "ssomani": 1,
+    "tadej.satler": 1,
+    "tim": 5,
+    "wellswoodlab_cotimed_consensus_egf": 10,
+    "wtj19921231": 1,
+    "x.rustamov": 5,
+    "youngsuko": 4,
+    "yql_cpl": 5,
+    "yqw_team": 3,
+    "zalavi": 3
+  },
+  "schema_version": 1,
+  "source": {
+    "path": ".scratch/egfr/result_summary.csv",
+    "sha256": "b98dd231fa663e10e2768ad0cb7c8b33ba993bc809bd6168390ac87120ce3b7b"
+  },
+  "status": "EGFR_SEQUENTIAL_SURVIVAL_CONFIRMATION_FAIL"
+}
