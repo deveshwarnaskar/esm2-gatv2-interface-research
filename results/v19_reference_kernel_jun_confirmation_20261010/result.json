@@ -1,0 +1,302 @@
+{
+  "bootstrap_K_minus_B": {
+    "ci95": [
+      -0.026179711964150743,
+      -0.01643579257099665
+    ],
+    "mean": -0.021336788683727462,
+    "repeats": 20000,
+    "seed": 20261010
+  },
+  "bootstrap_K_minus_C": {
+    "ci95": [
+      0.021246220710506428,
+      0.04596304394773782
+    ],
+    "mean": 0.033450761256883704,
+    "repeats": 20000,
+    "seed": 20261010
+  },
+  "candidate_substitutions": 579,
+  "checks": {
+    "K_C_bootstrap_lower_above_zero": true,
+    "K_beats_C": true,
+    "K_beats_C_at_least_4_of_6_folds": false,
+    "K_within_0p01_of_B_or_exceeds": false,
+    "kernel_sanity": true
+  },
+  "complete_mutations": 294,
+  "config": {
+    "batch": 32,
+    "design_head": "reference-conditioned normalized kernel",
+    "epochs": 20,
+    "folds": {
+      "0": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48
+      ],
+      "1": [
+        1,
+        7,
+        13,
+        19,
+        25,
+        31,
+        37,
+        43,
+        49
+      ],
+      "2": [
+        2,
+        8,
+        14,
+        20,
+        26,
+        32,
+        38,
+        44,
+        50
+      ],
+      "3": [
+        3,
+        9,
+        15,
+        21,
+        27,
+        33,
+        39,
+        45,
+        51
+      ],
+      "4": [
+        4,
+        10,
+        16,
+        22,
+        28,
+        34,
+        40,
+        46
+      ],
+      "5": [
+        5,
+        11,
+        17,
+        23,
+        29,
+        35,
+        41,
+        47
+      ]
+    },
+    "loss": "centered MSE + target-choice CE/log(ntrain)",
+    "lr": 0.001,
+    "partner_pca": 16,
+    "seed": 20261010,
+    "site_pca": 16,
+    "weight_decay": 0.0001
+  },
+  "decision": "reference-conditioned kernel failed JUN replication; stop exact candidate and preserve bZIP result",
+  "folds_K_beats_C": 3,
+  "macro": {
+    "B": {
+      "centered_rmse": 0.30289412041505176,
+      "spearman": 0.6023580066947413,
+      "top1": 0.5799319727891158
+    },
+    "C": {
+      "centered_rmse": 0.32406394680341083,
+      "spearman": 0.5475704567541303,
+      "top1": 0.5663265306122448
+    },
+    "K": {
+      "centered_rmse": 0.317997083067894,
+      "spearman": 0.5810212180110139,
+      "top1": 0.45748299319727886
+    }
+  },
+  "novelty_claim": "NONE",
+  "parameter_counts": {
+    "B": 5569,
+    "C": 5057,
+    "K": 5569
+  },
+  "passed": false,
+  "per_fold": {
+    "0": {
+      "B": {
+        "centered_rmse": 0.25724753737449646,
+        "spearman": 0.6408730158730158,
+        "top1": 0.7721088435374149
+      },
+      "C": {
+        "centered_rmse": 0.3697715401649475,
+        "spearman": 0.5621315192743763,
+        "top1": 0.5034013605442177
+      },
+      "K": {
+        "centered_rmse": 0.27827340364456177,
+        "spearman": 0.6436507936507936,
+        "top1": 0.24489795918367346
+      }
+    },
+    "1": {
+      "B": {
+        "centered_rmse": 0.13523362576961517,
+        "spearman": 0.7196145124716553,
+        "top1": 0.8095238095238095
+      },
+      "C": {
+        "centered_rmse": 0.17496560513973236,
+        "spearman": 0.5555555555555555,
+        "top1": 0.782312925170068
+      },
+      "K": {
+        "centered_rmse": 0.14937469363212585,
+        "spearman": 0.7055555555555556,
+        "top1": 0.8095238095238095
+      }
+    },
+    "2": {
+      "B": {
+        "centered_rmse": 0.24287255108356476,
+        "spearman": 0.5553287981859409,
+        "top1": 0.5578231292517006
+      },
+      "C": {
+        "centered_rmse": 0.3673672676086426,
+        "spearman": 0.5443310657596372,
+        "top1": 0.3673469387755102
+      },
+      "K": {
+        "centered_rmse": 0.25110483169555664,
+        "spearman": 0.5382653061224489,
+        "top1": 0.5408163265306123
+      }
+    },
+    "3": {
+      "B": {
+        "centered_rmse": 0.34509316086769104,
+        "spearman": 0.5487528344671201,
+        "top1": 0.16326530612244897
+      },
+      "C": {
+        "centered_rmse": 0.23587258160114288,
+        "spearman": 0.5047619047619047,
+        "top1": 0.6428571428571429
+      },
+      "K": {
+        "centered_rmse": 0.35390353202819824,
+        "spearman": 0.5468253968253968,
+        "top1": 0.10884353741496598
+      }
+    },
+    "4": {
+      "B": {
+        "centered_rmse": 0.48778432607650757,
+        "spearman": 0.5033203757693554,
+        "top1": 0.9761904761904762
+      },
+      "C": {
+        "centered_rmse": 0.48611441254615784,
+        "spearman": 0.443310657596372,
+        "top1": 0.9761904761904762
+      },
+      "K": {
+        "centered_rmse": 0.5305445194244385,
+        "spearman": 0.4122125040492388,
+        "top1": 0.9897959183673469
+      }
+    },
+    "5": {
+      "B": {
+        "centered_rmse": 0.34913352131843567,
+        "spearman": 0.6462585034013607,
+        "top1": 0.20068027210884354
+      },
+      "C": {
+        "centered_rmse": 0.3102922737598419,
+        "spearman": 0.6753320375769357,
+        "top1": 0.12585034013605442
+      },
+      "K": {
+        "centered_rmse": 0.3447815179824829,
+        "spearman": 0.63961775186265,
+        "top1": 0.05102040816326531
+      }
+    }
+  },
+  "protected_holdout_opened": false,
+  "sanity": {
+    "max_diagonal_abs": 0.0,
+    "max_logodds_identity_error": 5.960464477539062e-07,
+    "max_row_sum_error": 2.384185791015625e-07
+  },
+  "schema_version": 1,
+  "sources": {
+    "data3_sha256": "05a1bb524290bd5f9c85c3cb6db6654f831b7207e397feca7fdd2cbf59b7f236",
+    "partner_table_sha256": "681c0b921564964edd05b3fcfcd04260784908d725593bdfcc722cd2c05fa2da"
+  },
+  "status": "V19_REFERENCE_KERNEL_JUN_CONFIRMATION_FAIL",
+  "targets": [
+    "ATF1",
+    "ATF2",
+    "ATF3",
+    "ATF4",
+    "ATF5",
+    "ATF6",
+    "ATF6B",
+    "ATF7",
+    "BACH1",
+    "BACH2",
+    "BATF",
+    "BATF2",
+    "BATF3",
+    "CEBPA",
+    "CEBPB",
+    "CEBPD",
+    "CEBPE",
+    "CREB3",
+    "CREB3L1",
+    "CREB3L2",
+    "CREB3L3",
+    "CREB3L4",
+    "CREB5",
+    "CREBL2",
+    "CREBRF",
+    "CREBZF",
+    "CREM",
+    "DBP",
+    "DDIT3",
+    "FOS",
+    "FOSB",
+    "FOSL1",
+    "FOSL2",
+    "HLF",
+    "JDP2",
+    "JUN",
+    "JUNB",
+    "JUND",
+    "MAF",
+    "MAFA",
+    "MAFB",
+    "MAFF",
+    "MAFG",
+    "MAFK",
+    "NFE2",
+    "NFE2L1",
+    "NFE2L2",
+    "NFE2L3",
+    "NFIL3",
+    "NRL",
+    "TEF",
+    "XBP1"
+  ]
+}
