@@ -182,7 +182,7 @@ def main():
     # exact ACST operational reproduction is recomputed here on the same 1,912 mutations.
     reproduction = {
         "v29_acst_operational_macro": abs(own_base_macro - hist_acst) < 1e-12,
-        "v29_consensus_artifact_present": np.isfinite(hist_cons),
+        "v29_consensus_artifact_present": bool(np.isfinite(hist_cons)),
         "v29_historical_wins": hist_wins == 29,
     }
     wins = int(np.sum(delta > 0))
