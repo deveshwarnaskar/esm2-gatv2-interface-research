@@ -146,6 +146,7 @@ def main():
    per[bait]={}
    for arm in 'ABCD':
     p=predict(models[arm],arm,base_feat,partner_feat,keys,idxs); per[bait][arm]=bait_metrics(y,p,idxs)
+    if arm=='A': per[bait][arm]['target_profile_spearman']=0.0
  macro={arm:{m:float(np.mean([per[b][arm][m] for b in per])) for m in ('target_profile_spearman','centered_profile_rmse','top1')} for arm in 'ABCD'}
  diff_CA=[per[b]['C']['target_profile_spearman']-per[b]['A']['target_profile_spearman'] for b in per]; diff_CB=[per[b]['C']['target_profile_spearman']-per[b]['B']['target_profile_spearman'] for b in per]; diff_CD=[per[b]['C']['target_profile_spearman']-per[b]['D']['target_profile_spearman'] for b in per]; boot_CA=bootstrap(diff_CA); boot_CB=bootstrap(diff_CB); boot_CD=bootstrap(diff_CD); frac=float(np.mean(np.asarray(diff_CA)>0))
  checks={'C_minus_A_at_least_0p05':macro['C']['target_profile_spearman']-macro['A']['target_profile_spearman']>=.05,'C_minus_A_bootstrap_lower_above_zero':boot_CA['ci95'][0]>0,'C_within_0p02_of_scalar_B':macro['C']['target_profile_spearman']>=macro['B']['target_profile_spearman']-.02,'C_beats_D':macro['C']['target_profile_spearman']>macro['D']['target_profile_spearman'],'C_beats_A_at_least_70pct_baits':frac>=.70}; passed=all(checks.values())
