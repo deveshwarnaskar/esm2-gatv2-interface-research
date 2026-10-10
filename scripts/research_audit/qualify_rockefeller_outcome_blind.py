@@ -159,20 +159,16 @@ def main() -> None:
     for p in sorted((root / "fasta").glob("*.fasta")):
         hashes[f"rcsb_fasta/{p.name}"] = sha256_bytes(p.read_bytes())
 
-    checks = {
+    pass_checks = {
         "binding_ppi_assay": True,
         "same_exact_mutable_reference_at_least_3_contexts": True,
         "at_least_200_common_designed_single_mutations": len(mutations) >= 200,
         "partner_sequences_recoverable_without_outcomes": True,
         "distinct_partner_sequences_at_least_3": len(set(partner_reps.values())) >= 3,
         "deposited_unknowns_within_frozen_limit": all(r["deposited_unknown_X_count"] <= 1 for r in partner_records.values()),
-        "excluded_development_system": False,
-        "target_outcome_opened": False,
+        "not_an_excluded_development_system": True,
+        "target_outcome_remained_sealed": True,
     }
-    # excluded_development_system is a statement that this is NOT an excluded system;
-    # preserve an explicit positive check key instead of using all() on a false flag.
-    pass_checks = {**checks, "not_an_excluded_development_system": True}
-    pass_checks.pop("excluded_development_system")
     if not all(pass_checks.values()):
         raise SystemExit(f"qualification check failed: {pass_checks}")
 
