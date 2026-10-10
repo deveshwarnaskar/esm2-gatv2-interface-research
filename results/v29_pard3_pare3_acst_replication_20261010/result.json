@@ -1,0 +1,7714 @@
+{
+  "analysis": "V29 ParE3/ParD3 ACST independent replication",
+  "bootstrap": {
+    "ACST": {
+      "ci95": [
+        0.33207678686940534,
+        0.539294269034418
+      ],
+      "mean": 0.43286267484192514,
+      "repeats": 20000,
+      "seed": 20261010,
+      "unit": "held_out_background"
+    },
+    "ACST_minus_CONSENSUS": {
+      "ci95": [
+        0.007623898334951683,
+        0.04592198776457275
+      ],
+      "mean": 0.02839298335234998,
+      "repeats": 20000,
+      "seed": 20261010,
+      "unit": "held_out_background"
+    },
+    "CONSENSUS": {
+      "ci95": [
+        0.29736422778665933,
+        0.514335689983931
+      ],
+      "mean": 0.4044696914895752,
+      "repeats": 20000,
+      "seed": 20261010,
+      "unit": "held_out_background"
+    }
+  },
+  "cohort": {
+    "calibration_per_context": 19,
+    "contexts": [
+      "A16K",
+      "A80K",
+      "A80L",
+      "A80R",
+      "D60I",
+      "E26R",
+      "E61A",
+      "E61Q",
+      "E61R",
+      "E79H",
+      "E79K",
+      "E79R",
+      "F73A",
+      "F73K",
+      "F73L",
+      "G62A",
+      "G62D",
+      "G62L",
+      "G62Y",
+      "G66A",
+      "G66D",
+      "I33V",
+      "K44R",
+      "K63D",
+      "K63L",
+      "R77F",
+      "R77L",
+      "R81A",
+      "R81D",
+      "V17F",
+      "V71F",
+      "W41L",
+      "W59A",
+      "W59L",
+      "W59T",
+      "W59V"
+    ],
+    "evaluation_per_context": 1912,
+    "n_common_canonical_substitutions": 1931,
+    "n_contexts": 36,
+    "n_positions": 102
+  },
+  "contexts_ACST_beats_CONSENSUS": 29,
+  "criteria": {
+    "ACST_beats_consensus_at_least_22_of_36": true,
+    "ACST_minus_CONSENSUS_lower_gt_0": true,
+    "ACST_positive_lower_gt_0": true,
+    "exactly_1912_evaluation_each": true,
+    "exactly_19_calibration_each": true,
+    "protected_holdout_sealed": true,
+    "source_and_cohort_invariants": true,
+    "zero_calibration_evaluation_overlap": true
+  },
+  "folds": {
+    "A16K": {
+      "ACST": {
+        "centered_rmse": 0.1443138016279964,
+        "spearman": 0.4849357932981511,
+        "top50_overlap": 0.0
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.2840407792768699,
+        "spearman": 0.5459008449085778,
+        "top50_overlap": 0.08
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        },
+        {
+          "mut": "E",
+          "position_1based": 15,
+          "source_id": "I15E",
+          "wt": "I"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.4304378159286464,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.4141656285547881,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.40487466713198067,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.4002922965558207,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.38315744416695513,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.35969942419965967,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.32504508922630243,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3123090618859315,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.30542445615925257,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.2939031206273351,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.2778253259640134,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.2724592193491445,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.25847837329524065,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.24618101620340097,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.2355599166020275,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "A80K": {
+      "ACST": {
+        "centered_rmse": 0.1997849969971618,
+        "spearman": 0.1480194113148114,
+        "top50_overlap": 0.2
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.3842258238108231,
+        "spearman": 0.030625673645606154,
+        "top50_overlap": 0.06
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        },
+        {
+          "mut": "E",
+          "position_1based": 15,
+          "source_id": "I15E",
+          "wt": "I"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.43947574245706067,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.4279124492134336,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.41898139843666043,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.4148584500540251,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.3933164143408482,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3614452478219852,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3363379576489986,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.32266452136589996,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.31550871571119166,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.29708214165297253,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.29565912688684337,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.27461027442679564,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.265704220093651,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.25430914785012554,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.24265968263156953,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "A80L": {
+      "ACST": {
+        "centered_rmse": 0.29081476429214254,
+        "spearman": 0.2672163901288314,
+        "top50_overlap": 0.04
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.36545200232341385,
+        "spearman": 0.48029245614881244,
+        "top50_overlap": 0.12
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        },
+        {
+          "mut": "D",
+          "position_1based": 9,
+          "source_id": "T9D",
+          "wt": "T"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.4339635868684404,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.4210908434284725,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.4063509391919294,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.4024304219818081,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.3854240281678922,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3547069464786679,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.32988014044907266,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3055578454591575,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.29271245556929215,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.2919391140199086,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.27810446733074234,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.26961228325256575,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.25627169189785376,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.233693627052907,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.22205652347309252,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "A80R": {
+      "ACST": {
+        "centered_rmse": 0.5256984560433597,
+        "spearman": 0.32217034664081934,
+        "top50_overlap": 0.06
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.5290013676907043,
+        "spearman": 0.3937894373536372,
+        "top50_overlap": 0.04
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.43597796013328505,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.4227160031042994,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.410023182564504,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.40539788875276883,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.39402051913719577,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3617849340196557,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.33260846838409136,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3291351597162303,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.3085692225230369,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.2968389363742595,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.285233609095252,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.27267497356396486,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.26535195947312357,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.26060946875196905,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.2517091241259229,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "D60I": {
+      "ACST": {
+        "centered_rmse": 0.19638356900139842,
+        "spearman": 0.24544185436563346,
+        "top50_overlap": 0.14
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.34465754091357803,
+        "spearman": 0.19655523162702931,
+        "top50_overlap": 0.04
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.4372891613103934,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.42350079187991163,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.41420963945172257,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.40994306115347834,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.3876658505333061,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.354404174057577,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.32802107893796584,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3203231518908743,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.31122931400618764,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.30030519010579976,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.2899368571868452,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.26867265562585674,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.25734651018082005,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.24812282439493047,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.23552096989836951,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "E26R": {
+      "ACST": {
+        "centered_rmse": 0.20134547604546418,
+        "spearman": 0.3347053838348965,
+        "top50_overlap": 0.32
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.3393344196968367,
+        "spearman": 0.26443319719778735,
+        "top50_overlap": 0.14
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        },
+        {
+          "mut": "M",
+          "position_1based": 89,
+          "source_id": "V89M",
+          "wt": "V"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.4332715439589372,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.4199798604788877,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.41231453717733424,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.4081206004722807,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.38735740391818735,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3569687836476072,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3304218681565064,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3206899234266733,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.3190392712033581,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.3019488536609683,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.29153896887995173,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.2742542586424268,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.26372795789618236,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.2619170412682867,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.24978465151219928,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "E61A": {
+      "ACST": {
+        "centered_rmse": 0.20919537883444694,
+        "spearman": 0.23580835544781847,
+        "top50_overlap": 0.06
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.36677874568861574,
+        "spearman": 0.18107388908642105,
+        "top50_overlap": 0.06
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        },
+        {
+          "mut": "M",
+          "position_1based": 89,
+          "source_id": "V89M",
+          "wt": "V"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.4378720998268799,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.4229225149444334,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.4150373609788433,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.4108267261654087,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.3893379685928124,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3604727229273436,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3336832505163216,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3148130437484881,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.31443864985206027,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.3001499029757654,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.2894643697150827,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.27671037982443836,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.26265608636419285,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.25289185363141053,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.24023297804417706,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "E61Q": {
+      "ACST": {
+        "centered_rmse": 0.2355178719711644,
+        "spearman": 0.13265468187621296,
+        "top50_overlap": 0.1
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.38777001942217854,
+        "spearman": 0.08182907295984866,
+        "top50_overlap": 0.04
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.44272237629758043,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.427984291468232,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.41784587026545705,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.4135318844707254,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.3972953726739478,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3612268149700598,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.33733149313562283,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3309355322486337,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.3237039496478852,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.30544059665356615,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.2938701773493748,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.2726311772660403,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.26837106072792777,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.2627049813874403,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.25687780519441855,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "E61R": {
+      "ACST": {
+        "centered_rmse": 0.1996515035861845,
+        "spearman": 0.28369941045943686,
+        "top50_overlap": 0.16
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.33909363241844914,
+        "spearman": 0.2450789125024521,
+        "top50_overlap": 0.04
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        },
+        {
+          "mut": "M",
+          "position_1based": 89,
+          "source_id": "V89M",
+          "wt": "V"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.4361200707369545,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.42190336040727017,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.41298250075353793,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.4087376738675844,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.3932794462155364,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.35658477017274753,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3291940343537344,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3191723514806886,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.31694798437801414,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.29740049597328544,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.2892427679592855,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.27343983519055026,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.2626247509846431,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.25490140795899,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.24241696967977377,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "E79H": {
+      "ACST": {
+        "centered_rmse": 0.23222945317782925,
+        "spearman": 0.7395988452293363,
+        "top50_overlap": 0.12
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.2341434543778257,
+        "spearman": 0.7658075167262158,
+        "top50_overlap": 0.22
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        },
+        {
+          "mut": "E",
+          "position_1based": 15,
+          "source_id": "I15E",
+          "wt": "I"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.424022014664207,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.4084802987266091,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.3982389128698063,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.39364671674921614,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.3814016618752364,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.34373613799841174,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3149042722156547,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.30096229207807884,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.2862989020271459,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.2824194947277543,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.253509871998126,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.24149107325042501,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.22658039283855133,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.21562480887045746,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.20318343009105636,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "E79K": {
+      "ACST": {
+        "centered_rmse": 0.25201187358248905,
+        "spearman": 0.44235840892091305,
+        "top50_overlap": 0.18
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.3240952616512481,
+        "spearman": 0.44380421567153794,
+        "top50_overlap": 0.04
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        },
+        {
+          "mut": "M",
+          "position_1based": 89,
+          "source_id": "V89M",
+          "wt": "V"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.43101997428576067,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.4166565993406851,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.40733969547276216,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.40298844366476744,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.389739134341135,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.34919787169796007,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3284329789042408,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.326493720737564,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.317865093235424,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.3008031223491795,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.29049679961678326,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.2785886607738256,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.27377468253616744,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.26843269944973125,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        },
+        {
+          "inner_macro_spearman": 0.26015202788365815,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "E79R": {
+      "ACST": {
+        "centered_rmse": 0.22250734499153912,
+        "spearman": 0.20385738355482597,
+        "top50_overlap": 0.1
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.3655271368591436,
+        "spearman": 0.15959368874131769,
+        "top50_overlap": 0.0
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.43918200610129937,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.4239616353810732,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.41522323020911406,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.41103092720340345,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.39345082174750756,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.35619692216920107,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3326383495426472,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.32302663872742227,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.32285813789021167,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.30205703294831004,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.2920173052661248,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.2733615267119605,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.26570861748488384,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.2614737969951432,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.2527615626997486,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "F73A": {
+      "ACST": {
+        "centered_rmse": 0.23423428507935729,
+        "spearman": 0.2330248861132496,
+        "top50_overlap": 0.1
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.35899280473155337,
+        "spearman": 0.2647111372515214,
+        "top50_overlap": 0.02
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        },
+        {
+          "mut": "M",
+          "position_1based": 89,
+          "source_id": "V89M",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.4346852698988914,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.421080032543491,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.4115602754174582,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.4082752528307064,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.38543503108833066,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.34937082962171667,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3246718885494212,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.304048480613184,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.3004229177492277,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.27283734834747203,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.27117364458025534,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.2653699263889539,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.24786839262039903,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.2402159059694299,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.22763365473680716,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "F73K": {
+      "ACST": {
+        "centered_rmse": 0.3550456893122059,
+        "spearman": 0.8778730442489182,
+        "top50_overlap": 0.12
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.4283176970574677,
+        "spearman": 0.8701435638877852,
+        "top50_overlap": 0.18
+      },
+      "calibration_mutations": [
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        },
+        {
+          "mut": "D",
+          "position_1based": 9,
+          "source_id": "T9D",
+          "wt": "T"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        },
+        {
+          "mut": "E",
+          "position_1based": 15,
+          "source_id": "I15E",
+          "wt": "I"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.4212308562103231,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.4104024564178926,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.3957220638958687,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.3909782038613515,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.3853492320987439,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3485095077757812,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3332383730343471,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.31514943350916086,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.3127528426320743,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.27719182595873326,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.26904187854454076,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.2671492257400404,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.25375937706990087,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.24205597416829872,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        },
+        {
+          "inner_macro_spearman": 0.23827520559930376,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "F73L": {
+      "ACST": {
+        "centered_rmse": 0.21305970319174072,
+        "spearman": 0.19585410747603924,
+        "top50_overlap": 0.22
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.3731348577853227,
+        "spearman": 0.14069111436043386,
+        "top50_overlap": 0.04
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.4406218844255149,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.4247011150706314,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.4159200784686994,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.41176451741320685,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.39092032099010626,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.36465272295955065,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.333839952871644,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3234461979898814,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.31039475361329216,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.3010369857283167,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.284649060522102,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.2709790041120962,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.263005276428509,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.23825265960658745,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.2270301278120359,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "G62A": {
+      "ACST": {
+        "centered_rmse": 0.2205297881701674,
+        "spearman": 0.5941379124966801,
+        "top50_overlap": 0.06
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.25516718973523234,
+        "spearman": 0.648356190983491,
+        "top50_overlap": 0.12
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.42870315660521474,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.41148054494451464,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.4017327308754141,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.3970713504375231,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.37642999550024375,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.34623274614088395,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3142028706310645,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.29380451211247893,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.2826216801046939,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.2742906080849243,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.25748191376834634,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.2511696762202684,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.24092250492131073,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.21731910695165985,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.2054496384088352,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "G62D": {
+      "ACST": {
+        "centered_rmse": 0.43964558180994223,
+        "spearman": 0.9648711498272292,
+        "top50_overlap": 0.26
+      },
+      "CONSENSUS": {
+        "centered_rmse": 1.0388607636025955,
+        "spearman": 0.9390111897039829,
+        "top50_overlap": 0.26
+      },
+      "calibration_mutations": [
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "K",
+          "position_1based": 30,
+          "source_id": "D30K",
+          "wt": "D"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        },
+        {
+          "mut": "L",
+          "position_1based": 30,
+          "source_id": "D30L",
+          "wt": "D"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.4133209407073123,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.4046378549417162,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.3945867432112508,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.39061261082973825,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.37686502737584626,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3519991961606693,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3322276498592919,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3087855163501335,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.2983535839366157,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.29793536431154194,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.25512613712134197,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.24995312983490794,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.24154189623117794,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.2278357281789032,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        },
+        {
+          "inner_macro_spearman": 0.22782807604419456,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "G62L": {
+      "ACST": {
+        "centered_rmse": 1.1871860957368747,
+        "spearman": 0.959707295053679,
+        "top50_overlap": 0.28
+      },
+      "CONSENSUS": {
+        "centered_rmse": 1.5634156454573056,
+        "spearman": 0.9212907056423698,
+        "top50_overlap": 0.22
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "E",
+          "position_1based": 15,
+          "source_id": "I15E",
+          "wt": "I"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.4262860400072798,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.4000420090192672,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.39558726049885334,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.39124072952571914,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.38213494360202876,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3736792963419423,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3365718818516267,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3094928390525039,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.3064283881953527,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.29283377572277475,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.28998327993139567,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.26244798305780104,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.2545114199495908,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.24633722657516455,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.24338199543040667,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "G62Y": {
+      "ACST": {
+        "centered_rmse": 0.6742331609539227,
+        "spearman": 0.9512436646123199,
+        "top50_overlap": 0.26
+      },
+      "CONSENSUS": {
+        "centered_rmse": 1.28182392467428,
+        "spearman": 0.9136907400757253,
+        "top50_overlap": 0.2
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "D",
+          "position_1based": 9,
+          "source_id": "T9D",
+          "wt": "T"
+        },
+        {
+          "mut": "Q",
+          "position_1based": 30,
+          "source_id": "D30Q",
+          "wt": "D"
+        },
+        {
+          "mut": "M",
+          "position_1based": 89,
+          "source_id": "V89M",
+          "wt": "V"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.4177398640444784,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.3977058723265002,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.3959444426717611,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.3918228146984397,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.37522850459660256,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.35195681773679777,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.33145553169594427,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.32064839329429384,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.3081289988719807,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.28905104799970976,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.2779800220761116,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.27380885302615743,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.26418373465340483,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.23256207404018714,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.2207385399862455,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "G66A": {
+      "ACST": {
+        "centered_rmse": 0.20814448324359605,
+        "spearman": 0.26427296555941,
+        "top50_overlap": 0.1
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.3595866731559693,
+        "spearman": 0.17222664317165742,
+        "top50_overlap": 0.06
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.43665879234145694,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.4221665770559244,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.4146325266911025,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.4106407723218141,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.3889927981273691,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.357340900734379,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.33130164821511426,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3226495207234249,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.3184368345887111,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.30706877317453785,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.2907397573340784,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.27247554403072266,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.2625618465456161,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.26011021688409447,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.24837949574925533,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "G66D": {
+      "ACST": {
+        "centered_rmse": 0.21836845808409333,
+        "spearman": 0.21878869853216573,
+        "top50_overlap": 0.1
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.3558058704132466,
+        "spearman": 0.1607334189328153,
+        "top50_overlap": 0.04
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        },
+        {
+          "mut": "M",
+          "position_1based": 89,
+          "source_id": "V89M",
+          "wt": "V"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.43627803856424446,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.42278073779083697,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.4146664891549437,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.4105725003568757,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.3897793320466559,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3577956982824505,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3290067751104936,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.32151576835289736,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.3206548848775566,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.3041748088453677,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.29236718155676084,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.27350441615061977,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.25905016983113033,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.25899665271309236,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.24664470388947524,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "I33V": {
+      "ACST": {
+        "centered_rmse": 0.2422353053558861,
+        "spearman": 0.14385734077236736,
+        "top50_overlap": 0.1
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.38889708591539957,
+        "spearman": 0.08613783308474583,
+        "top50_overlap": 0.08
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        },
+        {
+          "mut": "M",
+          "position_1based": 89,
+          "source_id": "V89M",
+          "wt": "V"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.4391732889668871,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.4264522313667337,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.41767772495136046,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.41350653270018767,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.3917036370524212,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3689064808431586,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.33441453301421153,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3154738254929107,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.31371233099248225,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.30553785709423015,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.2919311465840718,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.2751433399862149,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.2645210959712411,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.2508797062120227,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.23902531576352157,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "K44R": {
+      "ACST": {
+        "centered_rmse": 0.20195882332306306,
+        "spearman": 0.1813004352524588,
+        "top50_overlap": 0.1
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.36778497932698945,
+        "spearman": 0.13038090235820926,
+        "top50_overlap": 0.04
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        },
+        {
+          "mut": "D",
+          "position_1based": 9,
+          "source_id": "T9D",
+          "wt": "T"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.43909848813977215,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.4249427220159184,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.416850934906571,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.41238281100621843,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.3929062811007768,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3661109116561147,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.335977248890852,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3182552165280392,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.31738038186069606,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.3009766277824558,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.29049527034745,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.277195250174113,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.26481279650590306,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.2540048599921404,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.24200093288225247,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "K63D": {
+      "ACST": {
+        "centered_rmse": 0.2863109106725094,
+        "spearman": 0.8952207440783573,
+        "top50_overlap": 0.22
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.3655057245267084,
+        "spearman": 0.8729165178708663,
+        "top50_overlap": 0.18
+      },
+      "calibration_mutations": [
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        },
+        {
+          "mut": "D",
+          "position_1based": 9,
+          "source_id": "T9D",
+          "wt": "T"
+        },
+        {
+          "mut": "M",
+          "position_1based": 89,
+          "source_id": "V89M",
+          "wt": "V"
+        },
+        {
+          "mut": "E",
+          "position_1based": 15,
+          "source_id": "I15E",
+          "wt": "I"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.41779403638847634,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.40734077533498037,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.39625829546513874,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.3913129682613856,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.3721092683044762,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.34888973047562666,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.34138390819479264,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3150726830929604,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.2996514684971255,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.28609887092995906,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.281054411246407,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.26936278553847115,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.2596658079882554,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.24350342977508813,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.23271353453877838,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "K63L": {
+      "ACST": {
+        "centered_rmse": 0.18755036365723418,
+        "spearman": 0.2772326650087239,
+        "top50_overlap": 0.04
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.33106776655406367,
+        "spearman": 0.23740178571578785,
+        "top50_overlap": 0.02
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.43623437235010837,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.4212769244127834,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.41298867791859417,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.40884344248453913,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.38513509004978874,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.35652174516586527,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.34590439214437274,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.32179220896042904,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.304609240236152,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.3006758228050883,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.2946512285705272,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.28723868426324456,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.27235381071896325,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.24150035874111814,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.22841992775274897,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "R77F": {
+      "ACST": {
+        "centered_rmse": 0.2027489159497775,
+        "spearman": 0.24538530151773788,
+        "top50_overlap": 0.14
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.3501099760001712,
+        "spearman": 0.19023212501924391,
+        "top50_overlap": 0.04
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.43949664886428974,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.423511759385382,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.41432527614049997,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.4102526113225459,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.39338514419875986,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3602615631424357,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.33809802485754326,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3306774796124527,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.3038558169084764,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.30164415779508263,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.2910668330562583,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.27501892970509134,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.26217306019257014,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.2391412133556438,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.22662494168002117,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "R77L": {
+      "ACST": {
+        "centered_rmse": 0.23664912300253665,
+        "spearman": 0.16460158325518465,
+        "top50_overlap": 0.04
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.3937640410472945,
+        "spearman": 0.08424992662173131,
+        "top50_overlap": 0.04
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.4403150360457198,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.42452176572616723,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.4172912391487526,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.4132284577556474,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.3949798851639053,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3654979937315143,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3329306790608759,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.31714640286787493,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.31554269171316474,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.2987562348572408,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.28458695448949445,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.2715790477638402,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.26264254798710873,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.2617169469441,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.2512752224390721,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "R81A": {
+      "ACST": {
+        "centered_rmse": 0.18297743519755494,
+        "spearman": 0.2133933721161013,
+        "top50_overlap": 0.12
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.36047157115325856,
+        "spearman": 0.1284910936895705,
+        "top50_overlap": 0.0
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        },
+        {
+          "mut": "E",
+          "position_1based": 15,
+          "source_id": "I15E",
+          "wt": "I"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.4377500572472902,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.42415831848844876,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.41624999415738856,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.41214818458657854,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.39437596857638313,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3622465712673725,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.33614103919395444,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3226239284548424,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.30623432113574806,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.30491993849766014,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.2830374183765982,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.28248184165081625,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.26653192970132955,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.23892753086740284,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.22691040442234098,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "R81D": {
+      "ACST": {
+        "centered_rmse": 0.23186354579773774,
+        "spearman": 0.12609208105652508,
+        "top50_overlap": 0.22
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.39882118278976725,
+        "spearman": 0.023625254792975316,
+        "top50_overlap": 0.02
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.4420457754423215,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.42642943614485856,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.4191347728150622,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.41509331648119757,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.3905889546121097,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.37051403736687133,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.33768376562654123,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3295646710261704,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.3062048133549439,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.29593415423113506,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.29285824501313235,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.27839675059368735,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.2621679286029417,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.2295939589594859,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.2183741629466901,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "V17F": {
+      "ACST": {
+        "centered_rmse": 0.32601406137549693,
+        "spearman": 0.08553095051817573,
+        "top50_overlap": 0.2
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.4294768579083516,
+        "spearman": 0.05093347324593627,
+        "top50_overlap": 0.04
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.444038579274836,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.43015675415829707,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.4186164030448959,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.41432051356306615,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.40070919037594827,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3691769511345541,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3393840476110628,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3284167736132891,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.32266169184729665,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.30411522016951215,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.29436692162168665,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.2736847552011924,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.2644211092647546,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.2559122805440074,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.24208043085249734,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "V71F": {
+      "ACST": {
+        "centered_rmse": 0.20235758160551673,
+        "spearman": 0.24059435801897558,
+        "top50_overlap": 0.18
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.3552289810658833,
+        "spearman": 0.19194033828886622,
+        "top50_overlap": 0.08
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.43833927927183935,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.4243003643445313,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.4145328963416005,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.410301950259174,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.3902975597645402,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3609411130540777,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.33304646334472093,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3252991040165633,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.32145158956363523,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.30531292775392177,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.28864390418516095,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.27015774694482086,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.26881891561788035,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.257475755929464,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        },
+        {
+          "inner_macro_spearman": 0.25567951807005407,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "W41L": {
+      "ACST": {
+        "centered_rmse": 0.2922603471770689,
+        "spearman": 0.10444379989965623,
+        "top50_overlap": 0.16
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.4245089658723597,
+        "spearman": 0.053786465792562424,
+        "top50_overlap": 0.04
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        },
+        {
+          "mut": "M",
+          "position_1based": 89,
+          "source_id": "V89M",
+          "wt": "V"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.44049212810290655,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.4287322084550937,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.4187340723664443,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.41440393994599883,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.39657634743384085,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3684108475805783,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3518522208059117,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.326729056731896,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.321513885031986,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.3124776342888462,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.30389658174399803,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.27924014927746504,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.2652394708414571,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.2606982603554066,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.24858717643048836,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "W59A": {
+      "ACST": {
+        "centered_rmse": 0.48103729852048505,
+        "spearman": 0.9612003221704546,
+        "top50_overlap": 0.22
+      },
+      "CONSENSUS": {
+        "centered_rmse": 1.1345448628295853,
+        "spearman": 0.9231912991988529,
+        "top50_overlap": 0.16
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "M",
+          "position_1based": 89,
+          "source_id": "V89M",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "K",
+          "position_1based": 19,
+          "source_id": "V19K",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.40891513071856245,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.39795190663330454,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.39409646472126936,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.3902041366975327,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.36058769261787244,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3437754291886633,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3242468003825952,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.32226334821084585,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.3046658804932901,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.29059596721724307,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.25955846060930415,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.24835139034232437,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.240494486729968,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        },
+        {
+          "inner_macro_spearman": 0.2383895790234177,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.22062099623577489,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "W59L": {
+      "ACST": {
+        "centered_rmse": 0.42742464159602744,
+        "spearman": 0.9406576242106193,
+        "top50_overlap": 0.26
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.5612210928384,
+        "spearman": 0.9197290274439135,
+        "top50_overlap": 0.08
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "M",
+          "position_1based": 89,
+          "source_id": "V89M",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 9,
+          "source_id": "T9D",
+          "wt": "T"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        },
+        {
+          "mut": "K",
+          "position_1based": 19,
+          "source_id": "V19K",
+          "wt": "V"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.4126898308199654,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.39788813702917175,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.3943137613511452,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.38987600166558845,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.3682471799545327,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3435738520956831,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.31397863904410855,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.31080324604159626,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.3012132764850631,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.2769156191292317,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.2703244448069895,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.26073300498971924,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        },
+        {
+          "inner_macro_spearman": 0.24975806487764426,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.23375286741617518,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.22009285365122083,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "W59T": {
+      "ACST": {
+        "centered_rmse": 1.0583058633562825,
+        "spearman": 0.9662337625504667,
+        "top50_overlap": 0.26
+      },
+      "CONSENSUS": {
+        "centered_rmse": 1.4983926196933506,
+        "spearman": 0.9305042068290286,
+        "top50_overlap": 0.14
+      },
+      "calibration_mutations": [
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "K",
+          "position_1based": 22,
+          "source_id": "G22K",
+          "wt": "G"
+        },
+        {
+          "mut": "D",
+          "position_1based": 9,
+          "source_id": "T9D",
+          "wt": "T"
+        },
+        {
+          "mut": "D",
+          "position_1based": 11,
+          "source_id": "K11D",
+          "wt": "K"
+        },
+        {
+          "mut": "M",
+          "position_1based": 89,
+          "source_id": "V89M",
+          "wt": "V"
+        },
+        {
+          "mut": "Q",
+          "position_1based": 30,
+          "source_id": "D30Q",
+          "wt": "D"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.41176353737018534,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.3996047083784058,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.39490130626603753,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.3904412053765338,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.36416198932346333,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3328733425219217,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3278944559080564,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.30387257554604113,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.29033859134049983,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.2878586774313637,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.2803829815160457,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.25588145220673564,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.24224629401035672,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.23890020135238937,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.23288139820087142,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    },
+    "W59V": {
+      "ACST": {
+        "centered_rmse": 0.3408150850125794,
+        "spearman": 0.9370719648921236,
+        "top50_overlap": 0.26
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.6771791213189259,
+        "spearman": 0.9177498030933906,
+        "top50_overlap": 0.14
+      },
+      "calibration_mutations": [
+        {
+          "mut": "W",
+          "position_1based": 15,
+          "source_id": "I15W",
+          "wt": "I"
+        },
+        {
+          "mut": "W",
+          "position_1based": 60,
+          "source_id": "A60W",
+          "wt": "A"
+        },
+        {
+          "mut": "D",
+          "position_1based": 15,
+          "source_id": "I15D",
+          "wt": "I"
+        },
+        {
+          "mut": "K",
+          "position_1based": 33,
+          "source_id": "Y33K",
+          "wt": "Y"
+        },
+        {
+          "mut": "I",
+          "position_1based": 30,
+          "source_id": "D30I",
+          "wt": "D"
+        },
+        {
+          "mut": "D",
+          "position_1based": 19,
+          "source_id": "V19D",
+          "wt": "V"
+        },
+        {
+          "mut": "R",
+          "position_1based": 33,
+          "source_id": "Y33R",
+          "wt": "Y"
+        },
+        {
+          "mut": "N",
+          "position_1based": 19,
+          "source_id": "V19N",
+          "wt": "V"
+        },
+        {
+          "mut": "A",
+          "position_1based": 15,
+          "source_id": "I15A",
+          "wt": "I"
+        },
+        {
+          "mut": "I",
+          "position_1based": 60,
+          "source_id": "A60I",
+          "wt": "A"
+        },
+        {
+          "mut": "K",
+          "position_1based": 89,
+          "source_id": "V89K",
+          "wt": "V"
+        },
+        {
+          "mut": "W",
+          "position_1based": 89,
+          "source_id": "V89W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 56,
+          "source_id": "I56Y",
+          "wt": "I"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 60,
+          "source_id": "A60Y",
+          "wt": "A"
+        },
+        {
+          "mut": "M",
+          "position_1based": 89,
+          "source_id": "V89M",
+          "wt": "V"
+        },
+        {
+          "mut": "D",
+          "position_1based": 8,
+          "source_id": "P8D",
+          "wt": "P"
+        },
+        {
+          "mut": "D",
+          "position_1based": 9,
+          "source_id": "T9D",
+          "wt": "T"
+        },
+        {
+          "mut": "W",
+          "position_1based": 19,
+          "source_id": "V19W",
+          "wt": "V"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 15,
+          "source_id": "I15Y",
+          "wt": "I"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.4169106351739118,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.401468565380303,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.3951165156691542,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.3903121199762702,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.3677273799984617,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3318178893593066,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.3172201688617755,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.29487245410360297,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.294539895487084,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.27546416423076714,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.2666857506418768,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.24601361980306077,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.24020522624736326,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.22871519097433465,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        },
+        {
+          "inner_macro_spearman": 0.21730760199216606,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 1912
+    }
+  },
+  "macro": {
+    "ACST": {
+      "centered_rmse": 0.32112252881480097,
+      "spearman": 0.43286267484192514,
+      "top50_overlap": 0.15277777777777776
+    },
+    "ACST_minus_CONSENSUS_spearman": 0.02839298335234998,
+    "CONSENSUS": {
+      "centered_rmse": 0.508783345543977,
+      "spearman": 0.4044696914895752,
+      "top50_overlap": 0.08666666666666668
+    }
+  },
+  "novelty_claim": "NONE",
+  "passed": true,
+  "protected_holdout_opened": false,
+  "schema_version": 1,
+  "source": {
+    "commit": "4a03f7a105a2606e812dd8a4fa88272519ddab86",
+    "repository": "ddingding/coevolution_mechanism",
+    "semantic": "mean posterior growth rate relative to the antitoxin single mutant in that sample",
+    "subdir": "data/2bayesian_inference_output/toxin_singles_in_at_bgs/high_antitoxin",
+    "value_column": "mean_fit"
+  },
+  "status": "V29_PARDE3_ACST_REPLICATION_PASS"
+}
