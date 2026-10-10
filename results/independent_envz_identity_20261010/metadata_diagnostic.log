@@ -1,0 +1,83 @@
+{
+  "architecture_scores_computed": false,
+  "assay_files_all_match_frozen_hashes": true,
+  "assay_identity_metadata": {
+    "S07": {
+      "missing_mapping_indices": [
+        114,
+        499,
+        708,
+        767,
+        771,
+        791,
+        825,
+        831,
+        833,
+        870,
+        965,
+        978,
+        1047,
+        1051,
+        1063,
+        1065,
+        1068,
+        1103,
+        1194
+      ],
+      "named_index_is_contiguous_serial": false,
+      "rows": 1182,
+      "sha256": "6d445ffef97dbff762c16baa868a87073d1ce662a7df4682cf973f6b03a05412",
+      "unnamed_equals_named": false,
+      "unnamed_serial_present": true
+    },
+    "S08": {
+      "missing_mapping_indices": [],
+      "named_index_is_contiguous_serial": true,
+      "rows": 1201,
+      "sha256": "60b9f66875a19323bad0d6191f141d4ccc05ecdc33e0af4032a2f12415796912",
+      "unnamed_equals_named": null,
+      "unnamed_serial_present": false
+    },
+    "S09": {
+      "missing_mapping_indices": [],
+      "named_index_is_contiguous_serial": true,
+      "rows": 1201,
+      "sha256": "26ce0e5451bc7456562f2bc58f4b7612aa1fbbe355ba0a0b9cf0edce459fc32f",
+      "unnamed_equals_named": null,
+      "unnamed_serial_present": false
+    }
+  },
+  "author_commit": "a78399cb50b44e9432c05757392d110845b579aa",
+  "bootstrap_cis": null,
+  "common_canonical_single_substitutions": 1121,
+  "common_mapping_indices": 1182,
+  "complete_19_substitution_positions": 48,
+  "expected_archive_sha256": "d8daf78ac4ce3b8d29654bfa53338034f3cf0b654dff348a6419f496ef28d45b",
+  "genuine_partners": 3,
+  "hyperparameter_selection_identifiable": false,
+  "incomplete_positions": 12,
+  "index_provenance": {
+    "article_doi": "10.1073/pnas.2221163120",
+    "fitting_notebook_emits_original_ind": true,
+    "pmcid": "PMC10160972"
+  },
+  "inner_training_siblings": 1,
+  "mapping_classes": {
+    "canonical_single": 1140,
+    "stop_single": 60,
+    "wildtype": 1
+  },
+  "mapping_git_blob": "7af83b1ff57f2bc02ff3b0786a0d84a706e00e8e",
+  "mapping_sha256": "c4a0a747068b54fbc49a5b238bd6e7358ce246ec71f376d85807ee88b7b508cc",
+  "observed_archive_sha256": "6d959dabba8004df15834df77bfcc21081ed7daf8af475b86a8807eaae82512a",
+  "partner_labels_verified_separately_in_article": true,
+  "provenance_caution": "Author identity map exists. Index coverage does not by itself prove that every published assay index retained original identity; inspect notebook and supplement label provenance.",
+  "qualification_diagnostic_only": true,
+  "reason": "P-2=1 source in inner validation: normalized source weight is always 1. Strict archive mismatch, if present, also aborts original frozen source admission.",
+  "source_urls": {
+    "author_mapping": "https://raw.githubusercontent.com/d-ghose/laub/a78399cb50b44e9432c05757392d110845b579aa/index_variant_pairs.csv",
+    "supplements": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10160972/supplementaryFiles"
+  },
+  "status": "NESTED_ADAPTIVE_WEIGHT_CONFIRMATION_ABORT",
+  "strict_frozen_archive_check": "FAIL"
+}

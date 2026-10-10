@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/e2132e621e56/acst_challenge/repo/scripts/experiments/audit_independent_envz_identity.py", line 87, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/e2132e621e56/acst_challenge/repo/scripts/experiments/audit_independent_envz_identity.py", line 53, in main
+    if not archive_matches and not args.diagnostic_only:raise ValueError('Supplement archive hash mismatch: frozen source check ABORT; use explicitly labeled metadata diagnostic only if required')
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Supplement archive hash mismatch: frozen source check ABORT; use explicitly labeled metadata diagnostic only if required
