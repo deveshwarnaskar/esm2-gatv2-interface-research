@@ -78,7 +78,13 @@ class EnergyModel(nn.Module):
  def energies(self,x):
   z=torch.tanh(self.ctx(x)); ae=self.aa.weight; z=z[:,None,:].expand(-1,20,-1); a=ae[None,:,:].expand(len(x),-1,-1); h=torch.tanh(self.h(torch.cat([z,a],-1))); return self.out(h).squeeze(-1)
  def delta(self,x,w,m):
-  e=self.energies(x); return e.gather(1,m[:,None]).squeeze(1)-e.gather(1,w[:,None]).squeeze(1)
+  # Exact selected-energy evaluation: unused 18 amino-acid energies have zero
+  # influence on this mutation-effect loss, so avoid materializing them.
+  z=torch.tanh(self.ctx(x))
+  hw=torch.tanh(self.h(torch.cat([z,self.aa(w)],-1)))
+  hm=torch.tanh(self.h(torch.cat([z,self.aa(m)],-1)))
+  ew=self.out(hw).squeeze(-1); em=self.out(hm).squeeze(-1)
+  return em-ew
 class ScalarModel(nn.Module):
  def __init__(self):
   super().__init__(); self.ctx=nn.Linear(64,64); self.aa=nn.Embedding(20,16); self.h=nn.Linear(96,32); self.out=nn.Linear(32,1)
