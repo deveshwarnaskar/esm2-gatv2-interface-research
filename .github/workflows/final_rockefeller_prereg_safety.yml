@@ -1,0 +1,32 @@
+name: Rockefeller final scorer pre-release safety
+
+on:
+  push:
+    branches:
+      - research/final-rockefeller-prereg-20261011
+    paths:
+      - 'scripts/experiments/run_final_rockefeller_v49.py'
+      - 'tests/test_final_rockefeller_v49.py'
+      - '.github/workflows/final_rockefeller_prereg_safety.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  safety:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install scoring dependencies
+        run: pip install 'numpy>=1.26,<3' 'pandas>=2,<3' 'scipy>=1.11,<2'
+      - name: Run sealed scorer tests
+        run: python tests/test_final_rockefeller_v49.py
+      - name: Assert final outcome object was not materialized
+        run: |
+          test ! -e results/escape_scores/escape_fracs.csv
+          test ! -e /tmp/escape_fracs.csv
