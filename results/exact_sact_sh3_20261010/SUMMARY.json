@@ -1,0 +1,38 @@
+{
+  "status": "EXACT_OPERATOR_SH3_STRESS_TEST_FAIL",
+  "freeze_commit": "0b5b89c5e4b1a74c242b48e6e82eeea410fd3792",
+  "original_metadata_byte_replication": "BLOCKED_ORIGINAL_TSV_UNTRACKED",
+  "independent_sequence_pin": "independently pinned canonical UniProt records; all published partner lengths match",
+  "source_integrity": true,
+  "all_baseline_reproductions": true,
+  "strong_baseline_increment": {
+    "mean": 0.003441295546558601,
+    "ci95": [
+      -0.0026322115384615585,
+      0.009092442645074042
+    ],
+    "repeats": 20000,
+    "seed": 20261010,
+    "unit": "held-out partner"
+  },
+  "sequence_increment": {
+    "mean": -0.0009615384615385136,
+    "ci95": [
+      -0.004693825910931176,
+      0.0013073549257759526
+    ],
+    "repeats": 20000,
+    "seed": 20261010,
+    "unit": "held-out partner"
+  },
+  "novelty_claim": "NONE",
+  "new_fresh_blinded_confirmation": false,
+  "proper_de_novo_binder_architecture_established": false,
+  "protected_holdout_opened": false,
+  "tests": {
+    "focused_passed": 14,
+    "full_passed": 250,
+    "skipped_existing_opt_in": 3
+  },
+  "package": "research/exact_sact_sh3_20261010/README.md"
+}
