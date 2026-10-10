@@ -88,14 +88,28 @@ def classify_variant(wt: str, variant: str) -> dict:
 
 
 def parse_mapping(raw: bytes) -> tuple[dict[int, str], str, dict[int, dict]]:
-    text = raw.decode("utf-8-sig")
-    reader = csv.DictReader(text.splitlines())
-    if not reader.fieldnames or "index" not in reader.fieldnames or "variant" not in reader.fieldnames:
-        raise ValueError(f"unexpected mapping header: {reader.fieldnames}")
+    """Parse the pinned author map, which is headerless at the frozen commit.
+
+    A two-column optional-header form is also accepted for a synthetic regression test,
+    but physical records are always parsed as explicit integer index + sequence pairs.
+    """
+    rows = list(csv.reader(raw.decode("utf-8-sig").splitlines()))
+    if not rows:
+        raise ValueError("empty mapping file")
+    start = 0
+    if len(rows[0]) >= 2 and rows[0][0].strip().lower() == "index" and rows[0][1].strip().lower() == "variant":
+        start = 1
     mapping: dict[int, str] = {}
-    for row in reader:
-        idx = int(str(row["index"]).strip())
-        seq = str(row["variant"]).strip()
+    for row_number, row in enumerate(rows[start:], start=start + 1):
+        if len(row) != 2:
+            raise ValueError(f"mapping row {row_number} does not have exactly two fields: {row}")
+        try:
+            idx = int(row[0].strip())
+        except ValueError as exc:
+            raise ValueError(f"mapping row {row_number} has non-integer index {row[0]!r}") from exc
+        seq = row[1].strip()
+        if not seq:
+            raise ValueError(f"mapping row {row_number} has empty sequence")
         if idx in mapping:
             raise ValueError(f"duplicate mapping index {idx}")
         mapping[idx] = seq
@@ -123,7 +137,6 @@ def read_assay_indices(path: Path) -> tuple[list[int], dict]:
         cell = str(row.get(key, "")).strip()
         if not cell:
             continue
-        # pandas-written integer columns sometimes serialize as 3.0.
         x = float(cell)
         if not x.is_integer():
             raise ValueError(f"non-integer assay index {cell!r} in {path.name}")
