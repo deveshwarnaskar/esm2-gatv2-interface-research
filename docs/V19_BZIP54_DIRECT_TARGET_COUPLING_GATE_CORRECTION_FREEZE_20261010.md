@@ -6,17 +6,17 @@ This correction supersedes only the quantitative-loss/evaluation details of the 
 
 ## Prior-offset correction
 
-For mutation , the full normalized-design log-odds are
+For mutation `w -> m`, the full normalized-design log-odds are
 
-.
+`D_full(T) = [log P0_i(m|B)-log P0_i(w|B)] + [E_m(T)-E_w(T)]`.
 
-The frozen structural-prior term is constant across the 54 alternative targets for a fixed mutation. It cancels from target-profile ranking, target-choice softmax, and cross-target differences, but it does **not** cancel from uncentered MSE against measured .
+The frozen structural-prior term is constant across the 54 alternative targets for a fixed mutation. It cancels from target-profile ranking, target-choice softmax, and cross-target differences, but it does **not** cancel from uncentered MSE against measured `dLFC`.
 
 Therefore this gate explicitly evaluates the **target-dependent component** without numerically estimating ProteinMPNN. For each mutation panel, center both prediction and measurement across targets before the quantitative loss:
 
- and .
+`D_c(T)=D(T)-mean_T D(T)` and `y_c(T)=y(T)-mean_T y(T)`.
 
-The quantitative loss is . The target-choice CE is unchanged because softmax is invariant to additive constants. Primary target-profile Spearman and top-target ranking are likewise unchanged. Descriptive RMSE is reported on these centered target profiles, not as an absolute mutation-effect RMSE.
+The quantitative loss is `MSE(D_c,y_c)`. The target-choice CE is unchanged because softmax is invariant to additive constants. Primary target-profile Spearman and top-target ranking are likewise unchanged. Descriptive RMSE is reported on these centered target profiles, not as an absolute mutation-effect RMSE.
 
 ## Target-independent control convention
 
@@ -24,8 +24,8 @@ Arm A is exactly target-independent, so its predicted target profile is constant
 
 ## Representation implementation
 
-The frozen representation remains outcome-free PCA/SVD to 32 site, 16 bait-global and 16 partner dimensions. If the full covariance eigensolver is unstable in this WSL runtime, use deterministic  randomized PCA with fixed seeds; do not substitute a random projection, supervised dimensionality reduction, or tune dimensions.
+The frozen representation remains outcome-free PCA/SVD to 32 site, 16 bait-global and 16 partner dimensions. If the full covariance eigensolver is unstable in this WSL runtime, use deterministic `torch.pca_lowrank` randomized PCA with fixed seeds; do not substitute a random projection, supervised dimensionality reduction, or tune dimensions.
 
 ## Everything else unchanged
 
-Cohort, six bait-held-out folds, architectures A/B/C/D, optimizer, 8 epochs, batch size, seed, target-choice weight, bootstrap count, advancement thresholds and stop rules remain exactly as in .
+Cohort, six bait-held-out folds, architectures A/B/C/D, optimizer, 8 epochs, batch size, seed, target-choice weight, bootstrap count, advancement thresholds and stop rules remain exactly as in `V19_BZIP54_DIRECT_TARGET_COUPLING_GATE_FREEZE_20261010.md`.

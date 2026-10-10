@@ -38,22 +38,20 @@ def load_panels(path,partners,baitseq):
  complete=[(k,v) for k,v in panels.items() if np.isfinite(v).all()]; complete.sort(key=lambda kv:kv[0])
  keys=[k for k,v in complete]; y=np.stack([v for k,v in complete]).astype(np.float32)
  return keys,y,len(panels)
-def pca_fit_transform(X,q):
- X=np.asarray(X,np.float64); mu=X.mean(0); Z=X-mu
- # Exact covariance-eigendecomposition PCA using torch LAPACK. NumPy's LAPACK
- # path repeatedly destabilized this WSL runtime before any model fit; torch
- # computes the same covariance eigenspace and keeps the frozen representation.
+def pca_fit_transform(X,q,seed):
+ X=np.asarray(X,np.float32); mu=X.mean(0); Z=X-mu
+ # Deterministic randomized PCA/SVD. This preserves the frozen outcome-free
+ # PCA representation while avoiding the unstable full covariance eigensolver.
+ torch.manual_seed(seed)
  zt=torch.from_numpy(Z)
- cov=zt.T@zt
- vals,vecs=torch.linalg.eigh(cov)
- order=torch.argsort(vals,descending=True)[:q]
- comp=vecs[:,order].cpu().numpy()
+ _,_,V=torch.pca_lowrank(zt,q=q,center=False,niter=4)
+ comp=V.cpu().numpy()
  for j in range(comp.shape[1]):
   k=int(np.argmax(np.abs(comp[:,j])))
   if comp[k,j]<0: comp[:,j]*=-1
  S=Z@comp; sd=S.std(0); sd=np.where(sd<1e-8,1.,sd)
  return (S/sd).astype(np.float32),mu,comp,sd
-def pca_apply(X,mu,comp,sd): return (((np.asarray(X,float)-mu)@comp)/sd).astype(np.float32)
+def pca_apply(X,mu,comp,sd): return (((np.asarray(X,np.float32)-mu)@comp)/sd).astype(np.float32)
 def rankdata(x):
  x=np.asarray(x); order=np.argsort(x,kind='mergesort'); ranks=np.empty(len(x),float); i=0
  while i<len(x):
@@ -87,7 +85,8 @@ def train_model(kind,base_feat,partner_feat,keys,y,train_idx,fold):
    bi=inds[st:st+BATCH]; bf=torch.tensor(base_feat[bi],dtype=torch.float32); pf=torch.tensor(partner_feat,dtype=torch.float32); Bn=len(bi); ctx=torch.cat([bf[:,None,:].expand(-1,54,-1),pf[None,:,:].expand(Bn,-1,-1)],-1)
    if kind=='A': ctx[:,:,48:]=0
    flat=ctx.reshape(Bn*54,64); w=torch.tensor([AAIDX[keys[i][2]] for i in bi],dtype=torch.long)[:,None].expand(-1,54).reshape(-1); m=torch.tensor([AAIDX[keys[i][3]] for i in bi],dtype=torch.long)[:,None].expand(-1,54).reshape(-1); pred=model.delta(flat,w,m).reshape(Bn,54); yy=torch.tensor(y[bi],dtype=torch.float32)
-   loss=mse(pred,yy)
+   pred_c=pred-pred.mean(1,keepdim=True); yy_c=yy-yy.mean(1,keepdim=True)
+   loss=mse(pred_c,yy_c)
    if kind!='D':
     q=torch.softmax(yy,dim=1); ce=-(q*torch.log_softmax(pred,dim=1)).sum(1).mean()/log54; loss=loss+ce
    opt.zero_grad(set_to_none=True); loss.backward(); opt.step()
@@ -101,7 +100,7 @@ def predict(model,kind,base_feat,partner_feat,keys,idxs):
    flat=ctx.reshape(Bn*54,64); w=torch.tensor([AAIDX[keys[i][2]] for i in bi],dtype=torch.long)[:,None].expand(-1,54).reshape(-1); m=torch.tensor([AAIDX[keys[i][3]] for i in bi],dtype=torch.long)[:,None].expand(-1,54).reshape(-1); out.append(model.delta(flat,w,m).reshape(Bn,54).cpu().numpy())
  return np.concatenate(out,0)
 def bait_metrics(y,p,idxs):
- yy=y[idxs]; pp=p; sp=[spear(yy[i],pp[i]) for i in range(len(idxs))]; sp=[x for x in sp if np.isfinite(x)]; rm=float(np.sqrt(np.mean((pp-yy)**2))); top=float(np.mean(np.argmax(pp,1)==np.argmax(yy,1))); return {'mutations':len(idxs),'target_profile_spearman':float(np.mean(sp)),'rmse':rm,'top1':top}
+ yy=y[idxs]; pp=p; sp=[spear(yy[i],pp[i]) for i in range(len(idxs))]; sp=[0.0 if not np.isfinite(x) else x for x in sp]; yyc=yy-yy.mean(1,keepdims=True); ppc=pp-pp.mean(1,keepdims=True); rm=float(np.sqrt(np.mean((ppc-yyc)**2))); top=float(np.mean(np.argmax(pp,1)==np.argmax(yy,1))); return {'mutations':len(idxs),'target_profile_spearman':float(np.mean(sp)),'centered_profile_rmse':rm,'top1':top}
 def bootstrap(vals):
  vals=np.asarray(vals,float); rg=np.random.default_rng(SEED); reps=np.empty(BOOT)
  for i in range(BOOT): reps[i]=rg.choice(vals,size=len(vals),replace=True).mean()
@@ -114,9 +113,9 @@ def main():
  # unique site vectors for PCA
  sites=[]
  for bait,pos,w,m in keys: sites.append(bp['residue_embeddings'][bmap[bait],pos-1])
- site_all=np.asarray(sites,float); site_z,sm,sc,ssd=pca_fit_transform(site_all,32)
- bait_global=np.asarray([bp['global_embeddings'][bmap[k[0]]] for k in keys],float); bg_all=np.asarray(bp['global_embeddings'],float); bg_zall,bm,bc,bsd=pca_fit_transform(bg_all,16); bgmap={n:bg_zall[i] for i,n in enumerate(bnames)}; bg_z=np.asarray([bgmap[k[0]] for k in keys],np.float32)
- pg=np.asarray(pp['embeddings'],float); pg_z,pm,pc,psd=pca_fit_transform(pg,16); base_feat=np.concatenate([site_z,bg_z],1).astype(np.float32); partner_feat=pg_z.astype(np.float32)
+ site_all=np.asarray(sites,float); site_z,sm,sc,ssd=pca_fit_transform(site_all,32,SEED+1)
+ bait_global=np.asarray([bp['global_embeddings'][bmap[k[0]]] for k in keys],float); bg_all=np.asarray(bp['global_embeddings'],float); bg_zall,bm,bc,bsd=pca_fit_transform(bg_all,16,SEED+2); bgmap={n:bg_zall[i] for i,n in enumerate(bnames)}; bg_z=np.asarray([bgmap[k[0]] for k in keys],np.float32)
+ pg=np.asarray(pp['embeddings'],float); pg_z,pm,pc,psd=pca_fit_transform(pg,16,SEED+3); base_feat=np.concatenate([site_z,bg_z],1).astype(np.float32); partner_feat=pg_z.astype(np.float32)
  baits=sorted({k[0] for k in keys}); folds={i:[] for i in range(6)}
  for j,b in enumerate(baits): folds[j%6].append(b)
  per={}; predstore={arm:{} for arm in 'ABCD'}
@@ -130,8 +129,8 @@ def main():
    per[bait]={}
    for arm in 'ABCD':
     p=predict(models[arm],arm,base_feat,partner_feat,keys,idxs); per[bait][arm]=bait_metrics(y,p,idxs)
- macro={arm:{m:float(np.mean([per[b][arm][m] for b in per])) for m in ('target_profile_spearman','rmse','top1')} for arm in 'ABCD'}
+ macro={arm:{m:float(np.mean([per[b][arm][m] for b in per])) for m in ('target_profile_spearman','centered_profile_rmse','top1')} for arm in 'ABCD'}
  diff_CA=[per[b]['C']['target_profile_spearman']-per[b]['A']['target_profile_spearman'] for b in per]; diff_CB=[per[b]['C']['target_profile_spearman']-per[b]['B']['target_profile_spearman'] for b in per]; diff_CD=[per[b]['C']['target_profile_spearman']-per[b]['D']['target_profile_spearman'] for b in per]; boot_CA=bootstrap(diff_CA); boot_CB=bootstrap(diff_CB); boot_CD=bootstrap(diff_CD); frac=float(np.mean(np.asarray(diff_CA)>0))
  checks={'C_minus_A_at_least_0p05':macro['C']['target_profile_spearman']-macro['A']['target_profile_spearman']>=.05,'C_minus_A_bootstrap_lower_above_zero':boot_CA['ci95'][0]>0,'C_within_0p02_of_scalar_B':macro['C']['target_profile_spearman']>=macro['B']['target_profile_spearman']-.02,'C_beats_D':macro['C']['target_profile_spearman']>macro['D']['target_profile_spearman'],'C_beats_A_at_least_70pct_baits':frac>=.70}; passed=all(checks.values())
- out={'schema_version':1,'status':'V19_BZIP54_DIRECT_TARGET_COUPLING_GATE_PASS' if passed else 'V19_BZIP54_DIRECT_TARGET_COUPLING_GATE_FAIL','novelty_claim':'NONE','protected_holdout_opened':False,'source':{'path':a.data,'sha256':sha(a.data)},'config':{'seed':SEED,'epochs':EPOCHS,'batch_panels':BATCH,'lr':LR,'weight_decay':WD,'folds':6,'split':'sorted bait names round-robin','site_pca':32,'bait_pca':16,'partner_pca':16,'target_choice_weight':'CE/log(54)'},'candidate_panels_before_completeness':npan,'complete_mutations':M,'baits':len(baits),'partners':54,'fold_assignments':folds,'macro':macro,'bootstrap_C_minus_A':boot_CA,'bootstrap_C_minus_B':boot_CB,'bootstrap_C_minus_D':boot_CD,'fraction_baits_C_beats_A':frac,'checks':checks,'passed':passed,'per_bait':per,'decision':'freeze V19 as primary architecture candidate; proceed to deeper exact-mechanism audit and independent-family confirmation' if passed else 'do not claim V19 direct coupling validated on this endpoint; preserve result and redesign from failure mechanism'}; Path(a.output).parent.mkdir(parents=True,exist_ok=True); Path(a.output).write_text(json.dumps(out,indent=2,sort_keys=True)+'\n'); print(json.dumps({'status':out['status'],'complete_mutations':M,'macro':macro,'boot_CA':boot_CA,'boot_CB':boot_CB,'boot_CD':boot_CD,'fraction_C_beats_A':frac,'checks':checks},sort_keys=True))
+ out={'schema_version':1,'status':'V19_BZIP54_DIRECT_TARGET_COUPLING_GATE_PASS' if passed else 'V19_BZIP54_DIRECT_TARGET_COUPLING_GATE_FAIL','novelty_claim':'NONE','protected_holdout_opened':False,'source':{'path':a.data,'sha256':sha(a.data)},'config':{'seed':SEED,'epochs':EPOCHS,'batch_panels':BATCH,'lr':LR,'weight_decay':WD,'folds':6,'split':'sorted bait names round-robin','site_pca':32,'bait_pca':16,'partner_pca':16,'target_choice_weight':'CE/log(54)','quantitative_loss':'within-panel centered MSE','pca_solver':'torch.pca_lowrank deterministic randomized PCA'},'candidate_panels_before_completeness':npan,'complete_mutations':M,'baits':len(baits),'partners':54,'fold_assignments':folds,'macro':macro,'bootstrap_C_minus_A':boot_CA,'bootstrap_C_minus_B':boot_CB,'bootstrap_C_minus_D':boot_CD,'fraction_baits_C_beats_A':frac,'checks':checks,'passed':passed,'per_bait':per,'decision':'freeze V19 as primary architecture candidate; proceed to deeper exact-mechanism audit and independent-family confirmation' if passed else 'do not claim V19 direct coupling validated on this endpoint; preserve result and redesign from failure mechanism'}; Path(a.output).parent.mkdir(parents=True,exist_ok=True); Path(a.output).write_text(json.dumps(out,indent=2,sort_keys=True)+'\n'); print(json.dumps({'status':out['status'],'complete_mutations':M,'macro':macro,'boot_CA':boot_CA,'boot_CB':boot_CB,'boot_CD':boot_CD,'fraction_C_beats_A':frac,'checks':checks},sort_keys=True))
 if __name__=='__main__': main()
