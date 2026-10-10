@@ -28,17 +28,17 @@ jobs:
       - name: Install focused dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install pytest requests
+          python -m pip install requests
 
       - name: Run focused V43 tests
         shell: bash
         run: |
           set +e
           mkdir -p results/v43_envz_mapping_qualification_20261010
-          pytest -q tests/test_v43_envz_mutation_mapping.py 2>&1 | tee /tmp/v43_pytest.log
+          python tests/test_v43_envz_mutation_mapping.py 2>&1 | tee /tmp/v43_tests.log
           status=${PIPESTATUS[0]}
           if [ "$status" -ne 0 ]; then
-            cp /tmp/v43_pytest.log results/v43_envz_mapping_qualification_20261010/focused_test_failure.log
+            cp /tmp/v43_tests.log results/v43_envz_mapping_qualification_20261010/focused_test_failure.log
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git add results/v43_envz_mapping_qualification_20261010/focused_test_failure.log
