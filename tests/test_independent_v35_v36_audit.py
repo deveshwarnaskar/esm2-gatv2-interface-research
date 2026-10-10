@@ -53,3 +53,24 @@ def test_bootstrap_checks_partner_geometry():
     with pytest.raises(ValueError):audit.paired_bootstrap(np.zeros(51))
     b=audit.paired_bootstrap(np.ones(52)*.5)
     assert b['ci95']==[.5,.5] and b['mean']==.5
+
+def source_bootstrap_function():
+    import ast,types
+    tree=ast.parse((P.parent/'v37_bootstrap_source.py').read_text())
+    node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='bootstrap_nan')
+    env={'np':np,'m':types.SimpleNamespace(BOOT=100,SEED=20261010)}
+    exec(compile(ast.Module(body=[node],type_ignores=[]),'pinned_v22_bootstrap','exec'),env)
+    return env['bootstrap_nan']
+
+def test_v37_bootstrap_fixes_partners_and_resamples_sites():
+    fn=source_bootstrap_function()
+    arr=np.full((8,58),np.nan)
+    for i in range(8):arr[i,:52]=i
+    reported=fn(arr,repeats=100)
+    assert reported['ci95']==[3.5,3.5]
+    draws=np.random.default_rng(20261010).integers(0,8,size=(20000,8))
+    ci=np.quantile(np.arange(8)[draws].mean(axis=1),[.025,.975])
+    assert ci[0]<3.5<ci[1]
+
+def test_v37_bootstrap_requires_52_sites_per_fixed_partner():
+    with pytest.raises(ValueError):source_bootstrap_function()(np.zeros((8,58)),repeats=100)

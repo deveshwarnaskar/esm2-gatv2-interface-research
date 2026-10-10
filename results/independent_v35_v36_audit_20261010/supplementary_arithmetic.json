@@ -1,0 +1,289 @@
+{
+  "V36_baseline_max_errors_vs_V31": {
+    "ACST": 0.0,
+    "LLRC": 0.0,
+    "CCRC": 0.0,
+    "CONSENSUS": 0.0
+  },
+  "V36_descriptive_metric_CIs": {
+    "ACST": {
+      "spearman": {
+        "mean": 0.6152611201673314,
+        "ci95": [
+          0.5524019488929779,
+          0.6780752094254018
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "resampling_unit": "partner"
+      },
+      "centered_rmse": {
+        "mean": 0.17993407611892864,
+        "ci95": [
+          0.1636208610511426,
+          0.1977695450391823
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "resampling_unit": "partner"
+      },
+      "top10_overlap": {
+        "mean": 0.21346153846153848,
+        "ci95": [
+          0.15576923076923077,
+          0.27307692307692305
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "resampling_unit": "partner"
+      }
+    },
+    "CCRC": {
+      "spearman": {
+        "mean": 0.6162063530994293,
+        "ci95": [
+          0.5536848155952623,
+          0.6787113989452196
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "resampling_unit": "partner"
+      },
+      "centered_rmse": {
+        "mean": 0.1486017865554561,
+        "ci95": [
+          0.1308638582496998,
+          0.16819589590797251
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "resampling_unit": "partner"
+      },
+      "top10_overlap": {
+        "mean": 0.21538461538461537,
+        "ci95": [
+          0.15769230769230771,
+          0.2730769230769231
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "resampling_unit": "partner"
+      }
+    },
+    "CONSENSUS": {
+      "spearman": {
+        "mean": 0.6127009801504468,
+        "ci95": [
+          0.5512566608989558,
+          0.6742841917081114
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "resampling_unit": "partner"
+      },
+      "centered_rmse": {
+        "mean": 0.1869313268789026,
+        "ci95": [
+          0.16526865387905212,
+          0.2102513836840582
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "resampling_unit": "partner"
+      },
+      "top10_overlap": {
+        "mean": 0.2096153846153846,
+        "ci95": [
+          0.15384615384615385,
+          0.2673076923076923
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "resampling_unit": "partner"
+      }
+    },
+    "LLRC": {
+      "spearman": {
+        "mean": 0.6159364592971084,
+        "ci95": [
+          0.5541284094189738,
+          0.6777982451893533
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "resampling_unit": "partner"
+      },
+      "centered_rmse": {
+        "mean": 0.15026613515115247,
+        "ci95": [
+          0.13273664538326846,
+          0.1694467443286314
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "resampling_unit": "partner"
+      },
+      "top10_overlap": {
+        "mean": 0.21730769230769229,
+        "ci95": [
+          0.1596153846153846,
+          0.27692307692307694
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "resampling_unit": "partner"
+      }
+    },
+    "SACT": {
+      "spearman": {
+        "mean": 0.6309003078546662,
+        "ci95": [
+          0.5668758587493837,
+          0.695214229522332
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "resampling_unit": "partner"
+      },
+      "centered_rmse": {
+        "mean": 0.1517064581488345,
+        "ci95": [
+          0.13340048133281848,
+          0.17205765339112616
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "resampling_unit": "partner"
+      },
+      "top10_overlap": {
+        "mean": 0.2942307692307692,
+        "ci95": [
+          0.23076923076923078,
+          0.3576923076923077
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "resampling_unit": "partner"
+      }
+    }
+  },
+  "V36_inner_sequence_increment": [
+    {
+      "fold": 0,
+      "best_matched_beta0_tau": 1.0,
+      "full_minus_beta0_inner_spearman": 0.01775329959996086,
+      "outer_matched_control_score_available": false
+    },
+    {
+      "fold": 1,
+      "best_matched_beta0_tau": 10.0,
+      "full_minus_beta0_inner_spearman": 0.014725847122185831,
+      "outer_matched_control_score_available": false
+    },
+    {
+      "fold": 2,
+      "best_matched_beta0_tau": 1.0,
+      "full_minus_beta0_inner_spearman": 0.012529662324539448,
+      "outer_matched_control_score_available": false
+    },
+    {
+      "fold": 3,
+      "best_matched_beta0_tau": 1.0,
+      "full_minus_beta0_inner_spearman": 0.015867102648829512,
+      "outer_matched_control_score_available": false
+    },
+    {
+      "fold": 4,
+      "best_matched_beta0_tau": 10.0,
+      "full_minus_beta0_inner_spearman": 0.015563603109264412,
+      "outer_matched_control_score_available": false
+    },
+    {
+      "fold": 5,
+      "best_matched_beta0_tau": 10.0,
+      "full_minus_beta0_inner_spearman": 0.01633496976229143,
+      "outer_matched_control_score_available": false
+    }
+  ],
+  "V37": {
+    "source_commit": "1cc3a94ecb3f055694d632d6bfa7339936d6eb61",
+    "published_status": "V37_SACT_SH3_STRICT_REPLICATION_FAIL",
+    "macro": {
+      "CONSENSUS": {
+        "spearman": 0.7576501349527666,
+        "top1": 0.47596153846153844,
+        "top3": 0.7451923076923077
+      },
+      "LLRC": {
+        "spearman": 0.765987685560054,
+        "top1": 0.5216346153846154,
+        "top3": 0.7644230769230769
+      },
+      "SACT_SH3": {
+        "spearman": 0.7587466261808367,
+        "top1": 0.48317307692307687,
+        "top3": 0.7548076923076923
+      },
+      "SIMPLE_SELECTOR": {
+        "spearman": 0.7661099865047233,
+        "top1": 0.5144230769230769,
+        "top3": 0.7644230769230769
+      }
+    },
+    "bootstrap": {
+      "SACT_SH3": {
+        "mean": 0.7587466261808367,
+        "ci95": [
+          0.6970647773279351,
+          0.8125590418353575
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "resampling_unit": "partner"
+      },
+      "SACT_SH3_minus_CONSENSUS": {
+        "mean": 0.0010964912280700678,
+        "ci95": [
+          -0.008489583333333432,
+          0.010560053981106501
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "resampling_unit": "partner"
+      },
+      "SACT_SH3_minus_LLRC": {
+        "mean": -0.007241059379217374,
+        "ci95": [
+          -0.016523279352226833,
+          0.0010711875843453789
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "resampling_unit": "partner"
+      },
+      "SACT_SH3_minus_SIMPLE_SELECTOR": {
+        "mean": -0.007363360323886681,
+        "ci95": [
+          -0.016489962887989276,
+          -0.0004892037786775327
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "resampling_unit": "partner"
+      }
+    },
+    "wins": {
+      "CONSENSUS": 5,
+      "LLRC": 3,
+      "SIMPLE_SELECTOR": 3
+    },
+    "max_difference_from_reported_CIs": 0.04450035846828615,
+    "bootstrap_operator_mismatch": "V37 freeze says partner resampling; implementation resamples sites within each fixed partner. Own CIs resample partners.",
+    "wins_match_published": true,
+    "positive_beta_folds": 2,
+    "independently_verified_numerical_gate": false,
+    "raw_prediction_reproduction": false
+  },
+  "protected_holdout_opened": false,
+  "uncertainty_limit": "Partner bootstrap does not measure cross-family replication or account for all serial development comparisons."
+}
