@@ -1,0 +1,55 @@
+name: V26 SH3 matched one-panel baselines
+
+on:
+  push:
+    branches:
+      - research/v26-sh3-matched-onepanel-baselines-20261010
+    paths:
+      - .github/workflows/v26-sh3-matched-onepanel-baselines.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  v26-sh3-matched:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout frozen branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install runtime dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Fetch pinned public SH3 DMS source
+        run: |
+          git clone https://github.com/Landrylab/Dibyachintan_et_al_2024.git .scratch/v26_sh3_source
+          cd .scratch/v26_sh3_source
+          git checkout f6fbf472f0a23708d8771f00e1d1e17a5247107a
+          test "$(git rev-parse HEAD)" = "f6fbf472f0a23708d8771f00e1d1e17a5247107a"
+
+      - name: Run frozen V26 challenge
+        run: |
+          python scripts/experiments/run_v26_sh3_matched_onepanel_baselines.py \
+            --dms-dir .scratch/v26_sh3_source/datasets/dms_functional_score \
+            --output results/v26_sh3_matched_onepanel_baselines_20261010/result.json
+          cat results/v26_sh3_matched_onepanel_baselines_20261010/result.json
+
+      - name: Commit machine-readable result
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/v26_sh3_matched_onepanel_baselines_20261010/result.json
+          git commit -m 'Record V26 SH3 matched one-panel challenge [ci]'
+          git push origin HEAD:research/v26-sh3-matched-onepanel-baselines-20261010
