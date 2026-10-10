@@ -1,0 +1,75 @@
+name: V39 frozen RG-EACT ParD3 score
+
+on:
+  push:
+    branches:
+      - research/v39-regime-gated-esm2-transfer-pard3-20261010
+    paths-ignore:
+      - 'results/v39_regime_gated_eact_pard3_20261010/**'
+      - 'docs/V39_REGIME_GATED_EACT_PARDE3_RESULT_20261010.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  score-v39:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout frozen V39 branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install repository and focused dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[test]'
+
+      - name: Run focused V39 tests
+        run: python -m pytest -q tests/test_v39_regime_gated_eact_pard3.py
+
+      - name: Run repository regression suite
+        run: python -m pytest -q
+
+      - name: Materialize pinned ParE3-ParD3 source
+        run: |
+          git clone https://github.com/ddingding/coevolution_mechanism.git /tmp/coevolution_mechanism
+          git -C /tmp/coevolution_mechanism checkout 4a03f7a105a2606e812dd8a4fa88272519ddab86
+          test "$(git -C /tmp/coevolution_mechanism rev-parse HEAD)" = "4a03f7a105a2606e812dd8a4fa88272519ddab86"
+
+      - name: Materialize and verify official ESM-2 8M checkpoint
+        run: |
+          python - <<'PY'
+          import esm
+          esm.pretrained.esm2_t6_8M_UR50D()
+          PY
+          CK="$HOME/.cache/torch/hub/checkpoints/esm2_t6_8M_UR50D.pt"
+          test -f "$CK"
+          echo "checkpoint=$CK" >> "$GITHUB_ENV"
+          GOT="$(sha256sum "$CK" | awk '{print $1}')"
+          test "$GOT" = "46f002a9870c9bdecd0ea887acb1f9a38a6b561e8f8bf8a6990b679b9d31b928"
+
+      - name: Run frozen V39 score exactly once
+        run: |
+          mkdir -p results/v39_regime_gated_eact_pard3_20261010
+          python scripts/experiments/run_v39_regime_gated_eact_pard3.py \
+            --source-repo /tmp/coevolution_mechanism \
+            --esm2-checkpoint "$checkpoint" \
+            --v29-result results/v29_pard3_pare3_acst_replication_20261010/result.json \
+            --output results/v39_regime_gated_eact_pard3_20261010/result.json
+
+      - name: Commit immutable raw result
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f results/v39_regime_gated_eact_pard3_20261010/result.json
+          git commit -m 'Record frozen V39 RG-EACT ParD3 result [ci]'
+          git push origin HEAD:research/v39-regime-gated-esm2-transfer-pard3-20261010
