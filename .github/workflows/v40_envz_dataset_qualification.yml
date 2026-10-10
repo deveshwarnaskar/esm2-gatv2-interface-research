@@ -1,0 +1,41 @@
+name: V40 EnvZ dataset qualification
+
+on:
+  push:
+    branches:
+      - research/v40-envz-dataset-qualification-20261010
+    paths-ignore:
+      - 'results/v40_envz_dataset_audit_20261010/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  qualify-envz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout audit branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install audit dependency
+        run: python -m pip install 'requests>=2.31,<3'
+
+      - name: Recover and audit exact PMC supplementary CSVs
+        run: python scripts/experiments/audit_v40_envz_sources.py
+
+      - name: Commit immutable qualification audit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f results/v40_envz_dataset_audit_20261010/audit.json
+          git commit -m 'Record V40 EnvZ dataset qualification [ci]'
+          git push origin HEAD:research/v40-envz-dataset-qualification-20261010
