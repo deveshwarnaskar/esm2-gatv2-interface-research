@@ -64,7 +64,7 @@ def test_panel_metrics_candidate_ranking():
 
 
 def test_stratified_bootstrap_constant_matrix():
-    x = np.full((8, 59), 0.25)
+    x = np.full((8, 58), 0.25)
     out = mod.stratified_bootstrap(x, repeats=100, seed=9)
     assert out["mean"] == 0.25
     assert out["ci95"] == [0.25, 0.25]

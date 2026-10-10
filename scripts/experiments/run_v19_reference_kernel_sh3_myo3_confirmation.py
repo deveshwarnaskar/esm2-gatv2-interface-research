@@ -58,9 +58,9 @@ def finite(x) -> float | None:
 
 
 def load_native_myo3_panels(dms_dir: str | Path):
-    """Return exact 59x8x20 dF tensor with WT states left NaN."""
+    """Return exact 58x8x20 complete-site dF tensor with WT states left NaN."""
     root = Path(dms_dir)
-    y = np.full((59, len(TARGETS), 20), np.nan, dtype=np.float32)
+    y = np.full((58, len(TARGETS), 20), np.nan, dtype=np.float32)
     wt_by_pos: dict[int, str] = {}
     row_counts = {}
     for ti, target in enumerate(TARGETS):
@@ -89,24 +89,26 @@ def load_native_myo3_panels(dms_dir: str | Path):
                     wt_by_pos[pos] = w
                 elif old != w:
                     raise RuntimeError(f"inconsistent WT at position {pos}: {old}/{w}")
+                if pos == 59:
+                    continue
                 key = (pos, m)
                 if key in seen:
                     raise RuntimeError(f"duplicate mutation in {path.name}: {key}")
                 seen.add(key)
                 y[pos - 1, ti, AAIDX[m]] = val
         row_counts[target] = len(seen)
-        if len(seen) != 59 * 19:
-            raise RuntimeError(f"{target}: expected 1121 canonical non-WT rows, got {len(seen)}")
+        if len(seen) != 58 * 19:
+            raise RuntimeError(f"{target}: expected 1102 canonical non-WT rows, got {len(seen)}")
     if set(wt_by_pos) != set(range(1, 60)):
         raise RuntimeError("Myo3 WT positions are not exactly 1..59")
     wt = "".join(wt_by_pos[i] for i in range(1, 60))
-    for pi, w in enumerate(wt):
+    for pi, w in enumerate(wt[:58]):
         measured = np.isfinite(y[pi])
         if measured[:, AAIDX[w]].any():
             raise RuntimeError(f"WT candidate unexpectedly measured at site {pi+1}")
         if not np.all(measured.sum(axis=1) == 19):
             raise RuntimeError(f"incomplete 19-AA panel at site {pi+1}")
-    if int(np.isfinite(y).sum()) != 59 * 8 * 19:
+    if int(np.isfinite(y).sum()) != 58 * 8 * 19:
         raise RuntimeError("native Myo3 measurement count mismatch")
     return wt, y, row_counts
 
@@ -138,9 +140,9 @@ def load_p0(npz_path: str | Path, wt: str):
         raise RuntimeError(f"unexpected ProteinMPNN tensor shapes: {logp.shape}, {native.shape}")
     if np.any(native[2:61] != np.array([AAIDX[a] for a in wt], dtype=np.int64)):
         raise RuntimeError("ProteinMPNN/PDB mapped native sequence does not equal frozen DMS WT")
-    p20 = logp[0, 2:61, :20]
+    p20 = logp[0, 2:60, :20]
     p20 = p20 - np.logaddexp.reduce(p20, axis=1, keepdims=True)
-    if p20.shape != (59, 20) or not np.isfinite(p20).all():
+    if p20.shape != (58, 20) or not np.isfinite(p20).all():
         raise RuntimeError("bad ProteinMPNN canonical prior")
     return p20.astype(np.float32)
 
@@ -176,7 +178,7 @@ def embed_esm2(wt: str, targets: dict[str, str]):
         if n != len(seq):
             raise RuntimeError(f"chunk accounting mismatch {target}")
         target_raw.append((total / n).astype(np.float32))
-    return site_raw, np.stack(target_raw)
+    return site_raw[:58], np.stack(target_raw)
 
 
 def deterministic_pca(x: np.ndarray, q: int, seed: int):
@@ -251,7 +253,7 @@ def train_fold(sitefeat, targetfeat, logp0, wt, y, train_targets, fold):
     model = OrderedKernel()
     opt = torch.optim.Adam(model.parameters(), lr=LR, weight_decay=WD)
     mse = nn.MSELoss()
-    panels = [(p, t) for p in range(59) for t in train_targets]
+    panels = [(p, t) for p in range(58) for t in train_targets]
     for epoch in range(EPOCHS):
         rg = np.random.default_rng(SEED + fold * 100 + epoch)
         order = rg.permutation(len(panels))
@@ -320,16 +322,16 @@ def panel_metrics(obs, pred):
 
 
 def stratified_bootstrap(arr, repeats=BOOT, seed=SEED):
-    """arr shape [8,59], equal target weights."""
+    """arr shape [8,58], equal target weights."""
     arr = np.asarray(arr, float)
-    if arr.shape != (8, 59):
-        raise ValueError(f"expected [8,59], got {arr.shape}")
+    if arr.shape != (8, 58):
+        raise ValueError(f"expected [8,58], got {arr.shape}")
     rg = np.random.default_rng(seed)
     vals = np.empty(repeats, dtype=np.float64)
     for i in range(repeats):
         total = 0.0
         for t in range(8):
-            idx = rg.integers(0, 59, size=59)
+            idx = rg.integers(0, 58, size=58)
             total += arr[t, idx].mean()
         vals[i] = total / 8
     lo, hi = np.quantile(vals, [0.025, 0.975])
@@ -356,14 +358,14 @@ def main():
 
     targets = load_targets(args.target_tsv)
     logp0 = load_p0(args.proteinmpnn_npz, wt)
-    print("input integrity PASS: 59 sites x 8 targets x 19 candidates", flush=True)
+    print("input integrity PASS: 58 common-complete sites x 8 targets x 19 candidates", flush=True)
 
     site_raw, target_raw = embed_esm2(wt, targets)
     sitefeat = deterministic_pca(site_raw, 16, SEED + 1)
     targetfeat = deterministic_pca(target_raw, 6, SEED + 2)
 
     arm_names = ("K", "Q", "P0", "K_meanT")
-    metrics = {a: {m: np.full((8, 59), np.nan, dtype=np.float64)
+    metrics = {a: {m: np.full((8, 58), np.nan, dtype=np.float64)
                    for m in ("spearman", "centered_rmse", "top1", "top3")}
                for a in arm_names}
     sanity_rows, sanity_diag, sanity_identity = [], [], []
@@ -380,7 +382,7 @@ def main():
             params = sum(p.numel() for p in model.parameters())
         model.eval()
         for t in test_idx:
-            for p in range(59):
+            for p in range(58):
                 obs, arms, q, logk, prior = eval_panel(
                     model, p, t, sitefeat, targetfeat, logp0, wt, y, mean_target
                 )
@@ -458,10 +460,10 @@ def main():
             "esm2_checkpoint_sha256": sha256(esm_ck) if esm_ck.exists() else None,
         },
         "cohort": {
-            "sites": 59,
+            "sites": 58,
             "targets": TARGETS,
             "nonwt_candidates_per_panel": 19,
-            "panels": 59 * 8,
+            "panels": 58 * 8,
             "measurements": int(np.isfinite(y).sum()),
             "row_counts": row_counts,
             "wt_sequence": wt,
