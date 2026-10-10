@@ -26,12 +26,12 @@ jobs:
         run: |
           set -euo pipefail
           R='https://raw.githubusercontent.com/jbloomlab/SARS-CoV-2-RBD_MAP_Rockefeller/5cda2577fe4245040aef629f57a064124da2bc20/data'
-          mkdir -p /tmp/rockefeller/pdbs results/final_holdout_rockefeller_qualification_20261011
+          mkdir -p /tmp/rockefeller/fasta results/final_holdout_rockefeller_qualification_20261011
           curl -L --fail --retry 3 "$R/escape_profiles_config.yaml" -o /tmp/rockefeller/escape_profiles_config.yaml
           curl -L --fail --retry 3 "$R/structural_annotation_config.yaml" -o /tmp/rockefeller/structural_annotation_config.yaml
           curl -L --fail --retry 3 "$R/wildtype_sequence.fasta" -o /tmp/rockefeller/wildtype_sequence.fasta
-          for p in 7c01_single 6xcn 7k90 7k8s 7k8x 7k8z 7k8v; do
-            curl -L --fail --retry 3 "$R/pdbs/${p}.pdb" -o "/tmp/rockefeller/pdbs/${p}.pdb"
+          for p in 7C01 6XCN 7K90 7K8S 7K8X 7K8Z 7K8V; do
+            curl -L --fail --retry 3 "https://www.rcsb.org/fasta/entry/${p}/display" -o "/tmp/rockefeller/fasta/${p}.fasta"
           done
           curl -L --fail --retry 3 \
             'https://media.githubusercontent.com/media/jbloomlab/SARS-CoV-2-RBD_DMS/14a3beb05df714e9881685871852b825d79d1b9c/results/variants/codon_variant_table.csv' \
@@ -54,14 +54,14 @@ jobs:
               'C105':'C105_400', 'LY-CoV016':'CB6_400', 'C144':'C144_400',
               'C002':'C002_400', 'C121':'C121_400', 'C135':'C135_400', 'C110':'C110_400',
           }
-          pdb_spec = {
-              'LY-CoV016': ('7c01_single.pdb', ['H','L']),
-              'C105': ('6xcn.pdb', ['B','D','F','G','H','L']),
-              'C144': ('7k90.pdb', ['H','M','O','L','N','P']),
-              'C002': ('7k8s.pdb', ['H','M','O','L','N','P']),
-              'C121': ('7k8x.pdb', ['D','E','F','G']),
-              'C135': ('7k8z.pdb', ['H','M','L','N']),
-              'C110': ('7k8v.pdb', ['H','M','L','N']),
+          fasta_spec = {
+              'LY-CoV016': ('7C01', 'CB6'),
+              'C105': ('6XCN', 'C105'),
+              'C144': ('7K90', 'C144'),
+              'C002': ('7K8S', 'C002'),
+              'C121': ('7K8X', 'C121'),
+              'C135': ('7K8Z', 'C135'),
+              'C110': ('7K8V', 'C110'),
           }
 
           profile = yaml.safe_load((root/'escape_profiles_config.yaml').read_text())
@@ -71,6 +71,11 @@ jobs:
               raise SystemExit(f'missing frozen antibody conditions: {missing}')
           if [rock[condition_keys[c]] for c in contexts] != contexts:
               raise SystemExit('Rockefeller antibody identity mapping changed')
+
+          structural_text = (root/'structural_annotation_config.yaml').read_text().lower()
+          expected_pdb_strings = ['7c01_single.pdb','6xcn.pdb','7k90.pdb','7k8s.pdb','7k8x.pdb','7k8z.pdb','7k8v.pdb']
+          if any(x not in structural_text for x in expected_pdb_strings):
+              raise SystemExit('source-declared Rockefeller PDB mapping changed')
 
           dna = ''.join(line.strip().upper() for line in (root/'wildtype_sequence.fasta').read_text().splitlines() if not line.startswith('>'))
           if len(dna) % 3:
@@ -89,7 +94,6 @@ jobs:
           if '*' in protein or len(protein) != 201:
               raise SystemExit(f'unexpected RBD protein length/stop: {len(protein)}')
 
-          # Library design only: no antibody-selection score table is downloaded.
           design_path = root/'codon_variant_table.csv'
           with design_path.open(newline='', encoding='utf-8-sig') as f:
               reader = csv.DictReader(f)
@@ -103,44 +107,44 @@ jobs:
           if len(muts) < 200:
               raise SystemExit(f'only {len(muts)} designed canonical single-AA mutations')
 
-          aa3 = {
-              'ALA':'A','ARG':'R','ASN':'N','ASP':'D','CYS':'C','GLN':'Q','GLU':'E','GLY':'G',
-              'HIS':'H','ILE':'I','LEU':'L','LYS':'K','MET':'M','PHE':'F','PRO':'P','SER':'S',
-              'THR':'T','TRP':'W','TYR':'Y','VAL':'V','MSE':'M',
-          }
-          def seqres(path: Path):
-              chains = {}
-              for line in path.read_text(errors='replace').splitlines():
-                  if line.startswith('SEQRES'):
-                      chain = line[11].strip()
-                      if not chain:
-                          continue
-                      chains.setdefault(chain, [])
-                      for r in line[19:].split():
-                          if r in aa3:
-                              chains[chain].append(aa3[r])
-              return {c: ''.join(v) for c,v in chains.items() if v}
+          def read_fasta(path: Path):
+              records = []
+              header = None
+              seq = []
+              for line in path.read_text(errors='strict').splitlines():
+                  line = line.strip()
+                  if not line:
+                      continue
+                  if line.startswith('>'):
+                      if header is not None:
+                          records.append((header, ''.join(seq)))
+                      header = line[1:]
+                      seq = []
+                  else:
+                      if header is None:
+                          raise RuntimeError(f'FASTA sequence before header in {path}')
+                      seq.append(line.upper())
+              if header is not None:
+                  records.append((header, ''.join(seq)))
+              return records
 
           partner_records = {}
           partner_reps = {}
           for context in contexts:
-              pdb_name, ligand_chains = pdb_spec[context]
-              chains = seqres(root/'pdbs'/pdb_name)
-              seqs = []
-              for c in ligand_chains:
-                  if c not in chains:
-                      raise SystemExit(f'{context}: ligand chain {c} missing SEQRES in {pdb_name}')
-                  seqs.append(chains[c])
+              pdb_id, alias = fasta_spec[context]
+              records = read_fasta(root/'fasta'/f'{pdb_id}.fasta')
+              seqs = [seq for header, seq in records if alias.lower() in header.lower()]
               unique = sorted(set(seqs), key=lambda s: hashlib.sha256(s.encode()).hexdigest())
               if len(unique) != 2:
-                  raise SystemExit(f'{context}: expected exactly two unique antibody-chain sequences, got {len(unique)}')
+                  heads = [h for h,_ in records]
+                  raise SystemExit(f'{context}: expected exactly two unique antibody polymer sequences matching {alias!r}, got {len(unique)}; headers={heads}')
               if any((not s) or re.search(r'[^ACDEFGHIKLMNPQRSTVWY]', s) for s in unique):
                   raise SystemExit(f'{context}: noncanonical ligand sequence')
               rep = ''.join(unique)
               partner_reps[context] = rep
               partner_records[context] = {
-                  'pdb': pdb_name,
-                  'declared_ligand_chains': ligand_chains,
+                  'rcsb_pdb_id': pdb_id,
+                  'header_alias': alias,
                   'unique_chain_lengths': [len(s) for s in unique],
                   'unique_chain_sha256': [hashlib.sha256(s.encode()).hexdigest() for s in unique],
                   'representation_length': len(rep),
@@ -157,8 +161,8 @@ jobs:
           hashes = {}
           for p in [root/'escape_profiles_config.yaml', root/'structural_annotation_config.yaml', root/'wildtype_sequence.fasta', design_path]:
               hashes[p.name] = hashlib.sha256(p.read_bytes()).hexdigest()
-          for p in sorted((root/'pdbs').glob('*.pdb')):
-              hashes[f'pdbs/{p.name}'] = hashlib.sha256(p.read_bytes()).hexdigest()
+          for p in sorted((root/'fasta').glob('*.fasta')):
+              hashes[f'rcsb_fasta/{p.name}'] = hashlib.sha256(p.read_bytes()).hexdigest()
 
           result = {
               'schema_version': 1,
@@ -167,6 +171,7 @@ jobs:
               'source_commit': '5cda2577fe4245040aef629f57a064124da2bc20',
               'library_repo': 'jbloomlab/SARS-CoV-2-RBD_DMS',
               'library_commit': '14a3beb05df714e9881685871852b825d79d1b9c',
+              'sequence_provenance': 'official RCSB polymer FASTA for source-declared PDB entries; amendment frozen before any outcome access',
               'outcome_values_read': False,
               'escape_score_tables_downloaded': False,
               'contexts': contexts,
