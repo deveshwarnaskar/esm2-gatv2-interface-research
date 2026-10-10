@@ -16,10 +16,10 @@ def test_calibration_group_expansion_is_nested():
     assert calibration_feature_indices(groups,rank,2).tolist()==[3,4,0,1]
 
 
-def test_softmax_transfer_prefers_matching_sibling():
-    x=np.array([[0,0,0,0],[2,2,4,4],[5,5,9,9]],float)
+def test_softmax_transfer_prefers_matching_sibling_pattern():
+    x=np.array([[0,1,3,0],[2,4,7,1],[5,5,9,2]],float)
     idx=np.array([0,1])
-    y=np.array([2,2],float)
+    y=np.array([2,4],float)
     p=predict_profile(x,y,idx,TransferExpert("SOFTMAX",100.0))
     assert np.allclose(p,x[1],atol=1e-6)
 
