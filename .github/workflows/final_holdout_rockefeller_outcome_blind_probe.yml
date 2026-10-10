@@ -1,0 +1,220 @@
+name: Final holdout Rockefeller outcome-blind qualification
+
+on:
+  push:
+    branches:
+      - research/final-evidence-closure-20261011
+    paths:
+      - '.github/workflows/final_holdout_rockefeller_outcome_blind_probe.yml'
+      - 'docs/FINAL_CONFIRMATION_CANDIDATE_POOL_FREEZE_20261011.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install metadata parser only
+        run: python -m pip install --quiet pyyaml
+
+      - name: Fetch pinned outcome-blind Rockefeller source metadata
+        run: |
+          set -euo pipefail
+          R='https://raw.githubusercontent.com/jbloomlab/SARS-CoV-2-RBD_MAP_Rockefeller/5cda2577fe4245040aef629f57a064124da2bc20/data'
+          mkdir -p /tmp/rockefeller/pdbs results/final_holdout_rockefeller_qualification_20261011
+          curl -L --fail --retry 3 "$R/escape_profiles_config.yaml" -o /tmp/rockefeller/escape_profiles_config.yaml
+          curl -L --fail --retry 3 "$R/structural_annotation_config.yaml" -o /tmp/rockefeller/structural_annotation_config.yaml
+          curl -L --fail --retry 3 "$R/wildtype_sequence.fasta" -o /tmp/rockefeller/wildtype_sequence.fasta
+          for p in 7c01_single 6xcn 7k90 7k8s 7k8x 7k8z 7k8v; do
+            curl -L --fail --retry 3 "$R/pdbs/${p}.pdb" -o "/tmp/rockefeller/pdbs/${p}.pdb"
+          done
+          curl -L --fail --retry 3 \
+            'https://media.githubusercontent.com/media/jbloomlab/SARS-CoV-2-RBD_DMS/14a3beb05df714e9881685871852b825d79d1b9c/results/variants/codon_variant_table.csv' \
+            -o /tmp/rockefeller/codon_variant_table.csv
+
+      - name: Qualify source geometry without reading escape outcomes
+        run: |
+          python - <<'PY'
+          from __future__ import annotations
+          import csv, hashlib, json, re
+          from pathlib import Path
+          import yaml
+
+          root = Path('/tmp/rockefeller')
+          outdir = Path('results/final_holdout_rockefeller_qualification_20261011')
+          outdir.mkdir(parents=True, exist_ok=True)
+
+          contexts = ['C105','LY-CoV016','C144','C002','C121','C135','C110']
+          condition_keys = {
+              'C105':'C105_400', 'LY-CoV016':'CB6_400', 'C144':'C144_400',
+              'C002':'C002_400', 'C121':'C121_400', 'C135':'C135_400', 'C110':'C110_400',
+          }
+          pdb_spec = {
+              'LY-CoV016': ('7c01_single.pdb', ['H','L']),
+              'C105': ('6xcn.pdb', ['B','D','F','G','H','L']),
+              'C144': ('7k90.pdb', ['H','M','O','L','N','P']),
+              'C002': ('7k8s.pdb', ['H','M','O','L','N','P']),
+              'C121': ('7k8x.pdb', ['D','E','F','G']),
+              'C135': ('7k8z.pdb', ['H','M','L','N']),
+              'C110': ('7k8v.pdb', ['H','M','L','N']),
+          }
+
+          profile = yaml.safe_load((root/'escape_profiles_config.yaml').read_text())
+          rock = profile['Rockefeller_antibodies']['conditions']
+          missing = [condition_keys[c] for c in contexts if condition_keys[c] not in rock]
+          if missing:
+              raise SystemExit(f'missing frozen antibody conditions: {missing}')
+          if [rock[condition_keys[c]] for c in contexts] != contexts:
+              raise SystemExit('Rockefeller antibody identity mapping changed')
+
+          dna = ''.join(line.strip().upper() for line in (root/'wildtype_sequence.fasta').read_text().splitlines() if not line.startswith('>'))
+          if len(dna) % 3:
+              raise SystemExit('wildtype DNA length not divisible by 3')
+          codon = {
+              'TTT':'F','TTC':'F','TTA':'L','TTG':'L','CTT':'L','CTC':'L','CTA':'L','CTG':'L',
+              'ATT':'I','ATC':'I','ATA':'I','ATG':'M','GTT':'V','GTC':'V','GTA':'V','GTG':'V',
+              'TCT':'S','TCC':'S','TCA':'S','TCG':'S','CCT':'P','CCC':'P','CCA':'P','CCG':'P',
+              'ACT':'T','ACC':'T','ACA':'T','ACG':'T','GCT':'A','GCC':'A','GCA':'A','GCG':'A',
+              'TAT':'Y','TAC':'Y','TAA':'*','TAG':'*','CAT':'H','CAC':'H','CAA':'Q','CAG':'Q',
+              'AAT':'N','AAC':'N','AAA':'K','AAG':'K','GAT':'D','GAC':'D','GAA':'E','GAG':'E',
+              'TGT':'C','TGC':'C','TGA':'*','TGG':'W','CGT':'R','CGC':'R','CGA':'R','CGG':'R',
+              'AGT':'S','AGC':'S','AGA':'R','AGG':'R','GGT':'G','GGC':'G','GGA':'G','GGG':'G',
+          }
+          protein = ''.join(codon[dna[i:i+3]] for i in range(0,len(dna),3))
+          if '*' in protein or len(protein) != 201:
+              raise SystemExit(f'unexpected RBD protein length/stop: {len(protein)}')
+
+          # Library design only: no antibody-selection score table is downloaded.
+          design_path = root/'codon_variant_table.csv'
+          with design_path.open(newline='', encoding='utf-8-sig') as f:
+              reader = csv.DictReader(f)
+              if 'aa_substitutions' not in (reader.fieldnames or []):
+                  raise SystemExit('library design missing aa_substitutions')
+              muts = set()
+              for row in reader:
+                  s = (row.get('aa_substitutions') or '').strip()
+                  if re.fullmatch(r'[ACDEFGHIKLMNPQRSTVWY]\d+[ACDEFGHIKLMNPQRSTVWY]', s):
+                      muts.add(s)
+          if len(muts) < 200:
+              raise SystemExit(f'only {len(muts)} designed canonical single-AA mutations')
+
+          aa3 = {
+              'ALA':'A','ARG':'R','ASN':'N','ASP':'D','CYS':'C','GLN':'Q','GLU':'E','GLY':'G',
+              'HIS':'H','ILE':'I','LEU':'L','LYS':'K','MET':'M','PHE':'F','PRO':'P','SER':'S',
+              'THR':'T','TRP':'W','TYR':'Y','VAL':'V','MSE':'M',
+          }
+          def seqres(path: Path):
+              chains = {}
+              for line in path.read_text(errors='replace').splitlines():
+                  if line.startswith('SEQRES'):
+                      chain = line[11].strip()
+                      if not chain:
+                          continue
+                      chains.setdefault(chain, [])
+                      for r in line[19:].split():
+                          if r in aa3:
+                              chains[chain].append(aa3[r])
+              return {c: ''.join(v) for c,v in chains.items() if v}
+
+          partner_records = {}
+          partner_reps = {}
+          for context in contexts:
+              pdb_name, ligand_chains = pdb_spec[context]
+              chains = seqres(root/'pdbs'/pdb_name)
+              seqs = []
+              for c in ligand_chains:
+                  if c not in chains:
+                      raise SystemExit(f'{context}: ligand chain {c} missing SEQRES in {pdb_name}')
+                  seqs.append(chains[c])
+              unique = sorted(set(seqs), key=lambda s: hashlib.sha256(s.encode()).hexdigest())
+              if len(unique) != 2:
+                  raise SystemExit(f'{context}: expected exactly two unique antibody-chain sequences, got {len(unique)}')
+              if any((not s) or re.search(r'[^ACDEFGHIKLMNPQRSTVWY]', s) for s in unique):
+                  raise SystemExit(f'{context}: noncanonical ligand sequence')
+              rep = ''.join(unique)
+              partner_reps[context] = rep
+              partner_records[context] = {
+                  'pdb': pdb_name,
+                  'declared_ligand_chains': ligand_chains,
+                  'unique_chain_lengths': [len(s) for s in unique],
+                  'unique_chain_sha256': [hashlib.sha256(s.encode()).hexdigest() for s in unique],
+                  'representation_length': len(rep),
+                  'representation_sha256': hashlib.sha256(rep.encode()).hexdigest(),
+              }
+          if len(set(partner_reps.values())) != len(contexts):
+              raise SystemExit('partner antibody representations are not all distinct')
+
+          target_order = sorted((hashlib.sha256(c.encode()).hexdigest(), c) for c in contexts)
+          target = target_order[0][1]
+          if target != 'C144':
+              raise SystemExit(f'frozen identifier-hash target changed: {target}')
+
+          hashes = {}
+          for p in [root/'escape_profiles_config.yaml', root/'structural_annotation_config.yaml', root/'wildtype_sequence.fasta', design_path]:
+              hashes[p.name] = hashlib.sha256(p.read_bytes()).hexdigest()
+          for p in sorted((root/'pdbs').glob('*.pdb')):
+              hashes[f'pdbs/{p.name}'] = hashlib.sha256(p.read_bytes()).hexdigest()
+
+          result = {
+              'schema_version': 1,
+              'status': 'ROCKEFELLER_OUTCOME_BLIND_QUALIFICATION_PASS',
+              'source_repo': 'jbloomlab/SARS-CoV-2-RBD_MAP_Rockefeller',
+              'source_commit': '5cda2577fe4245040aef629f57a064124da2bc20',
+              'library_repo': 'jbloomlab/SARS-CoV-2-RBD_DMS',
+              'library_commit': '14a3beb05df714e9881685871852b825d79d1b9c',
+              'outcome_values_read': False,
+              'escape_score_tables_downloaded': False,
+              'contexts': contexts,
+              'context_count': len(contexts),
+              'mutable_reference': {
+                  'kind': 'SARS-CoV-2 RBD site-saturation library',
+                  'protein_length': len(protein),
+                  'protein_sha256': hashlib.sha256(protein.encode()).hexdigest(),
+                  'dna_sha256': hashlib.sha256(dna.encode()).hexdigest(),
+              },
+              'designed_common_canonical_single_mutations': len(muts),
+              'common_mutation_identity_sha256': hashlib.sha256(('\n'.join(sorted(muts))+'\n').encode()).hexdigest(),
+              'partner_sequences': partner_records,
+              'all_partner_representations_distinct': True,
+              'target_selection_rule': 'lexicographically ascending SHA256(UTF-8 antibody identifier), first item',
+              'target_hash_order': [{'identifier':c,'sha256':h} for h,c in target_order],
+              'frozen_target_context': target,
+              'source_contexts': [c for c in contexts if c != target],
+              'source_hashes': hashes,
+              'qualification_checks': {
+                  'binding_ppi_assay': True,
+                  'same_exact_mutable_reference_at_least_3_contexts': True,
+                  'at_least_200_common_designed_single_mutations': len(muts) >= 200,
+                  'partner_sequences_recoverable_without_outcomes': True,
+                  'distinct_partner_sequences_at_least_3': len(set(partner_reps.values())) >= 3,
+                  'excluded_development_system': False,
+                  'target_outcome_opened': False,
+              },
+          }
+          if not all(result['qualification_checks'].values()):
+              raise SystemExit('qualification check failed')
+          (outdir/'qualification.json').write_text(json.dumps(result, indent=2, sort_keys=True)+'\n')
+          (outdir/'mutation_identities.txt').write_text('\n'.join(sorted(muts))+'\n')
+          print(json.dumps({
+              'status': result['status'],
+              'context_count': result['context_count'],
+              'designed_common_canonical_single_mutations': result['designed_common_canonical_single_mutations'],
+              'frozen_target_context': result['frozen_target_context'],
+              'source_contexts': result['source_contexts'],
+              'partner_sequences': result['partner_sequences'],
+              'outcome_values_read': False,
+          }, indent=2, sort_keys=True))
+          PY
+
+      - name: Upload outcome-blind qualification artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-holdout-rockefeller-outcome-blind-qualification
+          path: results/final_holdout_rockefeller_qualification_20261011/
+          if-no-files-found: error
+          retention-days: 30

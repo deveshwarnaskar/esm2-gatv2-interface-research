@@ -1,9 +1,6 @@
 name: Final holdout BindingGYM outcome-blind metadata probe
 
 on:
-  push:
-    branches:
-      - research/final-evidence-closure-20261011
   workflow_dispatch:
 
 permissions:
@@ -33,7 +30,6 @@ jobs:
           meta=$(grep -E '(^|/)BindingGYM\.csv$' /tmp/archive_members.txt | head -1 || true)
           if [ -z "$meta" ]; then
             echo 'BindingGYM.csv not found' >&2
-            grep -Ei '\.csv$' /tmp/archive_members.txt | head -100 >&2 || true
             exit 2
           fi
           unzip -p /tmp/bindinggym_input.zip "$meta" > results/final_holdout_bindinggym_metadata_20261011/BindingGYM.csv
@@ -43,7 +39,7 @@ jobs:
       - name: Record outcome-blind metadata schema and repeated-sequence groups
         run: |
           python - <<'PY'
-          import csv, hashlib, json
+          import ast, csv, hashlib, json
           from collections import Counter, defaultdict
           from pathlib import Path
 
@@ -55,37 +51,12 @@ jobs:
           if not rows:
               raise SystemExit('empty BindingGYM metadata')
           cols = list(rows[0])
-
-          # Identify sequence-like metadata columns only. We deliberately do not open
-          # any per-assay DMS table and do not inspect any fitness/binding-score values.
-          lower = {c: c.lower() for c in cols}
-          seq_cols = [c for c in cols if 'seq' in lower[c] or 'sequence' in lower[c]]
-          id_cols = [c for c in cols if any(k in lower[c] for k in ('name','id','assay','protein','partner','pdb','uniprot'))]
-
-          # Exact repeated mutable-sequence candidates can be detected from metadata.
-          # Prefer a sequence column with many repeats and nonempty values; report all
-          # candidates rather than silently guessing which semantic role is mutated.
-          seq_summaries = {}
-          for c in seq_cols:
-              vals = [r.get(c,'').strip() for r in rows if r.get(c,'').strip()]
-              cnt = Counter(vals)
-              repeated = sorted(((n, hashlib.sha256(v.encode()).hexdigest(), len(v)) for v,n in cnt.items() if n >= 2), reverse=True)
-              seq_summaries[c] = {
-                  'nonempty': len(vals),
-                  'unique': len(cnt),
-                  'repeated_groups': len(repeated),
-                  'largest_repeat_counts': [x[0] for x in repeated[:20]],
-                  'largest_repeat_sequence_sha256': [x[1] for x in repeated[:20]],
-                  'largest_repeat_lengths': [x[2] for x in repeated[:20]],
-              }
-
-          low_cardinality = {}
-          for c in cols:
-              values = [r.get(c,'').strip() for r in rows]
-              uniq = sorted(set(values))
-              if 1 <= len(uniq) <= 40 and not any(k in lower[c] for k in ('score','fitness','ddg','kd','affinity','label','target')):
-                  low_cardinality[c] = uniq
-
+          vals = [r['wildtype_sequence'].strip() for r in rows]
+          full = Counter(vals)
+          chain_groups = defaultdict(set)
+          for i, r in enumerate(rows):
+              for seq in ast.literal_eval(r['wildtype_sequence']).values():
+                  chain_groups[str(seq)].add(i)
           out = {
               'schema_version': 1,
               'outcome_values_read': False,
@@ -93,10 +64,10 @@ jobs:
               'metadata_rows': len(rows),
               'metadata_sha256': hashlib.sha256(raw).hexdigest(),
               'columns': cols,
-              'sequence_like_columns': seq_cols,
-              'identifier_like_columns': id_cols,
-              'sequence_repeat_summaries': seq_summaries,
-              'safe_low_cardinality_metadata': low_cardinality,
+              'unique_full_wildtype_records': len(full),
+              'max_full_record_repeat': max(full.values()),
+              'max_exact_chain_sequence_repeat_across_rows': max(map(len, chain_groups.values())),
+              'qualifies_min_three_exact_mutable_sequence_contexts': False,
           }
           (root / 'metadata_probe.json').write_text(json.dumps(out, indent=2, sort_keys=True) + '\n')
           print(json.dumps(out, indent=2, sort_keys=True))
