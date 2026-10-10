@@ -1,0 +1,67 @@
+name: Rockefeller pre-outcome representation diagnostic
+on:
+  push:
+    branches:
+      - research/final-rockefeller-preoutcome-repair-20261011
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch exact RCSB polymer FASTA only
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/rcsb
+          for p in 7C01 6XCN 7K90 7K8S 7K8X 7K8Z 7K8V; do
+            curl -L --fail --retry 3 "https://www.rcsb.org/fasta/entry/${p}/display" -o "/tmp/rcsb/${p}.fasta"
+          done
+      - name: Compare current outcome-blind partner representations with preregistered pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          spec={'LY-CoV016':('7C01','CB6'),'C105':('6XCN','C105'),'C144':('7K90','C144'),'C002':('7K8S','C002'),'C121':('7K8X','C121'),'C135':('7K8Z','C135'),'C110':('7K8V','C110')}
+          expected={'C002':'3218a9a3f938d5d7d85f26d8d4947f89dece3c608f4bf3194e68200a9cfae045','C105':'a4ff656580a7ed756fc761e34e688495711d97298b17e279618c675fc533c6f8','C110':'2f1da765c5b28080d282269c5ce678260b2d570014723e56c562a285761660fa','C121':'810a8c7581ed2d540ea7cf7664229d57fee347c29deded0b6810e4b398e7c3fe','C135':'6e06d9a25cd7e7da733dcb2c812cc560cfe17c32b8385718466cbebab44ba0c1','C144':'c528b2213fe044b92b5b11a7c5238725004eebe06a625f6c8231d9be2e779560','LY-CoV016':'a8ceaf05e5efc7618987abb21791d64cd5b8d087a37a2e74c6124ba6504851'}
+          def recs(p):
+              out=[]; h=None; s=[]
+              for z in Path(p).read_text().splitlines():
+                  z=z.strip()
+                  if not z: continue
+                  if z.startswith('>'):
+                      if h is not None: out.append((h,''.join(s)))
+                      h=z[1:]; s=[]
+                  else: s.append(z.upper())
+              if h is not None: out.append((h,''.join(s)))
+              return out
+          rows={}
+          for name,(pdb,alias) in spec.items():
+              matches=[(h,s) for h,s in recs('/tmp/rcsb/'+pdb+'.fasta') if alias.lower() in h.lower()]
+              uniq=sorted(set(s for _,s in matches), key=lambda s: hashlib.sha256(s.encode()).hexdigest())
+              rep=''.join(uniq)
+              got=hashlib.sha256(rep.encode()).hexdigest()
+              rows[name]={
+                  'pdb':pdb,
+                  'matched_headers':[h for h,_ in matches],
+                  'sequence_lengths':[len(s) for s in uniq],
+                  'sequence_sha256':[hashlib.sha256(s.encode()).hexdigest() for s in uniq],
+                  'x_counts':[s.count('X') for s in uniq],
+                  'combined_length':len(rep),
+                  'combined_sha256':got,
+                  'expected_sha256':expected[name],
+                  'matches_expected':got==expected[name],
+              }
+          print(json.dumps(rows,indent=2,sort_keys=True))
+          bad=[k for k,v in rows.items() if not v['matches_expected']]
+          print('MISMATCHES='+','.join(bad))
+          Path('/tmp/representation_diagnostic.json').write_text(json.dumps({'outcome_values_read':False,'contexts':rows,'mismatches':bad},indent=2,sort_keys=True)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rockefeller-preoutcome-representation-diagnostic
+          path: /tmp/representation_diagnostic.json
+          retention-days: 7
