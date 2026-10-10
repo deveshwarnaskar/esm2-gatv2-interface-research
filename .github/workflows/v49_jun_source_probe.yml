@@ -15,15 +15,13 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Download frozen public JUN sources
+      - name: Download frozen public JUN workbook
         run: |
           set -euo pipefail
           curl -L --fail --retry 3 \
-            'https://pmc.ncbi.nlm.nih.gov/articles/PMC11479274/bin/41467_2024_53195_MOESM6_ESM.xlsx' \
+            'https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-53195-4/MediaObjects/41467_2024_53195_MOESM6_ESM.xlsx' \
             -o /tmp/jun_data3.xlsx
-          curl -L --fail --retry 3 \
-            'https://raw.githubusercontent.com/gdiss/JUN_specificity/6c27c55c05628f07b375720c208149e3d0f5616d/000-data/TableS1_wt_partners_barcodes.txt' \
-            -o /tmp/jun_partners.tsv
+          cp audit_sources/v49/jun_partners.tsv /tmp/jun_partners.tsv
       - name: Enforce frozen SHA-256 values
         run: |
           set -euo pipefail

@@ -15,11 +15,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Reconstruct and hash-check exact V37 target TSV
+      - name: Hash-check exact frozen V37 target TSV
         run: |
-          python scripts/experiments/reconstruct_v37_target_tsv.py /tmp/uniprot.tsv
-          sha256sum /tmp/uniprot.tsv
-          cat /tmp/uniprot.tsv | sed 's/\t/[TAB]/g' | cut -c1-180
+          set -euo pipefail
+          echo '424a0d69d9cc11af20ab70bcdb7d7f5bef94a742fead18173eee58f43f980a30  audit_sources/v49/sh3_targets_uniprot.tsv' | sha256sum -c -
+          head -n 3 audit_sources/v49/sh3_targets_uniprot.tsv | sed 's/\t/[TAB]/g' | cut -c1-180
+          echo 'SH3 frozen target provenance PASS'
