@@ -1,0 +1,55 @@
+0 V36 (10.0, 4.0)
+0 MATCHED_BETA0 (1.0, 0.0)
+1 V36 (10.0, 4.0)
+1 MATCHED_BETA0 (10.0, 0.0)
+2 V36 (1.0, 4.0)
+2 MATCHED_BETA0 (1.0, 0.0)
+3 V36 (10.0, 4.0)
+3 MATCHED_BETA0 (1.0, 0.0)
+4 V36 (10.0, 4.0)
+4 MATCHED_BETA0 (10.0, 0.0)
+5 V36 (10.0, 4.0)
+5 MATCHED_BETA0 (10.0, 0.0)
+{
+  "status": "RETROSPECTIVE_MATCHED_SEQUENCE_INCREMENT_PASS",
+  "macro": {
+    "V36": {
+      "spearman": 0.6309003078546662,
+      "centered_rmse": 0.1517064581488345,
+      "top10_overlap": 0.2942307692307692
+    },
+    "MATCHED_BETA0": {
+      "spearman": 0.61280666862406,
+      "centered_rmse": 0.15601386426029923,
+      "top10_overlap": 0.21346153846153842
+    }
+  },
+  "bootstrap": {
+    "V36": {
+      "mean": 0.6309003078546662,
+      "ci95": [
+        0.5668758587493837,
+        0.695214229522332
+      ],
+      "repeats": 20000,
+      "seed": 20261010
+    },
+    "V36_minus_MATCHED_BETA0": {
+      "mean": 0.018093639230606258,
+      "ci95": [
+        0.012326559481176265,
+        0.024027549606204828
+      ],
+      "repeats": 20000,
+      "seed": 20261010
+    }
+  },
+  "wins": 40,
+  "checks": {
+    "exact_published_V36_reproduction": true,
+    "positive_V36_lower": true,
+    "matched_increment_lower_above_zero": true,
+    "at_least_31_partner_wins": true,
+    "disjoint_12_282_access": true
+  }
+}

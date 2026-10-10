@@ -1,0 +1,43 @@
+{
+  "matched_control_status": "RETROSPECTIVE_MATCHED_SEQUENCE_INCREMENT_PASS",
+  "source_hashes_verified": true,
+  "independent_fold_access_audit": true,
+  "matched_control_all_checks": {
+    "exact_published_V36_reproduction": true,
+    "positive_V36_lower": true,
+    "matched_increment_lower_above_zero": true,
+    "at_least_31_partner_wins": true,
+    "disjoint_12_282_access": true
+  },
+  "matched_sequence_increment": {
+    "mean": 0.018093639230606258,
+    "ci95": [
+      0.012326559481176265,
+      0.024027549606204828
+    ],
+    "repeats": 20000,
+    "seed": 20261010
+  },
+  "matched_sequence_wins": 40,
+  "V35_status": "V35_SSR_STRICT_UPGRADE_FAIL",
+  "V35_reproduction_valid": false,
+  "V35_BPSAR_expected": 0.5940646769158426,
+  "V35_BPSAR_actual": 0.5940734135201501,
+  "V35_BPSAR_error": 8.736604307446605e-06,
+  "V35_interpretation": "Frozen execution fails reproduction/promotion gate; preserve scores as runtime-specific diagnostic, not an accepted exact-reference confirmation. No retuning performed.",
+  "novelty_claim": "NONE",
+  "new_prospective_independent_family_success": false,
+  "protected_holdout_opened": false,
+  "runtime_versions": {
+    "torch": "2.5.1+cpu",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "python": "3.12.14"
+  },
+  "validation": {
+    "focused_passed": 9,
+    "full_passed": 236,
+    "existing_opt_in_skips": 3
+  }
+}
