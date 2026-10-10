@@ -2,10 +2,14 @@
 from __future__ import annotations
 
 import argparse
-import importlib.util
+import csv
+import hashlib
 import json
 import math
-import sys
+import re
+import zipfile
+import xml.etree.ElementTree as ET
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -13,16 +17,171 @@ import numpy as np
 PERMUTATIONS = 5000
 BASE_SEED = 20261010
 ALPHA = 0.05
+AA = "ACDEFGHIKLMNPQRSTVWY"
+AAIDX = {a: i for i, a in enumerate(AA)}
+DATA_SHA = "05a1bb524290bd5f9c85c3cb6db6654f831b7207e397feca7fdd2cbf59b7f236"
+PARTNER_SHA = "681c0b921564964edd05b3fcfcd04260784908d725593bdfcc722cd2c05fa2da"
 
 
-def load_module(path: Path):
-    spec = importlib.util.spec_from_file_location("v36_hist", path)
-    if spec is None or spec.loader is None:
-        raise RuntimeError(f"cannot import {path}")
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = module
-    spec.loader.exec_module(module)
-    return module
+def sha256(path: str | Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def finite(x):
+    try:
+        v = float(x)
+        return v if math.isfinite(v) else None
+    except Exception:
+        return None
+
+
+def _col_index(ref: str | None) -> int:
+    m = re.match(r"([A-Z]+)", ref or "")
+    n = 0
+    for ch in (m.group(1) if m else "A"):
+        n = n * 26 + ord(ch) - 64
+    return n - 1
+
+
+def iter_xlsx_rows(path: str | Path):
+    ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    with zipfile.ZipFile(path) as z:
+        shared = []
+        if "xl/sharedStrings.xml" in z.namelist():
+            root = ET.fromstring(z.read("xl/sharedStrings.xml"))
+            for si in root.findall(ns + "si"):
+                shared.append("".join(t.text or "" for t in si.iter(ns + "t")))
+        sheet = "xl/worksheets/sheet1.xml"
+        with z.open(sheet) as fh:
+            for _, el in ET.iterparse(fh, events=("end",)):
+                if el.tag != ns + "row":
+                    continue
+                vals = {}
+                for c in el.findall(ns + "c"):
+                    ci = _col_index(c.get("r"))
+                    typ = c.get("t")
+                    v = c.find(ns + "v")
+                    raw = "" if v is None else (v.text or "")
+                    if typ == "s":
+                        val = shared[int(raw)] if raw else ""
+                    elif typ == "b":
+                        val = raw == "1"
+                    elif typ == "inlineStr":
+                        val = "".join(t.text or "" for t in c.iter(ns + "t"))
+                    elif typ == "str":
+                        val = raw
+                    else:
+                        try:
+                            val = float(raw) if raw != "" else None
+                        except Exception:
+                            val = raw
+                    vals[ci] = val
+                if vals:
+                    out = [None] * (max(vals) + 1)
+                    for i, value in vals.items():
+                        out[i] = value
+                    yield out
+                el.clear()
+
+
+def load_partner_table(path: str | Path) -> dict[str, str]:
+    data = {}
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            name = (row.get("Name") or "").strip()
+            seq = (row.get("aa sequence") or "").strip().upper()
+            if name and seq:
+                data[name] = seq
+    return data
+
+
+def load_jun_panels(data3: str | Path, partner_table: str | Path):
+    # Exact loader logic copied from the frozen V19/V24/V36 lineage, with all
+    # neural-model imports deliberately omitted because this gate needs no torch.
+    if sha256(data3) != DATA_SHA:
+        raise RuntimeError("unexpected JUN workbook hash")
+    if sha256(partner_table) != PARTNER_SHA:
+        raise RuntimeError("unexpected JUN partner-table hash")
+    seqs = load_partner_table(partner_table)
+    wt = seqs["JUN"]
+    L = len(wt)
+    rows = iter(iter_xlsx_rows(data3))
+    hdr = list(next(rows))
+    ix = {str(x): i for i, x in enumerate(hdr)}
+    need = {"aa_seq", "bZ", "STOP", "filt", "fitness"}
+    if need - set(ix):
+        raise RuntimeError(f"missing columns {sorted(need - set(ix))}")
+    panels = defaultdict(dict)
+    quantified = set()
+    for row in rows:
+        if bool(row[ix["filt"]]) or bool(row[ix["STOP"]]):
+            continue
+        target = str(row[ix["bZ"]] or "").strip()
+        enc = str(row[ix["aa_seq"]] or "").strip().upper()
+        y = finite(row[ix["fitness"]])
+        if not target or target not in seqs or len(enc) < L:
+            continue
+        quantified.add(target)
+        jun = enc[:L]
+        dif = [(i + 1, wt[i], jun[i]) for i in range(L) if wt[i] != jun[i]]
+        if len(dif) != 1 or y is None:
+            continue
+        pos, w, m = dif[0]
+        if w not in AAIDX or m not in AAIDX or w == m:
+            continue
+        key = (pos, w, m)
+        if target in panels[key] and panels[key][target] != y:
+            raise RuntimeError(f"conflict {key} {target}")
+        panels[key][target] = y
+    targets = sorted(quantified)
+    if len(targets) != 52:
+        raise RuntimeError(f"expected 52 targets got {len(targets)}")
+    complete = []
+    for key, data in panels.items():
+        if all(t in data and math.isfinite(data[t]) for t in targets):
+            complete.append((key, np.array([data[t] for t in targets], np.float32)))
+    complete.sort(key=lambda x: x[0])
+    if not complete:
+        raise RuntimeError("no complete fitness panels")
+    keys = [k for k, _ in complete]
+    y = np.stack([v for _, v in complete])
+    return seqs, wt, targets, keys, y, len(panels)
+
+
+def levenshtein(a: str, b: str) -> int:
+    # Exact V36 implementation.
+    a = str(a).upper()
+    b = str(b).upper()
+    if len(a) < len(b):
+        a, b = b, a
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, start=1):
+        cur = [i]
+        for j, cb in enumerate(b, start=1):
+            cur.append(min(cur[-1] + 1, prev[j] + 1, prev[j - 1] + (0 if ca == cb else 1)))
+        prev = cur
+    return int(prev[-1])
+
+
+def normalized_sequence_distance(a: str, b: str) -> float:
+    den = max(len(a), len(b))
+    if den == 0:
+        return 0.0
+    return float(levenshtein(a, b) / den)
+
+
+def sequence_distance_matrix(targets, seqs) -> np.ndarray:
+    n = len(targets)
+    out = np.zeros((n, n), dtype=np.float64)
+    for i, ti in enumerate(targets):
+        for k in range(i + 1, n):
+            d = normalized_sequence_distance(seqs[ti], seqs[targets[k]])
+            out[i, k] = out[k, i] = d
+    return out
 
 
 def rankdata(x: np.ndarray) -> np.ndarray:
@@ -88,23 +247,24 @@ def mantel_gate(Dseq: np.ndarray, Dland: np.ndarray, fold: int) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--hist-root", required=True)
+    ap.add_argument("--hist-root", required=True, help="provenance checkout; not imported")
     ap.add_argument("--data3", required=True)
     ap.add_argument("--partner-table", required=True)
     ap.add_argument("--output", required=True)
     args = ap.parse_args()
 
     hist = Path(args.hist_root)
-    v36 = load_module(hist / "scripts/experiments/run_v36_sact_jun.py")
+    if not (hist / "scripts/experiments/run_v36_sact_jun.py").is_file():
+        raise RuntimeError("exact historical V36 provenance checkout missing")
 
-    seqs, wt, targets, keys, y, nall = v36.j.load_jun_panels(args.data3, args.partner_table)
+    seqs, wt, targets, keys, y, nall = load_jun_panels(args.data3, args.partner_table)
     if len(targets) != 52 or len(keys) != 294 or y.shape != (294, 52):
         raise RuntimeError(f"frozen JUN geometry changed: targets={len(targets)} keys={len(keys)} y={y.shape}")
     if any(len(seqs[t]) not in (61, 62) for t in targets):
         raise RuntimeError("frozen JUN partner sequence lengths changed")
 
     Y = np.asarray(y.T, dtype=np.float64)
-    Dseq_all = v36.sequence_distance_matrix(targets, seqs)
+    Dseq_all = sequence_distance_matrix(targets, seqs)
     if Dseq_all.shape != (52, 52) or not np.allclose(Dseq_all, Dseq_all.T, atol=0, rtol=0):
         raise RuntimeError("invalid JUN sequence distance matrix")
 
@@ -133,14 +293,16 @@ def main() -> None:
         "schema_version": 1,
         "analysis": "V42 RACT JUN source-only regime gate; no held-out outer outcomes scored",
         "protected_final_holdout_opened": False,
+        "historical_v36_provenance_checkout_present": True,
         "source_geometry": {
             "targets": len(targets),
             "complete_mutation_features": len(keys),
             "candidate_mutation_keys_before_complete_filter": int(nall),
             "wt_jun": wt,
         },
+        "source_sha256": {"workbook": DATA_SHA, "partner_table": PARTNER_SHA},
         "gate": {
-            "distance_sequence": "normalized Levenshtein",
+            "distance_sequence": "normalized Levenshtein exact V36 implementation",
             "distance_landscape": "1 - Spearman(full outer-training source landscapes)",
             "statistic": "Spearman upper-triangle Mantel",
             "one_sided_alpha": ALPHA,
