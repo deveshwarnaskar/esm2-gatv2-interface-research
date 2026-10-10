@@ -27,8 +27,10 @@ jobs:
       - name: Install runtime dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install numpy
+          python -m pip install numpy pytest
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Test reusable ACST component
+        run: python -m pytest -q tests/test_acst.py
       - name: Fetch pinned SH3 source and frozen V25 result
         run: |
           git clone https://github.com/Landrylab/Dibyachintan_et_al_2024.git .scratch/v27_sh3_source
