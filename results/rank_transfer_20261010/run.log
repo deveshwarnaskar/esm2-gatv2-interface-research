@@ -1,0 +1,313 @@
+JUN fold 0: inner selection complete
+JUN fold 1: inner selection complete
+JUN fold 2: inner selection complete
+JUN fold 3: inner selection complete
+JUN fold 4: inner selection complete
+JUN fold 5: inner selection complete
+SH3 fold 0: inner selection complete
+SH3 fold 1: inner selection complete
+SH3 fold 2: inner selection complete
+SH3 fold 3: inner selection complete
+{
+  "status": "RANK_TRANSFER_DEVELOPMENT_UPGRADE_FAIL",
+  "JUN": {
+    "status": "FAIL",
+    "macro": {
+      "SACT_RAW": {
+        "spearman": 0.6309003078546661,
+        "top10_overlap": 0.2942307692307692,
+        "rank_rmse": 0.22983479380481261
+      },
+      "MATCHED_NO_SEQUENCE": {
+        "spearman": 0.6128066686240599,
+        "top10_overlap": 0.21346153846153842,
+        "rank_rmse": 0.23935941821181103
+      },
+      "RANK_DISTANCE": {
+        "spearman": 0.6303586216434648,
+        "top10_overlap": 0.31153846153846154,
+        "rank_rmse": 0.22854294259839977
+      },
+      "RANK_AGGREGATION": {
+        "spearman": 0.6261915187522379,
+        "top10_overlap": 0.21346153846153845,
+        "rank_rmse": 0.23189312976037835
+      },
+      "RANK_BOTH": {
+        "spearman": 0.6288153414904266,
+        "top10_overlap": 0.23269230769230764,
+        "rank_rmse": 0.23006277405090547
+      },
+      "RANK_BOTH_NO_SEQUENCE": {
+        "spearman": 0.6145364484831085,
+        "top10_overlap": 0.20384615384615384,
+        "rank_rmse": 0.23893576908979647
+      },
+      "BORDA_CONSENSUS": {
+        "spearman": 0.6104837972358141,
+        "top10_overlap": 0.19423076923076923,
+        "rank_rmse": 0.24167429533860801
+      },
+      "CONSENSUS": {
+        "spearman": 0.6127009801504468,
+        "top10_overlap": 0.2096153846153846,
+        "rank_rmse": 0.2397733412164951
+      },
+      "SIMPLE_SELECTOR": {
+        "spearman": 0.6152611201673314,
+        "top10_overlap": 0.21346153846153848,
+        "rank_rmse": 0.23753587631111459
+      }
+    },
+    "checks": {
+      "gain_at_least_0_005_over_SACT": false,
+      "positive_paired_lower_over_SACT": false,
+      "at_least_31_of_52_SACT_wins": false,
+      "top10_no_more_than_0_02_loss": false,
+      "positive_absolute_lower": true,
+      "baseline_reproduction": true,
+      "measured_disjoint_access": true
+    },
+    "spearman_contrasts": {
+      "SACT_RAW": {
+        "mean": -0.0020849663642394964,
+        "ci95": [
+          -0.0055858421253946345,
+          0.0013122172789943312
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "unit": "held-out partner"
+      },
+      "MATCHED_NO_SEQUENCE": {
+        "mean": 0.016008672866366765,
+        "ci95": [
+          0.009490113983797817,
+          0.02245401002737829
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "unit": "held-out partner"
+      },
+      "RANK_DISTANCE": {
+        "mean": -0.0015432801530381607,
+        "ci95": [
+          -0.0061777402908870065,
+          0.003452447045752856
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "unit": "held-out partner"
+      },
+      "RANK_AGGREGATION": {
+        "mean": 0.0026238227381887025,
+        "ci95": [
+          -0.0004091404734226162,
+          0.0055910387253457405
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "unit": "held-out partner"
+      },
+      "RANK_BOTH_NO_SEQUENCE": {
+        "mean": 0.014278893007317968,
+        "ci95": [
+          0.007999843849052826,
+          0.02080499494091594
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "unit": "held-out partner"
+      },
+      "BORDA_CONSENSUS": {
+        "mean": 0.01833154425461251,
+        "ci95": [
+          0.010834685472544629,
+          0.02618162396679421
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "unit": "held-out partner"
+      },
+      "CONSENSUS": {
+        "mean": 0.016114361339979854,
+        "ci95": [
+          0.008843839463602036,
+          0.023675088401105607
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "unit": "held-out partner"
+      },
+      "SIMPLE_SELECTOR": {
+        "mean": 0.013554221323095297,
+        "ci95": [
+          0.00663170500261657,
+          0.021040437521554083
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "unit": "held-out partner"
+      }
+    },
+    "wins": {
+      "SACT_RAW": 24,
+      "MATCHED_NO_SEQUENCE": 39,
+      "RANK_DISTANCE": 21,
+      "RANK_AGGREGATION": 34,
+      "RANK_BOTH_NO_SEQUENCE": 38,
+      "BORDA_CONSENSUS": 36,
+      "CONSENSUS": 35,
+      "SIMPLE_SELECTOR": 35
+    }
+  },
+  "SH3": {
+    "status": "PASS",
+    "macro": {
+      "SACT_RAW": {
+        "spearman": 0.769551282051282,
+        "top1": 0.5360576923076923,
+        "top3": 0.7740384615384616
+      },
+      "MATCHED_NO_SEQUENCE": {
+        "spearman": 0.7705128205128204,
+        "top1": 0.5264423076923077,
+        "top3": 0.7740384615384616
+      },
+      "RANK_DISTANCE": {
+        "spearman": 0.7722461201079622,
+        "top1": 0.5432692307692308,
+        "top3": 0.7644230769230769
+      },
+      "RANK_AGGREGATION": {
+        "spearman": 0.7725708502024291,
+        "top1": 0.5168269230769231,
+        "top3": 0.7596153846153846
+      },
+      "RANK_BOTH": {
+        "spearman": 0.774384278002699,
+        "top1": 0.53125,
+        "top3": 0.7716346153846154
+      },
+      "RANK_BOTH_NO_SEQUENCE": {
+        "spearman": 0.7733130904183536,
+        "top1": 0.5264423076923077,
+        "top3": 0.7620192307692308
+      },
+      "BORDA_CONSENSUS": {
+        "spearman": 0.7689868208983599,
+        "top1": 0.5024038461538461,
+        "top3": 0.7596153846153846
+      },
+      "CONSENSUS": {
+        "spearman": 0.7576501349527665,
+        "top1": 0.47596153846153844,
+        "top3": 0.7451923076923077
+      },
+      "SIMPLE_SELECTOR": {
+        "spearman": 0.7661099865047234,
+        "top1": 0.5144230769230769,
+        "top3": 0.7644230769230769
+      }
+    },
+    "checks": {
+      "noninferiority_lower_above_minus_0_01_vs_strong_raw_control": true,
+      "top1_no_more_than_0_02_loss": true,
+      "positive_absolute_lower": true,
+      "baseline_reproduction": true,
+      "measured_disjoint_access": true
+    },
+    "spearman_contrasts": {
+      "SACT_RAW": {
+        "mean": 0.004832995951417077,
+        "ci95": [
+          -0.0016278677462887026,
+          0.011994032557355021
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "unit": "held-out partner"
+      },
+      "MATCHED_NO_SEQUENCE": {
+        "mean": 0.003871457489878563,
+        "ci95": [
+          -0.003900978407557265,
+          0.01247606697031033
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "unit": "held-out partner"
+      },
+      "RANK_DISTANCE": {
+        "mean": 0.0021381578947368696,
+        "ci95": [
+          -0.004048793859649022,
+          0.008101383265856923
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "unit": "held-out partner"
+      },
+      "RANK_AGGREGATION": {
+        "mean": 0.0018134278002699816,
+        "ci95": [
+          -0.0036901147098514775,
+          0.007856781376518324
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "unit": "held-out partner"
+      },
+      "RANK_BOTH_NO_SEQUENCE": {
+        "mean": 0.0010711875843454621,
+        "ci95": [
+          -0.0009657557354925683,
+          0.0031207827260458093
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "unit": "held-out partner"
+      },
+      "BORDA_CONSENSUS": {
+        "mean": 0.00539745710433924,
+        "ci95": [
+          -0.001147381092058461,
+          0.011868715487778445
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "unit": "held-out partner"
+      },
+      "CONSENSUS": {
+        "mean": 0.016734143049932537,
+        "ci95": [
+          0.006853070175438611,
+          0.02698222419028342
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "unit": "held-out partner"
+      },
+      "SIMPLE_SELECTOR": {
+        "mean": 0.008274291497975678,
+        "ci95": [
+          -0.00141710948043174,
+          0.017725413292847454
+        ],
+        "repeats": 20000,
+        "seed": 20261010,
+        "unit": "held-out partner"
+      }
+    },
+    "wins": {
+      "SACT_RAW": 5,
+      "MATCHED_NO_SEQUENCE": 5,
+      "RANK_DISTANCE": 5,
+      "RANK_AGGREGATION": 3,
+      "RANK_BOTH_NO_SEQUENCE": 4,
+      "BORDA_CONSENSUS": 4,
+      "CONSENSUS": 7,
+      "SIMPLE_SELECTOR": 5
+    }
+  }
+}
