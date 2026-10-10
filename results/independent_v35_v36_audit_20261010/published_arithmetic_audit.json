@@ -1,0 +1,115 @@
+{
+  "source_commit": "28b1d113ed1989dbabc53855cc1093c802fd6e46",
+  "published_status": "V36_SACT_STRICT_UPGRADE_PASS",
+  "arithmetic": {
+    "macro": {
+      "ACST": {
+        "spearman": 0.6152611201673314,
+        "centered_rmse": 0.17993407611892864,
+        "top10_overlap": 0.21346153846153848
+      },
+      "CCRC": {
+        "spearman": 0.6162063530994293,
+        "centered_rmse": 0.1486017865554561,
+        "top10_overlap": 0.21538461538461537
+      },
+      "CONSENSUS": {
+        "spearman": 0.6127009801504468,
+        "centered_rmse": 0.1869313268789026,
+        "top10_overlap": 0.2096153846153846
+      },
+      "LLRC": {
+        "spearman": 0.6159364592971084,
+        "centered_rmse": 0.15026613515115247,
+        "top10_overlap": 0.21730769230769229
+      },
+      "SACT": {
+        "spearman": 0.6309003078546662,
+        "centered_rmse": 0.1517064581488345,
+        "top10_overlap": 0.2942307692307692
+      }
+    },
+    "bootstrap": {
+      "SACT": {
+        "mean": 0.6309003078546662,
+        "ci95": [
+          0.5668758587493837,
+          0.695214229522332
+        ],
+        "repeats": 20000,
+        "seed": 20261010
+      },
+      "SACT_minus_ACST": {
+        "mean": 0.015639187687334796,
+        "ci95": [
+          0.008127862951971208,
+          0.02395283411347964
+        ],
+        "repeats": 20000,
+        "seed": 20261010
+      },
+      "SACT_minus_CCRC": {
+        "mean": 0.014693954755236847,
+        "ci95": [
+          0.008979988288384267,
+          0.020868247225609537
+        ],
+        "repeats": 20000,
+        "seed": 20261010
+      },
+      "SACT_minus_CONSENSUS": {
+        "mean": 0.018199327704219365,
+        "ci95": [
+          0.010927906413958048,
+          0.025942026070677412
+        ],
+        "repeats": 20000,
+        "seed": 20261010
+      },
+      "SACT_minus_LLRC": {
+        "mean": 0.014963848557557804,
+        "ci95": [
+          0.00892348005779195,
+          0.021456397302253426
+        ],
+        "repeats": 20000,
+        "seed": 20261010
+      }
+    },
+    "wins": {
+      "ACST": 34,
+      "CCRC": 38,
+      "CONSENSUS": 39,
+      "LLRC": 38
+    },
+    "max_published_arithmetic_error": 0.0,
+    "wins_match_published": true,
+    "inner_choices_maximize_published_scores": true,
+    "positive_beta_folds": 6,
+    "independently_verified_numerical_gate": true,
+    "raw_prediction_reproduction": false,
+    "raw_source_integrity_verified": false,
+    "calibration_disjointness_on_actual_data_verified": false,
+    "limitation": "Recomputed from published per-partner metrics, not raw assay predictions; source/workflow hardcoded checks are not independent evidence."
+  },
+  "operator": {
+    "V25_query_prediction": 5.0,
+    "V36_beta0_query_prediction": 3.720075976020836e-43,
+    "difference": 5.0,
+    "V25_strength_grid": [
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "V36_effective_strength_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "beta0_exact_V25_equivalence": false,
+    "sequence_attribution": "UNRESOLVED_WITHOUT_MATCHED_BETA0_OUTER_CONTROL"
+  },
+  "protected_holdout_opened": false
+}
