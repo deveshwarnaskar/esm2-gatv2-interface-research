@@ -2,7 +2,7 @@
 
 **Status: CORRECTED BEFORE FIT. Novelty claim: NONE. V8 confirmation and original validation/final holdout remain SEALED.**
 
-This correction supersedes only the quantitative-loss/evaluation details of the preceding direct-gate freeze. No model has yet been fit under this gate.
+This correction supersedes only the quantitative-loss/evaluation details and numerical PCA solver of the preceding direct-gate freeze. No model has yet been fit under this gate.
 
 ## Prior-offset correction
 
@@ -24,7 +24,7 @@ Arm A is exactly target-independent, so its predicted target profile is constant
 
 ## Representation implementation
 
-The frozen representation remains outcome-free PCA/SVD to 32 site, 16 bait-global and 16 partner dimensions. If the full covariance eigensolver is unstable in this WSL runtime, use deterministic `torch.pca_lowrank` randomized PCA with fixed seeds; do not substitute a random projection, supervised dimensionality reduction, or tune dimensions.
+The frozen representation remains outcome-free PCA/SVD to 32 site, 16 bait-global and 16 partner dimensions. Full covariance eigendecomposition and `torch.pca_lowrank` both hard-crashed this WSL runtime before fold 0 and before any model fit. Therefore use a deterministic orthogonal-iteration approximation to PCA: fixed-seed Gaussian initialization followed by repeated multiplication by `Z^T Z` and modified Gram-Schmidt normalization. This uses no assay outcomes, preserves the frozen PCA dimensions, and is not a random projection. Fix 20 orthogonal-iteration steps and the same component sign convention before fitting. Do not tune dimensions or iteration count from assay results.
 
 ## Everything else unchanged
 

@@ -38,14 +38,23 @@ def load_panels(path,partners,baitseq):
  complete=[(k,v) for k,v in panels.items() if np.isfinite(v).all()]; complete.sort(key=lambda kv:kv[0])
  keys=[k for k,v in complete]; y=np.stack([v for k,v in complete]).astype(np.float32)
  return keys,y,len(panels)
+def _mgs(Q):
+ Q=np.asarray(Q,np.float32).copy()
+ for j in range(Q.shape[1]):
+  v=Q[:,j]
+  for k in range(j): v=v-np.dot(Q[:,k],v)*Q[:,k]
+  n=float(np.sqrt(np.dot(v,v)))
+  if n<1e-12: raise RuntimeError("orthogonal iteration collapsed")
+  Q[:,j]=v/n
+ return Q
 def pca_fit_transform(X,q,seed):
  X=np.asarray(X,np.float32); mu=X.mean(0); Z=X-mu
- # Deterministic randomized PCA/SVD. This preserves the frozen outcome-free
- # PCA representation while avoiding the unstable full covariance eigensolver.
- torch.manual_seed(seed)
- zt=torch.from_numpy(Z)
- _,_,V=torch.pca_lowrank(zt,q=q,center=False,niter=4)
- comp=V.cpu().numpy()
+ rg=np.random.default_rng(seed); Q=_mgs(rg.standard_normal((Z.shape[1],q)).astype(np.float32))
+ # Outcome-free orthogonal iteration approximating leading right singular vectors.
+ for _ in range(20):
+  Y=Z.T@(Z@Q)
+  Q=_mgs(Y)
+ comp=Q
  for j in range(comp.shape[1]):
   k=int(np.argmax(np.abs(comp[:,j])))
   if comp[k,j]<0: comp[:,j]*=-1
@@ -132,5 +141,5 @@ def main():
  macro={arm:{m:float(np.mean([per[b][arm][m] for b in per])) for m in ('target_profile_spearman','centered_profile_rmse','top1')} for arm in 'ABCD'}
  diff_CA=[per[b]['C']['target_profile_spearman']-per[b]['A']['target_profile_spearman'] for b in per]; diff_CB=[per[b]['C']['target_profile_spearman']-per[b]['B']['target_profile_spearman'] for b in per]; diff_CD=[per[b]['C']['target_profile_spearman']-per[b]['D']['target_profile_spearman'] for b in per]; boot_CA=bootstrap(diff_CA); boot_CB=bootstrap(diff_CB); boot_CD=bootstrap(diff_CD); frac=float(np.mean(np.asarray(diff_CA)>0))
  checks={'C_minus_A_at_least_0p05':macro['C']['target_profile_spearman']-macro['A']['target_profile_spearman']>=.05,'C_minus_A_bootstrap_lower_above_zero':boot_CA['ci95'][0]>0,'C_within_0p02_of_scalar_B':macro['C']['target_profile_spearman']>=macro['B']['target_profile_spearman']-.02,'C_beats_D':macro['C']['target_profile_spearman']>macro['D']['target_profile_spearman'],'C_beats_A_at_least_70pct_baits':frac>=.70}; passed=all(checks.values())
- out={'schema_version':1,'status':'V19_BZIP54_DIRECT_TARGET_COUPLING_GATE_PASS' if passed else 'V19_BZIP54_DIRECT_TARGET_COUPLING_GATE_FAIL','novelty_claim':'NONE','protected_holdout_opened':False,'source':{'path':a.data,'sha256':sha(a.data)},'config':{'seed':SEED,'epochs':EPOCHS,'batch_panels':BATCH,'lr':LR,'weight_decay':WD,'folds':6,'split':'sorted bait names round-robin','site_pca':32,'bait_pca':16,'partner_pca':16,'target_choice_weight':'CE/log(54)','quantitative_loss':'within-panel centered MSE','pca_solver':'torch.pca_lowrank deterministic randomized PCA'},'candidate_panels_before_completeness':npan,'complete_mutations':M,'baits':len(baits),'partners':54,'fold_assignments':folds,'macro':macro,'bootstrap_C_minus_A':boot_CA,'bootstrap_C_minus_B':boot_CB,'bootstrap_C_minus_D':boot_CD,'fraction_baits_C_beats_A':frac,'checks':checks,'passed':passed,'per_bait':per,'decision':'freeze V19 as primary architecture candidate; proceed to deeper exact-mechanism audit and independent-family confirmation' if passed else 'do not claim V19 direct coupling validated on this endpoint; preserve result and redesign from failure mechanism'}; Path(a.output).parent.mkdir(parents=True,exist_ok=True); Path(a.output).write_text(json.dumps(out,indent=2,sort_keys=True)+'\n'); print(json.dumps({'status':out['status'],'complete_mutations':M,'macro':macro,'boot_CA':boot_CA,'boot_CB':boot_CB,'boot_CD':boot_CD,'fraction_C_beats_A':frac,'checks':checks},sort_keys=True))
+ out={'schema_version':1,'status':'V19_BZIP54_DIRECT_TARGET_COUPLING_GATE_PASS' if passed else 'V19_BZIP54_DIRECT_TARGET_COUPLING_GATE_FAIL','novelty_claim':'NONE','protected_holdout_opened':False,'source':{'path':a.data,'sha256':sha(a.data)},'config':{'seed':SEED,'epochs':EPOCHS,'batch_panels':BATCH,'lr':LR,'weight_decay':WD,'folds':6,'split':'sorted bait names round-robin','site_pca':32,'bait_pca':16,'partner_pca':16,'target_choice_weight':'CE/log(54)','quantitative_loss':'within-panel centered MSE','pca_solver':'deterministic orthogonal iteration PCA, 20 steps'},'candidate_panels_before_completeness':npan,'complete_mutations':M,'baits':len(baits),'partners':54,'fold_assignments':folds,'macro':macro,'bootstrap_C_minus_A':boot_CA,'bootstrap_C_minus_B':boot_CB,'bootstrap_C_minus_D':boot_CD,'fraction_baits_C_beats_A':frac,'checks':checks,'passed':passed,'per_bait':per,'decision':'freeze V19 as primary architecture candidate; proceed to deeper exact-mechanism audit and independent-family confirmation' if passed else 'do not claim V19 direct coupling validated on this endpoint; preserve result and redesign from failure mechanism'}; Path(a.output).parent.mkdir(parents=True,exist_ok=True); Path(a.output).write_text(json.dumps(out,indent=2,sort_keys=True)+'\n'); print(json.dumps({'status':out['status'],'complete_mutations':M,'macro':macro,'boot_CA':boot_CA,'boot_CB':boot_CB,'boot_CD':boot_CD,'fraction_C_beats_A':frac,'checks':checks},sort_keys=True))
 if __name__=='__main__': main()
