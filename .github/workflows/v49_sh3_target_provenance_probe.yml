@@ -1,0 +1,25 @@
+name: V49 SH3 target provenance probe
+
+on:
+  push:
+    branches:
+      - research/v49-regime-adaptive-selector-20261010
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Reconstruct and hash-check exact V37 target TSV
+        run: |
+          python scripts/experiments/reconstruct_v37_target_tsv.py /tmp/uniprot.tsv
+          sha256sum /tmp/uniprot.tsv
+          cat /tmp/uniprot.tsv | sed 's/\t/[TAB]/g' | cut -c1-180
