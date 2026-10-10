@@ -29,3 +29,6 @@ The frozen representation remains outcome-free PCA/SVD to 32 site, 16 bait-globa
 ## Everything else unchanged
 
 Cohort, six bait-held-out folds, architectures A/B/C/D, optimizer, 8 epochs, batch size, seed, target-choice weight, bootstrap count, advancement thresholds and stop rules remain exactly as in `V19_BZIP54_DIRECT_TARGET_COUPLING_GATE_FREEZE_20261010.md`.
+## Deterministic source cache
+
+Because Python gzip decompression of the 382 MB Table S1 archive repeatedly terminated the WSL process before representation construction, fitting may read a deterministic plain-TSV cache created from the pinned source with gzip -dc piped to awk, using exactly the already-frozen source-QC predicates and columns needed by the gate. The cache contains 1,478,847 filtered data rows plus one header; SHA256 8bb12fec433997db5bead5d6f6280ceeb403a2340c845db951f6230b27954864. The model result must containue to record the original pinned Table S1 SHA256 fc83694a9197a92f4335dce4819d866346d726dbffbc5cdf27693a26a44ac9c2 as source provenance and record the cache hash separately. The complete-panel count must reproduce 4,717 before any fit is accepted.

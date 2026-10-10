@@ -21,12 +21,14 @@ def qc(r):
  vals=[num(r.get(k)) for k in ('i1','i2','i3','o1','o2','o3')]
  return all(v is not None for v in vals) and all(v>10 for v in vals[:3]) and all(v>0 for v in vals[3:]) and truth(r.get('expected_bait')) and (r.get('wt_bait') or '').strip()!='ATF7'
 def load_panels(path,partners,baitseq):
- pidx={n:i for i,n in enumerate(partners)}; panels={}
- with gzip.open(path,'rt',encoding='utf-8-sig',newline='') as f:
+ pidx={n:i for i,n in enumerate(partners)}; panels={}; compact=str(path).endswith('.tsv')
+ opener=(lambda p: open(p,'rt',encoding='utf-8-sig',newline='')) if compact else (lambda p: gzip.open(p,'rt',encoding='utf-8-sig',newline=''))
+ with opener(path) as f:
   for r in csv.DictReader(f,delimiter='\t'):
-   try: nm=int(r.get('Nmut_bait') or -1)
-   except: continue
-   if nm!=1 or not qc(r): continue
+   if not compact:
+    try: nm=int(r.get('Nmut_bait') or -1)
+    except: continue
+    if nm!=1 or not qc(r): continue
    bait=(r.get('wt_bait') or '').strip(); partner=(r.get('wt_prey') or '').strip(); pos=(r.get('pos_bait') or '').strip(); w=(r.get('wt_aa_bait') or '').strip(); m=(r.get('mut_aa_bait') or '').strip(); y=num(r.get('dLFC'))
    if bait not in baitseq or partner not in pidx or y is None or len(w)!=1 or len(m)!=1 or w not in AAIDX or m not in AAIDX or w==m: continue
    try: pi=int(pos)
@@ -121,7 +123,7 @@ def bootstrap(vals):
  for i in range(BOOT): reps[i]=rg.choice(vals,size=len(vals),replace=True).mean()
  q=np.quantile(reps,[.025,.975]); return {'mean':float(vals.mean()),'ci95':[float(q[0]),float(q[1])],'repeats':BOOT,'seed':SEED}
 def main():
- ap=argparse.ArgumentParser(); ap.add_argument('--data',required=True); ap.add_argument('--bait-sequences',required=True); ap.add_argument('--bait-embeddings',required=True); ap.add_argument('--partner-embeddings',required=True); ap.add_argument('--output',required=True); a=ap.parse_args(); torch.set_num_threads(8)
+ ap=argparse.ArgumentParser(); ap.add_argument('--data',required=True); ap.add_argument('--source-provenance',default=None); ap.add_argument('--bait-sequences',required=True); ap.add_argument('--bait-embeddings',required=True); ap.add_argument('--partner-embeddings',required=True); ap.add_argument('--output',required=True); a=ap.parse_args(); torch.set_num_threads(8)
  baitseq=json.load(open(a.bait_sequences)); bp=np.load(a.bait_embeddings,allow_pickle=True); pp=np.load(a.partner_embeddings,allow_pickle=True); bnames=[str(x) for x in bp['names']]; pnames=[str(x) for x in pp['names']]; residue_emb=np.asarray(bp['residue_embeddings'],np.float32); global_emb=np.asarray(bp['global_embeddings'],np.float32); partner_emb=np.asarray(pp['embeddings'],np.float32); keys,y,npan=load_panels(a.data,pnames,baitseq); M=len(keys)
  print(f'loaded complete_mutations={M} partners={len(pnames)}', flush=True)
  bmap={n:i for i,n in enumerate(bnames)}; # unsupervised PCA representations
@@ -147,5 +149,5 @@ def main():
  macro={arm:{m:float(np.mean([per[b][arm][m] for b in per])) for m in ('target_profile_spearman','centered_profile_rmse','top1')} for arm in 'ABCD'}
  diff_CA=[per[b]['C']['target_profile_spearman']-per[b]['A']['target_profile_spearman'] for b in per]; diff_CB=[per[b]['C']['target_profile_spearman']-per[b]['B']['target_profile_spearman'] for b in per]; diff_CD=[per[b]['C']['target_profile_spearman']-per[b]['D']['target_profile_spearman'] for b in per]; boot_CA=bootstrap(diff_CA); boot_CB=bootstrap(diff_CB); boot_CD=bootstrap(diff_CD); frac=float(np.mean(np.asarray(diff_CA)>0))
  checks={'C_minus_A_at_least_0p05':macro['C']['target_profile_spearman']-macro['A']['target_profile_spearman']>=.05,'C_minus_A_bootstrap_lower_above_zero':boot_CA['ci95'][0]>0,'C_within_0p02_of_scalar_B':macro['C']['target_profile_spearman']>=macro['B']['target_profile_spearman']-.02,'C_beats_D':macro['C']['target_profile_spearman']>macro['D']['target_profile_spearman'],'C_beats_A_at_least_70pct_baits':frac>=.70}; passed=all(checks.values())
- out={'schema_version':1,'status':'V19_BZIP54_DIRECT_TARGET_COUPLING_GATE_PASS' if passed else 'V19_BZIP54_DIRECT_TARGET_COUPLING_GATE_FAIL','novelty_claim':'NONE','protected_holdout_opened':False,'source':{'path':a.data,'sha256':sha(a.data)},'config':{'seed':SEED,'epochs':EPOCHS,'batch_panels':BATCH,'lr':LR,'weight_decay':WD,'folds':6,'split':'sorted bait names round-robin','site_pca':32,'bait_pca':16,'partner_pca':16,'target_choice_weight':'CE/log(54)','quantitative_loss':'within-panel centered MSE','pca_solver':'deterministic orthogonal iteration PCA, 20 steps'},'candidate_panels_before_completeness':npan,'complete_mutations':M,'baits':len(baits),'partners':54,'fold_assignments':folds,'macro':macro,'bootstrap_C_minus_A':boot_CA,'bootstrap_C_minus_B':boot_CB,'bootstrap_C_minus_D':boot_CD,'fraction_baits_C_beats_A':frac,'checks':checks,'passed':passed,'per_bait':per,'decision':'freeze V19 as primary architecture candidate; proceed to deeper exact-mechanism audit and independent-family confirmation' if passed else 'do not claim V19 direct coupling validated on this endpoint; preserve result and redesign from failure mechanism'}; Path(a.output).parent.mkdir(parents=True,exist_ok=True); Path(a.output).write_text(json.dumps(out,indent=2,sort_keys=True)+'\n'); print(json.dumps({'status':out['status'],'complete_mutations':M,'macro':macro,'boot_CA':boot_CA,'boot_CB':boot_CB,'boot_CD':boot_CD,'fraction_C_beats_A':frac,'checks':checks},sort_keys=True))
+ out={'schema_version':1,'status':'V19_BZIP54_DIRECT_TARGET_COUPLING_GATE_PASS' if passed else 'V19_BZIP54_DIRECT_TARGET_COUPLING_GATE_FAIL','novelty_claim':'NONE','protected_holdout_opened':False,'source':{'path':a.source_provenance or a.data,'sha256':sha(a.source_provenance or a.data),'cache_path':a.data,'cache_sha256':sha(a.data)},'config':{'seed':SEED,'epochs':EPOCHS,'batch_panels':BATCH,'lr':LR,'weight_decay':WD,'folds':6,'split':'sorted bait names round-robin','site_pca':32,'bait_pca':16,'partner_pca':16,'target_choice_weight':'CE/log(54)','quantitative_loss':'within-panel centered MSE','pca_solver':'deterministic orthogonal iteration PCA, 20 steps'},'candidate_panels_before_completeness':npan,'complete_mutations':M,'baits':len(baits),'partners':54,'fold_assignments':folds,'macro':macro,'bootstrap_C_minus_A':boot_CA,'bootstrap_C_minus_B':boot_CB,'bootstrap_C_minus_D':boot_CD,'fraction_baits_C_beats_A':frac,'checks':checks,'passed':passed,'per_bait':per,'decision':'freeze V19 as primary architecture candidate; proceed to deeper exact-mechanism audit and independent-family confirmation' if passed else 'do not claim V19 direct coupling validated on this endpoint; preserve result and redesign from failure mechanism'}; Path(a.output).parent.mkdir(parents=True,exist_ok=True); Path(a.output).write_text(json.dumps(out,indent=2,sort_keys=True)+'\n'); print(json.dumps({'status':out['status'],'complete_mutations':M,'macro':macro,'boot_CA':boot_CA,'boot_CB':boot_CB,'boot_CD':boot_CD,'fraction_C_beats_A':frac,'checks':checks},sort_keys=True))
 if __name__=='__main__': main()
