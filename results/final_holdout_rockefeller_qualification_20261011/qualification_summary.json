@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "status": "ROCKEFELLER_OUTCOME_BLIND_QUALIFICATION_PASS",
+  "qualification_workflow_run_id": 38079902519,
+  "qualification_head_sha": "51604c330a52417b2e567de76d3bdf8ee12676be",
+  "qualification_artifact_id": 11678784952,
+  "qualification_artifact_digest": "sha256:740c01461934f7efabb00586bedde9565afe405cec178bfbe412018f6992a917",
+  "outcome_values_read": false,
+  "escape_score_tables_downloaded": false,
+  "source_repo": "jbloomlab/SARS-CoV-2-RBD_MAP_Rockefeller",
+  "source_commit": "5cda2577fe4245040aef629f57a064124da2bc20",
+  "library_repo": "jbloomlab/SARS-CoV-2-RBD_DMS",
+  "library_commit": "14a3beb05df714e9881685871852b825d79d1b9c",
+  "contexts": ["C105", "LY-CoV016", "C144", "C002", "C121", "C135", "C110"],
+  "frozen_target_context": "C144",
+  "source_contexts": ["C105", "LY-CoV016", "C002", "C121", "C135", "C110"],
+  "context_count": 7,
+  "mutable_reference": {
+    "protein_length": 201,
+    "protein_sha256": "972413b8ebdc7b949096f27ba93f0cda5c67d4085728144eb08c82c9d34eef94",
+    "dna_sha256": "5cda6b7b7abc4c1efe74c8a4bcda4c0d86d1eab330bdc3c100affb8472e5bc88"
+  },
+  "designed_common_canonical_single_mutations": 3641,
+  "common_mutation_identity_sha256": "8cfbd2019eff1ca7439d95f1eb8e1b2dbcdb5c3ff11a5b94b1e004ff46f26315",
+  "partner_representations": {
+    "C002": {"pdb": "7K8S", "length": 450, "sha256": "3218a9a3f938d5d7d85f26d8d4947f89dece3c608f4bf3194e68200a9cfae045", "deposited_X_count": 0},
+    "C105": {"pdb": "6XCN", "length": 447, "sha256": "a4ff656580a7ed756fc761e34e688495711d97298b17e279618c675fc533c6f8", "deposited_X_count": 1},
+    "C110": {"pdb": "7K8V", "length": 454, "sha256": "2f1da765c5b28080d282269c5ce678260b2d570014723e56c562a285761660fa", "deposited_X_count": 0},
+    "C121": {"pdb": "7K8X", "length": 457, "sha256": "810a8c7581ed2d540ea7cf7664229d57fee347c29deded0b6810e4b398e7c3fe", "deposited_X_count": 0},
+    "C135": {"pdb": "7K8Z", "length": 445, "sha256": "6e06d9a25cd7e7da733dcb2c812cc560cfe17c32b8385718466cbebab44ba0c1", "deposited_X_count": 0},
+    "C144": {"pdb": "7K90", "length": 459, "sha256": "c528b2213fe044b92b5b11a7c5238725004eebe06a625f6c8231d9be2e779560", "deposited_X_count": 0},
+    "LY-CoV016": {"pdb": "7C01", "length": 450, "sha256": "a8ceaf05e5efc7618987abb21791d64cd5b8d087a37a2e74c6124ba6504851", "deposited_X_count": 0}
+  },
+  "source_hashes": {
+    "codon_variant_table.csv": "626ea835a4c8fc304b6676a8bc1d0c67184dec3f5c6d7f9e44dd7831d00ad39a",
+    "escape_profiles_config.yaml": "050cbd5de3602912dc67cde18eef325a05a2b866f7973677116c6e4cf2380160",
+    "structural_annotation_config.yaml": "7ad9c77cb1140cdcd20d68f7795d666e6f921bce84a07447d1dd82fd98ce03dd",
+    "wildtype_sequence.fasta": "2a49a444e9d002c82c40d3b5e4a3bc5e4a152c00f5817428803b4368c21c15fb",
+    "rcsb_fasta/6XCN.fasta": "1e12196ca50d989583de81f74b76c5a3278aa40320d955383acda0de95749ff8",
+    "rcsb_fasta/7C01.fasta": "0202e0e040fccdbd70fecbd495d233a28154564583a97432dfe0fa3c8f76d49d",
+    "rcsb_fasta/7K8S.fasta": "c26740a209f5892473266ff44e36d5bb93f7824857f22099750e1ecaea5993af",
+    "rcsb_fasta/7K8V.fasta": "1e9829b51ce707e7906280349f52c34f684be371b511d8251f7a85aacd619ead",
+    "rcsb_fasta/7K8X.fasta": "d3ce0ba87f4c63085008b12514bcb07c692cce6f1b9b7fb8e4cf03bdd421c98b",
+    "rcsb_fasta/7K8Z.fasta": "3a00a950fcc4d6b26b5f14f3316990147aa16c6b837eeb5e41ee25b472d993bb",
+    "rcsb_fasta/7K90.fasta": "b6a4107645823fc899b66b068480acae9ad1771b88096d20e6c5fa90026e14e8"
+  },
+  "target_selection_rule": "lexicographically ascending SHA256(UTF-8 antibody identifier), first item",
+  "qualification_checks_all_passed": true,
+  "original_pinder_final_test_opened": false
+}
