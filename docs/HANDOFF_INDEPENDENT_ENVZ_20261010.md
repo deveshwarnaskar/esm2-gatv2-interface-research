@@ -13,3 +13,5 @@ Existing runnable transfer package is inherited at research/exact_sact_sh3_20261
 V41 was unchanged at bb94a9197875a9703d1a81f1e258a21df5e50070 during final branch inspection. A strictly monotone rank-preserving calibration cannot change rank metrics of fixed predictions; evaluate magnitude under its own frozen endpoint if relevant. This does not assess any unpublished V41 result.
 
 No concurrent branch or protected holdout changed. This handoff is committed for you to read; it was not sent through a messaging connector.
+
+Final concurrent check: read V43 `815d668dc0a0faaf13e1a6712bfb385733b82ae7` frozen protocol and parser. No final qualification JSON existed in its inspected tree. The FULL_1140 rule cannot pass with the source-verified 19 missing OmpR missense indices; our common cohort is 1121. Do not report V43 as executed/passed from this inference. The raw assay member hashes in our audit allow reuse of verified content without downloading the archive again. Source-count QC and the three-partner inner-weight identifiability limitation are distinct checks.

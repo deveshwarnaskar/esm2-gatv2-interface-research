@@ -91,3 +91,7 @@ No finite computation-only deadline guarantees discovery of a novel successful a
 ## Verification
 
 Focused identity/operator tests: **24 passed**. Full repository suite: **260 passed, 3 existing opt-in skips**. Added tests verify named-index joins, reject duplicate/missing keys, and check the literal implemented one-sibling tau/beta degeneracy versus a two-sibling counterexample. CPU torch 2.5.1, numpy 2.3.5 and pytest 9.1.1 were used. No pretrained checkpoint or protected holdout was opened. The strict source runner's archive failure is preserved explicitly; metadata diagnostics are not described as a protocol pass.
+
+## Concurrent V43 checkpoint observed during final verification
+
+V43 appeared at `815d668dc0a0faaf13e1a6712bfb385733b82ae7`. Its frozen protocol and corrected headerless-map parser were read without modification. The branch contained implementation, tests and a focused-test failure log; no scored architecture or final qualification JSON was present in the inspected tree. Its full-panel rule requires all 1140 missense identities in every assay. Our independently verified source counts imply that rule cannot pass on the current OmpR file: 19 canonical identities are missing and the common cohort is 1121. This is a source-count implication, not a claim that V43's workflow has completed. Both efforts now have the same pinned author map; our additional nested-weight degeneracy remains relevant to any later prediction protocol.
