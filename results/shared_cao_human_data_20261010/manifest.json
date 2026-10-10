@@ -1,0 +1,567 @@
+{
+  "source_DOI": "10.1038/s41586-022-04654-9",
+  "targets": [
+    "IL7Ra",
+    "CD3d",
+    "TGFb"
+  ],
+  "selection": "exact member names and human-target model directories only; no outcome-based selection",
+  "archives": {
+    "experimental_data_and_analysis.tar.gz": {
+      "url": "https://files.ipd.uw.edu/pub/robust_de_novo_design_minibinders_2021/supplemental_files/experimental_data_and_analysis.tar.gz",
+      "sha256": "51f24e4525a3817ec2dfea1657f348a74bffd6366811147dff9c68c5055bb893",
+      "bytes": 244495464
+    },
+    "scripts_and_main_pdbs.tar.gz": {
+      "url": "https://files.ipd.uw.edu/pub/robust_de_novo_design_minibinders_2021/supplemental_files/scripts_and_main_pdbs.tar.gz",
+      "sha256": "207e31caabf1e78f9ef4bb74d2fce33fcaa661dfe8ad5e1699454b4c09fb56ab",
+      "bytes": 65485326
+    }
+  },
+  "files": [
+    {
+      "member": "supplemental_files/ngs_analysis/affinities/CD3d_ssm.sc",
+      "bytes": 1144258,
+      "sha256": "180ce0662532df6233c46f6c975bfa951585f37dbb83d5e55dda21f41d00f573",
+      "kind": "table_or_scoring_document"
+    },
+    {
+      "member": "supplemental_files/ngs_analysis/affinities/IL7Ra_ssm.sc",
+      "bytes": 1308385,
+      "sha256": "df6cc5213334bb810aa9267c867790945a2a6d17f7c26252872d8af185591b19",
+      "kind": "table_or_scoring_document"
+    },
+    {
+      "member": "supplemental_files/ngs_analysis/affinities/README",
+      "bytes": 1715,
+      "sha256": "0791cac0dfeba06195f3f89d62118de5f5df13d50b8da8772360edc0974d78b6",
+      "kind": "table_or_scoring_document"
+    },
+    {
+      "member": "supplemental_files/ngs_analysis/affinities/TGFb_ssm.sc",
+      "bytes": 1244055,
+      "sha256": "5d2572a8846d388ad56c0c77ad8bbef9d53b864f75c2039ed0a235316052fba8",
+      "kind": "table_or_scoring_document"
+    },
+    {
+      "member": "supplemental_files/ngs_analysis/ssm_validation/README",
+      "bytes": 735,
+      "sha256": "141a30e90672200ed59b97138e924efaa4f8f200549b2ac5a2016471b022152b",
+      "kind": "table_or_scoring_document"
+    },
+    {
+      "member": "supplemental_files/ngs_analysis/ssm_validation/validation_output/CD3d_ssm.sc_correlation.sc",
+      "bytes": 7858292,
+      "sha256": "221ad26b1e7da8a1d4b6fae4ba833d1366f7212e990e8d0766e958ea8908bfb4",
+      "kind": "table_or_scoring_document",
+      "target": "CD3d",
+      "rows": 7851,
+      "columns": [
+        "kd_lb",
+        "kd_ub",
+        "lowest_conc",
+        "highest_conc",
+        "low_conf",
+        "avid_doesnt_agree",
+        "description",
+        "1000.000_counts",
+        "1000.000_enrich",
+        "200.000_counts",
+        "200.000_enrich",
+        "native",
+        "ssm_parent",
+        "ssm_seqpos",
+        "ssm_letter",
+        "sc_neighbors",
+        "is_loop",
+        "by_vector",
+        "depth",
+        "depth_monomer",
+        "ddg",
+        "sc_sasa",
+        "is_interface_core",
+        "is_interface_boundary",
+        "is_monomer_core",
+        "is_monomer_boundary",
+        "is_monomer_surface",
+        "ddg_no_repack",
+        "total_score_monomer",
+        "total_score_target",
+        "total_score",
+        "chosen_counts",
+        "chosen_enrich",
+        "chosen_ratio",
+        "parent_kd",
+        "kd_center",
+        "p_letter",
+        "delta_ddg_no_repack",
+        "delta_total_score_monomer",
+        "delta_total_score_target",
+        "delta_total_score",
+        "delta_kd_center",
+        "delta_kd_ub",
+        "delta_kd_lb",
+        "delta_chosen_enrich",
+        "delta_exp_ddg_lb",
+        "delta_exp_ddg_ub",
+        "delta_exp_ddg_center",
+        "parent_letter",
+        "dg_fold",
+        "dg_fold_lb",
+        "dg_fold_ub",
+        "entropy",
+        "entropy_is_interface_core",
+        "entropy_is_interface_boundary",
+        "entropy_is_monomer_core",
+        "entropy_is_monomer_boundary",
+        "entropy_is_monomer_surface",
+        "index",
+        "delta_pfold_ddg_lb",
+        "delta_pfold_ddg_ub",
+        "delta_rosetta_lb",
+        "delta_rosetta_ub",
+        "rosetta_agrees",
+        "accuracy_is_interface_core",
+        "accuracy_is_interface_boundary",
+        "accuracy_is_monomer_core",
+        "accuracy_is_monomer_boundary",
+        "accuracy_is_monomer_surface",
+        "final_rosetta_accuracy_score",
+        "final_entropy_score",
+        "final_combined_score",
+        "p_total",
+        "p_rosetta",
+        "p_entropy",
+        "target"
+      ],
+      "parent_count": 7,
+      "position_count": 66
+    },
+    {
+      "member": "supplemental_files/ngs_analysis/ssm_validation/validation_output/TGFb_ssm.sc_correlation.sc",
+      "bytes": 6642208,
+      "sha256": "5d34977b65e8854db339dc53935f860910604262e4d1c29a0c716a31d1cb57cf",
+      "kind": "table_or_scoring_document",
+      "target": "TGFb",
+      "rows": 6060,
+      "columns": [
+        "kd_lb",
+        "kd_ub",
+        "lowest_conc",
+        "highest_conc",
+        "low_conf",
+        "avid_doesnt_agree",
+        "description",
+        "1000.000_counts",
+        "1000.000_enrich",
+        "200.000_counts",
+        "200.000_enrich",
+        "40.000_counts",
+        "40.000_enrich",
+        "native",
+        "ssm_parent",
+        "ssm_seqpos",
+        "ssm_letter",
+        "sc_neighbors",
+        "is_loop",
+        "by_vector",
+        "depth",
+        "depth_monomer",
+        "ddg",
+        "sc_sasa",
+        "is_interface_core",
+        "is_interface_boundary",
+        "is_monomer_core",
+        "is_monomer_boundary",
+        "is_monomer_surface",
+        "ddg_no_repack",
+        "total_score_monomer",
+        "total_score_target",
+        "total_score",
+        "chosen_counts",
+        "chosen_enrich",
+        "chosen_ratio",
+        "parent_kd",
+        "kd_center",
+        "p_letter",
+        "delta_ddg_no_repack",
+        "delta_total_score_monomer",
+        "delta_total_score_target",
+        "delta_total_score",
+        "delta_kd_center",
+        "delta_kd_ub",
+        "delta_kd_lb",
+        "delta_chosen_enrich",
+        "delta_exp_ddg_lb",
+        "delta_exp_ddg_ub",
+        "delta_exp_ddg_center",
+        "parent_letter",
+        "dg_fold",
+        "dg_fold_lb",
+        "dg_fold_ub",
+        "entropy",
+        "entropy_is_interface_core",
+        "entropy_is_interface_boundary",
+        "entropy_is_monomer_core",
+        "entropy_is_monomer_boundary",
+        "entropy_is_monomer_surface",
+        "index",
+        "delta_pfold_ddg_lb",
+        "delta_pfold_ddg_ub",
+        "delta_rosetta_lb",
+        "delta_rosetta_ub",
+        "rosetta_agrees",
+        "accuracy_is_interface_core",
+        "accuracy_is_interface_boundary",
+        "accuracy_is_monomer_core",
+        "accuracy_is_monomer_boundary",
+        "accuracy_is_monomer_surface",
+        "final_rosetta_accuracy_score",
+        "final_entropy_score",
+        "final_combined_score",
+        "p_total",
+        "p_rosetta",
+        "p_entropy",
+        "target"
+      ],
+      "parent_count": 5,
+      "position_count": 64
+    },
+    {
+      "member": "supplemental_files/ngs_analysis/ssm_validation/validation_output/IL7Ra_ssm.sc_correlation.sc",
+      "bytes": 9276373,
+      "sha256": "fcc26b14684442489134ee11cd1dff1c58ead5b82f9ff0ff15a76e6d05f308c7",
+      "kind": "table_or_scoring_document",
+      "target": "IL7Ra",
+      "rows": 9035,
+      "columns": [
+        "kd_lb",
+        "kd_ub",
+        "lowest_conc",
+        "highest_conc",
+        "low_conf",
+        "avid_doesnt_agree",
+        "description",
+        "1000.000_counts",
+        "1000.000_enrich",
+        "200.000_counts",
+        "200.000_enrich",
+        "20.000_counts",
+        "20.000_enrich",
+        "2.000_counts",
+        "2.000_enrich",
+        "native",
+        "ssm_parent",
+        "ssm_seqpos",
+        "ssm_letter",
+        "sc_neighbors",
+        "is_loop",
+        "by_vector",
+        "depth",
+        "depth_monomer",
+        "ddg",
+        "sc_sasa",
+        "is_interface_core",
+        "is_interface_boundary",
+        "is_monomer_core",
+        "is_monomer_boundary",
+        "is_monomer_surface",
+        "ddg_no_repack",
+        "total_score_monomer",
+        "total_score_target",
+        "total_score",
+        "chosen_counts",
+        "chosen_enrich",
+        "chosen_ratio",
+        "parent_kd",
+        "kd_center",
+        "p_letter",
+        "delta_ddg_no_repack",
+        "delta_total_score_monomer",
+        "delta_total_score_target",
+        "delta_total_score",
+        "delta_kd_center",
+        "delta_kd_ub",
+        "delta_kd_lb",
+        "delta_chosen_enrich",
+        "delta_exp_ddg_lb",
+        "delta_exp_ddg_ub",
+        "delta_exp_ddg_center",
+        "parent_letter",
+        "dg_fold",
+        "dg_fold_lb",
+        "dg_fold_ub",
+        "entropy",
+        "entropy_is_interface_core",
+        "entropy_is_interface_boundary",
+        "entropy_is_monomer_core",
+        "entropy_is_monomer_boundary",
+        "entropy_is_monomer_surface",
+        "index",
+        "delta_pfold_ddg_lb",
+        "delta_pfold_ddg_ub",
+        "delta_rosetta_lb",
+        "delta_rosetta_ub",
+        "rosetta_agrees",
+        "accuracy_is_interface_core",
+        "accuracy_is_interface_boundary",
+        "accuracy_is_monomer_core",
+        "accuracy_is_monomer_boundary",
+        "accuracy_is_monomer_surface",
+        "final_rosetta_accuracy_score",
+        "final_entropy_score",
+        "final_combined_score",
+        "p_total",
+        "p_rosetta",
+        "p_entropy",
+        "target"
+      ],
+      "parent_count": 23,
+      "position_count": 64
+    },
+    {
+      "member": "supplemental_files/ngs_analysis_scripts/ssm_stuff/fast_cart_fastrelax.xml",
+      "bytes": 3693,
+      "sha256": "adc39e1f27a178bbc9ade3156bfbea715c9bcd089b85566fc97259c61a68acd5",
+      "kind": "table_or_scoring_document"
+    },
+    {
+      "member": "supplemental_files/ngs_analysis_scripts/ssm_stuff/fast_cart.wts",
+      "bytes": 201,
+      "sha256": "4f3444442b35dc9f7cbecdbededaa2b88ead788141816c64a3024ecbae0cc644",
+      "kind": "table_or_scoring_document"
+    },
+    {
+      "member": "supplemental_files/ngs_analysis_scripts/ssm_stuff/README",
+      "bytes": 2967,
+      "sha256": "c1f9275e08ca0c21d704e19cba400eefa7fadaff4208f5dedad59ccf1767d074",
+      "kind": "table_or_scoring_document"
+    },
+    {
+      "member": "supplemental_files/ngs_analysis_scripts/ssm_stuff/ssm_relax_then_score.xml",
+      "bytes": 3350,
+      "sha256": "18a520908754e8c2e29d200475d5c1b902f55352ce25f9aaf44aacbed83b9604",
+      "kind": "table_or_scoring_document"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/TGFb_ssm/m_EHEE_hb1_612_000000005_0001_48_50_59_61_P_._ems_ferrM_6675_0001_0002_0001_73_crosslinked.pdb",
+      "bytes": 190483,
+      "sha256": "7e5492db84bf8d04c711c97fd8f8bbb5115e26fbb4413c22504cf59d4cf906a2",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/TGFb_ssm/m_d61877853fc72d3a9b094762e15ccc8a_0001_000000027_0001_25_32_H_._ems_ferrM_4527_0001_0001_0001_113_crosslinked.pdb",
+      "bytes": 179811,
+      "sha256": "4530519517087e4292a63d93004300743291ac76b71e4303dc7d1a64a3da4a00",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/TGFb_ssm/m_ems_p1-15H-GBL-16H-GBL-16H_0039_0001_0001_0001_000000005_0001_37_46_H_._p1-14H-GBL-16H-GABBL-16H_0097_0001_0001_0001_0001_0001_0001.pdb",
+      "bytes": 176999,
+      "sha256": "a94e82e0915c1d5fd9be72597bd19a944e973605c75d21dd4523079f1e76b064",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/TGFb_ssm/ems_ferrM_6339_000000020_0001_84_crosslinked.pdb",
+      "bytes": 188898,
+      "sha256": "eace0e0ceb8bbf769d414551cb4f3573d1ced436c6f5599498d80b80cec34995",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/TGFb_ssm/m_d61877853fc72d3a9b094762e15ccc8a_0001_000000027_0001_25_32_H_._ems_ferrM_4527_0001_0001_0001_114_crosslinked.pdb",
+      "bytes": 179892,
+      "sha256": "02376fe7c10e8f385a51caf5a61519117ffaaeb6b49ef706856fd3dcc9bcb082",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/CD3d_ssm/FerrR1R2_emsferr_fer_b0252_0052_0003_000000040_0001_0001_0005.pdb",
+      "bytes": 168098,
+      "sha256": "4d4e6e3e955047f36904adc73e97c5beee4e924fadb8a03ca41d05c2593cb726",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/CD3d_ssm/NewR1_ems_ferrM_1386_0002_000000036_0001_0001_0003_updated.pdb",
+      "bytes": 169310,
+      "sha256": "2c7c3d01083ad826fc0227302f53e8328d9a34d8641842e6e93d0e6699dae169",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/CD3d_ssm/FerrR1R2_emsferr_fer_b0002_0005_0004_000000028_0001_0001_0009_crosslinked_0.pdb",
+      "bytes": 159931,
+      "sha256": "6fb5a2f41d84f34f807762e31eef3331a4fc745998f38ac7f4d392832db17bae",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/CD3d_ssm/NewR1_ems_ferrM_2623_0002_000000011_0001_0001_0004_crosslinked_1.pdb",
+      "bytes": 164780,
+      "sha256": "4f18565c45b47b11544096147e8182aede67257908492a02a6c675dbf459490b",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/CD3d_ssm/NewR1R2_EHEE_rd4_0021.min_rise1.50_000000006_0001_0001_0003.pdb",
+      "bytes": 137073,
+      "sha256": "f7f963e5874905a641008f6dacaa9d72ca9df5d81dae8fc79bd68b2250050436",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/CD3d_ssm/NewR1_ems_ferrM_2623_0002_000000011_0001_0001_0004_crosslinked_4.pdb",
+      "bytes": 165266,
+      "sha256": "d1297d60cb024e079486ff78dbdf4189a0e7fff2645361471a8a1bb469831564",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/CD3d_ssm/NewR1_ems_ferrC_700_000000014_0001_0001_0009_crosslinked_3.pdb",
+      "bytes": 165179,
+      "sha256": "39e9d2e4b8d4d6de02fe70dae63214d3f452d1097c5245d3267923f8aefa793d",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/longxing_Grafting2_HHH_eva_0779_0001_0002_0001_0001.pdb",
+      "bytes": 327820,
+      "sha256": "93e752ee4e62f5952446c3b8fd778fa93df133a100ec473f91e27c5501fc6039",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/longxing_Grafting2_HHH_eva_0068_0001_0007_0001_0001.pdb",
+      "bytes": 339970,
+      "sha256": "4ce561ee1c7780b00e7412dc76498fc32ab466eee61d00f35d6449f811e165da",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/bcov_v4_r3_ems_3hC_204_000000066_0001_0001_22_41_H_.._ems_3hM_2628_0001_0002_0001_0001.pdb",
+      "bytes": 337980,
+      "sha256": "ed8ff0fab6edd276e2fda026041a819a85e31aba9c5b0f9f1253c7592152151c",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/longxing_Grafting2_HHH_eva_0122_0001_0011_0001_0001.pdb",
+      "bytes": 338107,
+      "sha256": "bc80e7c24e8bc6d797c270bbf46f8ff63da4e8518a987c98188c644362504ce0",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/longxing_Grafting2_ems_3hM_2512_0001_0006_0001_0001.pdb",
+      "bytes": 344020,
+      "sha256": "b46dc4e96deb490537f2aff74a4aae13e8f7b207b6f85271bb23b13001e18f0f",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/bcov_r3_ems_p1-16H-GBL-16H-GABBL-15H_0203_0001_0001_0002_000000017_0001_0001.pdb",
+      "bytes": 332381,
+      "sha256": "a3c89e7f178728f96d66be49a09b39b4c03c73642e05b8261a8d43262fe553b4",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/bcov_v4_r4_ems_p1-15H-GBL-16H-GBL-16H_0129_0001_0001_0002_000000002_0001_0001_19_34_H_.._ems_p1-15H-GABBL-14H-GBL-16H_0666_0001_0001_0002_0001_0001_0001.pdb",
+      "bytes": 327759,
+      "sha256": "13d661e31747646360bda3222cd8f397fb50ce3ba38813292993f0e4fa9d7bbd",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/bcov_v3_r3_HEEH_04578_000000011_0001_0001_44_64_H_.._ems_3hC_1310_0001_0001_0013_0001_0001_0001.pdb",
+      "bytes": 341715,
+      "sha256": "842f485001f0d81c07c55d9cbca200e6e7c4a674d27230a0a68e53f2a23096e7",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/bcov_r3_ems_p1-15H-GBL-16H-GABBL-16H_0222_0001_0001_0001_000000016_0001_0001.pdb",
+      "bytes": 331652,
+      "sha256": "f60013b417dedb73aa4db27d91957f398d5cfdfeaa83a364a934e6a8a17cf008",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/bcov_v4_r4_ems_p1-15H-GBL-16H-GBL-16H_0129_0001_0001_0002_000000002_0001_0001_19_34_H_.._ems_3hM_1177_0001_0001_0001_0001.pdb",
+      "bytes": 344333,
+      "sha256": "5b15b89f48833cb2128ec43127e164d9ab3dc86a328f29bbfb99d6f25cf8bfb6",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/bcov_v3_r3_ems_3hM_3011_000000023_0001_0001_44_61_H_.._ems_p1-15H-GBL-16H-GABBL-16H_0168_0001_0001_0002_0001_0005_0001_0001_0001.pdb",
+      "bytes": 328059,
+      "sha256": "0aee513000dddc7d7f8928485da6ddba6ce3eb0b79ffd0d3d7d6ca91b536b89b",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/bcov_v3_r3_ems_3hM_3011_000000023_0001_0001_44_61_H_.._ems_p1-15H-GBL-16H-GBL-16H_0039_0001_0001_0002_0001_0001_0001_0001.pdb",
+      "bytes": 328376,
+      "sha256": "414eb6c069d05a4b529e50ddcd13282c95e5b3c4594d1705352155db00612cf0",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/bcov_v3_r3_ems_3hC_436_0002_000000017_0001_0001_47_64_H_.._ems_p1-15H-GBL-16H-GABBL-16H_0382_0001_0001_0001_0001_0001_0001_0001_0001.pdb",
+      "bytes": 329197,
+      "sha256": "99bd16b4ceead3ed268d26b37ada59a5229974a3f383de96ea837ca568eeea6c",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/bcov_v4_r4_ems_p1-15H-GBL-16H-GBL-16H_0129_0001_0001_0002_000000002_0001_0001_19_34_H_.._ems_p1-16H-GBL-16H-GABBL-16H_0045_0001_0001_0002_0001_0001_0001_0001.pdb",
+      "bytes": 331814,
+      "sha256": "f68ceb3f7294e0ec083ae342debdf8eb5073e3d529a3bdccf5769393b97bf6ff",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/longxing_Grafting2_ems_3hM_2634_0002_0011_0001_0001.pdb",
+      "bytes": 341671,
+      "sha256": "69c09846bc6decf42590d848fb0d0db0bd6c465c895e32a4f25141d6a3a98f6d",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/longxing_Grafting2_ems_3hM_1894_0002_0004_0001_0001.pdb",
+      "bytes": 341266,
+      "sha256": "1053a6b6a4a02a7c5963291c924e90d247182d3d74ff769f6cb0938d1c8645cb",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/longxing_Grafting2_ems_3hM_1720_0001_0007_0001_0001.pdb",
+      "bytes": 338350,
+      "sha256": "35df615d35c6c634812f0841093a517c005936e39de1568e48d75023a88bd2ff",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/bcov_r2_ems_3hM_1129_000000027_0001_0001.pdb",
+      "bytes": 346439,
+      "sha256": "5c299678b5aaa7a0bbaed8ed57dbe4f4d8c02af1732a510bf9dcf719e4ed47a8",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/longxing_Grafting2_ems_3hM_543_0001_0020_0001_0001.pdb",
+      "bytes": 341832,
+      "sha256": "7af357aaff03e82a56ca474a6bf5b7bb671cb6953f85c25592722270aa18e346",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/bcov_r2_ems_3hM_540_000000033_0001_0001.pdb",
+      "bytes": 346843,
+      "sha256": "1a2e9c2347874b492f12d55c354671aab8121b4ce3ecd39797980fc59f4611ed",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/longxing_Grafting2_ems_3hM_1371_0001_0007_0001_0001.pdb",
+      "bytes": 345073,
+      "sha256": "9b1059b10e794c653c177cb0226872721fe8a74214a0e3f6e4284c277ff17e5b",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/longxing_Grafting2_ems_3hM_843_0001_0012_0001_0001.pdb",
+      "bytes": 337701,
+      "sha256": "5290be2d381d62854b4c8147e491e19ce36b72a290f4800436c6e51f8c65aa92",
+      "kind": "human_native_parent_model"
+    },
+    {
+      "member": "supplemental_files/design_models_ssm_natives/IL7Ra_ssm/longxing_Grafting2_ems_3hM_305_0001_0003_0001_0001.pdb",
+      "bytes": 336729,
+      "sha256": "e1b8f7e3f1e6cd4225da5aa70c8eb4ed473f22df1bb7353cbcf005302014368c",
+      "kind": "human_native_parent_model"
+    }
+  ],
+  "candidate_model_trained": false,
+  "protected_data_opened": false,
+  "raw_correlation_rows": 22946,
+  "native_parent_model_files": 35,
+  "limits": [
+    "Raw rows are not eligible frozen-gate pairs or binding successes.",
+    "Released mutant tables do not contain documented U/CMS fields.",
+    "The recovered fast_cart.wts resolves the XML path asset, but no Rosetta runtime/version is supplied.",
+    "No sequence generation, physical scoring or fitting is performed."
+  ]
+}
