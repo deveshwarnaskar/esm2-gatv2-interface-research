@@ -141,13 +141,13 @@ class Hodge(nn.Module):
  def pair(self,z,a,b):
   return self.out(torch.tanh(self.h(torch.cat([z,self.aa(a),self.aa(b)],-1)))).squeeze(-1)
  def potentials(self,x):
-  z=torch.tanh(self.ctx(x)); N=len(x); vals=[]
-  aa=torch.arange(20,device=x.device)
-  # H(a)=mean_b 0.5*(G(b,a)-G(a,b)); vectorized over 400 ordered pairs.
-  za=z[:,None,None,:].expand(N,20,20,64)
-  src=self.aa(aa)[None,:,None,:].expand(N,20,20,16)
-  dst=self.aa(aa)[None,None,:,:].expand(N,20,20,16)
-  g=self.out(torch.tanh(self.h(torch.cat([za,src,dst],-1)))).squeeze(-1)
+  z=torch.tanh(self.ctx(x)); emb=self.aa.weight; W=self.h.weight; b=self.h.bias
+  # Exact factorization of h([z,e_a,e_b]) before tanh: Wz*z + Wa*e_a + Wb*e_b + bias.
+  cz=torch.nn.functional.linear(z,W[:,:64],b)
+  sa=torch.nn.functional.linear(emb,W[:,64:80],None)
+  da=torch.nn.functional.linear(emb,W[:,80:96],None)
+  pre=cz[:,None,None,:]+sa[None,:,None,:]+da[None,None,:,:]
+  g=self.out(torch.tanh(pre)).squeeze(-1)
   A=.5*(g-g.transpose(1,2))
   return A.transpose(1,2).mean(2)
  def delta(self,x,w,m):
@@ -192,7 +192,7 @@ def boot(diff):
  q=np.quantile(vals,[.025,.975]); return {'mean':float(diff.mean()),'ci95':[float(q[0]),float(q[1])],'repeats':BOOT,'seed':SEED}
 
 def main():
- ap=argparse.ArgumentParser(); ap.add_argument('--data3',required=True); ap.add_argument('--partner-table',required=True); ap.add_argument('--partner-sequences',required=True); ap.add_argument('--bait-sequences',required=True); ap.add_argument('--bait-embeddings',required=True); ap.add_argument('--partner-embeddings',required=True); ap.add_argument('--output',required=True); a=ap.parse_args(); torch.set_num_threads(1)
+ ap=argparse.ArgumentParser(); ap.add_argument('--data3',required=True); ap.add_argument('--partner-table',required=True); ap.add_argument('--partner-sequences',required=True); ap.add_argument('--bait-sequences',required=True); ap.add_argument('--bait-embeddings',required=True); ap.add_argument('--partner-embeddings',required=True); ap.add_argument('--output',required=True); a=ap.parse_args(); torch.set_num_threads(4)
  seqs,jun,targets,keys,y,nall=load_jun_panels(a.data3,a.partner_table); print('complete',len(keys),'targets',len(targets),'candidate',nall,flush=True)
  bseq=json.load(open(a.bait_sequences)); pseq=json.load(open(a.partner_sequences));
  if bseq.get('JUN')!=jun: raise RuntimeError('JUN bait sequence mismatch to reused ESM embedding')
