@@ -1,0 +1,52 @@
+name: V43 EnvZ mutation mapping qualification
+
+on:
+  push:
+    branches:
+      - research/v43-envz-mutation-mapping-qualification-20261010
+    paths:
+      - 'scripts/experiments/qualify_v43_envz_mutation_mapping.py'
+      - 'tests/test_v43_envz_mutation_mapping.py'
+      - 'docs/V43_ENVZ_MUTATION_MAPPING_QUALIFICATION_FREEZE_20261010.md'
+      - '.github/workflows/v43_envz_mapping_qualification.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install focused dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest requests
+
+      - name: Run focused V43 tests
+        run: pytest -q tests/test_v43_envz_mutation_mapping.py
+
+      - name: Run frozen V43 qualification
+        run: |
+          mkdir -p results/v43_envz_mapping_qualification_20261010
+          python scripts/experiments/qualify_v43_envz_mutation_mapping.py \
+            --output results/v43_envz_mapping_qualification_20261010/qualification.json
+
+      - name: Commit raw qualification result
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/v43_envz_mapping_qualification_20261010/qualification.json
+          if git diff --cached --quiet; then
+            echo 'No result change to commit.'
+          else
+            git commit -m 'Record V43 EnvZ mapping qualification [skip ci]'
+            git push origin HEAD:research/v43-envz-mutation-mapping-qualification-20261010
+          fi
