@@ -1,0 +1,104 @@
+# V29 ACST exact-mechanism novelty audit — 2026-10-10
+
+**Status: PRELIMINARY NOVELTY AUDIT — no worldwide novelty claim. Protected project final holdout remains SEALED.**
+
+## Candidate mechanism being audited
+
+The current primary mechanism after V25/V26 is **Adaptive Calibrated Sibling Transfer (ACST)**:
+
+1. For one mutable protein, collect mutation landscapes measured against multiple sibling interaction partners / assay contexts.
+2. For a new held-out partner, measure only a tiny calibration panel selected without using that partner's unobserved outcomes.
+3. Use those calibration values to adaptively choose/weight the already measured sibling-partner landscapes (e.g. softmax similarity weighting or ridge combination).
+4. Predict/rank the remaining unmeasured mutations for the new partner.
+5. Use nested training-only model selection and evaluate only mutations disjoint from the calibration panel.
+
+ACST does **not** require a PLM, structure model, or de-novo sequence generator. Its claim, if eventually supportable, would be a narrow low-shot *interaction-context mutation-landscape completion* mechanism, not generic few-shot protein fitness prediction.
+
+## Current evidence boundary
+
+- SH3: strict one-panel gain over zero-target consensus was previously established; matched simple transfer equals or slightly exceeds LLRC, motivating ACST.
+- JUN/bZIP: matched simple ACST is competitive with LLRC and modestly above consensus, but the simple ACST-vs-consensus paired CI crosses zero.
+- KRAS: corrected high-confidence replication is predictive and directionally above consensus on 5/6 partners, but strict paired superiority fails because the confidence interval crosses zero.
+
+Therefore the empirical claim is **heterogeneous cross-family utility/competitiveness**, not universal superiority.
+
+## Closest prior-art families checked
+
+### FSFP — Zhou et al., Nature Communications 2024
+Few-shot Protein Fitness Prediction (FSFP) meta-trains/fine-tunes protein language models and uses tens of target-protein labeled mutants to improve fitness ranking. This strongly occupies the broad claim "few target labels improve mutation prediction". It does **not** use the ACST data geometry of multiple sibling interaction-partner landscapes for the same mutable protein and a tiny new-partner calibration panel to adaptively weight those sibling landscapes.
+
+Reference: DOI 10.1038/s41467-024-49798-6.
+
+### Metalic — Beck et al., ICLR 2025
+Metalic performs meta-learning/in-context adaptation across many ProteinGym DMS tasks and can fine-tune with low target-task data. This occupies low-data task adaptation across DMS assays. It is not the same as calibration-based selection/weighting of partner-specific sibling landscapes for one protein.
+
+Reference: arXiv 2410.08355 / ICLR 2025.
+
+### PRIMO — Teufel et al., 2025 preprint
+PRIMO uses in-context learning and test-time training over sparse experimental labels from many assays for few-shot protein fitness prediction. This is a close conceptual collision at the level of test-time adaptation from sparse labels, but its learned foundation-model mechanism differs from direct adaptive transfer among measured sibling-partner landscapes.
+
+Reference: arXiv 2512.02315.
+
+### ProteinNPT — Notin et al.
+ProteinNPT is a non-parametric transformer framework for protein property/fitness prediction and can use supervised assay measurements plus zero-shot covariates. It occupies learned non-parametric adaptation and supervised DMS prediction, but no exact ACST partner-sibling calibration operator was identified.
+
+Reference: official ProteinNPT publication/repository (OATML-Markslab/ProteinNPT).
+
+### GVP-MSA / multi-source DMS transfer — Cell Systems 2023
+"Learning protein fitness landscapes with deep mutational scanning data from multiple sources" explicitly transfers information from multiple DMS datasets to new proteins and emphasizes unexpectedly strong simple baselines. This is important prior art against any broad multi-source transfer claim. Its transfer is across proteins/data sources using learned sequence/structure representations, not the exact same-protein/multiple-partner calibration-weighting setup of ACST.
+
+Reference: DOI 10.1016/j.cels.2023.07.003.
+
+### Fitness translocation — Bioinformatics 2026
+Fitness translocation uses labeled variants from homologous proteins to generate target-protein synthetic variants in PLM embedding space, with algorithms for selecting useful homolog sources. This is one of the closest conceptual collisions because it adaptively chooses transferable source landscapes under low target data. However it transfers mutation effects across homologous proteins through embedding offsets; ACST transfers among distinct interaction-partner contexts of the same mutable protein and directly weights observed sibling-partner mutation landscapes using target calibration measurements.
+
+Reference: DOI 10.1093/bioinformatics/btag415.
+
+### SynFit — 2026
+SynFit jointly learns multiple functional assays for the same protein using a shared encoder and assay-specific predictors. This occupies shared-vs-assay-specific multi-objective fitness modeling. It differs from ACST because ACST is a non/deep-learning low-shot completion rule for a previously held-out interaction context using a small target calibration panel.
+
+### Bendel et al. JUN/bZIP — Nature Communications 2024
+The JUN study decomposes mutation effects across a large interaction-partner network into broadly shared and partner-specific components. It is direct biological/mechanistic prior art for the existence of shared and interaction-specific mutation effects. ACST's possible contribution is not that decomposition itself, but using a tiny new-partner calibration panel to adaptively transfer sibling-partner landscapes for prediction of the unmeasured partner-specific landscape.
+
+Reference: DOI 10.1038/s41467-024-53195-4.
+
+## Exact-collision conclusion so far
+
+In the literature and repositories checked in this audit, I did **not** verify an exact prior method with all of the following simultaneously:
+
+- one mutable protein measured against multiple sibling interaction partners/contexts;
+- a previously held-out new partner;
+- only a tiny experimentally measured calibration panel on that new partner;
+- calibration values used to select/weight complete sibling-partner mutation landscapes;
+- direct prediction/ranking of the remaining unmeasured mutations for that new partner;
+- nested training-only selection with calibration/evaluation separation.
+
+This absence of an exact collision is **not proof of novelty**. Several larger conceptual territories are already occupied: few-shot fitness prediction, meta-learning across DMS tasks, transfer from related proteins, non-parametric supervised adaptation, multi-assay shared/specific modeling, and interaction-specific mutation decomposition.
+
+## Claim wording currently supportable
+
+Potentially defensible after a broader search and stronger validation:
+
+> A simple low-shot partner-context adaptation strategy that uses a small calibration panel to adaptively transfer experimentally measured sibling-partner mutation landscapes to an unseen interaction partner.
+
+Not currently defensible:
+
+- "first few-shot protein fitness method";
+- "universally superior";
+- "state of the art";
+- "world's first adaptive mutation transfer";
+- superiority to FSFP, Metalic, PRIMO, ProteinNPT, BA-DDG, StaB-ddG, ProteinGuide, or other systems without same-benchmark matched-access tests.
+
+## Required next novelty checks
+
+1. Search patent/preprint/code literature specifically for interaction-context DMS transfer, multi-partner DMS imputation, matrix completion across PPI partners, collaborative filtering of mutation-by-partner matrices, and active calibration/source weighting.
+2. Check whether recommender-system / matrix-completion methods have already been explicitly applied to mutation-by-partner DMS matrices; generic matrix completion is obviously known, but protein-specific application could narrow the claim.
+3. Audit PRIMO/Metalic/ProteinNPT supplements and code for any source-task weighting mechanism driven by the target support set that could be mathematically equivalent to ACST.
+4. Run at least one additional independent family or a broad leave-family-out benchmark before using architecture-level novelty wording.
+5. Compare against generic low-rank/ridge/kernel/collaborative-filtering baselines under exactly matched calibration budgets; if ACST reduces to a standard method, novelty must be framed around the biological problem formulation/evaluation rather than the operator.
+
+## Decision
+
+**Keep ACST as the current simplest primary mechanism, but keep novelty claim = NONE pending the remaining exact-mechanism and mathematical-equivalence audit.**
+
+The strongest current paper direction is not "a huge new neural architecture". It is a carefully validated low-shot interaction-context adaptation problem with strong simple baselines, cross-family evidence, and explicit negative results showing when complexity is unnecessary.
