@@ -1,0 +1,1258 @@
+{
+  "analysis": "V28 KRAS Table5 high-confidence ACST corrected replication",
+  "bootstrap": {
+    "ACST": {
+      "ci95": [
+        0.5546637648397983,
+        0.8667540637816953
+      ],
+      "mean": 0.7301910344079019,
+      "repeats": 20000,
+      "seed": 20261010,
+      "unit": "held_out_partner"
+    },
+    "ACST_minus_CONSENSUS": {
+      "ci95": [
+        -0.031489230374592225,
+        0.030976254372834727
+      ],
+      "mean": 0.004076401630690636,
+      "repeats": 20000,
+      "seed": 20261010,
+      "unit": "held_out_partner"
+    },
+    "CONSENSUS": {
+      "ci95": [
+        0.5856875741624318,
+        0.846009381432511
+      ],
+      "mean": 0.7261146327772113,
+      "repeats": 20000,
+      "seed": 20261010,
+      "unit": "held_out_partner"
+    }
+  },
+  "cohort": {
+    "calibration_per_partner": 19,
+    "evaluation_per_partner": 333,
+    "n_common_high_confidence_mutations": 352,
+    "n_partners": 6,
+    "partners": [
+      "RAF1",
+      "PIK3CG",
+      "RALGDS",
+      "SOS1",
+      "DARPin K27",
+      "DARPin K55"
+    ]
+  },
+  "criteria": {
+    "ACST_beats_consensus_at_least_4_of_6": true,
+    "ACST_minus_CONSENSUS_lower_gt_0": false,
+    "ACST_positive_lower_gt_0": true,
+    "exactly_19_calibration_each": true,
+    "exactly_333_evaluation_each": true,
+    "protected_holdout_sealed": true,
+    "source_cohort_partner_distinctness_invariants": true,
+    "zero_calibration_evaluation_overlap": true
+  },
+  "folds": {
+    "DARPin K27": {
+      "ACST": {
+        "centered_rmse": 0.983795068302955,
+        "spearman": 0.3369451263542599,
+        "top50_high_value_overlap": 0.32
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.855575145804609,
+        "spearman": 0.41623753469940616,
+        "top50_high_value_overlap": 0.4
+      },
+      "calibration_mutations": [
+        {
+          "mut": "C",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "R",
+          "position_1based": 37,
+          "wt": "E"
+        },
+        {
+          "mut": "G",
+          "position_1based": 37,
+          "wt": "E"
+        },
+        {
+          "mut": "H",
+          "position_1based": 59,
+          "wt": "A"
+        },
+        {
+          "mut": "L",
+          "position_1based": 59,
+          "wt": "A"
+        },
+        {
+          "mut": "F",
+          "position_1based": 58,
+          "wt": "T"
+        },
+        {
+          "mut": "F",
+          "position_1based": 59,
+          "wt": "A"
+        },
+        {
+          "mut": "A",
+          "position_1based": 64,
+          "wt": "Y"
+        },
+        {
+          "mut": "W",
+          "position_1based": 38,
+          "wt": "D"
+        },
+        {
+          "mut": "L",
+          "position_1based": 58,
+          "wt": "T"
+        },
+        {
+          "mut": "L",
+          "position_1based": 37,
+          "wt": "E"
+        },
+        {
+          "mut": "A",
+          "position_1based": 37,
+          "wt": "E"
+        },
+        {
+          "mut": "L",
+          "position_1based": 71,
+          "wt": "Y"
+        },
+        {
+          "mut": "S",
+          "position_1based": 37,
+          "wt": "E"
+        },
+        {
+          "mut": "M",
+          "position_1based": 37,
+          "wt": "E"
+        },
+        {
+          "mut": "Q",
+          "position_1based": 59,
+          "wt": "A"
+        },
+        {
+          "mut": "V",
+          "position_1based": 59,
+          "wt": "A"
+        },
+        {
+          "mut": "E",
+          "position_1based": 40,
+          "wt": "Y"
+        },
+        {
+          "mut": "G",
+          "position_1based": 40,
+          "wt": "Y"
+        }
+      ],
+      "chosen": {
+        "kind": "SOFTMAX",
+        "parameter": 10.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.8262856247777972,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.8204609342045315,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.8203974337225907,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        },
+        {
+          "inner_macro_spearman": 0.8202528190119273,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.8169760771521106,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.8160164854270618,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.8153294843071915,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.8117947758017017,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.8113509873772482,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.8072954709272435,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.8063894353916717,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.8063894353916717,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.8063894353916717,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.8022710034181066,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.7985674369268627,
+          "kind": "KNN",
+          "parameter": 2.0
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 333
+    },
+    "DARPin K55": {
+      "ACST": {
+        "centered_rmse": 0.5783183658513936,
+        "spearman": 0.8024069087484426,
+        "top50_high_value_overlap": 0.44
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.5972148835112195,
+        "spearman": 0.7540201264680018,
+        "top50_high_value_overlap": 0.42
+      },
+      "calibration_mutations": [
+        {
+          "mut": "C",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "L",
+          "position_1based": 16,
+          "wt": "K"
+        },
+        {
+          "mut": "V",
+          "position_1based": 16,
+          "wt": "K"
+        },
+        {
+          "mut": "L",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "M",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "A",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "I",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "P",
+          "position_1based": 33,
+          "wt": "D"
+        },
+        {
+          "mut": "W",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "R",
+          "position_1based": 37,
+          "wt": "E"
+        },
+        {
+          "mut": "R",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "L",
+          "position_1based": 59,
+          "wt": "A"
+        },
+        {
+          "mut": "W",
+          "position_1based": 20,
+          "wt": "T"
+        },
+        {
+          "mut": "I",
+          "position_1based": 16,
+          "wt": "K"
+        },
+        {
+          "mut": "F",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "V",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "Q",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "W",
+          "position_1based": 38,
+          "wt": "D"
+        },
+        {
+          "mut": "H",
+          "position_1based": 16,
+          "wt": "K"
+        }
+      ],
+      "chosen": {
+        "kind": "KNN",
+        "parameter": 2.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.7339143269956343,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.7325646330263602,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.7259831362998523,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.7251290320693683,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.7234396722673181,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.7230287065075319,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        },
+        {
+          "inner_macro_spearman": 0.7184713607626817,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.7175906084282103,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.7156754546913987,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.713753216458649,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.7033574661162858,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.7017871778422965,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.6996628689868716,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.6996628689868716,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.6996628689868716,
+          "kind": "KNN",
+          "parameter": 10.0
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 333
+    },
+    "PIK3CG": {
+      "ACST": {
+        "centered_rmse": 0.5264812102087092,
+        "spearman": 0.7927255225790685,
+        "top50_high_value_overlap": 0.48
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.5271261232012906,
+        "spearman": 0.7739119611639632,
+        "top50_high_value_overlap": 0.44
+      },
+      "calibration_mutations": [
+        {
+          "mut": "C",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "L",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "V",
+          "position_1based": 16,
+          "wt": "K"
+        },
+        {
+          "mut": "L",
+          "position_1based": 16,
+          "wt": "K"
+        },
+        {
+          "mut": "A",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "M",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "L",
+          "position_1based": 59,
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "N",
+          "position_1based": 60,
+          "wt": "G"
+        },
+        {
+          "mut": "P",
+          "position_1based": 33,
+          "wt": "D"
+        },
+        {
+          "mut": "W",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "W",
+          "position_1based": 20,
+          "wt": "T"
+        },
+        {
+          "mut": "R",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "E",
+          "position_1based": 60,
+          "wt": "G"
+        },
+        {
+          "mut": "I",
+          "position_1based": 16,
+          "wt": "K"
+        },
+        {
+          "mut": "T",
+          "position_1based": 60,
+          "wt": "G"
+        },
+        {
+          "mut": "F",
+          "position_1based": 59,
+          "wt": "A"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "H",
+          "position_1based": 59,
+          "wt": "A"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 1.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.7434119062428708,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.7385297136108766,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.7317751991945773,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.7289375010967969,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        },
+        {
+          "inner_macro_spearman": 0.7231833305060344,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.7224123553609161,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.7147600598217436,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.7093237166175627,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.7066483769679788,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.7066379127125105,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.7066201689749774,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.7040481719725642,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.7029512450189168,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.7029512450189168,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.7029512450189168,
+          "kind": "KNN",
+          "parameter": 10.0
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 333
+    },
+    "RAF1": {
+      "ACST": {
+        "centered_rmse": 0.43278512817419723,
+        "spearman": 0.8842763837352973,
+        "top50_high_value_overlap": 0.72
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.4686203952153169,
+        "spearman": 0.8812063271698218,
+        "top50_high_value_overlap": 0.66
+      },
+      "calibration_mutations": [
+        {
+          "mut": "C",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "L",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "V",
+          "position_1based": 16,
+          "wt": "K"
+        },
+        {
+          "mut": "L",
+          "position_1based": 16,
+          "wt": "K"
+        },
+        {
+          "mut": "P",
+          "position_1based": 33,
+          "wt": "D"
+        },
+        {
+          "mut": "L",
+          "position_1based": 59,
+          "wt": "A"
+        },
+        {
+          "mut": "A",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "N",
+          "position_1based": 60,
+          "wt": "G"
+        },
+        {
+          "mut": "M",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "H",
+          "position_1based": 59,
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "E",
+          "position_1based": 60,
+          "wt": "G"
+        },
+        {
+          "mut": "G",
+          "position_1based": 37,
+          "wt": "E"
+        },
+        {
+          "mut": "I",
+          "position_1based": 16,
+          "wt": "K"
+        },
+        {
+          "mut": "T",
+          "position_1based": 60,
+          "wt": "G"
+        },
+        {
+          "mut": "F",
+          "position_1based": 59,
+          "wt": "A"
+        },
+        {
+          "mut": "R",
+          "position_1based": 37,
+          "wt": "E"
+        },
+        {
+          "mut": "R",
+          "position_1based": 60,
+          "wt": "G"
+        },
+        {
+          "mut": "V",
+          "position_1based": 60,
+          "wt": "G"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 0.01
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.7014946336568153,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        },
+        {
+          "inner_macro_spearman": 0.7011798610528861,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.6997819405149324,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.6970181421591852,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.693305216333858,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.6850706922202485,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.6814057329820983,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.677329807984162,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.6751137906537951,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.6751137906537951,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.6751137906537951,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.673722564639526,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.6653263970268515,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.6419245520681203,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.6310200179257246,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 333
+    },
+    "RALGDS": {
+      "ACST": {
+        "centered_rmse": 0.3105951913703445,
+        "spearman": 0.9343283475380727,
+        "top50_high_value_overlap": 0.66
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.38917122019108963,
+        "spearman": 0.9011254599235264,
+        "top50_high_value_overlap": 0.56
+      },
+      "calibration_mutations": [
+        {
+          "mut": "C",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "L",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "V",
+          "position_1based": 16,
+          "wt": "K"
+        },
+        {
+          "mut": "L",
+          "position_1based": 16,
+          "wt": "K"
+        },
+        {
+          "mut": "A",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "P",
+          "position_1based": 33,
+          "wt": "D"
+        },
+        {
+          "mut": "M",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "R",
+          "position_1based": 37,
+          "wt": "E"
+        },
+        {
+          "mut": "H",
+          "position_1based": 59,
+          "wt": "A"
+        },
+        {
+          "mut": "I",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "L",
+          "position_1based": 59,
+          "wt": "A"
+        },
+        {
+          "mut": "N",
+          "position_1based": 60,
+          "wt": "G"
+        },
+        {
+          "mut": "R",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "G",
+          "position_1based": 37,
+          "wt": "E"
+        },
+        {
+          "mut": "E",
+          "position_1based": 60,
+          "wt": "G"
+        },
+        {
+          "mut": "W",
+          "position_1based": 20,
+          "wt": "T"
+        },
+        {
+          "mut": "L",
+          "position_1based": 58,
+          "wt": "T"
+        },
+        {
+          "mut": "R",
+          "position_1based": 60,
+          "wt": "G"
+        },
+        {
+          "mut": "F",
+          "position_1based": 59,
+          "wt": "A"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 10.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.6863286777145806,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.6847222520117693,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.6838903761997334,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.6837206082787209,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        },
+        {
+          "inner_macro_spearman": 0.6810218052985529,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.6645366382181906,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.6640275944366559,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.6640275944366559,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.6640275944366559,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.6625705281069252,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.6611367951170275,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.6201063194353722,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.6118044601126631,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.596004149304777,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.5947108063261298,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 333
+    },
+    "SOS1": {
+      "ACST": {
+        "centered_rmse": 0.7163027124540586,
+        "spearman": 0.6304639174922704,
+        "top50_high_value_overlap": 0.42
+      },
+      "CONSENSUS": {
+        "centered_rmse": 0.648010764272112,
+        "spearman": 0.630186387238548,
+        "top50_high_value_overlap": 0.44
+      },
+      "calibration_mutations": [
+        {
+          "mut": "L",
+          "position_1based": 16,
+          "wt": "K"
+        },
+        {
+          "mut": "V",
+          "position_1based": 16,
+          "wt": "K"
+        },
+        {
+          "mut": "L",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "C",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "A",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "P",
+          "position_1based": 33,
+          "wt": "D"
+        },
+        {
+          "mut": "I",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "M",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "R",
+          "position_1based": 37,
+          "wt": "E"
+        },
+        {
+          "mut": "N",
+          "position_1based": 60,
+          "wt": "G"
+        },
+        {
+          "mut": "G",
+          "position_1based": 37,
+          "wt": "E"
+        },
+        {
+          "mut": "R",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "W",
+          "position_1based": 20,
+          "wt": "T"
+        },
+        {
+          "mut": "I",
+          "position_1based": 16,
+          "wt": "K"
+        },
+        {
+          "mut": "T",
+          "position_1based": 60,
+          "wt": "G"
+        },
+        {
+          "mut": "Y",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "E",
+          "position_1based": 60,
+          "wt": "G"
+        },
+        {
+          "mut": "W",
+          "position_1based": 35,
+          "wt": "T"
+        },
+        {
+          "mut": "R",
+          "position_1based": 60,
+          "wt": "G"
+        }
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 0.1
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.7752713394441985,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.7752140135229378,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        },
+        {
+          "inner_macro_spearman": 0.7730793704027958,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.761978160253898,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.758055949319206,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.7520915836838209,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.7482905241292082,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.7429746173559751,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.7397906238971097,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.738234764596499,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.738234764596499,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.738234764596499,
+          "kind": "KNN",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.7358554788826775,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.7345752649698973,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.7088420358891465,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        }
+      ],
+      "n_calibration": 19,
+      "n_evaluation": 333
+    }
+  },
+  "integrity": {
+    "all_partner_pairs_zero_exact_matched_values": true,
+    "pair_exact_equal_counts": {
+      "DARPin K27__DARPin K55": 0,
+      "PIK3CG__DARPin K27": 0,
+      "PIK3CG__DARPin K55": 0,
+      "PIK3CG__RALGDS": 0,
+      "PIK3CG__SOS1": 0,
+      "RAF1__DARPin K27": 0,
+      "RAF1__DARPin K55": 0,
+      "RAF1__PIK3CG": 0,
+      "RAF1__RALGDS": 0,
+      "RAF1__SOS1": 0,
+      "RALGDS__DARPin K27": 0,
+      "RALGDS__DARPin K55": 0,
+      "RALGDS__SOS1": 0,
+      "SOS1__DARPin K27": 0,
+      "SOS1__DARPin K55": 0
+    }
+  },
+  "macro": {
+    "ACST": {
+      "centered_rmse": 0.5913796127269431,
+      "spearman": 0.7301910344079019,
+      "top50_high_value_overlap": 0.5066666666666666
+    },
+    "ACST_minus_CONSENSUS_spearman": 0.004076401630690636,
+    "CONSENSUS": {
+      "centered_rmse": 0.580953088699273,
+      "spearman": 0.7261146327772113,
+      "top50_high_value_overlap": 0.48666666666666664
+    }
+  },
+  "novelty_claim": "NONE",
+  "passed": false,
+  "protected_holdout_opened": false,
+  "schema_version": 1,
+  "source": {
+    "filter": "ddG_conf == 1",
+    "sha256": "a517f2493f5edf5a70e2f6cfd948461f17a7bf8f1c0d495768a405bcdd5374df",
+    "table": "Weng Supplementary Table 5",
+    "value_column": "mean_kcal/mol"
+  },
+  "status": "V28_KRAS_TABLE5_ACST_REPLICATION_FAIL",
+  "targets_ACST_beats_CONSENSUS": 5
+}
