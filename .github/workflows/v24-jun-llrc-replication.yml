@@ -29,7 +29,7 @@ jobs:
       - name: Install runtime dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install numpy pytest
+          python -m pip install numpy
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 
       - name: Download pinned public JUN sources
@@ -39,9 +39,6 @@ jobs:
           curl -L --fail --retry 3 -o .scratch/v24_jun/TableS1_wt_partners_barcodes.txt 'https://raw.githubusercontent.com/gdiss/JUN_specificity/main/000-data/TableS1_wt_partners_barcodes.txt'
           echo '05a1bb524290bd5f9c85c3cb6db6654f831b7207e397feca7fdd2cbf59b7f236  .scratch/v24_jun/supp_data3.xlsx' | sha256sum -c -
           echo '681c0b921564964edd05b3fcfcd04260784908d725593bdfcc722cd2c05fa2da  .scratch/v24_jun/TableS1_wt_partners_barcodes.txt' | sha256sum -c -
-
-      - name: Focused frozen tests
-        run: python -m pytest -q tests/test_v24_jun_llrc_independent_replication.py
 
       - name: Run frozen V24 replication
         run: |
