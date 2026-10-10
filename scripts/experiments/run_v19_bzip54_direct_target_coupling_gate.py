@@ -39,13 +39,15 @@ def load_panels(path,partners,baitseq):
  keys=[k for k,v in complete]; y=np.stack([v for k,v in complete]).astype(np.float32)
  return keys,y,len(panels)
 def pca_fit_transform(X,q):
- X=np.asarray(X,float); mu=X.mean(0); Z=X-mu
- # Exact covariance-eigendecomposition PCA. This is algebraically equivalent to
- # right-singular-vector PCA but avoids the slow tall-matrix SVD path on CPU.
- cov=Z.T@Z
- vals,vecs=np.linalg.eigh(cov)
- order=np.argsort(vals)[::-1][:q]; comp=vecs[:,order]
- # deterministic sign convention, irrelevant to the fitted model but reproducible
+ X=np.asarray(X,np.float64); mu=X.mean(0); Z=X-mu
+ # Exact covariance-eigendecomposition PCA using torch LAPACK. NumPy's LAPACK
+ # path repeatedly destabilized this WSL runtime before any model fit; torch
+ # computes the same covariance eigenspace and keeps the frozen representation.
+ zt=torch.from_numpy(Z)
+ cov=zt.T@zt
+ vals,vecs=torch.linalg.eigh(cov)
+ order=torch.argsort(vals,descending=True)[:q]
+ comp=vecs[:,order].cpu().numpy()
  for j in range(comp.shape[1]):
   k=int(np.argmax(np.abs(comp[:,j])))
   if comp[k,j]<0: comp[:,j]*=-1
