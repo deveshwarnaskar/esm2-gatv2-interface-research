@@ -1,0 +1,58 @@
+name: V27 ACST evidence synthesis
+
+on:
+  push:
+    branches:
+      - research/v27-acst-primary-architecture-20261010
+    paths:
+      - .github/workflows/v27-acst-evidence-synthesis.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  v27-acst:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout V27 branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install runtime dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Fetch pinned SH3 source and frozen V25 result
+        run: |
+          git clone https://github.com/Landrylab/Dibyachintan_et_al_2024.git .scratch/v27_sh3_source
+          cd .scratch/v27_sh3_source
+          git checkout f6fbf472f0a23708d8771f00e1d1e17a5247107a
+          test "$(git rev-parse HEAD)" = "f6fbf472f0a23708d8771f00e1d1e17a5247107a"
+          cd "$GITHUB_WORKSPACE"
+          git fetch origin research/v25-jun-matched-lowshot-baselines-20261010
+          mkdir -p .scratch/v27_jun
+          git show FETCH_HEAD:results/v25_jun_matched_lowshot_baselines_20261010/result.json > .scratch/v27_jun/v25_result.json
+      - name: Compute frozen-result ACST evidence
+        run: |
+          python scripts/experiments/run_v27_acst_sh3_synthesis.py \
+            --dms-dir .scratch/v27_sh3_source/datasets/dms_functional_score \
+            --output results/v27_acst_evidence_20261010/sh3.json
+          python scripts/experiments/run_v27_acst_jun_synthesis_from_v25.py \
+            --v25-result .scratch/v27_jun/v25_result.json \
+            --output results/v27_acst_evidence_20261010/jun.json
+          cat results/v27_acst_evidence_20261010/sh3.json
+          cat results/v27_acst_evidence_20261010/jun.json
+      - name: Commit synthesis results
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/v27_acst_evidence_20261010/sh3.json results/v27_acst_evidence_20261010/jun.json
+          git commit -m 'Record V27 ACST cross-family evidence synthesis [ci]'
+          git push origin HEAD:research/v27-acst-primary-architecture-20261010
