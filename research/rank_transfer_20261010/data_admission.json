@@ -1,0 +1,149 @@
+{
+  "sources": {
+    "jun_workbook": {
+      "sha256": "05a1bb524290bd5f9c85c3cb6db6654f831b7207e397feca7fdd2cbf59b7f236",
+      "bytes": 33983728
+    },
+    "jun_partner_table": {
+      "sha256": "681c0b921564964edd05b3fcfcd04260784908d725593bdfcc722cd2c05fa2da",
+      "bytes": 24975
+    },
+    "sh3/Aim21_MYO3_Myo3.dat": {
+      "sha256": "a59795affae954175a6a6705ad63435a198c7185b330358d7c3dc7c64e4175f6",
+      "bytes": 162822
+    },
+    "sh3/Arc18_MYO3_Myo3.dat": {
+      "sha256": "b408c4c982807d189d3010b07663882dc2f20e86bfd9ffaae09293c1d8d73c29",
+      "bytes": 162704
+    },
+    "sh3/Bbc1_MYO3_Myo3.dat": {
+      "sha256": "f17309ea043f46e5aec35bc0a14e3823502fd26bae8a6c589bbbed8fd5e427b2",
+      "bytes": 161804
+    },
+    "sh3/Bzz1_MYO3_Myo3.dat": {
+      "sha256": "ebc71baeca45fa922bd9f073a6d4e0c978498bdd2722628c47d6fe8a5ccc58e5",
+      "bytes": 162163
+    },
+    "sh3/Lsb3_MYO3_Myo3.dat": {
+      "sha256": "b53748468b783843d9b17b8ee4bb1db65e5a8a2d3145aa51832350ae84fd9fbd",
+      "bytes": 161393
+    },
+    "sh3/Osh2_MYO3_Myo3.dat": {
+      "sha256": "80575a65c3acf545d4ac7549799e2c1751ae6deb5da7a0af09afcbd45214d61d",
+      "bytes": 162422
+    },
+    "sh3/Pan1_MYO3_Myo3.dat": {
+      "sha256": "d4d7a4bf74938c1dbb1101962bae5efe182cd71ca6656be4715a4b65899a639a",
+      "bytes": 161534
+    },
+    "sh3/Srv2_MYO3_Myo3.dat": {
+      "sha256": "7ef8542e9dd6d4e4ff4bba1cfd78d6061252d4eb6606762a17369e2c1edbe53c",
+      "bytes": 161670
+    }
+  },
+  "jun": {
+    "partners": [
+      "ATF1",
+      "ATF2",
+      "ATF3",
+      "ATF4",
+      "ATF5",
+      "ATF6",
+      "ATF6B",
+      "ATF7",
+      "BACH1",
+      "BACH2",
+      "BATF",
+      "BATF2",
+      "BATF3",
+      "CEBPA",
+      "CEBPB",
+      "CEBPD",
+      "CEBPE",
+      "CREB3",
+      "CREB3L1",
+      "CREB3L2",
+      "CREB3L3",
+      "CREB3L4",
+      "CREB5",
+      "CREBL2",
+      "CREBRF",
+      "CREBZF",
+      "CREM",
+      "DBP",
+      "DDIT3",
+      "FOS",
+      "FOSB",
+      "FOSL1",
+      "FOSL2",
+      "HLF",
+      "JDP2",
+      "JUN",
+      "JUNB",
+      "JUND",
+      "MAF",
+      "MAFA",
+      "MAFB",
+      "MAFF",
+      "MAFG",
+      "MAFK",
+      "NFE2",
+      "NFE2L1",
+      "NFE2L2",
+      "NFE2L3",
+      "NFIL3",
+      "NRL",
+      "TEF",
+      "XBP1"
+    ],
+    "mutations": 294,
+    "cohort_sha256": "a0131b66f98effbd49af549321bce3b7589bbe1301bd158c0d9b143e44bc88ab"
+  },
+  "sh3": {
+    "partners": [
+      "Aim21",
+      "Arc18",
+      "Bbc1",
+      "Bzz1",
+      "Lsb3",
+      "Osh2",
+      "Pan1",
+      "Srv2"
+    ],
+    "mutations": 1102,
+    "positions": 58,
+    "sequence_sha256": "3c2d8f59c9304b1821cd3b67ef7821fd80077ab68d4833531a2f7cff645ba7f3",
+    "source_rows": {
+      "Aim21": 1102,
+      "Arc18": 1102,
+      "Bbc1": 1102,
+      "Bzz1": 1102,
+      "Lsb3": 1102,
+      "Osh2": 1102,
+      "Pan1": 1102,
+      "Srv2": 1102
+    }
+  },
+  "frozen_file_sha256": {
+    "audit_sources/v35_v36/experiments/run_v19_reference_kernel_jun_confirmation.py": "c363dafb9278d54d77468e75f964c224c21beaeb0fb4450c5b169aaf6563f9d5",
+    "audit_sources/v35_v36/experiments/run_v24_jun_llrc_independent_replication.py": "154e0121412019031f4c6d822b8aa9c23caf02fc4349a884e669ca430a5d40e5",
+    "audit_sources/v35_v36/experiments/run_v25_jun_matched_lowshot_baselines.py": "df4379f2555568f2863f118599649d74fcc2d71b8375f603780eaa5d5f8b2cd3",
+    "audit_sources/v35_v36/experiments/run_v31_jun_ccrc.py": "9e0030b19e45c933618711fd109ba8965b0d049697ae025951b0d398cafc430e",
+    "audit_sources/v35_v36/experiments/run_v36_sact_jun.py": "31a44d4c5eae4fbb23d13c9d62a11cf57f1044c3bcff10cd2f8abb92d769dfe7",
+    "audit_sources/v35_v36/v31_result.json": "a240b8e5e5ac94de62298862a67183695f19eeadf07804f3a34cf24ba2129212",
+    "docs/RANK_TRANSFER_CHALLENGE_FREEZE_20261010.md": "e5f2648524a6271c99f76ea0b6a079cd798464bd5961e26b8d3230837169c340",
+    "research/exact_sact_sh3_20261010/dms_source_hashes.json": "76c5a9c23af07939a8e13c34bb6de488329bfe22b7835e7d0f39241427d7c580",
+    "research/exact_sact_sh3_20261010/partner_sequences.tsv": "3c2d8f59c9304b1821cd3b67ef7821fd80077ab68d4833531a2f7cff645ba7f3",
+    "research/exact_sact_sh3_20261010/run.py": "3395611670cb658236d97783ed30ce20a7a720dd64d15a94513c4ae75a24e9e4",
+    "research/exact_sact_sh3_20261010/sequence_versions.json": "93b10df97bdf4a555ab0261892ec51320a2e08580cff801c7bda8f30145788bd",
+    "research/rank_transfer_20261010/run.py": "3bb0126cf3eb72ffdc0a6ff13c4b4b1dc3f557cff723e45cd94fb564d9a17aae",
+    "scripts/experiments/run_v19_reference_kernel_sh3_myo3_confirmation.py": "7bbec27faaa5d9e444660e90c156f9808cb87aa4870d54db956cde972a56f62a",
+    "scripts/experiments/run_v22_lowshot_latent_residual_calibration.py": "17284b7585f925c7fc0c3d2bb0b654e2049b67af1bd91a8b1fc3bba9e5f5e1f5",
+    "scripts/experiments/run_v23_budget_compressed_llrc.py": "18a9f6ed7b5f8cf0e1d513b271c0526937761034dc4d229ef12d161f44b2d736",
+    "scripts/experiments/run_v26_sh3_matched_onepanel_baselines.py": "45fb541affd3d1e1297e6473229e2650c3d4fdcada520f61e9ab5b8ca3894c63",
+    "src/interface_esm/rank_sibling_transfer.py": "fc6835999cf30640e939b0d4e1864c31561226da315c86bf13f74d34256edb94",
+    "tests/test_rank_sibling_transfer.py": "0971d9f92564bfd0e46f0b2e0b7a19c3a0b421e0f440c85734bb0c4b6a7fc775"
+  },
+  "protected_holdout_opened": false,
+  "outer_scoring_performed": false
+}
