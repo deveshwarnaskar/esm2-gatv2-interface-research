@@ -6,6 +6,8 @@ on:
       - research/v27-acst-primary-architecture-20261010
     paths:
       - .github/workflows/v27-acst-evidence-synthesis.yml
+      - src/interface_esm/acst.py
+      - tests/test_acst.py
   workflow_dispatch:
 
 permissions:
