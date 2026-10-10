@@ -53,7 +53,7 @@ jobs:
               if header is not None: records.append((header,''.join(seq)))
               return records
 
-          out={'schema_version':1,'outcome_values_read':False,'contexts':{}}
+          out={'schema_version':2,'outcome_values_read':False,'contexts':{}}
           for ctx,(pdb,alias) in spec.items():
               path=Path('/tmp/rcsb')/f'{pdb}.fasta'
               recs=read_fasta(path)
@@ -68,12 +68,14 @@ jobs:
                   'matched_count':len(matches),
                   'unique_matched_sequences':len(uniq),
                   'unique_lengths':[len(s) for s in uniq],
+                  'x_counts':[s.count('X') for s in uniq],
+                  'total_x_count':sum(s.count('X') for s in uniq),
                   'noncanonical_chars':[sorted(set(re.sub(r'[ACDEFGHIKLMNPQRSTVWY]','',s))) for s in uniq],
                   'sequence_sha256':[hashlib.sha256(s.encode()).hexdigest() for s in uniq],
                   'file_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
               }
           Path('results/rockefeller_rcsb_fasta_diagnostic/diagnostic.json').write_text(json.dumps(out,indent=2,sort_keys=True)+'\n')
-          print(json.dumps({k:{'matched_count':v['matched_count'],'unique':v['unique_matched_sequences'],'lengths':v['unique_lengths'],'noncanonical':v['noncanonical_chars']} for k,v in out['contexts'].items()},indent=2,sort_keys=True))
+          print(json.dumps({k:{'matched_count':v['matched_count'],'unique':v['unique_matched_sequences'],'lengths':v['unique_lengths'],'x_counts':v['x_counts'],'total_x_count':v['total_x_count'],'noncanonical':v['noncanonical_chars']} for k,v in out['contexts'].items()},indent=2,sort_keys=True))
           PY
       - name: Upload diagnostic artifact
         uses: actions/upload-artifact@v4
