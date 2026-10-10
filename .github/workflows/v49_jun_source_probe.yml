@@ -1,0 +1,32 @@
+name: V49 JUN frozen-source provenance probe
+
+on:
+  push:
+    branches:
+      - research/v49-regime-adaptive-selector-20261010
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe-jun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download frozen public JUN sources
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 \
+            'https://media.springernature.com/original/springer-static/image/art%3A10.1038%2Fs41467-024-53195-4/MediaObjects/41467_2024_53195_MOESM6_ESM.xlsx' \
+            -o /tmp/jun_data3.xlsx
+          curl -L --fail --retry 3 \
+            'https://raw.githubusercontent.com/gdiss/JUN_specificity/6c27c55c05628f07b375720c208149e3d0f5616d/000-data/TableS1_wt_partners_barcodes.txt' \
+            -o /tmp/jun_partners.tsv
+      - name: Enforce frozen SHA-256 values
+        run: |
+          set -euo pipefail
+          echo '05a1bb524290bd5f9c85c3cb6db6654f831b7207e397feca7fdd2cbf59b7f236  /tmp/jun_data3.xlsx' | sha256sum -c -
+          echo '681c0b921564964edd05b3fcfcd04260784908d725593bdfcc722cd2c05fa2da  /tmp/jun_partners.tsv' | sha256sum -c -
+          echo 'JUN frozen source integrity PASS'
