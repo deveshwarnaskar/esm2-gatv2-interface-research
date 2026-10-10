@@ -1,0 +1,111 @@
+name: Final holdout BindingGYM outcome-blind metadata probe
+
+on:
+  push:
+    branches:
+      - research/final-evidence-closure-20261011
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  metadata-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download pinned public BindingGYM archive
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 4 --retry-all-errors \
+            'https://zenodo.org/records/12514160/files/input.zip?download=1' \
+            -o /tmp/bindinggym_input.zip
+          echo '0201755a3bbf01aaa356593de2948a27  /tmp/bindinggym_input.zip' | md5sum -c -
+          sha256sum /tmp/bindinggym_input.zip | tee /tmp/archive_sha256.txt
+
+      - name: Extract metadata only
+        run: |
+          set -euo pipefail
+          mkdir -p results/final_holdout_bindinggym_metadata_20261011
+          unzip -Z1 /tmp/bindinggym_input.zip > /tmp/archive_members.txt
+          meta=$(grep -E '(^|/)BindingGYM\.csv$' /tmp/archive_members.txt | head -1 || true)
+          if [ -z "$meta" ]; then
+            echo 'BindingGYM.csv not found' >&2
+            grep -Ei '\.csv$' /tmp/archive_members.txt | head -100 >&2 || true
+            exit 2
+          fi
+          unzip -p /tmp/bindinggym_input.zip "$meta" > results/final_holdout_bindinggym_metadata_20261011/BindingGYM.csv
+          cp /tmp/archive_sha256.txt results/final_holdout_bindinggym_metadata_20261011/archive_sha256.txt
+          printf '%s\n' "$meta" > results/final_holdout_bindinggym_metadata_20261011/metadata_member_path.txt
+
+      - name: Record outcome-blind metadata schema and repeated-sequence groups
+        run: |
+          python - <<'PY'
+          import csv, hashlib, json
+          from collections import Counter, defaultdict
+          from pathlib import Path
+
+          root = Path('results/final_holdout_bindinggym_metadata_20261011')
+          p = root / 'BindingGYM.csv'
+          raw = p.read_bytes()
+          with p.open(newline='', encoding='utf-8-sig') as f:
+              rows = list(csv.DictReader(f))
+          if not rows:
+              raise SystemExit('empty BindingGYM metadata')
+          cols = list(rows[0])
+
+          # Identify sequence-like metadata columns only. We deliberately do not open
+          # any per-assay DMS table and do not inspect any fitness/binding-score values.
+          lower = {c: c.lower() for c in cols}
+          seq_cols = [c for c in cols if 'seq' in lower[c] or 'sequence' in lower[c]]
+          id_cols = [c for c in cols if any(k in lower[c] for k in ('name','id','assay','protein','partner','pdb','uniprot'))]
+
+          # Exact repeated mutable-sequence candidates can be detected from metadata.
+          # Prefer a sequence column with many repeats and nonempty values; report all
+          # candidates rather than silently guessing which semantic role is mutated.
+          seq_summaries = {}
+          for c in seq_cols:
+              vals = [r.get(c,'').strip() for r in rows if r.get(c,'').strip()]
+              cnt = Counter(vals)
+              repeated = sorted(((n, hashlib.sha256(v.encode()).hexdigest(), len(v)) for v,n in cnt.items() if n >= 2), reverse=True)
+              seq_summaries[c] = {
+                  'nonempty': len(vals),
+                  'unique': len(cnt),
+                  'repeated_groups': len(repeated),
+                  'largest_repeat_counts': [x[0] for x in repeated[:20]],
+                  'largest_repeat_sequence_sha256': [x[1] for x in repeated[:20]],
+                  'largest_repeat_lengths': [x[2] for x in repeated[:20]],
+              }
+
+          low_cardinality = {}
+          for c in cols:
+              values = [r.get(c,'').strip() for r in rows]
+              uniq = sorted(set(values))
+              if 1 <= len(uniq) <= 40 and not any(k in lower[c] for k in ('score','fitness','ddg','kd','affinity','label','target')):
+                  low_cardinality[c] = uniq
+
+          out = {
+              'schema_version': 1,
+              'outcome_values_read': False,
+              'per_assay_dms_tables_opened': False,
+              'metadata_rows': len(rows),
+              'metadata_sha256': hashlib.sha256(raw).hexdigest(),
+              'columns': cols,
+              'sequence_like_columns': seq_cols,
+              'identifier_like_columns': id_cols,
+              'sequence_repeat_summaries': seq_summaries,
+              'safe_low_cardinality_metadata': low_cardinality,
+          }
+          (root / 'metadata_probe.json').write_text(json.dumps(out, indent=2, sort_keys=True) + '\n')
+          print(json.dumps(out, indent=2, sort_keys=True))
+          PY
+
+      - name: Upload metadata-only audit artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-holdout-bindinggym-metadata-only
+          path: results/final_holdout_bindinggym_metadata_20261011/
+          if-no-files-found: error
+          retention-days: 30
