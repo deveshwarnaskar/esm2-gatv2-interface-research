@@ -68,3 +68,17 @@ If any criterion fails, preserve the result as a negative/partial checkpoint and
 
 ## Interpretation boundary
 A PASS would show that active/diverse experimental calibration can improve low-shot partner-context landscape completion at the same experimental cost. It would **not** establish mathematical novelty, because pivoted QR / optimal experimental design is established. Any eventual contribution would remain the protein interaction-context formulation, experimental access regime, and empirical validation.
+
+## Pre-score fairness clarification — common blind comparison set
+Because V29 variance probes and V32 DCAL probes need not be the same 19 mutations, the strict head-to-head must not compare scores on two different evaluation sets or score either method on a mutation it observed.
+
+Therefore, **before any V32 outer score is computed**, the primary paired comparison is clarified as follows:
+- `A_var` = 19 V29 variance-probe calibration mutations;
+- `A_dcal` = 19 V32 DCAL calibration mutations;
+- `E_common` = all 1,931 mutations excluding `A_var ∪ A_dcal`;
+- both ACST predictions are scored on exactly the same `E_common` for the strict DCAL-vs-V29 comparison;
+- `E_common` must contain between 1,893 and 1,912 mutations and have zero overlap with either calibration set.
+
+Each arm's operational "predict everything else after spending 19 measurements" score on its own 1,912 unmeasured mutations is also recorded descriptively, and the exact historical V29 operational score must reproduce. However, frozen success criteria 1 and 2 (paired CI and >=22/36 wins) use the **common blind set**. Criteria 6–7 are correspondingly interpreted as exactly 19 calibration mutations per arm, exactly 1,912 own-unmeasured mutations per arm, and a valid common blind set with zero overlap with either arm's calibration values.
+
+This clarification changes no mutation-selection rule, predictor, budget, hyperparameter, source, fold, metric family, bootstrap seed, or pass threshold; it only prevents asymmetric evaluation leakage. It is committed before outer V32 scoring.
