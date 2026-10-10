@@ -1,0 +1,90 @@
+name: V44 EnvZ SACT complete-case replication
+
+on:
+  push:
+    branches:
+      - research/v44-envz-sact-complete-case-replication-20261010
+    paths:
+      - scripts/experiments/run_v44_envz_from_v45.py
+      - .github/workflows/v44-envz-sact-complete-case.yml
+
+permissions:
+  contents: write
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install runtime
+        run: python -m pip install --disable-pip-version-check numpy==2.1.2
+
+      - name: Materialize frozen V45 endpoint
+        run: |
+          git fetch origin research/v45-envz-assay-semantics-audit-20261010:refs/remotes/origin/v45-endpoint
+          git show refs/remotes/origin/v45-endpoint:results/v45_envz_complete_case_endpoint_20261010/endpoint.json > /tmp/v45_endpoint.json
+          python - <<'PY'
+          import json
+          p=json.load(open('/tmp/v45_endpoint.json'))
+          assert p['analysis']=='V45 source-derived EnvZ complete-case endpoint preparation; no architecture score'
+          assert p['endpoint_contract']['n_mutations']==1121
+          assert p['protected_final_holdout_sealed'] is True
+          print('V45 endpoint integrity OK:', len(p['records']))
+          PY
+
+      - name: Run frozen V44 once
+        run: |
+          python scripts/experiments/run_v44_envz_from_v45.py \
+            --endpoint /tmp/v45_endpoint.json \
+            --output results/v44_envz_sact_complete_case_20261010/result.json
+
+      - name: Render result note
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.load(open('results/v44_envz_sact_complete_case_20261010/result.json'))
+          lines=[
+            '# V44 EnvZ SACT complete-case replication — frozen result — 2026-10-10',
+            '',
+            f"**FINAL STATUS: `{r['status']}`. Novelty claim: NONE. Protected final holdout remained SEALED.**",
+            '',
+            '## Macro metrics',
+            '',
+            '| Arm | Spearman | Centered RMSE | Top-50 overlap |',
+            '|---|---:|---:|---:|',
+          ]
+          for a in ('SACT','SACT_BETA0','CONSENSUS'):
+            m=r['macro'][a]
+            lines.append(f"| {a} | {m['spearman']:.9f} | {m['centered_rmse']:.9f} | {m['top50_overlap']:.9f} |")
+          b=r['bootstrap']
+          lines += [
+            '',
+            '## Frozen uncertainty',
+            '',
+            f"- SACT macro 95% CI: [{b['SACT']['ci95'][0]:.9f}, {b['SACT']['ci95'][1]:.9f}].",
+            f"- SACT - beta0 95% CI: [{b['SACT_minus_SACT_BETA0']['ci95'][0]:.9f}, {b['SACT_minus_SACT_BETA0']['ci95'][1]:.9f}].",
+            f"- SACT beats beta0 in {r['wins_vs_beta0']}/3 held regulators.",
+            '',
+            '## Gate checks',
+            '',
+          ]
+          for k,v in r['checks'].items(): lines.append(f"- {k}: {'PASS' if v else 'FAIL'}")
+          lines += ['', '## Decision', '', r['decision'], '', 'No V36/V37/V38/V39 retuning and no protected-holdout access occurred.']
+          Path('docs/V44_ENVZ_SACT_COMPLETE_CASE_RESULT_20261010.md').write_text('\n'.join(lines)+'\n')
+          PY
+
+      - name: Commit frozen result
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/v44_envz_sact_complete_case_20261010/result.json docs/V44_ENVZ_SACT_COMPLETE_CASE_RESULT_20261010.md
+          git commit -m 'Record frozen V44 EnvZ SACT result [skip ci]'
+          git push origin HEAD:research/v44-envz-sact-complete-case-replication-20261010
