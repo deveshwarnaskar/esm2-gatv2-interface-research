@@ -1,0 +1,60 @@
+name: V24 JUN LLRC independent replication
+
+on:
+  push:
+    branches:
+      - research/v24-jun-llrc-independent-replication-20261010
+    paths:
+      - .github/workflows/v24-jun-llrc-replication.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  v24-jun-replication:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout frozen branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install runtime dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy pytest
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Download pinned public JUN sources
+        run: |
+          mkdir -p .scratch/v24_jun
+          curl -L --fail --retry 3 -o .scratch/v24_jun/supp_data3.xlsx 'https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-024-53195-4/MediaObjects/41467_2024_53195_MOESM6_ESM.xlsx'
+          curl -L --fail --retry 3 -o .scratch/v24_jun/TableS1_wt_partners_barcodes.txt 'https://raw.githubusercontent.com/gdiss/JUN_specificity/main/000-data/TableS1_wt_partners_barcodes.txt'
+          echo '05a1bb524290bd5f9c85c3cb6db6654f831b7207e397feca7fdd2cbf59b7f236  .scratch/v24_jun/supp_data3.xlsx' | sha256sum -c -
+          echo '681c0b921564964edd05b3fcfcd04260784908d725593bdfcc722cd2c05fa2da  .scratch/v24_jun/TableS1_wt_partners_barcodes.txt' | sha256sum -c -
+
+      - name: Focused frozen tests
+        run: python -m pytest -q tests/test_v24_jun_llrc_independent_replication.py
+
+      - name: Run frozen V24 replication
+        run: |
+          python scripts/experiments/run_v24_jun_llrc_independent_replication.py \
+            --data3 .scratch/v24_jun/supp_data3.xlsx \
+            --partner-table .scratch/v24_jun/TableS1_wt_partners_barcodes.txt \
+            --output results/v24_jun_llrc_independent_replication_20261010/result.json
+          cat results/v24_jun_llrc_independent_replication_20261010/result.json
+
+      - name: Commit machine-readable result
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/v24_jun_llrc_independent_replication_20261010/result.json
+          git commit -m 'Record V24 JUN LLRC independent replication [ci]'
+          git push origin HEAD:research/v24-jun-llrc-independent-replication-20261010
