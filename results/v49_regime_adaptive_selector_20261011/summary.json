@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "V49_RA_SACT_R1_PASS",
+  "candidate": "V49 Regime-Adaptive Sequence-Calibrated Transfer (RA-SACT)",
+  "freeze_commit": "341b9186d125e9fcb687cc2635dd97c13ff77fe4",
+  "confirmation_workflow_run_id": 38077871933,
+  "confirmation_head_sha": "71e0ced0c83d24f093e2018e793db2740722a919",
+  "confirmation_conclusion": "success",
+  "raw_result_sha256": "1aafc020ad6a999972064491d4e82157adf5aea640d42ad2b29a25330a614273",
+  "final_result_sha256": "521e19902700459ffd61621ea1ab73476d1c9fa5d2bb5d80e3383e6f811dd6fd",
+  "workflow_artifact_id": 11679098782,
+  "workflow_artifact_digest": "sha256:d9f8b85cce20d9ebac40a818f970db5316c977d2633195400ead3e76aa260c2c",
+  "checks": {
+    "reference_metrics_reproduce": true,
+    "frozen_access_geometry_and_zero_overlap": true,
+    "protected_holdout_sealed": true,
+    "JUN_gate_eligible_at_least_4_of_6": true,
+    "JUN_sequence_expert_selected_at_least_4_of_6": true,
+    "JUN_RA_minus_ACST_bootstrap_lower_above_zero": true,
+    "JUN_RA_beats_ACST_at_least_31_of_52": true,
+    "SH3_gate_ineligible_all_4_folds": true,
+    "SH3_RA_exact_simple_macro": true,
+    "fallback_predictions_exact": true
+  },
+  "jun": {
+    "ra_sact_spearman": 0.6309003078546662,
+    "acst_spearman": 0.6152611201673314,
+    "ra_minus_acst_mean": 0.015639187687334796,
+    "ra_minus_acst_ci95": [0.008127862951971208, 0.02395283411347964],
+    "wins_over_acst": 34,
+    "partners": 52,
+    "sequence_gate_eligible_folds": 6,
+    "sequence_expert_selected_folds": 6
+  },
+  "sh3": {
+    "ra_sact_spearman": 0.7661099865047234,
+    "simple_selector_spearman": 0.7661099865047234,
+    "sequence_gate_eligible_folds": 0,
+    "folds": 4,
+    "fallback_exact": true,
+    "historical_v37_sact_spearman_reproduced": 0.7587466261808368,
+    "historical_v37_expected": 0.7587466261808367,
+    "historical_v37_reference_match_1e_12": true
+  },
+  "integrity_repair": {
+    "kind": "historical V37 reference-reproduction bookkeeping repair",
+    "raw_runner_misused_v49_tau_sact_as_historical_v37_reference": true,
+    "candidate_predictions_changed": false,
+    "gate_changed": false,
+    "folds_or_budget_changed": false,
+    "metrics_or_thresholds_changed": false,
+    "historical_v37_reproduced": true
+  },
+  "protected_holdout_opened": false,
+  "novelty_claim": "NONE",
+  "decision": "Freeze RA-SACT as the R1 final development policy; do not start open-ended V50 architecture search. Proceed only to the already-defined final evidence/preregistration path."
+}
