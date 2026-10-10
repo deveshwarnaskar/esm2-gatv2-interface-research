@@ -1,0 +1,105 @@
+name: V49 frozen mechanism ablation
+
+on:
+  push:
+    branches:
+      - research/v49-publication-audit-sol2-20261011
+    paths:
+      - scripts/experiments/run_v49_frozen_mechanism_ablation.py
+      - .github/workflows/v49_frozen_mechanism_ablation.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ablation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout publication audit branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install repository and scoring dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[test]' openpyxl
+
+      - name: Compile frozen diagnostic script
+        run: python -m py_compile scripts/experiments/run_v49_frozen_mechanism_ablation.py
+
+      - name: Materialize exact frozen V49 public inputs
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v49_inputs/sh3_dms
+          curl -L --fail --retry 3 \
+            'https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-53195-4/MediaObjects/41467_2024_53195_MOESM6_ESM.xlsx' \
+            -o /tmp/v49_inputs/jun_data3.xlsx
+          PIN='f6fbf472f0a23708d8771f00e1d1e17a5247107a'
+          for t in Aim21 Arc18 Bbc1 Bzz1 Lsb3 Osh2 Pan1 Srv2; do
+            curl -L --fail --retry 3 \
+              "https://raw.githubusercontent.com/Landrylab/Dibyachintan_et_al_2024/${PIN}/datasets/dms_functional_score/${t}_MYO3_Myo3.dat" \
+              -o "/tmp/v49_inputs/sh3_dms/${t}_MYO3_Myo3.dat"
+          done
+
+      - name: Enforce frozen input hashes
+        run: |
+          set -euo pipefail
+          echo '05a1bb524290bd5f9c85c3cb6db6654f831b7207e397feca7fdd2cbf59b7f236  /tmp/v49_inputs/jun_data3.xlsx' | sha256sum -c -
+          echo '681c0b921564964edd05b3fcfcd04260784908d725593bdfcc722cd2c05fa2da  audit_sources/v49/jun_partners.tsv' | sha256sum -c -
+          echo '424a0d69d9cc11af20ab70bcdb7d7f5bef94a742fead18173eee58f43f980a30  audit_sources/v49/sh3_targets_uniprot.tsv' | sha256sum -c -
+          cat <<'EOF' | sha256sum -c -
+          a59795affae954175a6a6705ad63435a198c7185b330358d7c3dc7c64e4175f6  /tmp/v49_inputs/sh3_dms/Aim21_MYO3_Myo3.dat
+          b408c4c982807d189d3010b07663882dc2f20e86bfd9ffaae09293c1d8d73c29  /tmp/v49_inputs/sh3_dms/Arc18_MYO3_Myo3.dat
+          f17309ea043f46e5aec35bc0a14e3823502fd26bae8a6c589bbbed8fd5e427b2  /tmp/v49_inputs/sh3_dms/Bbc1_MYO3_Myo3.dat
+          ebc71baeca45fa922bd9f073a6d4e0c978498bdd2722628c47d6fe8a5ccc58e5  /tmp/v49_inputs/sh3_dms/Bzz1_MYO3_Myo3.dat
+          b53748468b783843d9b17b8ee4bb1db65e5a8a2d3145aa51832350ae84fd9fbd  /tmp/v49_inputs/sh3_dms/Lsb3_MYO3_Myo3.dat
+          80575a65c3acf545d4ac7549799e2c1751ae6deb5da7a0af09afcbd45214d61d  /tmp/v49_inputs/sh3_dms/Osh2_MYO3_Myo3.dat
+          d4d7a4bf74938c1dbb1101962bae5efe182cd71ca6656be4715a4b65899a639a  /tmp/v49_inputs/sh3_dms/Pan1_MYO3_Myo3.dat
+          7ef8542e9dd6d4e4ff4bba1cfd78d6061252d4eb6606762a17369e2c1edbe53c  /tmp/v49_inputs/sh3_dms/Srv2_MYO3_Myo3.dat
+          EOF
+
+      - name: Run pre-specified frozen mechanism ablations
+        run: |
+          mkdir -p results/v49_frozen_mechanism_ablation_20261011
+          python scripts/experiments/run_v49_frozen_mechanism_ablation.py \
+            --jun-data3 /tmp/v49_inputs/jun_data3.xlsx \
+            --jun-partner-table audit_sources/v49/jun_partners.tsv \
+            --sh3-dms-dir /tmp/v49_inputs/sh3_dms \
+            --sh3-target-tsv audit_sources/v49/sh3_targets_uniprot.tsv \
+            --output results/v49_frozen_mechanism_ablation_20261011/result.json \
+            | tee results/v49_frozen_mechanism_ablation_20261011/run.log
+
+      - name: Prove holdout stayed sealed and print summary
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('results/v49_frozen_mechanism_ablation_20261011/result.json')
+          d = json.loads(p.read_text())
+          assert d['protected_holdout_opened'] is False
+          assert d['posthoc_tuning'] is False
+          assert all(d['checks'].values())
+          print(json.dumps({
+              'status': d['status'],
+              'jun_macro': d['jun']['macro'],
+              'sh3_macro': d['sh3']['macro'],
+              'checks': d['checks'],
+          }, indent=2, sort_keys=True))
+          PY
+
+      - name: Upload diagnostic artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: v49-frozen-mechanism-ablation
+          path: results/v49_frozen_mechanism_ablation_20261011/
+          if-no-files-found: error
+          retention-days: 30
