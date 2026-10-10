@@ -1,0 +1,57 @@
+name: V25 JUN matched low-shot baselines
+
+on:
+  push:
+    branches:
+      - research/v25-jun-matched-lowshot-baselines-20261010
+    paths:
+      - .github/workflows/v25-jun-matched-lowshot-baselines.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  v25-matched-baselines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout frozen branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install runtime dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Download pinned public JUN sources
+        run: |
+          mkdir -p .scratch/v25_jun
+          curl -L --fail --retry 3 -o .scratch/v25_jun/supp_data3.xlsx 'https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-024-53195-4/MediaObjects/41467_2024_53195_MOESM6_ESM.xlsx'
+          curl -L --fail --retry 3 -o .scratch/v25_jun/TableS1_wt_partners_barcodes.txt 'https://raw.githubusercontent.com/gdiss/JUN_specificity/main/000-data/TableS1_wt_partners_barcodes.txt'
+          echo '05a1bb524290bd5f9c85c3cb6db6654f831b7207e397feca7fdd2cbf59b7f236  .scratch/v25_jun/supp_data3.xlsx' | sha256sum -c -
+          echo '681c0b921564964edd05b3fcfcd04260784908d725593bdfcc722cd2c05fa2da  .scratch/v25_jun/TableS1_wt_partners_barcodes.txt' | sha256sum -c -
+
+      - name: Run frozen V25 challenge
+        run: |
+          python scripts/experiments/run_v25_jun_matched_lowshot_baselines.py \
+            --data3 .scratch/v25_jun/supp_data3.xlsx \
+            --partner-table .scratch/v25_jun/TableS1_wt_partners_barcodes.txt \
+            --output results/v25_jun_matched_lowshot_baselines_20261010/result.json
+          cat results/v25_jun_matched_lowshot_baselines_20261010/result.json
+
+      - name: Commit machine-readable result
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/v25_jun_matched_lowshot_baselines_20261010/result.json
+          git commit -m 'Record V25 matched low-shot baseline challenge [ci]'
+          git push origin HEAD:research/v25-jun-matched-lowshot-baselines-20261010
