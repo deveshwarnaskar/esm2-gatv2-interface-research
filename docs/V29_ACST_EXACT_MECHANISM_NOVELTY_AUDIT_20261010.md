@@ -134,3 +134,15 @@ After the targeted literature, code-concept, matrix-completion, partner-aware PP
 > **experimentally calibrated transfer across multiple interaction-partner mutation landscapes of the same mutable protein to complete a previously unseen partner-specific mutation landscape from a tiny support panel.**
 
 This remains a **novelty hypothesis, not a novelty claim**, until the matched matrix-completion challenge and at least one further independent-family or broad benchmark result are complete. If a standard collaborative-filtering/matrix-completion baseline matches ACST under identical access, the paper contribution must be framed primarily as the biological problem formulation, benchmark/protocol, and empirical finding rather than a new mathematical architecture.
+
+## Mathematical-equivalence resolution
+
+The remaining ACST operator family can now be classified without another outer experiment:
+
+- `NEAREST` / `KNN` sibling transfer is standard memory-based or user-based collaborative filtering, with partners as users/rows and mutations as items/columns.
+- calibration-distance softmax weighting is a standard distance-kernel / Nadaraya-Watson-style user-based collaborative-filtering estimator: similarity is computed on the observed support items and used to weight each sibling row for missing-item prediction.
+- full-ridge sibling combination is ordinary regularized linear stacking/regression using sibling landscapes as predictors fit on the observed target-support entries.
+
+Therefore **ACST is not a new mathematical architecture/operator**. Running another experiment merely to show this equivalence would not rescue operator novelty. The research contribution, if pursued, must be framed around the biological data geometry and experimental protocol: same mutable protein, multiple interaction-partner mutation landscapes, tiny held-out-partner calibration, strict support/query separation, and cross-family testing of whether related partner landscapes can cheaply complete an unseen interaction-specific landscape.
+
+This conclusion strengthens the negative-control story but narrows the novelty claim. If a genuinely new architecture is still required, it must add a nontrivial mechanism that is not reducible to nearest-neighbor/kernel/ridge/matrix-completion transfer and then beat these ACST/CF baselines under the same access budget.
