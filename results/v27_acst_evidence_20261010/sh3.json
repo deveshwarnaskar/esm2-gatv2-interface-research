@@ -1,0 +1,423 @@
+{
+  "analysis": "V27 ACST SH3 evidence synthesis",
+  "bootstrap": {
+    "ACST": {
+      "ci95": [
+        0.7495485408232118,
+        0.7822834429824561
+      ],
+      "mean": 0.7661099865047234,
+      "repeats": 20000,
+      "seed": 20261010
+    },
+    "ACST_minus_CONSENSUS": {
+      "ci95": [
+        9.267459514170857e-05,
+        0.01672602479757082
+      ],
+      "mean": 0.008459851551956816,
+      "repeats": 20000,
+      "seed": 20261010
+    }
+  },
+  "macro": {
+    "ACST": {
+      "spearman": 0.7661099865047234,
+      "top1": 0.5144230769230769,
+      "top3": 0.7644230769230769
+    },
+    "CONSENSUS": {
+      "spearman": 0.7576501349527665,
+      "top1": 0.47596153846153844,
+      "top3": 0.7451923076923077
+    }
+  },
+  "novelty_claim": "NONE",
+  "per_target": {
+    "Aim21": {
+      "ACST": 0.8602901484480433,
+      "CONSENSUS": 0.8285425101214574
+    },
+    "Arc18": {
+      "ACST": 0.8516194331983805,
+      "CONSENSUS": 0.8378879892037788
+    },
+    "Bbc1": {
+      "ACST": 0.810323886639676,
+      "CONSENSUS": 0.799966261808367
+    },
+    "Bzz1": {
+      "ACST": 0.581612685560054,
+      "CONSENSUS": 0.5736167341430499
+    },
+    "Lsb3": {
+      "ACST": 0.7019230769230768,
+      "CONSENSUS": 0.6890013495276653
+    },
+    "Osh2": {
+      "ACST": 0.7369095816464237,
+      "CONSENSUS": 0.7477058029689609
+    },
+    "Pan1": {
+      "ACST": 0.7728070175438595,
+      "CONSENSUS": 0.7472672064777328
+    },
+    "Srv2": {
+      "ACST": 0.8133940620782726,
+      "CONSENSUS": 0.8372132253711201
+    }
+  },
+  "protected_holdout_opened": false,
+  "reproduction": {
+    "V26_consensus": true,
+    "V26_simple": true
+  },
+  "schema_version": 1,
+  "selection": {
+    "0": {
+      "anchors_1based": [
+        16,
+        45,
+        14,
+        32,
+        17,
+        1
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 1.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.7577372919478181,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.7565733243364823,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.7506578947368421,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.7505960413855151,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.7478407557354926,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.7473965362123257,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.7462156995051732,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.7456084120557804,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.7452991452991452,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.7452991452991452,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.7415204678362572,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.7338281601439496,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.7245389113810166,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        },
+        {
+          "inner_macro_spearman": 0.723453666216824,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        }
+      ]
+    },
+    "1": {
+      "anchors_1based": [
+        45,
+        16,
+        1,
+        10,
+        14,
+        4
+      ],
+      "chosen": {
+        "kind": "SOFTMAX",
+        "parameter": 10.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.758597615834458,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.7579116059379216,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.7524179037336932,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.7523616734143049,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.7516812865497077,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.7494152046783625,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.7443882141250563,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.7442869995501574,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.7428081421502474,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.7422627080521818,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.7417060278902383,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.7417060278902383,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.7207827260458839,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        },
+        {
+          "inner_macro_spearman": 0.7064439946018893,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        }
+      ]
+    },
+    "2": {
+      "anchors_1based": [
+        16,
+        45,
+        32,
+        53,
+        14,
+        17
+      ],
+      "chosen": {
+        "kind": "FULL_RIDGE",
+        "parameter": 10.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.7427800269905532,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.7411774628879891,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.7403565002249213,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.7393780926675664,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.7386583445793972,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.7358130904183536,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.7346153846153844,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.7343679712100765,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.7341036887089518,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.7341036887089518,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.7339518668466036,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.7287224471434998,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.7278283850652272,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.7234649122807018,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ]
+    },
+    "3": {
+      "anchors_1based": [
+        17,
+        32,
+        53,
+        7,
+        16,
+        54
+      ],
+      "chosen": {
+        "kind": "SOFTMAX",
+        "parameter": 100.0
+      },
+      "inner_ranking": [
+        {
+          "inner_macro_spearman": 0.7780870445344129,
+          "kind": "SOFTMAX",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.7753936122357175,
+          "kind": "KNN",
+          "parameter": 3.0
+        },
+        {
+          "inner_macro_spearman": 0.7722109761583446,
+          "kind": "SOFTMAX",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.770653396311291,
+          "kind": "FULL_RIDGE",
+          "parameter": 10.0
+        },
+        {
+          "inner_macro_spearman": 0.7688259109311741,
+          "kind": "FULL_RIDGE",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.7685222672064776,
+          "kind": "SOFTMAX",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.7684547908232119,
+          "kind": "FULL_RIDGE",
+          "parameter": 100.0
+        },
+        {
+          "inner_macro_spearman": 0.7682073774179037,
+          "kind": "SOFTMAX",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.7681230319388215,
+          "kind": "CONSENSUS",
+          "parameter": 0.0
+        },
+        {
+          "inner_macro_spearman": 0.7681230319388215,
+          "kind": "KNN",
+          "parameter": 5.0
+        },
+        {
+          "inner_macro_spearman": 0.7643837156995053,
+          "kind": "KNN",
+          "parameter": 2.0
+        },
+        {
+          "inner_macro_spearman": 0.749842555105713,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.1
+        },
+        {
+          "inner_macro_spearman": 0.740491452991453,
+          "kind": "NEAREST",
+          "parameter": 1.0
+        },
+        {
+          "inner_macro_spearman": 0.7397717049032838,
+          "kind": "FULL_RIDGE",
+          "parameter": 0.01
+        }
+      ]
+    }
+  },
+  "targets_ACST_beats_CONSENSUS": 6
+}
