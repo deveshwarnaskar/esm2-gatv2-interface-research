@@ -1,0 +1,82 @@
+name: V39 SPRT JUN frozen gate
+
+on:
+  push:
+    branches:
+      - research/v39-sequence-prior-ridge-transfer-jun-20261010
+    paths:
+      - .github/workflows/v39-sprt-jun.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  v39-sprt-jun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout frozen branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install runtime dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy pytest
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Fetch and verify frozen public JUN sources
+        run: |
+          mkdir -p .scratch/v39_jun
+          curl -L --fail --retry 5 --retry-delay 2 \
+            'https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-024-53195-4/MediaObjects/41467_2024_53195_MOESM6_ESM.xlsx' \
+            -o .scratch/v39_jun/supp_data3_binding_scores.xlsx
+          curl -L --fail --retry 5 --retry-delay 2 \
+            'https://raw.githubusercontent.com/gdiss/JUN_specificity/main/000-data/TableS1_wt_partners_barcodes.txt' \
+            -o .scratch/v39_jun/TableS1_wt_partners_barcodes.txt
+          echo '05a1bb524290bd5f9c85c3cb6db6654f831b7207e397feca7fdd2cbf59b7f236  .scratch/v39_jun/supp_data3_binding_scores.xlsx' | sha256sum -c -
+          echo '681c0b921564964edd05b3fcfcd04260784908d725593bdfcc722cd2c05fa2da  .scratch/v39_jun/TableS1_wt_partners_barcodes.txt' | sha256sum -c -
+
+      - name: Run focused V39 tests
+        run: python -m pytest tests/test_v39_sprt_jun.py -q
+
+      - name: Run frozen V39 scored gate
+        run: |
+          python scripts/experiments/run_v39_sprt_jun.py \
+            --data3 .scratch/v39_jun/supp_data3_binding_scores.xlsx \
+            --partner-table .scratch/v39_jun/TableS1_wt_partners_barcodes.txt \
+            --v31-result results/v31_jun_ccrc_20261010/result.json \
+            --v36-result results/v36_sact_jun_20261010/result.json \
+            --output results/v39_sprt_jun_20261010/result.json
+          python - <<'PY'
+          import json
+          p='results/v39_sprt_jun_20261010/result.json'
+          r=json.load(open(p))
+          print(json.dumps({
+              'status': r['status'],
+              'macro': r['macro'],
+              'bootstrap': r['bootstrap'],
+              'targets_SPRT_beats': r['targets_SPRT_beats'],
+              'sequence_beta_positive_outer_folds': r['sequence_beta_positive_outer_folds'],
+              'selection': {k:v['chosen'] for k,v in r['selection'].items()},
+              'checks': r['checks'],
+          }, indent=2, sort_keys=True))
+          PY
+
+      - name: Run repository tests
+        run: python -m pytest -q
+
+      - name: Commit machine-readable result
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/v39_sprt_jun_20261010/result.json
+          git commit -m 'Record V39 SPRT JUN result [ci]'
+          git push origin HEAD:research/v39-sequence-prior-ridge-transfer-jun-20261010
