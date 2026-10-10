@@ -1,0 +1,124 @@
+name: V49 final integrity confirmation
+
+on:
+  push:
+    branches:
+      - research/v49-regime-adaptive-selector-20261010
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  confirm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout V49 branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install repository and scoring dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[test]' openpyxl
+
+      - name: Run V49 integrity-repair focused tests
+        run: |
+          python -m pytest -q \
+            tests/test_v49_regime_adaptive_selector.py \
+            tests/test_v49_reference_integrity_repair.py
+
+      - name: Materialize exact frozen public inputs
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v49_inputs/sh3_dms
+          curl -L --fail --retry 3 \
+            'https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-53195-4/MediaObjects/41467_2024_53195_MOESM6_ESM.xlsx' \
+            -o /tmp/v49_inputs/jun_data3.xlsx
+          PIN='f6fbf472f0a23708d8771f00e1d1e17a5247107a'
+          for t in Aim21 Arc18 Bbc1 Bzz1 Lsb3 Osh2 Pan1 Srv2; do
+            curl -L --fail --retry 3 \
+              "https://raw.githubusercontent.com/Landrylab/Dibyachintan_et_al_2024/${PIN}/datasets/dms_functional_score/${t}_MYO3_Myo3.dat" \
+              -o "/tmp/v49_inputs/sh3_dms/${t}_MYO3_Myo3.dat"
+          done
+
+      - name: Enforce every frozen source hash
+        run: |
+          set -euo pipefail
+          echo '05a1bb524290bd5f9c85c3cb6db6654f831b7207e397feca7fdd2cbf59b7f236  /tmp/v49_inputs/jun_data3.xlsx' | sha256sum -c -
+          echo '681c0b921564964edd05b3fcfcd04260784908d725593bdfcc722cd2c05fa2da  audit_sources/v49/jun_partners.tsv' | sha256sum -c -
+          echo '424a0d69d9cc11af20ab70bcdb7d7f5bef94a742fead18173eee58f43f980a30  audit_sources/v49/sh3_targets_uniprot.tsv' | sha256sum -c -
+          cat <<'EOF' | sha256sum -c -
+          a59795affae954175a6a6705ad63435a198c7185b330358d7c3dc7c64e4175f6  /tmp/v49_inputs/sh3_dms/Aim21_MYO3_Myo3.dat
+          b408c4c982807d189d3010b07663882dc2f20e86bfd9ffaae09293c1d8d73c29  /tmp/v49_inputs/sh3_dms/Arc18_MYO3_Myo3.dat
+          f17309ea043f46e5aec35bc0a14e3823502fd26bae8a6c589bbbed8fd5e427b2  /tmp/v49_inputs/sh3_dms/Bbc1_MYO3_Myo3.dat
+          ebc71baeca45fa922bd9f073a6d4e0c978498bdd2722628c47d6fe8a5ccc58e5  /tmp/v49_inputs/sh3_dms/Bzz1_MYO3_Myo3.dat
+          b53748468b783843d9b17b8ee4bb1db65e5a8a2d3145aa51832350ae84fd9fbd  /tmp/v49_inputs/sh3_dms/Lsb3_MYO3_Myo3.dat
+          80575a65c3acf545d4ac7549799e2c1751ae6deb5da7a0af09afcbd45214d61d  /tmp/v49_inputs/sh3_dms/Osh2_MYO3_Myo3.dat
+          d4d7a4bf74938c1dbb1101962bae5efe182cd71ca6656be4715a4b65899a639a  /tmp/v49_inputs/sh3_dms/Pan1_MYO3_Myo3.dat
+          7ef8542e9dd6d4e4ff4bba1cfd78d6061252d4eb6606762a17369e2c1edbe53c  /tmp/v49_inputs/sh3_dms/Srv2_MYO3_Myo3.dat
+          EOF
+
+      - name: Run unchanged frozen V49 raw scorer
+        run: |
+          mkdir -p results/v49_regime_adaptive_selector_20261011
+          python scripts/experiments/run_v49_regime_adaptive_selector.py \
+            --jun-data3 /tmp/v49_inputs/jun_data3.xlsx \
+            --jun-partner-table audit_sources/v49/jun_partners.tsv \
+            --sh3-dms-dir /tmp/v49_inputs/sh3_dms \
+            --sh3-target-tsv audit_sources/v49/sh3_targets_uniprot.tsv \
+            --output results/v49_regime_adaptive_selector_20261011/raw_result.json \
+            | tee results/v49_regime_adaptive_selector_20261011/raw_run.log
+
+      - name: Apply verification-only historical V37 reference repair
+        run: |
+          python scripts/experiments/finalize_v49_reference_integrity.py \
+            --raw-result results/v49_regime_adaptive_selector_20261011/raw_result.json \
+            --sh3-dms-dir /tmp/v49_inputs/sh3_dms \
+            --sh3-target-tsv audit_sources/v49/sh3_targets_uniprot.tsv \
+            --output results/v49_regime_adaptive_selector_20261011/final_result.json \
+            | tee results/v49_regime_adaptive_selector_20261011/finalizer.log
+
+      - name: Enforce corrected frozen decision mechanically
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('results/v49_regime_adaptive_selector_20261011/final_result.json')
+          d = json.loads(p.read_text())
+          summary = {
+              'status': d['status'],
+              'passed': d['passed'],
+              'checks': d['checks'],
+              'jun_ra_sact_spearman': d['jun']['macro']['RA_SACT']['spearman'],
+              'jun_acst_spearman': d['jun']['macro']['ACST']['spearman'],
+              'jun_ra_minus_acst_ci95': d['jun']['bootstrap']['RA_SACT_minus_ACST']['ci95'],
+              'jun_wins_over_acst': d['jun']['targets_RA_SACT_beats_ACST'],
+              'jun_gate_eligible_folds': d['jun']['eligible_folds'],
+              'jun_sequence_selected_folds': d['jun']['sequence_selected_folds'],
+              'sh3_ra_sact_spearman': d['sh3']['macro']['RA_SACT']['spearman'],
+              'sh3_simple_spearman': d['sh3']['macro']['SIMPLE_SELECTOR']['spearman'],
+              'sh3_gate_eligible_folds': d['sh3']['eligible_folds'],
+              'historical_v37_reference': d['sh3']['historical_v37_reference'],
+              'protected_holdout_opened': d['protected_holdout_opened'],
+          }
+          print(json.dumps(summary, indent=2, sort_keys=True))
+          if not d['passed']:
+              raise SystemExit('corrected frozen V49 decision is not PASS')
+          PY
+
+      - name: Upload raw and finalized audit artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: v49-final-integrity-confirmation
+          path: results/v49_regime_adaptive_selector_20261011/
+          if-no-files-found: error
+          retention-days: 30
