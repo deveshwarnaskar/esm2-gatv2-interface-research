@@ -102,3 +102,13 @@ Not currently defensible:
 **Keep ACST as the current simplest primary mechanism, but keep novelty claim = NONE pending the remaining exact-mechanism and mathematical-equivalence audit.**
 
 The strongest current paper direction is not "a huge new neural architecture". It is a carefully validated low-shot interaction-context adaptation problem with strong simple baselines, cross-family evidence, and explicit negative results showing when complexity is unnecessary.
+
+## Additional mathematical-equivalence warning: Pro-Maya collaborative filtering (Bioinformatics 2011)
+
+A targeted matrix-completion/collaborative-filtering search identified an older and highly relevant mathematical precedent: **Pro-Maya** (Gonnelli et al./related Bioinformatics 2011 work, "Protein stability: a single recorded mutation aids in predicting the effects of other mutations in the same amino acid site"). Pro-Maya adapts a BellKor-style collaborative-filtering baseline and combines it with content features/Random Forest prediction. Critically, it uses already known mutation ΔΔG values to improve prediction of other unmeasured mutation effects.
+
+This does not reproduce ACST's biological/data setup: Pro-Maya pools protein-stability mutation records and exploits measurements at mutation sites, whereas ACST treats interaction partners/contexts as the transferable source dimension and uses a tiny held-out-partner calibration set to weight complete sibling-partner landscapes. Nevertheless, it establishes that **collaborative filtering + sparse known mutation measurements → prediction of unmeasured mutation effects is old prior art**.
+
+Consequence: any novelty wording must explicitly exclude generic collaborative filtering, sparse-label matrix completion, neighbor weighting, or ridge combination as the contribution. The only potentially differentiating claim remaining is the partner-context formulation/protocol: adapting across multiple interaction-specific mutation landscapes of the same mutable protein to a previously unseen partner from a very small calibration panel, with strict calibration/evaluation separation and cross-family validation.
+
+Reference: Bioinformatics 27(23):3286–3293 (2011), PMID 21998155.
