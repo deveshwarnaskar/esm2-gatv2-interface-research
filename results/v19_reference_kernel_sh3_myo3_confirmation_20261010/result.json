@@ -1,0 +1,357 @@
+{
+  "bootstrap": {
+    "K": {
+      "ci95": [
+        0.2964987900786449,
+        0.3468354885057471
+      ],
+      "mean": 0.322088626739262,
+      "repeats": 20000,
+      "seed": 20261010
+    },
+    "K_minus_K_meanT": {
+      "ci95": [
+        -0.017797375983061102,
+        -0.003739318663036914
+      ],
+      "mean": -0.010817453115547488,
+      "repeats": 20000,
+      "seed": 20261010
+    },
+    "K_minus_P0": {
+      "ci95": [
+        -0.042093920145190554,
+        -0.00941470054446461
+      ],
+      "mean": -0.025748638838475498,
+      "repeats": 20000,
+      "seed": 20261010
+    },
+    "K_minus_Q": {
+      "ci95": [
+        0.46509367437991533,
+        0.5442228145795523
+      ],
+      "mean": 0.5047640653357532,
+      "repeats": 20000,
+      "seed": 20261010
+    }
+  },
+  "checks": {
+    "K_beats_P0_at_least_5_of_8_targets": false,
+    "K_minus_K_meanT_bootstrap_lower_above_zero": false,
+    "K_minus_P0_bootstrap_lower_above_zero": false,
+    "K_positive_bootstrap": true,
+    "K_within_0p01_of_Q_or_exceeds": true,
+    "kernel_sanity": true
+  },
+  "cohort": {
+    "measurements": 8816,
+    "nonwt_candidates_per_panel": 19,
+    "panels": 464,
+    "row_counts": {
+      "Aim21": 1102,
+      "Arc18": 1102,
+      "Bbc1": 1102,
+      "Bzz1": 1102,
+      "Lsb3": 1102,
+      "Osh2": 1102,
+      "Pan1": 1102,
+      "Srv2": 1102
+    },
+    "sites": 58,
+    "targets": [
+      "Aim21",
+      "Arc18",
+      "Bbc1",
+      "Bzz1",
+      "Lsb3",
+      "Osh2",
+      "Pan1",
+      "Srv2"
+    ],
+    "wt_sequence": "PKFEAAYDFPGSGSSSELPLKKGDIVFISRDEPSGWSLAKLLDGSKEGWVPTAYMTPYK"
+  },
+  "config": {
+    "arms": "same q weights: K, Q, P0, K_meanT",
+    "batch_panels": 32,
+    "epochs": 20,
+    "folds": {
+      "0": [
+        "Aim21",
+        "Lsb3"
+      ],
+      "1": [
+        "Arc18",
+        "Osh2"
+      ],
+      "2": [
+        "Bbc1",
+        "Pan1"
+      ],
+      "3": [
+        "Bzz1",
+        "Srv2"
+      ]
+    },
+    "loss": "within-panel centered MSE on 19 K mutation log-odds",
+    "lr": 0.001,
+    "seed": 20261010,
+    "site_pca": 16,
+    "target_chunk_residues": 900,
+    "target_pca": 6,
+    "trainable_parameters": 4929,
+    "weight_decay": 0.0001
+  },
+  "decision": "exact reference-conditioned kernel fails preregistered SH3 confirmation; preserve result and stop this candidate",
+  "macro": {
+    "K": {
+      "centered_rmse": 0.6291355192069801,
+      "spearman": 0.322088626739262,
+      "top1": 0.27801724137931033,
+      "top3": 0.5237068965517241
+    },
+    "K_meanT": {
+      "centered_rmse": 0.6013954245637974,
+      "spearman": 0.33290607985480947,
+      "top1": 0.27801724137931033,
+      "top3": 0.5258620689655172
+    },
+    "P0": {
+      "centered_rmse": 0.8786678911031658,
+      "spearman": 0.3478372655777374,
+      "top1": 0.2543103448275862,
+      "top3": 0.4504310344827586
+    },
+    "Q": {
+      "centered_rmse": 0.593022493622356,
+      "spearman": -0.18267543859649124,
+      "top1": 0.05172413793103448,
+      "top3": 0.1271551724137931
+    }
+  },
+  "novelty_claim": "NONE",
+  "passed": false,
+  "per_target": {
+    "K": {
+      "Aim21": {
+        "centered_rmse": 0.6015816362134758,
+        "spearman": 0.36645493042952204,
+        "top1": 0.2413793103448276,
+        "top3": 0.5517241379310345
+      },
+      "Arc18": {
+        "centered_rmse": 0.6077206839503538,
+        "spearman": 0.36705989110707804,
+        "top1": 0.3793103448275862,
+        "top3": 0.6724137931034483
+      },
+      "Bbc1": {
+        "centered_rmse": 0.5993395502668197,
+        "spearman": 0.3214761040532365,
+        "top1": 0.3448275862068966,
+        "top3": 0.5862068965517241
+      },
+      "Bzz1": {
+        "centered_rmse": 0.6896654894144327,
+        "spearman": 0.22020568663036905,
+        "top1": 0.1724137931034483,
+        "top3": 0.3620689655172414
+      },
+      "Lsb3": {
+        "centered_rmse": 0.6680650050125686,
+        "spearman": 0.30163339382940113,
+        "top1": 0.1896551724137931,
+        "top3": 0.41379310344827586
+      },
+      "Osh2": {
+        "centered_rmse": 0.6183664525666104,
+        "spearman": 0.33402903811252266,
+        "top1": 0.29310344827586204,
+        "top3": 0.5689655172413793
+      },
+      "Pan1": {
+        "centered_rmse": 0.6247644749962401,
+        "spearman": 0.31279491833030854,
+        "top1": 0.25862068965517243,
+        "top3": 0.4827586206896552
+      },
+      "Srv2": {
+        "centered_rmse": 0.6235808612353386,
+        "spearman": 0.35305505142165755,
+        "top1": 0.3448275862068966,
+        "top3": 0.5517241379310345
+      }
+    },
+    "K_meanT": {
+      "Aim21": {
+        "centered_rmse": 0.5984144173928679,
+        "spearman": 0.37068965517241387,
+        "top1": 0.27586206896551724,
+        "top3": 0.5689655172413793
+      },
+      "Arc18": {
+        "centered_rmse": 0.5846702247361399,
+        "spearman": 0.37489413188142773,
+        "top1": 0.3793103448275862,
+        "top3": 0.6724137931034483
+      },
+      "Bbc1": {
+        "centered_rmse": 0.593815907737051,
+        "spearman": 0.3300665456745311,
+        "top1": 0.3275862068965517,
+        "top3": 0.5862068965517241
+      },
+      "Bzz1": {
+        "centered_rmse": 0.6456809196233375,
+        "spearman": 0.22737447065940714,
+        "top1": 0.1724137931034483,
+        "top3": 0.3275862068965517
+      },
+      "Lsb3": {
+        "centered_rmse": 0.6112703711508068,
+        "spearman": 0.3115547489413188,
+        "top1": 0.20689655172413793,
+        "top3": 0.43103448275862066
+      },
+      "Osh2": {
+        "centered_rmse": 0.5966498932555487,
+        "spearman": 0.3428917120387175,
+        "top1": 0.2413793103448276,
+        "top3": 0.5344827586206896
+      },
+      "Pan1": {
+        "centered_rmse": 0.5987905340116014,
+        "spearman": 0.3362068965517241,
+        "top1": 0.25862068965517243,
+        "top3": 0.5172413793103449
+      },
+      "Srv2": {
+        "centered_rmse": 0.5818711286030248,
+        "spearman": 0.3695704779189352,
+        "top1": 0.3620689655172414,
+        "top3": 0.5689655172413793
+      }
+    },
+    "P0": {
+      "Aim21": {
+        "centered_rmse": 0.8700451358415328,
+        "spearman": 0.36639443436176644,
+        "top1": 0.2413793103448276,
+        "top3": 0.41379310344827586
+      },
+      "Arc18": {
+        "centered_rmse": 0.8718141505082562,
+        "spearman": 0.373653962492438,
+        "top1": 0.3448275862068966,
+        "top3": 0.5689655172413793
+      },
+      "Bbc1": {
+        "centered_rmse": 0.8783933641772032,
+        "spearman": 0.30326678765880216,
+        "top1": 0.25862068965517243,
+        "top3": 0.4827586206896552
+      },
+      "Bzz1": {
+        "centered_rmse": 0.9166233574498573,
+        "spearman": 0.2544464609800363,
+        "top1": 0.15517241379310345,
+        "top3": 0.27586206896551724
+      },
+      "Lsb3": {
+        "centered_rmse": 0.876025506487274,
+        "spearman": 0.3661826981246219,
+        "top1": 0.2413793103448276,
+        "top3": 0.41379310344827586
+      },
+      "Osh2": {
+        "centered_rmse": 0.8722837831239201,
+        "spearman": 0.36826981246219004,
+        "top1": 0.2413793103448276,
+        "top3": 0.5172413793103449
+      },
+      "Pan1": {
+        "centered_rmse": 0.8797845742072827,
+        "spearman": 0.34909255898366603,
+        "top1": 0.2413793103448276,
+        "top3": 0.41379310344827586
+      },
+      "Srv2": {
+        "centered_rmse": 0.8643732570300002,
+        "spearman": 0.4013914095583787,
+        "top1": 0.3103448275862069,
+        "top3": 0.5172413793103449
+      }
+    },
+    "Q": {
+      "Aim21": {
+        "centered_rmse": 0.6015580975918374,
+        "spearman": -0.17595281306715066,
+        "top1": 0.017241379310344827,
+        "top3": 0.08620689655172414
+      },
+      "Arc18": {
+        "centered_rmse": 0.5856923053207335,
+        "spearman": -0.20021173623714456,
+        "top1": 0.05172413793103448,
+        "top3": 0.15517241379310345
+      },
+      "Bbc1": {
+        "centered_rmse": 0.6004571703762486,
+        "spearman": -0.11225045372050815,
+        "top1": 0.05172413793103448,
+        "top3": 0.13793103448275862
+      },
+      "Bzz1": {
+        "centered_rmse": 0.6026387163909375,
+        "spearman": -0.15220810647307925,
+        "top1": 0.1206896551724138,
+        "top3": 0.1724137931034483
+      },
+      "Lsb3": {
+        "centered_rmse": 0.5624514959984211,
+        "spearman": -0.20656382335148216,
+        "top1": 0.017241379310344827,
+        "top3": 0.15517241379310345
+      },
+      "Osh2": {
+        "centered_rmse": 0.6134165535884095,
+        "spearman": -0.2337568058076225,
+        "top1": 0.06896551724137931,
+        "top3": 0.13793103448275862
+      },
+      "Pan1": {
+        "centered_rmse": 0.5880600522063297,
+        "spearman": -0.17676950998185118,
+        "top1": 0.034482758620689655,
+        "top3": 0.1206896551724138
+      },
+      "Srv2": {
+        "centered_rmse": 0.5899055575059318,
+        "spearman": -0.20369026013309133,
+        "top1": 0.05172413793103448,
+        "top3": 0.05172413793103448
+      }
+    }
+  },
+  "protected_holdout_opened": false,
+  "sanity": {
+    "max_diagonal_abs": 0.0,
+    "max_logodds_identity_error": 6.631016731262207e-07,
+    "max_row_sum_error": 2.384185791015625e-07
+  },
+  "schema_version": 1,
+  "source": {
+    "dms_dir": "/home/dev/v7_source_scratch/sh3/Dibyachintan_et_al_2024/datasets/dms_functional_score",
+    "esm2_checkpoint_sha256": "46f002a9870c9bdecd0ea887acb1f9a38a6b561e8f8bf8a6990b679b9d31b928",
+    "native_background": "MYO3/Myo3",
+    "pdb_1ruw_sha256": "719da9e85fa1c74fef99bfe80d8dd0d3b97feed19c06bea4cf7527835a301bd8",
+    "proteinmpnn_commit": "8907e6671bfbfc92303b5f79c4b5e6ce47cdef57",
+    "proteinmpnn_output_sha256": "692191c8a609895b625a3f20841ef0b766a2c2f3a44f64f509e5ce454eed7021",
+    "source_commit": "f6fbf472f0a23708d8771f00e1d1e17a5247107a",
+    "study": "Dibyachintan et al. Nature Communications 2025",
+    "target_tsv_sha256": "424a0d69d9cc11af20ab70bcdb7d7f5bef94a742fead18173eee58f43f980a30"
+  },
+  "status": "V19_REFERENCE_KERNEL_SH3_MYO3_CONFIRMATION_FAIL",
+  "targets_K_beats_P0": 2
+}
