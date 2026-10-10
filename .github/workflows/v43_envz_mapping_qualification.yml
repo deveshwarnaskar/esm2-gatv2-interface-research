@@ -31,7 +31,21 @@ jobs:
           python -m pip install pytest requests
 
       - name: Run focused V43 tests
-        run: pytest -q tests/test_v43_envz_mutation_mapping.py
+        shell: bash
+        run: |
+          set +e
+          mkdir -p results/v43_envz_mapping_qualification_20261010
+          pytest -q tests/test_v43_envz_mutation_mapping.py 2>&1 | tee /tmp/v43_pytest.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            cp /tmp/v43_pytest.log results/v43_envz_mapping_qualification_20261010/focused_test_failure.log
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add results/v43_envz_mapping_qualification_20261010/focused_test_failure.log
+            git commit -m 'Record V43 focused-test failure [skip ci]' || true
+            git push origin HEAD:research/v43-envz-mutation-mapping-qualification-20261010 || true
+            exit "$status"
+          fi
 
       - name: Run frozen V43 qualification
         run: |
