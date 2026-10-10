@@ -1,0 +1,101 @@
+name: Rockefeller V49 one-shot final confirmation repair
+on:
+  push:
+    branches:
+      - research/final-rockefeller-preoutcome-repair-20261011
+    paths:
+      - 'docs/FINAL_ROCKEFELLER_V49_PREOUTCOME_HASH_AMENDMENT_20261011.md'
+permissions:
+  contents: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Enforce pre-outcome amendment and unchanged scientific scorer
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f docs/FINAL_ROCKEFELLER_V49_PREREGISTRATION_20261011.md
+          test -f docs/FINAL_ROCKEFELLER_V49_PREOUTCOME_HASH_AMENDMENT_20261011.md
+          grep -q 'OUTCOME STILL SEALED' docs/FINAL_ROCKEFELLER_V49_PREOUTCOME_HASH_AMENDMENT_20261011.md
+          grep -q 'a8ceaf05e5e5efc7618987abb21791d64cd5b8d087a37a2e74c6124ba6504851' docs/FINAL_ROCKEFELLER_V49_PREOUTCOME_HASH_AMENDMENT_20261011.md
+          git diff --exit-code ab2e9aa1f0b6994dafebe6ccf9c22fb9572ac8bf..HEAD -- scripts/experiments/run_final_rockefeller_v49.py tests/test_final_rockefeller_v49.py
+      - name: Install frozen scoring dependencies
+        run: pip install 'numpy>=1.26,<3' 'pandas>=2,<3' 'scipy>=1.11,<2'
+      - name: Re-run frozen scorer tests before outcome download
+        run: python tests/test_final_rockefeller_v49.py
+      - name: Reconstruct and hash-lock exact outcome-blind partner representations
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/rcsb results/final_rockefeller_v49_repair
+          for p in 7C01 6XCN 7K90 7K8S 7K8X 7K8Z 7K8V; do
+            curl -L --fail --retry 3 "https://www.rcsb.org/fasta/entry/${p}/display" -o "/tmp/rcsb/${p}.fasta"
+          done
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          spec={'LY-CoV016':('7C01','CB6'),'C105':('6XCN','C105'),'C144':('7K90','C144'),'C002':('7K8S','C002'),'C121':('7K8X','C121'),'C135':('7K8Z','C135'),'C110':('7K8V','C110')}
+          expected={'C002':'3218a9a3f938d5d7d85f26d8d4947f89dece3c608f4bf3194e68200a9cfae045','C105':'a4ff656580a7ed756fc761e34e688495711d97298b17e279618c675fc533c6f8','C110':'2f1da765c5b28080d282269c5ce678260b2d570014723e56c562a285761660fa','C121':'810a8c7581ed2d540ea7cf7664229d57fee347c29deded0b6810e4b398e7c3fe','C135':'6e06d9a25cd7e7da733dcb2c812cc560cfe17c32b8385718466cbebab44ba0c1','C144':'c528b2213fe044b92b5b11a7c5238725004eebe06a625f6c8231d9be2e779560','LY-CoV016':'a8ceaf05e5e5efc7618987abb21791d64cd5b8d087a37a2e74c6124ba6504851'}
+          def recs(p):
+              out=[]; h=None; s=[]
+              for z in Path(p).read_text().splitlines():
+                  z=z.strip()
+                  if not z: continue
+                  if z.startswith('>'):
+                      if h is not None: out.append((h,''.join(s)))
+                      h=z[1:]; s=[]
+                  else: s.append(z.upper())
+              if h is not None: out.append((h,''.join(s)))
+              return out
+          lines=[]
+          for name,(pdb,alias) in spec.items():
+              seqs=[s for h,s in recs('/tmp/rcsb/'+pdb+'.fasta') if alias.lower() in h.lower()]
+              uniq=sorted(set(seqs),key=lambda s:hashlib.sha256(s.encode()).hexdigest())
+              assert len(uniq)==2, (name,len(uniq))
+              rep=''.join(uniq)
+              got=hashlib.sha256(rep.encode()).hexdigest()
+              assert got==expected[name], (name,got,expected[name])
+              lines.append(name+'\t'+rep)
+          Path('/tmp/partner_sequences.tsv').write_text('\n'.join(lines)+'\n')
+          PY
+      - name: Download and hash-lock previously sealed Rockefeller outcome object
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 'https://media.githubusercontent.com/media/jbloomlab/SARS-CoV-2-RBD_MAP_Rockefeller/5cda2577fe4245040aef629f57a064124da2bc20/results/escape_scores/escape_fracs.csv' -o /tmp/escape_fracs.csv
+          echo '45c720c9287c05d8855457447093e17b5922502e11d4a99942ccf9386714f409  /tmp/escape_fracs.csv' | sha256sum -c -
+          test "$(stat -c%s /tmp/escape_fracs.csv)" = '34295963'
+      - name: Execute unchanged frozen V49 scorer exactly once after repair
+        run: |
+          python scripts/experiments/run_final_rockefeller_v49.py \
+            --outcomes /tmp/escape_fracs.csv \
+            --partner-sequences /tmp/partner_sequences.tsv \
+            --expected-outcome-sha256 45c720c9287c05d8855457447093e17b5922502e11d4a99942ccf9386714f409 \
+            --output results/final_rockefeller_v49_repair/result.json
+      - name: Enforce preregistered mechanical interpretation
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          p='results/final_rockefeller_v49_repair/result.json'; d=json.load(open(p))
+          assert d['status'] in {'FINAL_CONFIRMATION_PASS','FINAL_CONFIRMATION_INCONCLUSIVE','FINAL_CONFIRMATION_FAIL'}
+          assert d['protected_original_pinder_opened'] is False
+          assert d['post_score_tuning'] is False
+          assert d['target']=='C144' and len(d['support_ids'])==19
+          print(json.dumps({'status':d['status'],'selected_family':d['selected_family'],'ra_sact':d['ra_sact'],'acst':d['acst'],'delta':d['ra_minus_acst_spearman'],'bootstrap':d['bootstrap']},indent=2,sort_keys=True))
+          PY
+      - name: Upload immutable repaired one-shot result
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-rockefeller-v49-one-shot-repair
+          path: results/final_rockefeller_v49_repair/result.json
+          if-no-files-found: error
+          retention-days: 30
