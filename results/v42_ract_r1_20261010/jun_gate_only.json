@@ -1,0 +1,20 @@
+{
+  "analysis": "V42 RACT JUN source-only regime gate; no held-out outer outcomes scored",
+  "decision_if_less_than_4": "CONTINUE_TO_FROZEN_V42_OUTER_SELECTION_AND_SCORING",
+  "folds": {
+    "0": {"eligible": true, "outer_test_count": 9, "outer_test_targets": ["ATF1", "ATF6B", "BATF3", "CREB3L1", "CREBRF", "FOSB", "JUNB", "MAFG", "NFIL3"], "outer_train_count": 43, "p_one_sided": 0.0003999200159968006, "permutations": 5000, "rho": 0.27662656423136844, "seed": 20261010},
+    "1": {"eligible": true, "outer_test_count": 9, "outer_test_targets": ["ATF2", "ATF7", "CEBPA", "CREB3L2", "CREBZF", "FOSL1", "JUND", "MAFK", "NRL"], "outer_train_count": 43, "p_one_sided": 0.0033993201359728054, "permutations": 5000, "rho": 0.2211942636643303, "seed": 20261011},
+    "2": {"eligible": true, "outer_test_count": 9, "outer_test_targets": ["ATF3", "BACH1", "CEBPB", "CREB3L3", "CREM", "FOSL2", "MAF", "NFE2", "TEF"], "outer_train_count": 43, "p_one_sided": 0.0021995600879824036, "permutations": 5000, "rho": 0.2714474086935656, "seed": 20261012},
+    "3": {"eligible": true, "outer_test_count": 9, "outer_test_targets": ["ATF4", "BACH2", "CEBPD", "CREB3L4", "DBP", "HLF", "MAFA", "NFE2L1", "XBP1"], "outer_train_count": 43, "p_one_sided": 0.0003999200159968006, "permutations": 5000, "rho": 0.3084035987362153, "seed": 20261013},
+    "4": {"eligible": true, "outer_test_count": 8, "outer_test_targets": ["ATF5", "BATF", "CEBPE", "CREB5", "DDIT3", "JDP2", "MAFB", "NFE2L2"], "outer_train_count": 44, "p_one_sided": 0.0011997600479904018, "permutations": 5000, "rho": 0.2560937789781608, "seed": 20261014},
+    "5": {"eligible": true, "outer_test_count": 8, "outer_test_targets": ["ATF6", "BATF2", "CREB3", "CREBL2", "FOS", "JUN", "MAFF", "NFE2L3"], "outer_train_count": 44, "p_one_sided": 0.0003999200159968006, "permutations": 5000, "rho": 0.27146287941423286, "seed": 20261015}
+  },
+  "gate": {"base_seed": 20261010, "distance_landscape": "1 - Spearman(full outer-training source landscapes)", "distance_sequence": "normalized Levenshtein exact V36 implementation", "one_sided_alpha": 0.05, "permutations": 5000, "statistic": "Spearman upper-triangle Mantel"},
+  "historical_v36_provenance_checkout_present": true,
+  "jun_requirement_sequence_selected_at_least_4_of_6_still_possible": true,
+  "protected_final_holdout_opened": false,
+  "schema_version": 1,
+  "sequence_eligible_folds": 6,
+  "source_geometry": {"candidate_mutation_keys_before_complete_filter": 579, "complete_mutation_features": 294, "targets": 52, "wt_jun": "QERIKAERKRMRNRIAASKCRKRKLERIARLEEKVKTLKAQNSELASTANMLREQVAQLKQK"},
+  "source_sha256": {"partner_table": "681c0b921564964edd05b3fcfcd04260784908d725593bdfcc722cd2c05fa2da", "workbook": "05a1bb524290bd5f9c85c3cb6db6654f831b7207e397feca7fdd2cbf59b7f236"}
+}
