@@ -1,0 +1,26 @@
+{
+  "source_base_commit": "f1218c38569d89c3c6b9065f70e09f0ec3fe211a",
+  "prepared_at_utc": "2026-10-10T10:50:16.591376+00:00",
+  "outer_scoring_performed": false,
+  "file_sha256": {
+    "docs/ACST_HSP90_CF_CHALLENGE_FREEZE_20261010.md": "1b2984e3b83965eb175a7c2c37ea6cea88af30bd2020ca8926eb367f3309a677",
+    "src/interface_esm/collaborative_completion.py": "7f4cd6b3a8f7ecbf1bbe3a6d5a91c48026823b7492f473814823d26546856d5f",
+    "scripts/experiments/run_acst_hsp90_cf_challenge_20261010.py": "0a8c6f0b8d81212aa2a7c88597706f2e437fc0596f328a6327e9f8de73492794",
+    "tests/test_collaborative_completion.py": "4d535273dbe07f663c472d69ab79a38953aa4f1a2e6c5499591c1487c9776cd7",
+    "tests/test_acst_hsp90_challenge.py": "5e675c82e517e6cb7e99b4bbad9b9f43245ec724a4374db95255672396f98a09",
+    "results/acst_hsp90_cf_challenge_20261010/data_admission.json": "a2149dfb120f42010643aebbbd91bc265c36f612583bd523401f2d7652a6ca97",
+    "results/acst_hsp90_cf_challenge_20261010/remote_heads_before_work.json": "ae048193462be07a0c2ecedced247da9b3138a263cc763ea2cc12b28d33b5e2a"
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "torch": "2.5.1+cpu",
+    "pytest": "9.1.1",
+    "fair-esm": "2.0.0",
+    "biopython": "1.88"
+  },
+  "focused_test_output": "10 passed",
+  "full_suite_output": "..........................................s............................. [ 31%]\n........................................................s............... [ 62%]\n.................................................s...................... [ 93%]\n..............                                                           [100%]\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_data_slice.py:120: Opt-in original PINDER files and pretrained ESM\nSKIPPED [1] tests/test_model.py:87: explicit checkpoint opt-in\nSKIPPED [1] tests/test_training_evaluation.py:134: Official external source/weights opt-in\n227 passed, 3 skipped in 4.16s\n",
+  "protected_final_holdout_opened": false
+}
