@@ -1,0 +1,52 @@
+name: V45 EnvZ complete-case endpoint
+
+on:
+  push:
+    branches:
+      - research/v45-envz-assay-semantics-audit-20261010
+    paths:
+      - 'scripts/experiments/prepare_v45_envz_complete_case_endpoint.py'
+      - 'tests/test_v45_envz_complete_case_endpoint.py'
+      - 'docs/V45_ENVZ_ASSAY_SEMANTICS_AUDIT_20261010.md'
+      - '.github/workflows/v45_envz_complete_case_endpoint.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install focused dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install requests
+
+      - name: Run focused V45 tests
+        run: python tests/test_v45_envz_complete_case_endpoint.py
+
+      - name: Prepare frozen V45 endpoint matrix
+        run: |
+          mkdir -p results/v45_envz_complete_case_endpoint_20261010
+          python scripts/experiments/prepare_v45_envz_complete_case_endpoint.py \
+            --output results/v45_envz_complete_case_endpoint_20261010/endpoint.json
+
+      - name: Commit endpoint artifact
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/v45_envz_complete_case_endpoint_20261010/endpoint.json
+          if git diff --cached --quiet; then
+            echo 'No endpoint change to commit.'
+          else
+            git commit -m 'Record V45 EnvZ complete-case endpoint [skip ci]'
+            git push origin HEAD:research/v45-envz-assay-semantics-audit-20261010
+          fi
