@@ -1,0 +1,84 @@
+name: Rockefeller RCSB FASTA outcome-blind diagnostic
+
+on:
+  push:
+    branches:
+      - research/final-evidence-rockefeller-fasta-diagnostic-20261011
+    paths:
+      - '.github/workflows/rockefeller_rcsb_fasta_diagnostic.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch official RCSB polymer FASTA only
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/rcsb results/rockefeller_rcsb_fasta_diagnostic
+          for p in 7C01 6XCN 7K90 7K8S 7K8X 7K8Z 7K8V; do
+            curl -L --fail --retry 3 "https://www.rcsb.org/fasta/entry/${p}/display" -o "/tmp/rcsb/${p}.fasta"
+          done
+      - name: Record matching diagnostics without assay outcomes
+        run: |
+          python - <<'PY'
+          import hashlib, json, re
+          from pathlib import Path
+
+          spec = {
+              'LY-CoV016': ('7C01', 'CB6'),
+              'C105': ('6XCN', 'C105'),
+              'C144': ('7K90', 'C144'),
+              'C002': ('7K8S', 'C002'),
+              'C121': ('7K8X', 'C121'),
+              'C135': ('7K8Z', 'C135'),
+              'C110': ('7K8V', 'C110'),
+          }
+
+          def read_fasta(path):
+              records=[]; header=None; seq=[]
+              for line in Path(path).read_text(errors='replace').splitlines():
+                  line=line.strip()
+                  if not line: continue
+                  if line.startswith('>'):
+                      if header is not None: records.append((header,''.join(seq)))
+                      header=line[1:]; seq=[]
+                  else:
+                      seq.append(line.upper())
+              if header is not None: records.append((header,''.join(seq)))
+              return records
+
+          out={'schema_version':1,'outcome_values_read':False,'contexts':{}}
+          for ctx,(pdb,alias) in spec.items():
+              path=Path('/tmp/rcsb')/f'{pdb}.fasta'
+              recs=read_fasta(path)
+              matches=[(h,s) for h,s in recs if alias.lower() in h.lower()]
+              uniq=sorted(set(s for _,s in matches))
+              out['contexts'][ctx]={
+                  'pdb':pdb,
+                  'alias':alias,
+                  'record_count':len(recs),
+                  'headers':[h for h,_ in recs],
+                  'matched_headers':[h for h,_ in matches],
+                  'matched_count':len(matches),
+                  'unique_matched_sequences':len(uniq),
+                  'unique_lengths':[len(s) for s in uniq],
+                  'noncanonical_chars':[sorted(set(re.sub(r'[ACDEFGHIKLMNPQRSTVWY]','',s))) for s in uniq],
+                  'sequence_sha256':[hashlib.sha256(s.encode()).hexdigest() for s in uniq],
+                  'file_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
+              }
+          Path('results/rockefeller_rcsb_fasta_diagnostic/diagnostic.json').write_text(json.dumps(out,indent=2,sort_keys=True)+'\n')
+          print(json.dumps({k:{'matched_count':v['matched_count'],'unique':v['unique_matched_sequences'],'lengths':v['unique_lengths'],'noncanonical':v['noncanonical_chars']} for k,v in out['contexts'].items()},indent=2,sort_keys=True))
+          PY
+      - name: Upload diagnostic artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rockefeller-rcsb-fasta-diagnostic
+          path: results/rockefeller_rcsb_fasta_diagnostic/
+          if-no-files-found: error
+          retention-days: 7
