@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "status": "TEMPLATE_ONLY_DO_NOT_EXECUTE",
+  "protected_final_holdout_sealed": true,
+  "r1_v42_resolution": "__UNRESOLVED__",
+  "r2_v44_resolution": "__UNRESOLVED__",
+  "identity": {
+    "final_method_name": "__UNRESOLVED__",
+    "implementation_branch": "__UNRESOLVED__",
+    "implementation_commit_sha": "__UNRESOLVED__",
+    "selection_evidence_checkpoints": [],
+    "holdout_not_used_for_selection_attestation": false
+  },
+  "data": {
+    "dataset_identifier": "__UNRESOLVED__",
+    "immutable_source_refs": [],
+    "cohort_rule": "__UNRESOLVED__",
+    "identity_mapping_rule": "__UNRESOLVED__",
+    "preprocessing_code_sha": "__UNRESOLVED__",
+    "transformed_input_hashes": []
+  },
+  "access_regime": {
+    "source_information": "__UNRESOLVED__",
+    "target_calibration_budget": "__UNRESOLVED__",
+    "calibration_selection_rule": "__UNRESOLVED__",
+    "calibration_evaluation_disjoint": true,
+    "auxiliary_channels": [],
+    "auxiliary_gate_rule": "__UNRESOLVED__",
+    "fallback_rule": "__UNRESOLVED__"
+  },
+  "model_selection": {
+    "mode": "__UNRESOLVED__",
+    "fixed_hyperparameters": {},
+    "training_only_candidate_grid": [],
+    "training_only_selection_rule": "__UNRESOLVED__",
+    "protected_evaluation_labels_available_to_selection": false
+  },
+  "baselines": {
+    "primary_matched_access_baseline": "__UNRESOLVED__",
+    "zero_target_baseline": "__UNRESOLVED__",
+    "historical_comparators": []
+  },
+  "metrics": {
+    "primary_metric": "__UNRESOLVED__",
+    "primary_direction": "__UNRESOLVED__",
+    "secondary_metrics": [],
+    "macro_averaging_rule": "__UNRESOLVED__",
+    "missing_value_rule": "__UNRESOLVED__"
+  },
+  "statistics": {
+    "resampling_unit": "__UNRESOLVED__",
+    "repetitions": "__UNRESOLVED__",
+    "seed": "__UNRESOLVED__",
+    "paired_comparison": "__UNRESOLVED__",
+    "confidence_level": "__UNRESOLVED__",
+    "tie_handling": "__UNRESOLVED__"
+  },
+  "decision": {
+    "pass_rule": "__UNRESOLVED__",
+    "inconclusive_rule": "__UNRESOLVED__",
+    "fail_rule": "__UNRESOLVED__",
+    "integrity_abort_rule": "__UNRESOLVED__"
+  },
+  "execution": {
+    "one_shot": true,
+    "raw_outputs_saved_before_interpretation": true,
+    "rerun_only_for_documented_non_scientific_integrity_failure": true,
+    "post_result_retuning_forbidden": true
+  }
+}
