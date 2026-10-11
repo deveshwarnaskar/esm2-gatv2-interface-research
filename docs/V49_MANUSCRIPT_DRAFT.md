@@ -48,9 +48,9 @@ The primary metric is Spearman rank correlation because the task is to recover t
 
 ### 4.1 Experimental-only calibrated transfer (ACST)
 
-For source `s`, define centered calibration distance
+The frozen ACST matching family uses centered calibration distance. For source `s`,
 
-`d_cal(t,s) = mean_{m in A} (((y_t(m)-mean(y_t[A])) - (y_s(m)-mean(y_s[A])))^2)`.
+`d_ACST(t,s) = mean_{m in A} (((y_t(m)-mean(y_t[A])) - (y_s(m)-mean(y_s[A])))^2)`.
 
 The frozen ACST family contains source consensus, nearest calibrated source, KNN averaging with `k in {2,3,5,10}`, softmax calibration weighting with scales `{0.1,1,10,100}`, and ridge combinations with `lambda in {0.01,0.1,1,10,100}`. Candidate selection is performed with leave-one-source-context-out inner evaluation on source contexts only.
 
@@ -60,11 +60,17 @@ Partner-sequence distance is normalized unit-cost Levenshtein distance:
 
 `d_seq(i,j) = Lev(q_i,q_j) / max(|q_i|,|q_j|)`.
 
+The frozen SACT implementation uses raw, uncentered calibration MSE,
+
+`d_SACT(t,s) = mean_{m in A} (y_t(m)-y_s(m))^2`.
+
 For candidate `(tau,beta)`, source weights satisfy
 
-`log w_s = -d_cal(t,s)/tau - beta*d_seq(t,s)`,
+`log w_s = -d_SACT(t,s)/tau - beta*d_seq(t,s)`,
 
 followed by stable softmax normalization and weighted source-landscape averaging. The frozen grid is `tau in {0.1,1,10,100}` and `beta in {0,0.5,1,2,4,8,16}`.
+
+The centered ACST distance and raw SACT distance are intentionally retained because these are the numerical semantics used by the frozen V25/V36/V49 scorers. The standalone reference module `src/v49_ra_sact_reference.py` regression-locks this distinction. Unifying the distances would constitute a new method version rather than documentation cleanup.
 
 ### 4.3 Source-only reliability gate
 
@@ -112,6 +118,8 @@ RA-SACT returns ACST exactly at target B3 Spearman `0.8579108844`. The conservat
 
 All ten frozen V49 R1 checks pass. Historical V37 reference behavior is reproduced to `1e-12` tolerance after a verification-only bookkeeping correction that did not alter V49 predictions, gates, folds, thresholds, candidate grids, budgets, or metrics. The original protected final holdout remains sealed throughout all development, ablation, and independent-confirmation work.
 
+A standalone reference implementation (`src/v49_ra_sact_reference.py`) exposes the frozen source-only fitting and unseen-target prediction policy without accessing any protected data. Exact-regression tests compare its sequence distances, ACST predictions, SACT predictions, Mantel gate, candidate selection, and final outer prediction against the archived V25/V36/V49 implementation.
+
 ## 7. Discussion
 
 The experiments support an asymmetric interpretation. Sequence-aware transfer is useful in at least one regime, but it is not generally reliable. A method that always injects sequence similarity therefore risks negative transfer. RA-SACT converts sequence similarity from a mandatory prior into a conditionally admitted source of information.
@@ -131,6 +139,8 @@ Third, the cyclin partner representation uses canonical full-length reviewed seq
 Fourth, no literature search can prove worldwide novelty. The surrounding space includes strong few-shot, multi-task, non-parametric, PLM, collaborative-filtering, and source-selection methods. The novelty claim must remain narrow.
 
 Fifth, the final core does not include ESM-2, GATv2, RFdiffusion, or ProteinMPNN despite those components appearing in the broader project history.
+
+Sixth, ACST and SACT retain different historical calibration-distance definitions. This is now explicitly documented and regression-locked, but it is a design inheritance rather than a theoretically derived necessity and is a reasonable target for a future prospectively defined method version—not for retrospective V49 cleanup.
 
 ## 9. Conclusion
 
