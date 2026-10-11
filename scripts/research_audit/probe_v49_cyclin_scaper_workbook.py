@@ -14,7 +14,7 @@ import openpyxl
 
 PMCID = "PMC12356897"
 BUCKET = "https://pmc-oa-opendata.s3.amazonaws.com"
-USER_AGENT = "v49-ra-sact-cyclin-schema-probe/1.4"
+USER_AGENT = "v49-ra-sact-cyclin-schema-probe/1.5"
 XLINK = "{http://www.w3.org/1999/xlink}href"
 
 
@@ -32,11 +32,19 @@ def normalize(v):
     return v
 
 
+def list_xml(url: str) -> tuple[ET.Element, dict]:
+    payload, final_url, content_type = request_bytes(url)
+    return ET.fromstring(payload), {
+        "url": url,
+        "final_url": final_url,
+        "content_type": content_type,
+        "sha256": hashlib.sha256(payload).hexdigest(),
+    }
+
+
 def list_article_versions() -> tuple[list[str], dict]:
     query = urllib.parse.urlencode({"list-type": "2", "prefix": f"{PMCID}.", "delimiter": "/"})
-    url = f"{BUCKET}/?{query}"
-    payload, final_url, content_type = request_bytes(url)
-    root = ET.fromstring(payload)
+    root, meta = list_xml(f"{BUCKET}/?{query}")
     prefixes = []
     for node in root.iter():
         if node.tag.rsplit("}", 1)[-1] == "Prefix" and node.text and node.text.startswith(f"{PMCID}."):
@@ -44,48 +52,32 @@ def list_article_versions() -> tuple[list[str], dict]:
     prefixes = sorted(set(prefixes))
     if not prefixes:
         raise RuntimeError(f"no PMC AWS article-version prefix found for {PMCID}")
-    return prefixes, {
-        "list_url": url,
-        "list_final_url": final_url,
-        "list_content_type": content_type,
-        "list_sha256": hashlib.sha256(payload).hexdigest(),
-    }
+    return prefixes, meta
 
 
-def s3_url_from_metadata(value: str) -> str:
-    value = str(value).split("?", 1)[0]
-    prefix = "s3://pmc-oa-opendata/"
-    if not value.startswith(prefix):
-        raise RuntimeError(f"unexpected PMC S3 URL: {value}")
-    key = value[len(prefix):]
-    return f"{BUCKET}/{urllib.parse.quote(key, safe='/._-')}"
+def list_article_keys(prefix: str) -> tuple[list[str], dict]:
+    query = urllib.parse.urlencode({"list-type": "2", "prefix": prefix + "/"})
+    root, meta = list_xml(f"{BUCKET}/?{query}")
+    keys = []
+    for node in root.iter():
+        if node.tag.rsplit("}", 1)[-1] == "Key" and node.text:
+            keys.append(node.text)
+    keys = sorted(set(keys))
+    if not keys:
+        raise RuntimeError(f"no objects found under PMC prefix {prefix}")
+    return keys, meta
 
 
-def select_article_version(prefixes: list[str]) -> tuple[str, dict, dict]:
-    candidates = []
-    for prefix in prefixes:
-        meta_url = f"{BUCKET}/metadata/{prefix}.json"
-        payload, final_url, content_type = request_bytes(meta_url)
-        meta = json.loads(payload.decode("utf-8"))
-        candidates.append({
-            "prefix": prefix,
-            "metadata": meta,
-            "metadata_url": meta_url,
-            "metadata_final_url": final_url,
-            "metadata_content_type": content_type,
-            "metadata_sha256": hashlib.sha256(payload).hexdigest(),
-        })
-    published = [c for c in candidates if str(c["metadata"].get("is_manuscript", "")).lower() not in {"yes", "true", "1"}]
-    if len(published) == 1:
-        chosen = published[0]
-    elif len(candidates) == 1:
-        chosen = candidates[0]
-    else:
-        doi_hits = [c for c in published if str(c["metadata"].get("doi", "")).lower() == "10.1038/s41467-025-62765-z"]
-        if len(doi_hits) != 1:
-            raise RuntimeError(f"could not choose unique published PMC version: {[c['prefix'] for c in candidates]}")
-        chosen = doi_hits[0]
-    return chosen["prefix"], chosen["metadata"], {"all_versions": candidates, "selected": chosen}
+def choose_article_version(prefixes: list[str]) -> str:
+    # Version selection is transport/provenance only. Prefer the unique listed version;
+    # if NCBI exposes multiple versions, use the highest numeric suffix deterministically.
+    def version_key(prefix: str):
+        tail = prefix.rsplit(".", 1)[-1]
+        try:
+            return (int(tail), prefix)
+        except ValueError:
+            return (-1, prefix)
+    return sorted(prefixes, key=version_key)[-1]
 
 
 def supplementary_mappings(xml_payload: bytes) -> list[dict]:
@@ -106,32 +98,57 @@ def supplementary_mappings(xml_payload: bytes) -> list[dict]:
     return mappings
 
 
-def resolve_supp_data4(prefix: str, metadata: dict) -> tuple[bytes, dict]:
-    xml_url = metadata.get("xml_url")
-    if not xml_url:
-        xml_url = f"s3://pmc-oa-opendata/{prefix}/{prefix}.xml"
-    xml_https = s3_url_from_metadata(xml_url)
-    xml_payload, xml_final, xml_ct = request_bytes(xml_https)
-    mappings = supplementary_mappings(xml_payload)
-    exact = [m for m in mappings if re.search(r"\bSupplementary\s+Data\s*4\b", m["label_text"], re.I)]
-    if len(exact) != 1:
-        raise RuntimeError(f"expected one JATS Supplementary Data 4 mapping; mappings={mappings}")
-    href = exact[0]["href"].split("#", 1)[0]
-    filename = Path(href).name
-    workbook_url = f"{BUCKET}/{prefix}/{urllib.parse.quote(filename, safe='._-')}"
-    payload, final_url, content_type = request_bytes(workbook_url)
+def object_url(key: str) -> str:
+    return f"{BUCKET}/{urllib.parse.quote(key, safe='/._-')}"
+
+
+def resolve_supp_data4(prefix: str, keys: list[str]) -> tuple[bytes, dict]:
+    xml_keys = [k for k in keys if k.lower().endswith((".xml", ".nxml"))]
+    if not xml_keys:
+        raise RuntimeError(f"no XML article object found under {prefix}; keys={keys}")
+
+    inspected = []
+    all_mappings = []
+    exact_hits = []
+    for xml_key in xml_keys:
+        xml_payload, xml_final, xml_ct = request_bytes(object_url(xml_key))
+        mappings = supplementary_mappings(xml_payload)
+        inspected.append({
+            "key": xml_key,
+            "final_url": xml_final,
+            "content_type": xml_ct,
+            "sha256": hashlib.sha256(xml_payload).hexdigest(),
+            "mappings": mappings,
+        })
+        for mapping in mappings:
+            row = {"xml_key": xml_key, **mapping}
+            all_mappings.append(row)
+            if re.search(r"\bSupplementary\s+Data\s*4\b", mapping["label_text"], re.I):
+                exact_hits.append(row)
+
+    if len(exact_hits) != 1:
+        raise RuntimeError(f"expected one JATS Supplementary Data 4 mapping; hits={exact_hits}; mappings={all_mappings}")
+
+    hit = exact_hits[0]
+    href = str(hit["href"]).split("#", 1)[0]
+    basename = Path(href).name
+    workbook_keys = [k for k in keys if Path(k).name == basename]
+    if len(workbook_keys) != 1:
+        raise RuntimeError(f"Supplementary Data 4 href {href!r} did not resolve uniquely in prefix keys: {workbook_keys}")
+    workbook_key = workbook_keys[0]
+    payload, final_url, content_type = request_bytes(object_url(workbook_key))
     if not payload.startswith(b"PK"):
         preview = payload[:200].decode("utf-8", errors="replace")
-        raise RuntimeError(f"mapped Supplementary Data 4 is not XLSX: {filename}; content_type={content_type}; preview={preview!r}")
+        raise RuntimeError(
+            f"mapped Supplementary Data 4 is not XLSX: key={workbook_key}; content_type={content_type}; preview={preview!r}"
+        )
     return payload, {
-        "xml_url": xml_https,
-        "xml_final_url": xml_final,
-        "xml_content_type": xml_ct,
-        "xml_sha256": hashlib.sha256(xml_payload).hexdigest(),
-        "all_supplementary_mappings": mappings,
-        "jats_mapping": exact[0],
-        "selected_workbook_name": filename,
-        "selected_workbook_url": workbook_url,
+        "article_xml_objects": inspected,
+        "all_supplementary_mappings": all_mappings,
+        "jats_mapping": hit,
+        "selected_workbook_key": workbook_key,
+        "selected_workbook_name": Path(workbook_key).name,
+        "selected_workbook_url": object_url(workbook_key),
         "selected_workbook_final_url": final_url,
         "selected_workbook_content_type": content_type,
     }
@@ -142,9 +159,11 @@ def main() -> None:
     ap.add_argument("--output", required=True)
     args = ap.parse_args()
 
-    prefixes, list_meta = list_article_versions()
-    prefix, metadata, version_meta = select_article_version(prefixes)
-    payload, source_meta = resolve_supp_data4(prefix, metadata)
+    prefixes, version_list_meta = list_article_versions()
+    prefix = choose_article_version(prefixes)
+    keys, key_list_meta = list_article_keys(prefix)
+    payload, source_meta = resolve_supp_data4(prefix, keys)
+
     digest = hashlib.sha256(payload).hexdigest()
     tmp = Path("/tmp/v49_cyclin_supp_data4.xlsx")
     tmp.write_bytes(payload)
@@ -153,10 +172,11 @@ def main() -> None:
     report = {
         "pmcid": PMCID,
         "bucket": BUCKET,
+        "article_prefixes": prefixes,
         "article_prefix": prefix,
-        "article_metadata": metadata,
-        "version_resolution": version_meta,
-        "bucket_listing": list_meta,
+        "version_listing": version_list_meta,
+        "object_listing": key_list_meta,
+        "article_object_keys": keys,
         "source": source_meta,
         "sha256": digest,
         "bytes": len(payload),
@@ -173,12 +193,22 @@ def main() -> None:
             except StopIteration:
                 break
             first.append([normalize(x) for x in row[:24]])
-        report["sheets"].append({"title": ws.title, "max_row": ws.max_row, "max_column": ws.max_column, "first_rows": first})
+        report["sheets"].append({
+            "title": ws.title,
+            "max_row": ws.max_row,
+            "max_column": ws.max_column,
+            "first_rows": first,
+        })
         for row_idx, row in enumerate(ws.iter_rows(values_only=True), start=1):
             vals = [normalize(x) for x in row]
             matches = [i for i, x in enumerate(vals) if isinstance(x, str) and x.upper() == "SCAPER"]
             if matches:
-                report["scaper_hits"].append({"sheet": ws.title, "row": row_idx, "columns": matches, "row_preview": vals[:40]})
+                report["scaper_hits"].append({
+                    "sheet": ws.title,
+                    "row": row_idx,
+                    "columns": matches,
+                    "row_preview": vals[:40],
+                })
                 if len(report["scaper_hits"]) >= 60:
                     break
 
@@ -187,12 +217,16 @@ def main() -> None:
     out.write_text(json.dumps(report, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8")
     print(json.dumps({
         "pmcid": PMCID,
+        "article_prefixes": prefixes,
         "article_prefix": prefix,
         "selected_workbook_name": source_meta["selected_workbook_name"],
         "sha256": digest,
         "bytes": len(payload),
         "sheet_count": len(report["sheets"]),
-        "sheets": [{"title": x["title"], "max_row": x["max_row"], "max_column": x["max_column"], "first_rows": x["first_rows"][:3]} for x in report["sheets"]],
+        "sheets": [
+            {"title": x["title"], "max_row": x["max_row"], "max_column": x["max_column"], "first_rows": x["first_rows"][:3]}
+            for x in report["sheets"]
+        ],
         "scaper_hits": report["scaper_hits"][:30],
     }, indent=2, default=str))
 
