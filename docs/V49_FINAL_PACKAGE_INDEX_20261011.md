@@ -21,6 +21,7 @@ This is the entry point for the frozen V49 architecture/evidence/publication-pre
 - `docs/V49_MANUSCRIPT_DRAFT_20261011.md` — manuscript-preparation draft under the conservative frozen claim boundary.
 - `docs/V49_MANUSCRIPT_MECHANISM_ABLATION_ADDENDUM_20261011.md` — paper-facing frozen ablation subsection/table material.
 - `docs/V49_FIGURE_TABLE_PLAN_20261011.md` — figure/table plan restricted to committed frozen evidence.
+- `docs/V49_RESULTS_TABLE.csv` — consolidated machine-friendly JUN, SH3 and Rockefeller result table for paper figures/tables.
 - `docs/V49_SYSTEMATIC_LITERATURE_REVIEW_PASS1_20261011.md` — first conventional literature-review pass for the narrow access-regime/mechanism claim.
 - `docs/V49_SYSTEMATIC_LITERATURE_REVIEW_PASS2_20261011.md` — second targeted collision search covering current same-protein multi-partner, few-shot fitness, unseen-PPI and negative-transfer-aware methods.
 
