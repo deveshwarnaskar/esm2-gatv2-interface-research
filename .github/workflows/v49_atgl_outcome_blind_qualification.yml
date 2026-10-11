@@ -1,0 +1,72 @@
+name: V49 ATGL outcome-blind qualification
+
+on:
+  push:
+    branches:
+      - research/v49-atgl-outcome-blind-gpt56-20261011
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install qualification-only dependency
+        run: python -m pip install openpyxl
+
+      - name: Download released ATGL workbooks
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v49_atgl
+          curl -L --fail --retry 3 \
+            'https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-024-46937-x/MediaObjects/41467_2024_46937_MOESM5_ESM.xlsx' \
+            -o /tmp/v49_atgl/supp_data_2.xlsx
+          curl -L --fail --retry 3 \
+            'https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-024-46937-x/MediaObjects/41467_2024_46937_MOESM10_ESM.xlsx' \
+            -o /tmp/v49_atgl/source_data.xlsx
+          sha256sum /tmp/v49_atgl/supp_data_2.xlsx /tmp/v49_atgl/source_data.xlsx
+
+      - name: Run outcome-blind schema/count qualification
+        run: |
+          set -euo pipefail
+          mkdir -p results/v49_atgl_outcome_blind_qualification_20261011
+          python scripts/research_audit/qualify_atgl_outcome_blind.py \
+            --supp-data-2 /tmp/v49_atgl/supp_data_2.xlsx \
+            --source-data /tmp/v49_atgl/source_data.xlsx \
+            --output results/v49_atgl_outcome_blind_qualification_20261011/qualification.json \
+            | tee results/v49_atgl_outcome_blind_qualification_20261011/run.log
+
+      - name: Enforce outcome-blind audit constraints
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('results/v49_atgl_outcome_blind_qualification_20261011/qualification.json').read_text())
+          assert d['outcome_blind'] is True
+          assert d['score_magnitudes_emitted'] is False
+          assert d['minimum_common_variants']==200
+          assert d['partners_required']==['CGI-58','G0S2','PLIN1','PLIN5','CIDEC']
+          print(d['status'])
+          print(json.dumps(d['qualifying_tables'], indent=2, sort_keys=True))
+          PY
+
+      - name: Upload qualification artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: v49-atgl-outcome-blind-qualification
+          path: results/v49_atgl_outcome_blind_qualification_20261011/
+          if-no-files-found: error
+          retention-days: 30
