@@ -1,5 +1,5 @@
 flowchart TD
-    S[Complete sibling/context mutation landscapes] --> DL[Source-only landscape distances]
+    S[Measured sibling/context mutation landscapes] --> DL[Source-only landscape distances]
     Q[Partner/context sequences] --> DS[Source-only sequence distances]
     DL --> G[Mantel reliability gate]
     DS --> G
@@ -20,6 +20,10 @@ flowchart TD
 
     SA --> O[Predict/rank disjoint unseen remainder]
     F --> O
+
+    O --> E1[JUN: sequence branch helpful]
+    O --> E2[SH3: fallback avoids negative transfer]
+    O --> E3[Independent cyclin/SCAPER: preregistered fallback confirmation]
 
     X[Target evaluation outcomes] -. forbidden for gate / selection .-> G
     X -. forbidden for gate / selection .-> A
