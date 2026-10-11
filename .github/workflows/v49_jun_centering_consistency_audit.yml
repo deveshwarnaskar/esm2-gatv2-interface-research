@@ -1,0 +1,87 @@
+name: V49 JUN centering consistency audit
+
+on:
+  push:
+    branches:
+      - research/v49-evidence-integration-sol-20261011
+    paths:
+      - 'scripts/experiments/audit_v49_jun_centering_consistency.py'
+      - '.github/workflows/v49_jun_centering_consistency_audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout evidence integration branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install frozen repository dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[test]' openpyxl
+
+      - name: Compile audit script
+        run: python -m py_compile scripts/experiments/audit_v49_jun_centering_consistency.py
+
+      - name: Materialize exact frozen JUN input
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v49_centering results/v49_jun_centering_consistency_20261011
+          curl -L --fail --retry 3 \
+            'https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-53195-4/MediaObjects/41467_2024_53195_MOESM6_ESM.xlsx' \
+            -o /tmp/v49_centering/jun_data3.xlsx
+          echo '05a1bb524290bd5f9c85c3cb6db6654f831b7207e397feca7fdd2cbf59b7f236  /tmp/v49_centering/jun_data3.xlsx' | sha256sum -c -
+          echo '681c0b921564964edd05b3fcfcd04260784908d725593bdfcc722cd2c05fa2da  audit_sources/v49/jun_partners.tsv' | sha256sum -c -
+
+      - name: Run post-hoc protocol-fidelity audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/experiments/audit_v49_jun_centering_consistency.py \
+            --jun-data3 /tmp/v49_centering/jun_data3.xlsx \
+            --jun-partner-table audit_sources/v49/jun_partners.tsv \
+            --output results/v49_jun_centering_consistency_20261011/result.json \
+            | tee results/v49_jun_centering_consistency_20261011/run.log
+
+      - name: Enforce audit integrity and print compact result
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('results/v49_jun_centering_consistency_20261011/result.json').read_text())
+          assert d['status']=='V49_JUN_CENTERING_SPECIFICATION_AUDIT_COMPLETE'
+          assert d['architecture_changed'] is False
+          assert d['posthoc_tuning'] is False
+          assert d['protected_holdout_opened'] is False
+          assert d['frozen_historical_result_changed'] is False
+          assert d['jun']['historical_uncentered_sact_recomputed']['matches_expected_1e_12'] is True
+          print(json.dumps({
+              'literal_prereg_centered': d['jun']['literal_prereg_centered'],
+              'historical_uncentered_sact_recomputed': d['jun']['historical_uncentered_sact_recomputed'],
+              'literal_vs_historical': d['jun']['literal_vs_historical'],
+          }, indent=2, sort_keys=True))
+          PY
+
+      - name: Upload immutable audit artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: v49-jun-centering-consistency-audit
+          path: results/v49_jun_centering_consistency_20261011/
+          if-no-files-found: error
+          retention-days: 30
