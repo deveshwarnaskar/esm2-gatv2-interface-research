@@ -1,0 +1,184 @@
+# V49 RA-SACT — final architecture specification
+
+**Name:** Regime-Adaptive Sequence-Calibrated Transfer (RA-SACT)  
+**Status:** frozen development architecture; V49 R1 PASS  
+**Canonical frozen result:** `72283a8b2c043b66a832a0e34b78028eb7308e02`  
+**Protocol freeze:** `341b9186d125e9fcb687cc2635dd97c13ff77fe4`  
+**Original protected final holdout:** SEALED
+
+## 1. What V49 is
+
+V49 is a non-parametric low-shot transfer policy for completing an unseen interaction-context mutation landscape from measured sibling/context landscapes plus a small calibration panel from the unseen context.
+
+It is **not** a new transformer, GNN, diffusion model, or protein language model. The validated V49 core does **not** require GATv2, RFdiffusion, ProteinMPNN, or ESM-2. Earlier uses of those components belong to the research history and negative/diagnostic evidence, not the validated core.
+
+The central decision is whether partner-sequence similarity is trustworthy enough to influence transfer in the present regime. That decision is made from outer-training/source contexts only. If the sequence channel is not supported, V49 returns the matched experimental-only calibrated-transfer predictor exactly.
+
+## 2. Problem formulation
+
+For a mutable protein, let each source context `s in S` have a matched mutation-response vector
+
+`y_s = [y_s(m_1), ..., y_s(m_M)]`.
+
+For an unseen target context `t`, only a small calibration subset `A` is revealed. The disjoint remainder `E` is the evaluation set. Contexts may also have partner sequences `q_s` and `q_t`.
+
+Forbidden during selection/gating/tuning: `y_t[E]`.
+
+## 3. Experimental-only expert: ACST / SIMPLE_SELECTOR
+
+For each source, compute centered calibration MSE
+
+`d_cal(t,s) = mean_{m in A} (((y_t(m)-mean(y_t[A])) - (y_s(m)-mean(y_s[A])))^2)`.
+
+The frozen experimental-only family contains:
+
+- source consensus;
+- nearest calibrated source;
+- KNN source averaging with `k in {2,3,5,10}`;
+- softmax calibration weighting with scales `{0.1,1,10,100}`;
+- ridge combination with `lambda in {0.01,0.1,1,10,100}`.
+
+Candidate selection is leave-one-source-context-out inside the outer-training contexts using the frozen primary Spearman metric.
+
+## 4. Sequence-calibrated expert: SACT
+
+Use normalized unit-cost Levenshtein distance
+
+`d_seq(i,j) = Lev(q_i,q_j) / max(|q_i|, |q_j|)`.
+
+For one SACT candidate `(tau,beta)`, define
+
+`log w_s = -d_cal(t,s)/tau - beta*d_seq(t,s)`
+
+and normalize with a stable softmax. Then
+
+`y_hat_t = sum_s w_s y_s`.
+
+Frozen grid:
+
+- `tau in {0.1,1,10,100}`
+- `beta in {0,0.5,1,2,4,8,16}`
+
+`beta > 0` means sequence information actively affects source weighting.
+
+## 5. Training-only reliability gate
+
+For each outer fold, using only outer-training/source contexts:
+
+1. build pairwise sequence distance matrix `D_seq`;
+2. build pairwise response-landscape distance `D_land = 1 - Spearman(y_i,y_j)`;
+3. correlate upper triangles with Spearman `rho`;
+4. run a one-sided Mantel permutation test with 5,000 permutations;
+5. use `alpha = 0.05`;
+6. sequence transfer is eligible iff `rho > 0` and `p_one_sided < 0.05`.
+
+Frozen development seed: `20261010 + fold_index`.
+
+The gate does not see held-out target evaluation outcomes.
+
+## 6. Final policy
+
+### Gate ineligible
+
+Return the matched ACST/SIMPLE_SELECTOR prediction exactly:
+
+`RA-SACT(t) = ACST(t)`.
+
+### Gate eligible
+
+Run training-only inner selection over the union of ACST and SACT candidates. Use SACT only if its best inner score is **strictly greater** than the best ACST inner score. Exact ties resolve to ACST.
+
+Thus sequence information must pass two barriers:
+
+1. source-only statistical eligibility;
+2. training-only predictive usefulness versus ACST.
+
+## 7. Pseudocode
+
+```text
+INPUT:
+    complete/matched source landscapes Y_source
+    source context sequences Q_source
+    target context sequence q_target
+    small target calibration panel (A, y_target[A])
+
+SOURCE-ONLY GATE:
+    D_seq  <- pairwise normalized sequence distances among sources
+    D_land <- 1 - pairwise Spearman(source landscapes)
+    rho,p  <- one-sided Mantel(D_seq, D_land, 5000 permutations)
+
+ACST <- choose experimental-only candidate by
+        leave-one-source-context-out inner Spearman
+
+IF NOT (rho > 0 AND p < 0.05):
+    return ACST prediction
+
+SACT <- choose (tau,beta) by
+        leave-one-source-context-out inner Spearman
+
+IF inner_score(SACT) > inner_score(ACST):
+    return SACT prediction
+ELSE:
+    return ACST prediction
+```
+
+## 8. Frozen empirical behavior
+
+### JUN/bZIP: sequence-helpful regime
+
+- RA-SACT macro Spearman: `0.6309003078546662`
+- ACST: `0.6152611201673314`
+- difference: `+0.015639187687334796`
+- paired 95% CI: `[0.008127862951971208, 0.02395283411347964]`
+- wins: `34/52`
+- gate eligible: `6/6`
+- sequence-aware expert selected: `6/6`
+
+### MYO3 SH3: sequence-harmful regime
+
+- RA-SACT: `0.7661099865047234`
+- SIMPLE_SELECTOR: `0.7661099865047234`
+- gate eligible: `0/4`
+- exact fallback equality: PASS
+- historical always-on SACT: `0.7587466261808367` expected / `0.7587466261808368` reproduced
+
+## 9. Mechanism interpretation
+
+Frozen ablations show:
+
+- in JUN, sequence-aware transfer accounts for most of the gain; sequence-only reaches `0.6285874740`, while calibration-only reaches `0.6128066686`;
+- in SH3, always-on SACT is worse than the experimental-only fallback by `-0.0073633603`, 95% CI `[-0.0116776316,-0.0031207827]`;
+- sequence-only is worse by `-0.0098220310`, 95% CI `[-0.0182651189,-0.0011470985]`;
+- the value of RA-SACT is therefore not universal sequence superiority but conservative regime adaptation and exact fallback.
+
+## 10. Architecture identity / component boundary
+
+Validated core:
+
+- measured source landscapes;
+- sparse target calibration;
+- ACST/SIMPLE_SELECTOR family;
+- normalized partner-sequence distance;
+- SACT weighted transfer family;
+- training-only reliability gate;
+- conservative expert selection and exact fallback.
+
+Not in validated V49 core:
+
+- ESM-2;
+- GATv2;
+- RFdiffusion;
+- ProteinMPNN;
+- structure-generation or binder-generation modules.
+
+## 11. Paper-facing claim
+
+Use the name:
+
+**RA-SACT: Regime-Adaptive Sequence-Calibrated Transfer for Low-Shot Partner-Specific Mutation-Landscape Completion**.
+
+Recommended method claim:
+
+> RA-SACT combines complete mutation landscapes from related interaction contexts with a small calibration panel from an unseen context, while a training-only reliability gate admits partner-sequence-informed transfer only when source data support that relationship and otherwise returns the matched experimental-only calibrated-transfer predictor exactly.
+
+This is a narrow formulation/policy claim. It is not a claim of a new mathematical primitive.
