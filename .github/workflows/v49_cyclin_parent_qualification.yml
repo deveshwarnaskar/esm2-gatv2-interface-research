@@ -1,0 +1,32 @@
+name: V49 cyclin parent outcome-blind qualification
+on:
+  push:
+    branches: [research/v49-cyclin-outcome-blind-gpt56-20261011]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install openpyxl
+      - name: Download exact processed DMS table
+        run: |
+          mkdir -p /tmp/v49_cyclin
+          curl -L --fail --retry 3 'https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-025-62765-z/MediaObjects/41467_2025_62765_MOESM6_ESM.xlsx' -o /tmp/v49_cyclin/data4.xlsx
+          echo 'ba82948a298f2980cac41cc1c051dc9113938e2383a2d768dbcf810bf450a6da  /tmp/v49_cyclin/data4.xlsx' | sha256sum -c -
+      - name: Qualify parent using metadata and nonmissingness only
+        run: |
+          mkdir -p results/v49_cyclin_parent_qualification_20261011
+          python scripts/research_audit/qualify_cyclin_parent_outcome_blind.py --data4 /tmp/v49_cyclin/data4.xlsx --output results/v49_cyclin_parent_qualification_20261011/qualification.json | tee results/v49_cyclin_parent_qualification_20261011/run.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v49-cyclin-parent-qualification
+          path: results/v49_cyclin_parent_qualification_20261011/
+          if-no-files-found: error
+          retention-days: 30
