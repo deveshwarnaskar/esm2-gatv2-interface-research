@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "RA_SACT_SH3_REFERENCE_EQUIVALENCE_PASS",
+  "audit_kind": "packaging/reference equivalence; not architecture search",
+  "architecture_changed": false,
+  "posthoc_tuning": false,
+  "protected_holdout_opened": false,
+  "sh3": {
+    "targets": 8,
+    "features": 1102,
+    "historical_sh3_byte_equal_targets": 8,
+    "historical_sh3_prediction_matrix_sha256": "c7878a4f3bc8fb1c7dbe3fbd387688549531cb9dd5065c1fac5c3ac42ec01b7f",
+    "selected_fold_candidates": {
+      "0": {"scale": 100.0, "beta": 0.0},
+      "1": {"scale": 10.0, "beta": 16.0},
+      "2": {"scale": 10.0, "beta": 0.0},
+      "3": {"scale": 100.0, "beta": 0.5}
+    }
+  },
+  "canonical_actions_evidence": {
+    "workflow_run": 38139415543,
+    "job": 114470002412,
+    "head_sha": "ddc51c15b7346ddb276c612e6a8c7cdb25e1ce8b",
+    "artifact_name": "ra-sact-reference-sh3-equivalence",
+    "artifact_id": 11701488916,
+    "artifact_sha256": "00ecb364143688ccac2224f143536e0493832b3d5bdf9fbeb943468784952d62"
+  },
+  "source_hashes": {
+    "sh3_target_sequence_table_sha256": "424a0d69d9cc11af20ab70bcdb7d7f5bef94a742fead18173eee58f43f980a30",
+    "Aim21": "a59795affae954175a6a6705ad63435a198c7185b330358d7c3dc7c64e4175f6",
+    "Arc18": "b408c4c982807d189d3010b07663882dc2f20e86bfd9ffaae09293c1d8d73c29",
+    "Bbc1": "f17309ea043f46e5aec35bc0a14e3823502fd26bae8a6c589bbbed8fd5e427b2",
+    "Bzz1": "ebc71baeca45fa922bd9f073a6d4e0c978498bdd2722628c47d6fe8a5ccc58e5",
+    "Lsb3": "b53748468b783843d9b17b8ee4bb1db65e5a8a2d3145aa51832350ae84fd9fbd",
+    "Osh2": "80575a65c3acf545d4ac7549799e2c1751ae6deb5da7a0af09afcbd45214d61d",
+    "Pan1": "d4d7a4bf74938c1dbb1101962bae5efe182cd71ca6656be4715a4b65899a639a",
+    "Srv2": "7ef8542e9dd6d4e4ff4bba1cfd78d6061252d4eb6606762a17369e2c1edbe53c"
+  }
+}
