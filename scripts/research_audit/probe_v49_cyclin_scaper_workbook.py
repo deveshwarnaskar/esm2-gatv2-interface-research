@@ -14,7 +14,7 @@ import openpyxl
 
 PMCID = "PMC12356897"
 BUCKET = "https://pmc-oa-opendata.s3.amazonaws.com"
-USER_AGENT = "v49-ra-sact-cyclin-schema-probe/1.3"
+USER_AGENT = "v49-ra-sact-cyclin-schema-probe/1.4"
 XLINK = "{http://www.w3.org/1999/xlink}href"
 
 
@@ -64,7 +64,7 @@ def s3_url_from_metadata(value: str) -> str:
 def select_article_version(prefixes: list[str]) -> tuple[str, dict, dict]:
     candidates = []
     for prefix in prefixes:
-        meta_url = f"{BUCKET}/{prefix}/{prefix}.json"
+        meta_url = f"{BUCKET}/metadata/{prefix}.json"
         payload, final_url, content_type = request_bytes(meta_url)
         meta = json.loads(payload.decode("utf-8"))
         candidates.append({
