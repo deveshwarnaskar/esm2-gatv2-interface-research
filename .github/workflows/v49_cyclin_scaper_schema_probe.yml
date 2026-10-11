@@ -1,0 +1,52 @@
+name: V49 cyclin SCAPER schema probe
+
+on:
+  push:
+    branches:
+      - research/v49-publication-readiness-gpt56-20261011
+    paths:
+      - '.github/workflows/v49_cyclin_scaper_schema_probe.yml'
+      - 'scripts/research_audit/probe_v49_cyclin_scaper_workbook.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout publication branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify preregistration ancestry
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor 8a29a2a2ae8802985e7499faa6e92acf0f8a43e0 HEAD
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install minimal workbook dependency
+        run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
+
+      - name: Probe frozen Supplementary Data 4 schema
+        run: |
+          set -euo pipefail
+          mkdir -p results/v49_cyclin_scaper_schema_probe_20261011
+          python scripts/research_audit/probe_v49_cyclin_scaper_workbook.py \
+            --output results/v49_cyclin_scaper_schema_probe_20261011/report.json \
+            | tee results/v49_cyclin_scaper_schema_probe_20261011/run.log
+
+      - name: Upload probe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: v49-cyclin-scaper-schema-probe
+          path: results/v49_cyclin_scaper_schema_probe_20261011/
+          if-no-files-found: error
+          retention-days: 30
