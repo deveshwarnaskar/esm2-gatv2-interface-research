@@ -1,0 +1,74 @@
+name: V49 KRAS retrospective confirmation
+
+on:
+  push:
+    branches:
+      - research/v49-kras-retrospective-gpt56-20261011
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  confirm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install scoring-only dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install 'numpy>=1.26' openpyxl
+
+      - name: Materialize exact frozen Weng Table 5
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v49_kras
+          curl -L --fail --retry 3 \
+            'https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41586-023-06954-0/MediaObjects/41586_2023_6954_MOESM6_ESM.xlsx' \
+            -o /tmp/v49_kras/table5.xlsx
+          echo 'a517f2493f5edf5a70e2f6cfd948461f17a7bf8f1c0d495768a405bcdd5374df  /tmp/v49_kras/table5.xlsx' | sha256sum -c -
+
+      - name: Run frozen retrospective scorer
+        run: |
+          set -euo pipefail
+          mkdir -p results/v49_kras_retrospective_20261011
+          python scripts/experiments/run_v49_kras_table5_retrospective.py \
+            --table5 /tmp/v49_kras/table5.xlsx \
+            --output results/v49_kras_retrospective_20261011/result.json \
+            | tee results/v49_kras_retrospective_20261011/run.log
+
+      - name: Enforce integrity only
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('results/v49_kras_retrospective_20261011/result.json')
+          d=json.loads(p.read_text())
+          assert d['status']=='V49_KRAS_RETROSPECTIVE_COMPLETE'
+          assert d['protected_holdout_opened'] is False
+          assert d['posthoc_tuning'] is False
+          assert d['source']['n_common_high_confidence_mutations']==352
+          assert d['source']['calibration_per_partner']==19
+          assert d['source']['evaluation_per_partner']==333
+          assert d['integrity']['zero_calibration_evaluation_overlap'] is True
+          print(json.dumps(d['aggregate'], indent=2, sort_keys=True))
+          print(json.dumps(d['bootstrap'], indent=2, sort_keys=True))
+          PY
+
+      - name: Upload audit artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: v49-kras-retrospective-confirmation
+          path: results/v49_kras_retrospective_20261011/
+          if-no-files-found: error
+          retention-days: 30
