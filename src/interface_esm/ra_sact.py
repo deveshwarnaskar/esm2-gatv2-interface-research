@@ -120,16 +120,26 @@ def centered_calibration_mse(
     target_calibration: np.ndarray,
     calibration_indices: Iterable[int],
 ) -> np.ndarray:
-    """V25/V26 and paper-facing centered calibration MSE."""
+    """V25/V26 and paper-facing centered calibration MSE.
+
+    The per-source loop is intentional. It preserves the exact floating-point
+    reduction order of the archived V25/V26 helper instead of replacing it with
+    an algebraically equivalent vectorized reduction that can differ by a few
+    low-order bits.
+    """
     x = _as_profiles(source_profiles)
     idx = _as_indices(calibration_indices, x.shape[1])
     y = np.asarray(target_calibration, dtype=np.float64)
     if y.shape != (idx.size,) or not np.isfinite(y).all():
         raise ValueError("target_calibration does not match calibration_indices")
     target_centered = y - y.mean()
-    src = x[:, idx]
-    src_centered = src - src.mean(axis=1, keepdims=True)
-    return np.mean((src_centered - target_centered[None, :]) ** 2, axis=1, dtype=np.float64)
+    return np.asarray(
+        [
+            np.mean(((row[idx] - row[idx].mean()) - target_centered) ** 2)
+            for row in x
+        ],
+        dtype=np.float64,
+    )
 
 
 def sact_source_weights(
