@@ -1,0 +1,28 @@
+{
+  "status": "CYCLIN_QUALIFICATION_FAIL_EXACT_ASSAY_CONSTRUCT_SEQUENCES_UNAVAILABLE",
+  "outcome_blind": true,
+  "score_run_performed": false,
+  "protected_holdout_opened": false,
+  "posthoc_rule_relaxation": false,
+  "processed_dms_sha256": "ba82948a298f2980cac41cc1c051dc9113938e2383a2d768dbcf810bf450a6da",
+  "contexts": ["D1", "D2", "D3", "E1", "E2", "A1", "A2", "B1", "B2", "B3", "F"],
+  "protected_target": "B3",
+  "parent_qualification": {
+    "status": "PASS",
+    "n_qualifying_parent_groups": 26,
+    "selected_parent_protein": "TP53",
+    "selected_parent_sha256": "7c06024d895655ae88d593ecfee35c850248740655eca4fbe831f4fae2422531",
+    "selected_canonical_identifier_sha256": "06981383bd2df30b0415fbca6c6f0b3a4f8a1914235e70bef4f23b6fc5357aef",
+    "complete_single_aa_variants_all_11": 245,
+    "minimum_required": 100,
+    "score_magnitudes_used_for_selection": false
+  },
+  "construct_representation": {
+    "status": "FAIL",
+    "reason": "exact modified assay construct sequences/ranges could not be recovered reproducibly from an open author-linked source",
+    "canonical_uniprot_substitution_allowed": false,
+    "mendeley_v3_probe_run": 38142435333,
+    "mendeley_v3_api_result": "HTTP_401"
+  },
+  "decision": "STOP_BEFORE_V49_SCORING"
+}
