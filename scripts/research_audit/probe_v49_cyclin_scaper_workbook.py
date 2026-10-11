@@ -3,24 +3,25 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
+import re
+import tarfile
 import urllib.request
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import openpyxl
 
-DATASET_ID = "bs54ny7ns2"
-DATASET_VERSION = 4
-FILES_API = f"https://api.data.mendeley.com/datasets/publics/{DATASET_ID}/files?version={DATASET_VERSION}&$limit=100"
-USER_AGENT = "v49-ra-sact-cyclin-schema-probe/1.1"
+PMCID = "PMC12356897"
+OA_API = f"https://www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi?id={PMCID}"
+USER_AGENT = "v49-ra-sact-cyclin-schema-probe/1.2"
+XLINK = "{http://www.w3.org/1999/xlink}href"
 
 
-def request_bytes(url: str, accept: str | None = None) -> tuple[bytes, str, str]:
-    headers = {"User-Agent": USER_AGENT}
-    if accept:
-        headers["Accept"] = accept
-    req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=120) as response:
+def request_bytes(url: str) -> tuple[bytes, str, str]:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=180) as response:
         return response.read(), response.geturl(), response.headers.get("Content-Type", "")
 
 
@@ -32,37 +33,56 @@ def normalize(v):
     return v
 
 
-def choose_supp_data4(files) -> dict:
-    if isinstance(files, dict):
-        for key in ("results", "files", "data"):
-            if isinstance(files.get(key), list):
-                files = files[key]
-                break
-    if not isinstance(files, list):
-        raise RuntimeError(f"unexpected Mendeley files payload type: {type(files).__name__}")
-    matches = []
-    for f in files:
-        if not isinstance(f, dict):
+def oa_package_url() -> tuple[str, dict]:
+    payload, final_url, content_type = request_bytes(OA_API)
+    root = ET.fromstring(payload)
+    links = []
+    for node in root.iter("link"):
+        links.append({"format": node.attrib.get("format"), "href": node.attrib.get("href")})
+    tgz = [x for x in links if x.get("format") == "tgz" and x.get("href")]
+    if len(tgz) != 1:
+        raise RuntimeError(f"expected one PMC OA tgz link, got {links}")
+    href = str(tgz[0]["href"])
+    if href.startswith("ftp://ftp.ncbi.nlm.nih.gov/"):
+        href = "https://ftp.ncbi.nlm.nih.gov/" + href[len("ftp://ftp.ncbi.nlm.nih.gov/"):]
+    return href, {
+        "oa_api": OA_API,
+        "oa_api_final_url": final_url,
+        "oa_api_content_type": content_type,
+        "oa_api_sha256": hashlib.sha256(payload).hexdigest(),
+        "links": links,
+    }
+
+
+def locate_supp_data4(members: dict[str, bytes]) -> tuple[str, dict]:
+    xml_names = [name for name in members if name.lower().endswith((".xml", ".nxml"))]
+    mappings = []
+    for name in xml_names:
+        try:
+            root = ET.fromstring(members[name])
+        except ET.ParseError:
             continue
-        name = str(f.get("filename") or f.get("name") or "").strip()
-        low = name.lower().replace("_", " ").replace("-", " ")
-        if "supplementary" in low and "data" in low and "4" in low and name.lower().endswith((".xlsx", ".xls")):
-            matches.append(f)
-    if len(matches) != 1:
-        names = [str(f.get("filename") or f.get("name") or "") for f in files if isinstance(f, dict)]
-        raise RuntimeError(f"expected exactly one Supplementary Data 4 workbook, found {len(matches)}; files={names}")
-    return matches[0]
-
-
-def file_download_url(file_meta: dict) -> str:
-    details = file_meta.get("content_details") or {}
-    direct = details.get("download_url") or file_meta.get("download_url")
-    if direct:
-        return str(direct)
-    file_id = file_meta.get("id")
-    if not file_id:
-        raise RuntimeError("selected Mendeley file has no id or download_url")
-    return f"https://api.data.mendeley.com/datasets/{DATASET_ID}/files/{file_id}/file_downloaded?version={DATASET_VERSION}"
+        for supp in root.iter():
+            tag = supp.tag.rsplit("}", 1)[-1]
+            if tag != "supplementary-material":
+                continue
+            text = " ".join(" ".join(supp.itertext()).split())
+            href = supp.attrib.get(XLINK) or supp.attrib.get("href")
+            if not href:
+                for child in supp.iter():
+                    href = child.attrib.get(XLINK) or child.attrib.get("href")
+                    if href:
+                        break
+            if href:
+                mappings.append({"label_text": text[:240], "href": href, "xml": name})
+    exact = [m for m in mappings if re.search(r"\bSupplementary\s+Data\s*4\b", m["label_text"], re.I)]
+    if len(exact) != 1:
+        raise RuntimeError(f"expected one JATS mapping for Supplementary Data 4; mappings={mappings}")
+    href = exact[0]["href"].split("#", 1)[0]
+    candidates = [name for name in members if name == href or name.endswith("/" + href) or Path(name).name == Path(href).name]
+    if len(candidates) != 1:
+        raise RuntimeError(f"Supplementary Data 4 href {href!r} did not resolve uniquely: {candidates}")
+    return candidates[0], {"jats_mapping": exact[0], "all_supplementary_mappings": mappings}
 
 
 def main() -> None:
@@ -70,18 +90,23 @@ def main() -> None:
     ap.add_argument("--output", required=True)
     args = ap.parse_args()
 
-    files_payload, files_final_url, files_ct = request_bytes(
-        FILES_API, "application/json, application/vnd.mendeley-public-dataset.1+json"
-    )
-    files = json.loads(files_payload.decode("utf-8"))
-    selected = choose_supp_data4(files)
-    download_url = file_download_url(selected)
-    payload, final_url, content_type = request_bytes(download_url)
+    package_url, oa_meta = oa_package_url()
+    tgz, package_final_url, package_ct = request_bytes(package_url)
+    package_sha = hashlib.sha256(tgz).hexdigest()
+    members: dict[str, bytes] = {}
+    with tarfile.open(fileobj=io.BytesIO(tgz), mode="r:gz") as tf:
+        for member in tf.getmembers():
+            if not member.isfile():
+                continue
+            fh = tf.extractfile(member)
+            if fh is None:
+                continue
+            members[member.name] = fh.read()
+
+    workbook_name, mapping_meta = locate_supp_data4(members)
+    payload = members[workbook_name]
     if not payload.startswith(b"PK"):
-        preview = payload[:300].decode("utf-8", errors="replace")
-        raise RuntimeError(
-            f"Mendeley selected file was not XLSX ZIP: content_type={content_type!r} final_url={final_url!r} preview={preview!r}"
-        )
+        raise RuntimeError(f"resolved Supplementary Data 4 is not XLSX ZIP: {workbook_name}")
 
     digest = hashlib.sha256(payload).hexdigest()
     tmp = Path("/tmp/v49_cyclin_supp_data4.xlsx")
@@ -89,14 +114,17 @@ def main() -> None:
     wb = openpyxl.load_workbook(tmp, read_only=True, data_only=True)
 
     report = {
-        "dataset_id": DATASET_ID,
-        "dataset_version": DATASET_VERSION,
-        "files_api": FILES_API,
-        "files_api_final_url": files_final_url,
-        "files_api_content_type": files_ct,
-        "selected_file_metadata": selected,
-        "selected_download_final_url": final_url,
-        "selected_download_content_type": content_type,
+        "pmcid": PMCID,
+        **oa_meta,
+        "oa_package_url": package_url,
+        "oa_package_final_url": package_final_url,
+        "oa_package_content_type": package_ct,
+        "oa_package_sha256": package_sha,
+        "oa_package_bytes": len(tgz),
+        "oa_package_member_count": len(members),
+        "oa_package_member_names": sorted(members),
+        "supplementary_mapping": mapping_meta,
+        "selected_workbook_name": workbook_name,
         "sha256": digest,
         "bytes": len(payload),
         "sheets": [],
@@ -112,14 +140,12 @@ def main() -> None:
             except StopIteration:
                 break
             first.append([normalize(x) for x in row[:24]])
-        sheet_info = {
+        report["sheets"].append({
             "title": ws.title,
             "max_row": ws.max_row,
             "max_column": ws.max_column,
             "first_rows": first,
-        }
-        report["sheets"].append(sheet_info)
-
+        })
         for row_idx, row in enumerate(ws.iter_rows(values_only=True), start=1):
             vals = [normalize(x) for x in row]
             matches = [i for i, x in enumerate(vals) if isinstance(x, str) and x.upper() == "SCAPER"]
@@ -136,12 +162,10 @@ def main() -> None:
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8")
-
     print(json.dumps({
-        "dataset_id": DATASET_ID,
-        "dataset_version": DATASET_VERSION,
-        "selected_file": str(selected.get("filename") or selected.get("name")),
-        "selected_file_id": selected.get("id"),
+        "pmcid": PMCID,
+        "oa_package_sha256": package_sha,
+        "selected_workbook_name": workbook_name,
         "sha256": digest,
         "bytes": len(payload),
         "sheet_count": len(report["sheets"]),
