@@ -1,7 +1,7 @@
 # V49 RA-SACT — final architecture specification
 
 **Name:** Regime-Adaptive Sequence-Calibrated Transfer (RA-SACT)  
-**Status:** frozen development architecture; V49 R1 PASS  
+**Status:** frozen architecture; V49 R1 PASS; publication-candidate evidence package complete  
 **Canonical frozen result:** `72283a8b2c043b66a832a0e34b78028eb7308e02`  
 **Protocol freeze:** `341b9186d125e9fcb687cc2635dd97c13ff77fe4`  
 **Original protected final holdout:** SEALED
@@ -16,13 +16,15 @@ The central decision is whether partner-sequence similarity is trustworthy enoug
 
 ## 2. Problem formulation
 
-For a mutable protein, let each source context `s in S` have a matched mutation-response vector
+For a mutable object, let each source context `s in S` have a matched mutation-response vector
 
 `y_s = [y_s(m_1), ..., y_s(m_M)]`.
 
 For an unseen target context `t`, only a small calibration subset `A` is revealed. The disjoint remainder `E` is the evaluation set. Contexts may also have partner sequences `q_s` and `q_t`.
 
 Forbidden during selection/gating/tuning: `y_t[E]`.
+
+The validated development systems use full proteins. The independent cyclin/SCAPER confirmation uses a short docking motif as the mutable object and is therefore treated as orthogonal motif-level policy evidence rather than identical-domain replication.
 
 ## 3. Experimental-only expert: ACST / SIMPLE_SELECTOR
 
@@ -63,7 +65,7 @@ Frozen grid:
 
 ## 5. Training-only reliability gate
 
-For each outer fold, using only outer-training/source contexts:
+For each outer fold or independent target test, using source/training contexts only:
 
 1. build pairwise sequence distance matrix `D_seq`;
 2. build pairwise response-landscape distance `D_land = 1 - Spearman(y_i,y_j)`;
@@ -72,9 +74,9 @@ For each outer fold, using only outer-training/source contexts:
 5. use `alpha = 0.05`;
 6. sequence transfer is eligible iff `rho > 0` and `p_one_sided < 0.05`.
 
-Frozen development seed: `20261010 + fold_index`.
+Frozen development seed: `20261010 + fold_index`. Frozen independent-confirmation gate seed: `20261010`.
 
-The gate does not see held-out target evaluation outcomes.
+The gate never sees target evaluation outcomes.
 
 ## 6. Final policy
 
@@ -134,7 +136,7 @@ ELSE:
 - gate eligible: `6/6`
 - sequence-aware expert selected: `6/6`
 
-### MYO3 SH3: sequence-harmful regime
+### MYO3 SH3: sequence-harmful full-protein regime
 
 - RA-SACT: `0.7661099865047234`
 - SIMPLE_SELECTOR: `0.7661099865047234`
@@ -142,13 +144,34 @@ ELSE:
 - exact fallback equality: PASS
 - historical always-on SACT: `0.7587466261808367` expected / `0.7587466261808368` reproduced
 
+### Independent cyclin/SCAPER: orthogonal fallback confirmation
+
+Prospectively frozen before Supplementary Data 4 outcome access:
+
+- target: `B3`
+- source contexts: ten other human cyclins
+- complete all-context substitutions: `245`
+- calibration/evaluation: `12 / 233`
+- source-only gate: `rho=0.0737910139`, `p=0.2881423715`, ineligible
+- selected family: ACST `FULL_RIDGE(lambda=100)`
+- RA-SACT/ACST Spearman: `0.8579108844`
+- best SACT Spearman: `0.7843338153`
+- exact RA-SACT = ACST prediction equality: PASS
+- conservative residue-position block 95% CI for RA-SACT Spearman: `[0.7009344892,0.9147948672]`
+- workflow run: `38139315394`
+- protected original holdout opened: false
+- post-hoc tuning: false
+
+This independently confirms the protective/fallback behavior. It does not supply a second positive sequence-aware gain.
+
 ## 9. Mechanism interpretation
 
-Frozen ablations show:
+Frozen ablations and independent evidence show:
 
 - in JUN, sequence-aware transfer accounts for most of the gain; sequence-only reaches `0.6285874740`, while calibration-only reaches `0.6128066686`;
 - in SH3, always-on SACT is worse than the experimental-only fallback by `-0.0073633603`, 95% CI `[-0.0116776316,-0.0031207827]`;
 - sequence-only is worse by `-0.0098220310`, 95% CI `[-0.0182651189,-0.0011470985]`;
+- in independent cyclin/SCAPER, the gate rejected sequence transfer before outer scoring and the rejected SACT expert scored substantially below the selected ACST path;
 - the value of RA-SACT is therefore not universal sequence superiority but conservative regime adaptation and exact fallback.
 
 ## 10. Architecture identity / component boundary
@@ -181,4 +204,8 @@ Recommended method claim:
 
 > RA-SACT combines complete mutation landscapes from related interaction contexts with a small calibration panel from an unseen context, while a training-only reliability gate admits partner-sequence-informed transfer only when source data support that relationship and otherwise returns the matched experimental-only calibrated-transfer predictor exactly.
 
-This is a narrow formulation/policy claim. It is not a claim of a new mathematical primitive.
+Recommended evidence framing:
+
+> The frozen policy retains a significant sequence-aware gain in JUN/bZIP, avoids demonstrated negative transfer in MYO3 SH3, and prospectively reproduces the conservative fallback on an independent non-sensitive cyclin-docking landscape where the rejected sequence-aware expert performs worse.
+
+This is a narrow formulation/policy claim. It is not a claim of a new mathematical primitive or worldwide-first method.
