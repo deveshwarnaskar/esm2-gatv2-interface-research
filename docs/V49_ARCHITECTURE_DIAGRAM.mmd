@@ -1,0 +1,32 @@
+flowchart TD
+    S[Measured sibling/context mutation landscapes] --> DL[Source-only landscape distances]
+    Q[Partner/context sequences] --> DS[Source-only sequence distances]
+    DL --> G[Mantel reliability gate]
+    DS --> G
+
+    C[Small calibration panel from unseen target] --> A[ACST / SIMPLE_SELECTOR inner selection]
+    S --> A
+
+    C --> B[SACT inner selection]
+    S --> B
+    Q --> B
+
+    G -->|Ineligible| F[Exact ACST fallback]
+    G -->|Eligible| U{Best inner SACT > best inner ACST?}
+    A --> U
+    B --> U
+    U -->|Yes| SA[Sequence-calibrated weighted source landscape]
+    U -->|No or tie| F
+
+    SA --> O[Predict/rank disjoint unseen remainder]
+    F --> O
+
+    O --> E1[JUN: sequence branch helpful]
+    O --> E2[SH3: fallback avoids negative transfer]
+    O --> E3[Independent cyclin/SCAPER: preregistered fallback confirmation]
+
+    X[Target evaluation outcomes] -. forbidden for gate / selection .-> G
+    X -. forbidden for gate / selection .-> A
+    X -. forbidden for gate / selection .-> B
+
+    N[Validated core excludes ESM-2, GATv2, RFdiffusion and ProteinMPNN]

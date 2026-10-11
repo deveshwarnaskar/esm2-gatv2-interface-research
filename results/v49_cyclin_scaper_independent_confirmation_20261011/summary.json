@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "status": "CYCLIN_SCAPER_V49_INDEPENDENT_CONFIRMATION_COMPLETE",
+  "candidate": "V49 RA-SACT orthogonal motif-level cyclin/SCAPER independent confirmation",
+  "preregistration": "docs/V49_CYCLIN_SCAPER_INDEPENDENT_CONFIRMATION_PREREGISTRATION_20261011.md",
+  "workflow": {
+    "run_id": 38139315394,
+    "job_id": 114469698405,
+    "head_sha": "0424b48f2131f33f4b28f4c02323b210249ff082",
+    "conclusion": "success",
+    "artifact_id": 11702445460,
+    "artifact_name": "v49-cyclin-scaper-independent-confirmation",
+    "artifact_digest": "sha256:c697dcd8039c5b63cbc6a9b5158dac1d9e162a3a3230bacfd46bd1fd6283ee7d"
+  },
+  "integrity": {
+    "architecture_changed": false,
+    "posthoc_tuning": false,
+    "protected_holdout_opened": false,
+    "threshold_relaxed_after_result": false,
+    "outer_target_scored": true
+  },
+  "target": "B3",
+  "source_contexts": ["A1", "A2", "B1", "B2", "D1", "D2", "D3", "E1", "E2", "F"],
+  "qualification": {
+    "passed": true,
+    "minimum_required_complete_substitutions": 180,
+    "complete_scaper_single_substitutions": 245,
+    "calibration_mutations": 12,
+    "evaluation_mutations": 233,
+    "evaluation_positions": 13,
+    "single_substitution_rows": 245,
+    "finite_complete_rows": 245,
+    "unique_parent_count": 1,
+    "parent_length": 13
+  },
+  "provenance": {
+    "pmcid": "PMC12356897",
+    "workbook_name": "41467_2025_62765_MOESM6_ESM.xlsx",
+    "workbook_sha256": "ba82948a298f2980cac41cc1c051dc9113938e2383a2d768dbcf810bf450a6da",
+    "workbook_bytes": 10076782,
+    "feature_key_sha256": "5878d39ef6b801659a4dc902ef5d631ef4bdcd5c1b17d3a6c79adb441b8e88c1",
+    "partner_representation": "reviewed canonical full-length human UniProt sequences, frozen before outcome scoring"
+  },
+  "gate": {
+    "rho": 0.07379101394936206,
+    "p_one_sided": 0.2881423715256949,
+    "permutations": 5000,
+    "eligible": false
+  },
+  "inner_selection": {
+    "acst_best_macro_spearman": 0.7856250687795752,
+    "sact_best_macro_spearman": 0.7848936335727811,
+    "selected_family": "ACST",
+    "selected_acst_kind": "FULL_RIDGE",
+    "selected_acst_parameter": 100.0,
+    "best_sact_tau": 10.0,
+    "best_sact_beta": 4.0
+  },
+  "outer_metrics": {
+    "RA_SACT": {
+      "spearman": 0.8579108844389295,
+      "centered_rmse": 0.3599674684501973,
+      "top10_overlap": 0.3
+    },
+    "ACST": {
+      "spearman": 0.8579108844389295,
+      "centered_rmse": 0.3599674684501973,
+      "top10_overlap": 0.3
+    },
+    "SACT": {
+      "spearman": 0.7843338152647018,
+      "centered_rmse": 0.45405368056773404,
+      "top10_overlap": 0.2
+    },
+    "RA_SACT_minus_ACST_spearman": 0.0,
+    "exact_RA_equals_ACST": true
+  },
+  "bootstrap": {
+    "mutation_level_RA_SACT_spearman": {
+      "replicates": 20000,
+      "seed": 20261011,
+      "mean": 0.8553388241423132,
+      "ci95": [0.8106223359080799, 0.8921165536153091]
+    },
+    "position_block_RA_SACT_spearman": {
+      "replicates": 20000,
+      "seed": 20261011,
+      "positions": 13,
+      "mean": 0.8440989016879242,
+      "ci95": [0.7009344892122974, 0.914794867216787]
+    },
+    "RA_SACT_minus_ACST_spearman": {
+      "mutation_level_ci95": [0.0, 0.0],
+      "position_block_ci95": [0.0, 0.0]
+    }
+  },
+  "interpretation": "orthogonal motif-level independent fallback/protection confirmation"
+}

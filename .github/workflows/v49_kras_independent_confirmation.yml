@@ -1,0 +1,86 @@
+name: V49 KRAS independent confirmation
+
+on:
+  push:
+    branches:
+      - research/v49-publication-readiness-gpt56-20261011
+    paths:
+      - '.github/workflows/v49_kras_independent_confirmation.yml'
+      - 'scripts/experiments/run_v49_kras_independent_confirmation.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  confirm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout publication branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify preregistration ancestry
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor 35692eb07bddfd03d79a30aa8c96917aee6756e0 HEAD
+          git merge-base --is-ancestor 2f1203f2eb5930da14ffba73e3190f7ba2a022b3 HEAD
+          git merge-base --is-ancestor 6edc8388831356d480406c9c4d32efcaba8a8300 HEAD
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install frozen repository dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[test]' openpyxl
+
+      - name: Compile independent confirmation runner
+        run: |
+          python -m py_compile scripts/experiments/run_v49_kras_independent_confirmation.py
+
+      - name: Run first preregistered KRAS outer confirmation
+        run: |
+          mkdir -p results/v49_kras_independent_confirmation_20261011
+          python scripts/experiments/run_v49_kras_independent_confirmation.py \
+            --output results/v49_kras_independent_confirmation_20261011/result.json \
+            | tee results/v49_kras_independent_confirmation_20261011/run.log
+
+      - name: Enforce integrity and print compact result
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('results/v49_kras_independent_confirmation_20261011/result.json')
+          d = json.loads(p.read_text())
+          assert d['status'] == 'KRAS_V49_INDEPENDENT_CONFIRMATION_COMPLETE'
+          assert d['qualification']['passed'] is True
+          assert d['architecture_changed'] is False
+          assert d['posthoc_tuning'] is False
+          assert d['protected_holdout_opened'] is False
+          assert d['target'] == 'RALGDS'
+          assert d['qualification']['calibration_mutations'] == 12
+          print(json.dumps({
+              'status': d['status'],
+              'qualification': d['qualification'],
+              'gate': d['gate'],
+              'chosen': d['chosen'],
+              'metrics': d['metrics'],
+              'bootstrap': d['bootstrap'],
+              'exact_RA_equals_ACST': d['exact_RA_equals_ACST'],
+              'interpretation': d['interpretation'],
+          }, indent=2, sort_keys=True))
+          PY
+
+      - name: Upload independent confirmation artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: v49-kras-independent-confirmation
+          path: results/v49_kras_independent_confirmation_20261011/
+          if-no-files-found: error
+          retention-days: 30

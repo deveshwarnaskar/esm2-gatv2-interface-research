@@ -1,0 +1,100 @@
+name: V49 cyclin SCAPER independent confirmation
+
+on:
+  push:
+    branches:
+      - research/v49-publication-readiness-gpt56-20261011
+    paths:
+      - '.github/workflows/v49_cyclin_scaper_independent_confirmation.yml'
+      - 'scripts/experiments/run_v49_cyclin_scaper_independent_confirmation.py'
+      - 'scripts/research_audit/probe_v49_cyclin_scaper_workbook.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  confirm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout publication branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify frozen architecture and preregistration ancestry
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor 72283a8b2c043b66a832a0e34b78028eb7308e02 HEAD
+          git merge-base --is-ancestor 8a29a2a2ae8802985e7499faa6e92acf0f8a43e0 HEAD
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install frozen repository dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[test]' openpyxl==3.1.5
+
+      - name: Compile confirmation runner
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/research_audit/probe_v49_cyclin_scaper_workbook.py
+          python -m py_compile scripts/experiments/run_v49_cyclin_scaper_independent_confirmation.py
+
+      - name: Run first frozen SCAPER-B3 confirmation
+        run: |
+          set -euo pipefail
+          mkdir -p results/v49_cyclin_scaper_independent_confirmation_20261011
+          python scripts/experiments/run_v49_cyclin_scaper_independent_confirmation.py \
+            --output results/v49_cyclin_scaper_independent_confirmation_20261011/result.json \
+            | tee results/v49_cyclin_scaper_independent_confirmation_20261011/run.log
+
+      - name: Enforce terminal integrity
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('results/v49_cyclin_scaper_independent_confirmation_20261011/result.json')
+          d = json.loads(p.read_text())
+          assert d['status'] in {
+              'CYCLIN_SCAPER_V49_INDEPENDENT_CONFIRMATION_COMPLETE',
+              'CYCLIN_SCAPER_CONFIRMATION_ABORT_INTEGRITY',
+          }
+          assert d['architecture_changed'] is False
+          assert d['posthoc_tuning'] is False
+          assert d['protected_holdout_opened'] is False
+          assert d['threshold_relaxed_after_result'] is False
+          if d['status'] == 'CYCLIN_SCAPER_V49_INDEPENDENT_CONFIRMATION_COMPLETE':
+              assert d['qualification']['passed'] is True
+              assert d['qualification']['complete_scaper_single_substitutions'] >= 180
+              assert d['qualification']['calibration_mutations'] == 12
+              assert d['target'] == 'B3'
+          else:
+              assert d['outer_target_scored'] is False
+          print(json.dumps({
+              'status': d['status'],
+              'qualification': d.get('qualification'),
+              'reason': d.get('reason'),
+              'gate': d.get('gate'),
+              'chosen': d.get('chosen'),
+              'metrics': d.get('metrics'),
+              'bootstrap': d.get('bootstrap'),
+              'exact_RA_equals_ACST': d.get('exact_RA_equals_ACST'),
+              'interpretation': d.get('interpretation'),
+          }, indent=2, sort_keys=True))
+          PY
+
+      - name: Upload independent confirmation artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: v49-cyclin-scaper-independent-confirmation
+          path: results/v49_cyclin_scaper_independent_confirmation_20261011/
+          if-no-files-found: error
+          retention-days: 30

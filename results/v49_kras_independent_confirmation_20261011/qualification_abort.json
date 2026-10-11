@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "KRAS_CONFIRMATION_ABORT_INTEGRITY",
+  "workflow_run": 38137934239,
+  "workflow_job": 114465559795,
+  "workflow_head": "b40aaf361bf143e500dc9f1622ed9bf7b18303db",
+  "preregistration_commit": "35692eb07bddfd03d79a30aa8c96917aee6756e0",
+  "bootstrap_amendment_commit": "2f1203f2eb5930da14ffba73e3190f7ba2a022b3",
+  "source_order_amendment_commit": "6edc8388831356d480406c9c4d32efcaba8a8300",
+  "qualification": {
+    "minimum_required_shared_mutations": 3000,
+    "observed_exact_shared_finite_mutation_intersection": 2797,
+    "passed": false
+  },
+  "outer_target_scored": false,
+  "architecture_changed": false,
+  "threshold_relaxed_after_result": false,
+  "posthoc_tuning": false,
+  "protected_holdout_opened": false,
+  "historical_independence_issue": {
+    "dataset_previously_used_in_repository": true,
+    "prior_branch": "research/v28-kras-acst-independent-replication-20261010",
+    "prior_branch_head": "9e0b4907547dae0f819ac7ae995a2443c3395225"
+  },
+  "decision": "Preserve the preregistered qualification failure. Do not lower the 3000-shared-mutation requirement or promote KRAS as genuinely untouched independent V49 confirmation evidence."
+}
