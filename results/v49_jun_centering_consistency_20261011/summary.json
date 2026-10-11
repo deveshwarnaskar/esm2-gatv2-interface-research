@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "status": "V49_JUN_CENTERING_SPECIFICATION_AUDIT_COMPLETE",
+  "audit_kind": "post-hoc protocol-fidelity audit; not architecture search",
+  "freeze_commit": "341b9186d125e9fcb687cc2635dd97c13ff77fe4",
+  "implementation_commit": "836a42e6e5bb850691c446b7a0d7def69a846743",
+  "finding_under_test": "freeze text says JUN SACT uses exact V25 centered calibration MSE; frozen implementation inherits V36 uncentered anchor MSE",
+  "architecture_changed": false,
+  "posthoc_tuning": false,
+  "protected_holdout_opened": false,
+  "frozen_historical_result_changed": false,
+  "source": {
+    "targets": 52,
+    "complete_mutation_features": 294,
+    "candidate_mutation_keys_before_complete_filter": 579,
+    "jun_workbook_sha256": "05a1bb524290bd5f9c85c3cb6db6654f831b7207e397feca7fdd2cbf59b7f236",
+    "jun_partner_table_sha256": "681c0b921564964edd05b3fcfcd04260784908d725593bdfcc722cd2c05fa2da"
+  },
+  "historical_uncentered_sact_recomputed": {
+    "macro_spearman": 0.6309003078546662,
+    "expected_v36_macro_spearman": 0.6309003078546662,
+    "matches_expected_1e_12": true
+  },
+  "literal_prereg_centered": {
+    "macro_spearman": 0.629514616248405,
+    "acst_macro_spearman": 0.6152611201673314,
+    "mean_delta_vs_acst": 0.014253496081073654,
+    "delta_bootstrap": {
+      "mean": 0.014253496081073654,
+      "ci95": [0.005548240317925561, 0.023189010553510737],
+      "repeats": 20000,
+      "seed": 20261010
+    },
+    "wins_over_acst": 36,
+    "gate_eligible_folds": 6,
+    "sequence_selected_folds": 6,
+    "r1_jun_checks": {
+      "gate_eligible_at_least_4_of_6": true,
+      "sequence_expert_selected_at_least_4_of_6": true,
+      "ra_minus_acst_bootstrap_lower_above_zero": true,
+      "ra_beats_acst_at_least_31_of_52": true
+    },
+    "r1_jun_checks_all_pass": true
+  },
+  "literal_vs_historical": {
+    "macro_spearman_difference": -0.0013856916062612301,
+    "targets_with_byte_equal_prediction": 0,
+    "targets": 52
+  },
+  "canonical_actions_evidence": {
+    "workflow_run": 38138146294,
+    "job": 114466197681,
+    "head_sha": "d20ddcfd69d294c2e2ef7b16e90b32306deccdaf",
+    "artifact_name": "v49-jun-centering-consistency-audit",
+    "artifact_id": 11702212245,
+    "artifact_sha256": "4f90dc7902038717ef340100b9e46819efbf62551706c02b0ab84472450d6c25"
+  }
+}
