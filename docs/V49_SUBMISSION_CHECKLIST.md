@@ -25,6 +25,7 @@
 - [x] Use narrow formulation/policy claim from `docs/V49_PAPER_CLAIM_BOUNDARY.md`.
 - [x] Describe cyclin/SCAPER as orthogonal motif-level fallback confirmation, not identical-domain replication.
 - [x] State that worldwide novelty is not proven by literature search.
+- [x] State the exact frozen calibration semantics: centered ACST matching; raw/uncentered SACT matching.
 
 ## Manuscript package
 
@@ -61,7 +62,9 @@ All figures must be generated from committed machine-readable results without tu
 - [x] source hashes and qualification rules recorded.
 - [x] historical V37 verification repair documented.
 - [x] independent cyclin workflow verifies preregistration ancestry before scoring.
-- [ ] optional packaging improvement: consolidate frozen RA-SACT operators into one standalone reference module and regression-test exact outputs against archived scripts.
+- [x] frozen RA-SACT operators consolidated into `src/v49_ra_sact_reference.py`.
+- [x] exact-regression tests compare the reference module to archived V25/V36/V49 behavior.
+- [x] reference-module CI run `38140133160`, job `114472131962`, concluded `success`.
 - [ ] tag/release the exact submission commit after manuscript figures are generated.
 
 ## Literature/references
