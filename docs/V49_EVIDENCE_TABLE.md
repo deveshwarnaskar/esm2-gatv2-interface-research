@@ -25,8 +25,6 @@ This file separates validated development evidence, frozen mechanism ablations, 
 | Calibration only | `0.6128066686` | `-0.0024544515` | `[-0.0081881812,+0.0038984429]` |
 | Consensus | `0.6127009802` | — | — |
 
-Mechanism reading: most of the JUN advantage is associated with the sequence channel. The regime gate is behaviorally inactive in JUN because all frozen folds pass and select SACT.
-
 ### SH3
 
 | Arm | Macro Spearman | Difference vs experimental-only | 95% CI vs experimental-only |
@@ -39,79 +37,45 @@ Mechanism reading: most of the JUN advantage is associated with the sequence cha
 | Consensus | `0.7576501350` | — | — |
 | Sequence only | `0.7562879555` | `-0.0098220310` | `[-0.0182651189,-0.0011470985]` |
 
-Mechanism reading: SH3 demonstrates negative transfer from the sequence channel and supports the need for conservative fallback.
-
 ## Independent evidence closure
 
-### BindingGYM
+- **BindingGYM:** outcome-blind geometry qualification failed before outcome inspection; no performance evidence.
+- **KRAS:** frozen `>=3000` exact shared-mutation criterion failed at `2797`; no outer score; threshold not relaxed; prior KRAS project use was later found.
+- **Cyclin/SCAPER:** prospectively frozen non-sensitive confirmation passed and completed.
 
-Outcome-blind qualification failed before outcome inspection because no eligible family met the frozen shared-mutable-reference geometry. This is a qualification failure, not a negative performance result.
+Cyclin/SCAPER details:
 
-### KRAS
+- target `B3`, ten source cyclins;
+- `245` complete all-context substitutions;
+- `12` source-only calibration variants;
+- `233` evaluation variants over `13` positions;
+- gate `rho=0.0737910139`, one-sided `p=0.2881423715`, ineligible;
+- selected ACST `FULL_RIDGE(lambda=100)`;
+- RA-SACT/ACST Spearman `0.8579108844`;
+- SACT Spearman `0.7843338153`;
+- mutation-level RA 95% CI `[0.8106223359,0.8921165536]`;
+- conservative position-block RA 95% CI `[0.7009344892,0.9147948672]`;
+- RA-SACT equals ACST exactly.
 
-A new preregistered KRAS cycle required at least `3,000` exact finite substitutions shared across all six contexts. The first execution observed `2,797` and stopped before target calibration/model construction/outer scoring. The threshold was not relaxed. A later history audit also found prior KRAS work on branch `research/v28-kras-acst-independent-replication-20261010`, so KRAS would not have been genuinely untouched evidence for this package.
+Workflow run `38139315394`, job `114469698405`, artifact `11702445460`, digest `sha256:c697dcd8039c5b63cbc6a9b5158dac1d9e162a3a3230bacfd46bd1fd6283ee7d` completed successfully.
 
-### Cyclin / SCAPER
-
-The non-sensitive human cyclin docking dataset was frozen before Supplementary Data 4 was opened:
-
-- preregistered mutable background: `SCAPER`;
-- preregistered target: `B3`;
-- source contexts: ten other cyclins;
-- qualification threshold: at least `180` all-context finite single substitutions;
-- observed: `245` complete substitutions;
-- calibration: `12` source-only high-variance mutations;
-- evaluation: `233` mutations over `13` positions;
-- source-only gate: `rho=0.0737910139`, `p=0.2881423715`, ineligible;
-- selected expert: ACST `FULL_RIDGE(lambda=100)`;
-- RA-SACT/ACST Spearman: `0.8579108844`;
-- SACT Spearman: `0.7843338153`;
-- mutation-bootstrap RA 95% CI: `[0.8106223359,0.8921165536]`;
-- conservative position-block RA 95% CI: `[0.7009344892,0.9147948672]`;
-- RA-SACT equals ACST exactly, so matched delta and both paired bootstrap intervals are exactly zero.
-
-Workflow run `38139315394`, job `114469698405`, artifact `11702445460`, digest `sha256:c697dcd8039c5b63cbc6a9b5158dac1d9e162a3a3230bacfd46bd1fd6283ee7d` all completed successfully.
-
-This is independent evidence for the **fallback/protection policy**, not a second positive sequence-aware gain. Because the mutable object is a 13-residue docking peptide and canonical full-length partner sequences were used as the preregistered outcome-independent representation, it is best described as orthogonal motif-level confirmation rather than an identical full-protein replication.
+This confirms the fallback/protection policy independently. It does not supply a second positive sequence-aware gain.
 
 ## Frozen R1 integrity checklist
 
-All ten frozen conditions passed in GitHub Actions run `38077871933`:
-
-1. historical reference metrics reproduce — **PASS**
-2. calibration/evaluation geometry unchanged — **PASS**
-3. source and sequence integrity — **PASS**
-4. protected final holdout sealed — **PASS**
-5. JUN sequence gate eligible in at least `4/6` folds — **PASS (`6/6`)**
-6. JUN sequence-aware expert selected in at least `4/6` folds — **PASS (`6/6`)**
-7. JUN RA-SACT minus ACST bootstrap lower bound above zero — **PASS**
-8. JUN RA-SACT beats ACST on at least `31/52` targets — **PASS (`34/52`)**
-9. SH3 sequence gate ineligible in all four folds — **PASS (`4/4`)**
-10. SH3 exact SIMPLE_SELECTOR reproduction — **PASS**
+All ten frozen conditions passed in run `38077871933`: historical metrics, geometry, source/sequence integrity, sealed holdout, JUN eligibility/selection/gain/wins, SH3 ineligibility, and exact fallback.
 
 The historical V37 repair was verification-only and did not alter any V49 scientific choice or prediction.
-
-## Strong neighboring prior art
-
-| Method | What it establishes | Why it does not subsume the validated V49 experiment |
-|---|---|---|
-| ProteinNPT | label-scarce non-parametric / multi-task protein property prediction | different access regime; no exact source-only reliability/fallback policy identified |
-| METALIC | meta-learning/in-context adaptation to unseen fitness tasks | global meta-model across heterogeneous tasks rather than direct sibling-context transfer |
-| PRIMO | few-shot unseen-assay adaptation | learned cross-assay transformer; no exact sibling-landscape reliability switch identified |
-| FSFP | PLM adaptation from tens of labels | adapts a PLM rather than measured sibling landscapes |
-| multi-source DMS transfer | transfer across multiple DMS sources | source tasks are diverse proteins rather than sibling interaction contexts for one mutable object |
-| SynFit | joint multi-objective / multi-assay fitness prediction | joint objective modeling rather than the held-out-context + tiny-calibration policy |
-| Pro-Maya | collaborative filtering for mutation effects | establishes collaborative filtering as prior art; different access regime |
 
 ## Evidence-strength conclusion
 
 Supported now:
 
-- V49 R1 is integrity-verified and reproducible;
-- JUN provides significant positive sequence-aware evidence;
-- SH3 demonstrates harmful always-on sequence transfer and exact frozen fallback;
-- frozen ablations support the proposed mechanism;
-- an independent non-sensitive cyclin/SCAPER test prospectively confirms the fallback/protection policy with no post-score tuning;
-- the protected original holdout remains sealed.
+- integrity-verified, reproducible V49 R1;
+- significant positive sequence-aware evidence in JUN;
+- demonstrated negative transfer and exact fallback in SH3;
+- frozen mechanistic ablation;
+- prospectively frozen independent non-sensitive fallback/protection confirmation in cyclin/SCAPER;
+- protected original holdout remains sealed.
 
-Remaining limitations are about **generality and claim strength**, not a missing minimum evidence-closure experiment: the independent confirmation is motif-level and fallback-only, and there is not yet a second independent full-protein family where the sequence-aware branch activates and improves over ACST.
+Remaining limitations concern generality and claim strength: the independent confirmation is motif-level and fallback-only, and there is not yet a second independent full-protein family where the sequence-aware branch activates and improves over ACST.
