@@ -6,6 +6,7 @@ import hashlib
 import importlib.util
 import json
 import sys
+import types
 import urllib.request
 from pathlib import Path
 
@@ -13,16 +14,26 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
 
 def _load(name: str, path: Path):
     spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
+    # Register before exec so dataclasses/imports can resolve the module normally.
+    sys.modules[name] = mod
     assert spec.loader is not None
     spec.loader.exec_module(mod)
     return mod
 
+
+# The research package __init__ imports graph/torch components that this statistical
+# scorer does not use. Register only the already-frozen ACST module, preserving its
+# source code exactly while avoiding an irrelevant model dependency.
+_interface_pkg = types.ModuleType("interface_esm")
+_interface_pkg.__path__ = [str(ROOT / "src" / "interface_esm")]
+sys.modules["interface_esm"] = _interface_pkg
+_acst = _load("interface_esm.acst", ROOT / "src" / "interface_esm" / "acst.py")
+setattr(_interface_pkg, "acst", _acst)
 
 v28t5 = _load("v28t5", HERE / "run_v28_kras_table5_confident_acst.py")
 v28 = v28t5.v
