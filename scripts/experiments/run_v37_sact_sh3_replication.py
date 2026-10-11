@@ -25,6 +25,11 @@ spec36.loader.exec_module(v36)
 m = v26.m
 v = v26.v
 
+# Compatibility note: the first coordinate below is the historical V37
+# calibration multiplier kappa.  This audit helper originally mislabeled it
+# as tau and inverted the operation.  Keep the legacy field names so frozen
+# V49 consumers remain schema-compatible, but reproduce the committed V37
+# operator exactly: exp(-kappa * d_cal - beta * d_seq).
 TAUS = (0.1, 1.0, 10.0, 100.0)
 BETAS = (0.0, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0)
 SEQ_ONLY_BETAS = (0.5, 1.0, 2.0, 4.0, 8.0, 16.0)
@@ -63,7 +68,8 @@ def predict_sact(candidate, yflat: np.ndarray, held_idx: int, ctx, seqdist: np.n
     dcal = v26.calibration_mse(yflat, held, ctx)
     src = np.asarray(ctx["src"], dtype=int)
     dseq = np.asarray(seqdist[int(held_idx), src], dtype=np.float64)
-    w = stable_softmax(-dcal / tau - beta * dseq)
+    # Exact historical V37 operator (commit 096b428): first coordinate is kappa.
+    w = stable_softmax(-tau * dcal - beta * dseq)
     pred = w @ np.asarray(yflat[src], dtype=np.float64)
     if pred.shape != (yflat.shape[1],) or not np.isfinite(pred).all():
         raise RuntimeError("invalid SACT prediction")
