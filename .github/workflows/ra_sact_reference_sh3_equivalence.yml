@@ -1,0 +1,108 @@
+name: RA-SACT historical SH3 reference equivalence
+
+on:
+  push:
+    branches:
+      - research/v49-evidence-integration-sol-20261011
+    paths:
+      - 'src/interface_esm/ra_sact.py'
+      - 'scripts/experiments/audit_ra_sact_reference_sh3_equivalence.py'
+      - '.github/workflows/ra_sact_reference_sh3_equivalence.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout evidence integration branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install audit-only dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy openpyxl
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+
+      - name: Compile packaged reference and SH3 audit
+        run: |
+          python -m py_compile src/interface_esm/ra_sact.py
+          python -m py_compile scripts/experiments/audit_ra_sact_reference_sh3_equivalence.py
+
+      - name: Materialize exact frozen SH3 inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/ra_sact_sh3/sh3_dms results/ra_sact_reference_sh3_equivalence_20261011
+          PIN='f6fbf472f0a23708d8771f00e1d1e17a5247107a'
+          for t in Aim21 Arc18 Bbc1 Bzz1 Lsb3 Osh2 Pan1 Srv2; do
+            curl -L --fail --retry 3 \
+              "https://raw.githubusercontent.com/Landrylab/Dibyachintan_et_al_2024/${PIN}/datasets/dms_functional_score/${t}_MYO3_Myo3.dat" \
+              -o "/tmp/ra_sact_sh3/sh3_dms/${t}_MYO3_Myo3.dat"
+          done
+
+      - name: Enforce every frozen SH3 source hash
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '424a0d69d9cc11af20ab70bcdb7d7f5bef94a742fead18173eee58f43f980a30  audit_sources/v49/sh3_targets_uniprot.tsv' | sha256sum -c -
+          cat <<'EOF' | sha256sum -c -
+          a59795affae954175a6a6705ad63435a198c7185b330358d7c3dc7c64e4175f6  /tmp/ra_sact_sh3/sh3_dms/Aim21_MYO3_Myo3.dat
+          b408c4c982807d189d3010b07663882dc2f20e86bfd9ffaae09293c1d8d73c29  /tmp/ra_sact_sh3/sh3_dms/Arc18_MYO3_Myo3.dat
+          f17309ea043f46e5aec35bc0a14e3823502fd26bae8a6c589bbbed8fd5e427b2  /tmp/ra_sact_sh3/sh3_dms/Bbc1_MYO3_Myo3.dat
+          ebc71baeca45fa922bd9f073a6d4e0c978498bdd2722628c47d6fe8a5ccc58e5  /tmp/ra_sact_sh3/sh3_dms/Bzz1_MYO3_Myo3.dat
+          b53748468b783843d9b17b8ee4bb1db65e5a8a2d3145aa51832350ae84fd9fbd  /tmp/ra_sact_sh3/sh3_dms/Lsb3_MYO3_Myo3.dat
+          80575a65c3acf545d4ac7549799e2c1751ae6deb5da7a0af09afcbd45214d61d  /tmp/ra_sact_sh3/sh3_dms/Osh2_MYO3_Myo3.dat
+          d4d7a4bf74938c1dbb1101962bae5efe182cd71ca6656be4715a4b65899a639a  /tmp/ra_sact_sh3/sh3_dms/Pan1_MYO3_Myo3.dat
+          7ef8542e9dd6d4e4ff4bba1cfd78d6061252d4eb6606762a17369e2c1edbe53c  /tmp/ra_sact_sh3/sh3_dms/Srv2_MYO3_Myo3.dat
+          EOF
+
+      - name: Run historical SH3 packaged-reference equivalence audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/experiments/audit_ra_sact_reference_sh3_equivalence.py \
+            --dms-dir /tmp/ra_sact_sh3/sh3_dms \
+            --target-tsv audit_sources/v49/sh3_targets_uniprot.tsv \
+            --output results/ra_sact_reference_sh3_equivalence_20261011/result.json \
+            | tee results/ra_sact_reference_sh3_equivalence_20261011/run.log
+
+      - name: Enforce byte equivalence and print compact result
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('results/ra_sact_reference_sh3_equivalence_20261011/result.json').read_text())
+          assert d['status']=='RA_SACT_SH3_REFERENCE_EQUIVALENCE_PASS'
+          assert d['architecture_changed'] is False
+          assert d['posthoc_tuning'] is False
+          assert d['protected_holdout_opened'] is False
+          assert d['sh3']['historical_sh3_byte_equal_targets']==8
+          print(json.dumps({
+              'status': d['status'],
+              'historical_sh3_byte_equal_targets': d['sh3']['historical_sh3_byte_equal_targets'],
+              'historical_sh3_prediction_matrix_sha256': d['sh3']['historical_sh3_prediction_matrix_sha256'],
+              'folds': d['sh3']['folds'],
+          }, indent=2, sort_keys=True))
+          PY
+
+      - name: Upload immutable SH3 equivalence artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ra-sact-reference-sh3-equivalence
+          path: results/ra_sact_reference_sh3_equivalence_20261011/
+          if-no-files-found: error
+          retention-days: 30
