@@ -28,9 +28,7 @@ def main():
     miss=[x for x in required if x not in ix]
     if miss: raise RuntimeError(f'missing required columns: {miss}')
 
-    # Schema diagnostics use only metadata strings and non-missingness; no score magnitudes are emitted.
-    category_counts={}; parent_shape_counts={}; metadata_examples={}
-    raw=[]
+    category_counts={}; parent_shape_counts={}; metadata_examples={}; raw=[]
     for row in ws.iter_rows(min_row=2,values_only=True):
         cat=str(row[ix['Design_Category']] or '').strip()
         pep=str(row[ix['peptide']] or '').strip().upper()
@@ -42,13 +40,13 @@ def main():
             metadata_examples[cat]={'peptide_length':len(pep),'parent_field_length':len(parent),'parent_field_sha256':hashlib.sha256(parent.encode()).hexdigest() if parent else None,'protein':protein}
         raw.append((cat,pep,parent,protein,row))
 
-    # The author's notes_re_parent_source_match field is the explicit parent sequence for the mutational libraries.
-    # Accept categories containing either 'satur' or 'mutagen' while excluding explicit alanine-only scans.
-    groups={}
-    accepted_categories=set()
+    # The final processed workbook labels the saturation-mutagenesis rows as DMS.
+    # The paper Methods independently states that these DMS libraries are saturation-mutagenized
+    # 13-mers/11-mer centers. This is a schema-label mapping only; the frozen >=100 complete-variant
+    # criterion and every score-independent selection rule remain unchanged.
+    groups={}; accepted_categories=set()
     for cat,pep,parent,protein,row in raw:
-        lc=cat.lower()
-        if not (('satur' in lc or 'mutagen' in lc) and 'ala' not in lc):
+        if cat != 'DMS':
             continue
         if len(parent)!=13 or len(pep)!=13 or not set(parent)<=AA or not set(pep)<=AA:
             continue
