@@ -1,0 +1,38 @@
+name: V49 cyclin outcome-blind header probe
+
+on:
+  push:
+    branches:
+      - research/v49-cyclin-outcome-blind-gpt56-20261011
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install openpyxl
+      - name: Download released mutational-scan workbooks
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v49_cyclin
+          curl -L --fail --retry 3 'https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-025-62765-z/MediaObjects/41467_2025_62765_MOESM5_ESM.xlsx' -o /tmp/v49_cyclin/data3.xlsx
+          curl -L --fail --retry 3 'https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-025-62765-z/MediaObjects/41467_2025_62765_MOESM6_ESM.xlsx' -o /tmp/v49_cyclin/data4.xlsx
+          sha256sum /tmp/v49_cyclin/data3.xlsx /tmp/v49_cyclin/data4.xlsx
+      - name: Probe headers only
+        run: |
+          mkdir -p results/v49_cyclin_header_probe_20261011
+          python scripts/research_audit/probe_cyclin_workbooks_outcome_blind.py --data3 /tmp/v49_cyclin/data3.xlsx --data4 /tmp/v49_cyclin/data4.xlsx --output results/v49_cyclin_header_probe_20261011/probe.json | tee results/v49_cyclin_header_probe_20261011/run.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v49-cyclin-header-probe
+          path: results/v49_cyclin_header_probe_20261011/
+          if-no-files-found: error
+          retention-days: 30
