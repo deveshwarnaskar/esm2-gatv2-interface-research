@@ -1,0 +1,75 @@
+name: V49 cyclin Mendeley v3 construct probe
+
+on:
+  push:
+    branches: [research/v49-cyclin-outcome-blind-gpt56-20261011]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: List public Mendeley v3 files
+        run: |
+          set -euo pipefail
+          mkdir -p results/v49_cyclin_mendeley_v3_probe_20261011
+          curl -L --fail --retry 3 \
+            'https://api.data.mendeley.com/datasets/bs54ny7ns2/files?version=3&$limit=100' \
+            -o /tmp/files.json
+          python - <<'PY' | tee results/v49_cyclin_mendeley_v3_probe_20261011/file_list.txt
+          import json
+          d=json.load(open('/tmp/files.json'))
+          for x in d:
+              print(json.dumps({'id':x.get('id'),'filename':x.get('filename'),'description':x.get('description'),'size':x.get('size'),'sha256':(x.get('content_details') or {}).get('sha256_hash')},sort_keys=True))
+          PY
+      - name: Download and inspect plasmid table strings only
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, urllib.request, pathlib
+          d=json.load(open('/tmp/files.json'))
+          hits=[x for x in d if 'plasmid' in ((x.get('filename') or '')+' '+(x.get('description') or '')).lower() or 'table 6' in ((x.get('filename') or '')+' '+(x.get('description') or '')).lower()]
+          pathlib.Path('/tmp/hits.json').write_text(json.dumps(hits,indent=2))
+          print('matching_files',len(hits))
+          for x in hits: print(x.get('id'),x.get('filename'),x.get('description'))
+          if not hits: raise SystemExit(0)
+          x=hits[0]
+          url=(x.get('content_details') or {}).get('download_url')
+          if not url:
+              url=f"https://api.data.mendeley.com/datasets/bs54ny7ns2/files/{x['id']}/file_downloaded?version=3"
+          urllib.request.urlretrieve(url,'/tmp/plasmids')
+          PY
+          if [ -f /tmp/plasmids ]; then
+            file /tmp/plasmids | tee results/v49_cyclin_mendeley_v3_probe_20261011/file_type.txt
+            sha256sum /tmp/plasmids | tee results/v49_cyclin_mendeley_v3_probe_20261011/plasmid_sha256.txt
+            python - <<'PY' | tee results/v49_cyclin_mendeley_v3_probe_20261011/construct_strings.txt
+          import json, re, pathlib, zipfile
+          p=pathlib.Path('/tmp/plasmids')
+          def emit(text):
+              for i,line in enumerate(text.splitlines(),1):
+                  if re.search(r'cyclin|CCN[ABDEF]|D1|D2|D3|E1|E2|A1|A2|B1|B2|B3|Cln2|trunc',line,re.I):
+                      print(f'{i}: {line[:1000]}')
+          if zipfile.is_zipfile(p):
+              import xml.etree.ElementTree as ET
+              with zipfile.ZipFile(p) as z:
+                  names=z.namelist()
+                  print('ZIP_ENTRIES',json.dumps(names))
+                  for n in names:
+                      if n.endswith('.xml'):
+                          try: emit(z.read(n).decode('utf-8','ignore'))
+                          except: pass
+          else:
+              emit(p.read_text(errors='ignore'))
+          PY
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v49-cyclin-mendeley-v3-construct-probe
+          path: results/v49_cyclin_mendeley_v3_probe_20261011/
+          if-no-files-found: error
+          retention-days: 30

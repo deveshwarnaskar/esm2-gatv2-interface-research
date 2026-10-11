@@ -1,0 +1,60 @@
+name: V49 cyclin construct metadata probe
+
+on:
+  push:
+    branches:
+      - research/v49-cyclin-outcome-blind-gpt56-20261011
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install openpyxl
+      - name: Download Supplementary Data 6 plasmid table
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v49_cyclin
+          curl -L --fail --retry 3 'https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-025-62765-z/MediaObjects/41467_2025_62765_MOESM8_ESM.xlsx' -o /tmp/v49_cyclin/data6.xlsx
+          sha256sum /tmp/v49_cyclin/data6.xlsx
+      - name: Emit string metadata only
+        run: |
+          mkdir -p results/v49_cyclin_construct_probe_20261011
+          python - <<'PY' | tee results/v49_cyclin_construct_probe_20261011/probe.txt
+          import hashlib, openpyxl, re, json
+          p='/tmp/v49_cyclin/data6.xlsx'
+          h=hashlib.sha256(open(p,'rb').read()).hexdigest()
+          wb=openpyxl.load_workbook(p,read_only=True,data_only=True)
+          print('sha256',h)
+          print('sheets',wb.sheetnames)
+          for ws in wb.worksheets:
+              print('SHEET',ws.title,ws.max_row,ws.max_column)
+              # Only string-valued cells are emitted; numeric fields are redacted.
+              for r in range(1,min(ws.max_row,400)+1):
+                  vals=[]
+                  hit=False
+                  for c in range(1,min(ws.max_column,30)+1):
+                      v=ws.cell(r,c).value
+                      if isinstance(v,str):
+                          s=v[:300]
+                          vals.append(s)
+                          if re.search(r'cyclin|CCN[ABDEF]|D1|D2|D3|E1|E2|A1|A2|B1|B2|B3',s,re.I): hit=True
+                      elif v is None: vals.append(None)
+                      else: vals.append('<NUM>')
+                  if r<=12 or hit:
+                      print(json.dumps({'row':r,'cells':vals},ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v49-cyclin-construct-probe
+          path: results/v49_cyclin_construct_probe_20261011/
+          if-no-files-found: error
+          retention-days: 30
