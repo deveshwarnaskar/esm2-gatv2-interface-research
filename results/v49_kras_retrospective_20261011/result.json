@@ -1,0 +1,181 @@
+{
+  "aggregate": {
+    "ACST_macro_spearman": 0.7301910344079019,
+    "RA_SACT_macro_spearman": 0.7301910344079019,
+    "RA_SACT_minus_ACST": 0.0,
+    "RA_beats_ACST_targets": 0,
+    "RA_exact_ACST_on_all_fallback_folds": true,
+    "always_SACT_macro_spearman": 0.7319669788827858,
+    "always_SACT_minus_ACST": 0.0017759444748839577,
+    "gate_eligible_folds": 0,
+    "sequence_selected_folds": 0
+  },
+  "bootstrap": {
+    "RA_SACT": {
+      "ci95": [0.5546637648397983, 0.8667540637816953],
+      "mean": 0.7301910344079019,
+      "repeats": 20000,
+      "seed": 20261010,
+      "unit": "held_out_partner"
+    },
+    "RA_SACT_minus_ACST": {
+      "ci95": [0.0, 0.0],
+      "mean": 0.0,
+      "repeats": 20000,
+      "seed": 20261010,
+      "unit": "held_out_partner"
+    },
+    "always_SACT_minus_ACST": {
+      "ci95": [-0.011479049932263988, 0.013473920497223272],
+      "mean": 0.0017759444748839577,
+      "repeats": 20000,
+      "seed": 20261010,
+      "unit": "held_out_partner"
+    }
+  },
+  "candidate": "V49 RA-SACT",
+  "folds": {
+    "DARPin K27": {
+      "ACST_spearman": 0.3369451263542599,
+      "RA_SACT_spearman": 0.3369451263542599,
+      "RA_equals_ACST": true,
+      "SACT_spearman": 0.3369451263542599,
+      "acst_choice": {"kind": "SOFTMAX", "parameter": 10.0},
+      "acst_inner_best": 0.8262856247777972,
+      "gate": {"eligible": false, "p_one_sided": 0.7768446310737852, "permutations": 5000, "rho": -0.23636363636363636},
+      "held_out_index": 4,
+      "n_calibration": 19,
+      "n_evaluation": 333,
+      "sact_choice": {"beta": 0.0, "tau": 0.1},
+      "sact_inner_best": 0.8262856247777972,
+      "selected_family": "ACST"
+    },
+    "DARPin K55": {
+      "ACST_spearman": 0.8024069087484426,
+      "RA_SACT_spearman": 0.8024069087484426,
+      "RA_equals_ACST": true,
+      "SACT_spearman": 0.8154995772050818,
+      "acst_choice": {"kind": "KNN", "parameter": 2.0},
+      "acst_inner_best": 0.7339143269956343,
+      "gate": {"eligible": false, "p_one_sided": 0.9488102379524095, "permutations": 5000, "rho": -0.480245379507251},
+      "held_out_index": 5,
+      "n_calibration": 19,
+      "n_evaluation": 333,
+      "sact_choice": {"beta": 0.0, "tau": 0.1},
+      "sact_inner_best": 0.7325646330263602,
+      "selected_family": "ACST"
+    },
+    "PIK3CG": {
+      "ACST_spearman": 0.7927255225790685,
+      "RA_SACT_spearman": 0.7927255225790685,
+      "RA_equals_ACST": true,
+      "SACT_spearman": 0.7981922836190205,
+      "acst_choice": {"kind": "FULL_RIDGE", "parameter": 1.0},
+      "acst_inner_best": 0.7434119062428708,
+      "gate": {"eligible": false, "p_one_sided": 0.7828434313137372, "permutations": 5000, "rho": -0.43161293601284584},
+      "held_out_index": 1,
+      "n_calibration": 19,
+      "n_evaluation": 333,
+      "sact_choice": {"beta": 0.0, "tau": 0.1},
+      "sact_inner_best": 0.7224123553609161,
+      "selected_family": "ACST"
+    },
+    "RAF1": {
+      "ACST_spearman": 0.8842763837352973,
+      "RA_SACT_spearman": 0.8842763837352973,
+      "RA_equals_ACST": true,
+      "SACT_spearman": 0.8816284721342077,
+      "acst_choice": {"kind": "FULL_RIDGE", "parameter": 0.01},
+      "acst_inner_best": 0.7014946336568153,
+      "gate": {"eligible": false, "p_one_sided": 0.9684063187362527, "permutations": 5000, "rho": -0.41818181818181815},
+      "held_out_index": 0,
+      "n_calibration": 19,
+      "n_evaluation": 333,
+      "sact_choice": {"beta": 0.0, "tau": 1.0},
+      "sact_inner_best": 0.6850706922202485,
+      "selected_family": "ACST"
+    },
+    "RALGDS": {
+      "ACST_spearman": 0.9343283475380727,
+      "RA_SACT_spearman": 0.9343283475380727,
+      "RA_equals_ACST": true,
+      "SACT_spearman": 0.9060664083750442,
+      "acst_choice": {"kind": "FULL_RIDGE", "parameter": 10.0},
+      "acst_inner_best": 0.6863286777145806,
+      "gate": {"eligible": false, "p_one_sided": 0.8168366326734653, "permutations": 5000, "rho": -0.34545454545454546},
+      "held_out_index": 2,
+      "n_calibration": 19,
+      "n_evaluation": 333,
+      "sact_choice": {"beta": 0.0, "tau": 10.0},
+      "sact_inner_best": 0.6645366382181906,
+      "selected_family": "ACST"
+    },
+    "SOS1": {
+      "ACST_spearman": 0.6304639174922704,
+      "RA_SACT_spearman": 0.6304639174922704,
+      "RA_equals_ACST": true,
+      "SACT_spearman": 0.653470005609101,
+      "acst_choice": {"kind": "FULL_RIDGE", "parameter": 0.1},
+      "acst_inner_best": 0.7752713394441985,
+      "gate": {"eligible": false, "p_one_sided": 0.8116376724655069, "permutations": 5000, "rho": -0.4498501023232478},
+      "held_out_index": 3,
+      "n_calibration": 19,
+      "n_evaluation": 333,
+      "sact_choice": {"beta": 0.0, "tau": 0.1},
+      "sact_inner_best": 0.758055949319206,
+      "selected_family": "ACST"
+    }
+  },
+  "integrity": {
+    "pair_exact_equal_counts": {
+      "DARPin K27__DARPin K55": 0,
+      "PIK3CG__DARPin K27": 0,
+      "PIK3CG__DARPin K55": 0,
+      "PIK3CG__RALGDS": 0,
+      "PIK3CG__SOS1": 0,
+      "RAF1__DARPin K27": 0,
+      "RAF1__DARPin K55": 0,
+      "RAF1__PIK3CG": 0,
+      "RAF1__RALGDS": 0,
+      "RAF1__SOS1": 0,
+      "RALGDS__DARPin K27": 0,
+      "RALGDS__DARPin K55": 0,
+      "RALGDS__SOS1": 0,
+      "SOS1__DARPin K27": 0,
+      "SOS1__DARPin K55": 0
+    },
+    "protected_holdout_sealed": true,
+    "zero_calibration_evaluation_overlap": true
+  },
+  "interpretation_constraint": "Preserve as retrospective evidence only; KRAS was present in project history before V49 and this result cannot certify pristine independent validation.",
+  "novelty_claim": "NONE",
+  "partner_sequence_distance_matrix": [
+    [0.0, 0.9222797927461139, 0.8160919540229885, 0.8794178794178794, 0.7865168539325843, 0.7754010695187166],
+    [0.9222797927461139, 0.0, 0.917098445595855, 0.7813471502590673, 0.8673575129533678, 0.861139896373057],
+    [0.8160919540229885, 0.917098445595855, 0.0, 0.8669438669438669, 0.7865168539325843, 0.7914438502673797],
+    [0.8794178794178794, 0.7813471502590673, 0.8669438669438669, 0.0, 0.8108108108108109, 0.8004158004158004],
+    [0.7865168539325843, 0.8673575129533678, 0.7865168539325843, 0.8108108108108109, 0.0, 0.13903743315508021],
+    [0.7754010695187166, 0.861139896373057, 0.7914438502673797, 0.8004158004158004, 0.13903743315508021, 0.0]
+  ],
+  "partner_sequence_provenance": {
+    "DARPin K27": {"length": 178, "pdb": "5O2S", "polymer_entity": "2", "sha256": "f12877a9fd7c6acd40ac89dadbfbec8cd05f9e6bda8b762899ea4088223e8155"},
+    "DARPin K55": {"length": 187, "pdb": "5MLA", "polymer_entity": "2", "sha256": "8f8dec3702202d323cdac175628c24a5f1ffd632908ae33c3ffa83f505be7a10"},
+    "PIK3CG": {"length": 965, "pdb": "1HE8", "polymer_entity": "1", "sha256": "0531176d2fb2efcdc737c13deb3498621e6ef46c3f8c7e328b4c9e79bc097dfc"},
+    "RAF1": {"length": 80, "pdb": "6VJJ", "polymer_entity": "2", "sha256": "c93b820f49e8489733f5d21657d9b03e041f9a82ef8af8979aea41629ce5ca08"},
+    "RALGDS": {"length": 87, "pdb": "1LFD", "polymer_entity": "1", "sha256": "6d3621cc991b37374b82344b5340824c0b8246dbe39ea4b22373f5a38371576f"},
+    "SOS1": {"length": 481, "pdb": "1NVW", "polymer_entity": "2", "sha256": "f5a748db5a3a907d860625cf4dcc5ae81a8f0477da4410881001ce7ec1a82e62"}
+  },
+  "posthoc_tuning": false,
+  "protected_holdout_opened": false,
+  "schema_version": 1,
+  "scientific_status": "retrospective_third_family_stress_test_not_pristine_external_validation",
+  "source": {
+    "calibration_per_partner": 19,
+    "evaluation_per_partner": 333,
+    "filter": "ddG_conf == 1; WT excluded",
+    "n_common_high_confidence_mutations": 352,
+    "partners": ["RAF1", "PIK3CG", "RALGDS", "SOS1", "DARPin K27", "DARPin K55"],
+    "table5_sha256": "a517f2493f5edf5a70e2f6cfd948461f17a7bf8f1c0d495768a405bcdd5374df"
+  },
+  "status": "V49_KRAS_RETROSPECTIVE_COMPLETE"
+}
