@@ -1,0 +1,314 @@
+{
+  "checks": {
+    "JUN_RA_reproduces_frozen_V49": true,
+    "JUN_always_sact_reproduces_V36": true,
+    "JUN_consensus_reproduces_reference": true,
+    "JUN_experimental_reproduces_frozen_ACST": true,
+    "SH3_RA_reproduces_frozen_V49": true,
+    "SH3_always_sact_reproduces_V37": true,
+    "SH3_consensus_reproduces_reference": true,
+    "SH3_experimental_reproduces_simple": true,
+    "distance_removal_aliases_exact": true,
+    "protected_holdout_sealed": true
+  },
+  "jun_macro": {
+    "ALWAYS_SACT": {
+      "centered_rmse": 0.1517064581488345,
+      "spearman": 0.6309003078546662,
+      "top10_overlap": 0.2942307692307692
+    },
+    "CALIBRATION_ONLY": {
+      "centered_rmse": 0.15601386426029923,
+      "spearman": 0.61280666862406,
+      "top10_overlap": 0.21346153846153842
+    },
+    "CONSENSUS": {
+      "centered_rmse": 0.1869313268789026,
+      "spearman": 0.6127009801504468,
+      "top10_overlap": 0.2096153846153846
+    },
+    "EXPERIMENTAL_ONLY": {
+      "centered_rmse": 0.17993407611892864,
+      "spearman": 0.6152611201673314,
+      "top10_overlap": 0.21346153846153848
+    },
+    "RA_SACT": {
+      "centered_rmse": 0.1517064581488345,
+      "spearman": 0.6309003078546662,
+      "top10_overlap": 0.2942307692307692
+    },
+    "REGIME_GATE_REMOVED": {
+      "centered_rmse": 0.1517064581488345,
+      "spearman": 0.6309003078546662,
+      "top10_overlap": 0.2942307692307692
+    },
+    "SEQUENCE_ONLY": {
+      "centered_rmse": 0.16308857655268405,
+      "spearman": 0.6285874740086973,
+      "top10_overlap": 0.2865384615384615
+    }
+  },
+  "jun_vs_experimental_only": {
+    "ALWAYS_SACT": {
+      "bootstrap": {
+        "ci95": [
+          0.008127862951971208,
+          0.02395283411347964
+        ],
+        "mean": 0.015639187687334796,
+        "repeats": 20000,
+        "seed": 20261010
+      },
+      "losses": 18,
+      "mean_delta_spearman": 0.015639187687334796,
+      "ties": 0,
+      "wins": 34
+    },
+    "CALIBRATION_ONLY": {
+      "bootstrap": {
+        "ci95": [
+          -0.008188181175101044,
+          0.003898442934882482
+        ],
+        "mean": -0.0024544515432714667,
+        "repeats": 20000,
+        "seed": 20261010
+      },
+      "losses": 32,
+      "mean_delta_spearman": -0.0024544515432714667,
+      "ties": 0,
+      "wins": 20
+    },
+    "CONSENSUS": {
+      "bootstrap": {
+        "ci95": [
+          -0.006263437963926323,
+          0.0010500390108291065
+        ],
+        "mean": -0.00256014001688457,
+        "repeats": 20000,
+        "seed": 20261010
+      },
+      "losses": 29,
+      "mean_delta_spearman": -0.00256014001688457,
+      "ties": 0,
+      "wins": 23
+    },
+    "EXPERIMENTAL_ONLY": {
+      "bootstrap": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "repeats": 20000,
+        "seed": 20261010
+      },
+      "losses": 0,
+      "mean_delta_spearman": 0.0,
+      "ties": 52,
+      "wins": 0
+    },
+    "RA_SACT": {
+      "bootstrap": {
+        "ci95": [
+          0.008127862951971208,
+          0.02395283411347964
+        ],
+        "mean": 0.015639187687334796,
+        "repeats": 20000,
+        "seed": 20261010
+      },
+      "losses": 18,
+      "mean_delta_spearman": 0.015639187687334796,
+      "ties": 0,
+      "wins": 34
+    },
+    "REGIME_GATE_REMOVED": {
+      "bootstrap": {
+        "ci95": [
+          0.008127862951971208,
+          0.02395283411347964
+        ],
+        "mean": 0.015639187687334796,
+        "repeats": 20000,
+        "seed": 20261010
+      },
+      "losses": 18,
+      "mean_delta_spearman": 0.015639187687334796,
+      "ties": 0,
+      "wins": 34
+    },
+    "SEQUENCE_ONLY": {
+      "bootstrap": {
+        "ci95": [
+          0.00469578245966619,
+          0.02222476029829309
+        ],
+        "mean": 0.013326353841365914,
+        "repeats": 20000,
+        "seed": 20261010
+      },
+      "losses": 18,
+      "mean_delta_spearman": 0.013326353841365914,
+      "ties": 0,
+      "wins": 34
+    }
+  },
+  "posthoc_tuning": false,
+  "protected_holdout_opened": false,
+  "schema_version": 1,
+  "sh3_macro": {
+    "ALWAYS_SACT": {
+      "spearman": 0.7587466261808368,
+      "top1": 0.4831730769230769,
+      "top3": 0.7548076923076923
+    },
+    "CALIBRATION_ONLY": {
+      "spearman": 0.7599612010796221,
+      "top1": 0.4831730769230769,
+      "top3": 0.7524038461538461
+    },
+    "CONSENSUS": {
+      "spearman": 0.7576501349527665,
+      "top1": 0.47596153846153844,
+      "top3": 0.7451923076923077
+    },
+    "EXPERIMENTAL_ONLY": {
+      "spearman": 0.7661099865047234,
+      "top1": 0.5144230769230769,
+      "top3": 0.7644230769230769
+    },
+    "RA_SACT": {
+      "spearman": 0.7661099865047234,
+      "top1": 0.5144230769230769,
+      "top3": 0.7644230769230769
+    },
+    "REGIME_GATE_REMOVED": {
+      "spearman": 0.7648954116059379,
+      "top1": 0.5144230769230769,
+      "top3": 0.7668269230769231
+    },
+    "SEQUENCE_ONLY": {
+      "spearman": 0.7562879554655871,
+      "top1": 0.46153846153846156,
+      "top3": 0.7475961538461539
+    }
+  },
+  "sh3_vs_experimental_only": {
+    "ALWAYS_SACT": {
+      "bootstrap": {
+        "ci95": [
+          -0.011677631578947373,
+          -0.0031207827260458904
+        ],
+        "mean": -0.007363360323886648,
+        "repeats": 20000,
+        "seed": 20261010
+      },
+      "mean_delta_spearman": -0.007363360323886647,
+      "target_losses": 5,
+      "target_ties": 0,
+      "target_wins": 3
+    },
+    "CALIBRATION_ONLY": {
+      "bootstrap": {
+        "ci95": [
+          -0.010096259278002706,
+          -0.002205634278002703
+        ],
+        "mean": -0.006148785425101218,
+        "repeats": 20000,
+        "seed": 20261010
+      },
+      "mean_delta_spearman": -0.006148785425101218,
+      "target_losses": 3,
+      "target_ties": 4,
+      "target_wins": 1
+    },
+    "CONSENSUS": {
+      "bootstrap": {
+        "ci95": [
+          -0.01672602479757085,
+          -9.267459514171767e-05
+        ],
+        "mean": -0.008459851551956816,
+        "repeats": 20000,
+        "seed": 20261010
+      },
+      "mean_delta_spearman": -0.008459851551956816,
+      "target_losses": 6,
+      "target_ties": 0,
+      "target_wins": 2
+    },
+    "EXPERIMENTAL_ONLY": {
+      "bootstrap": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "repeats": 20000,
+        "seed": 20261010
+      },
+      "mean_delta_spearman": 0.0,
+      "target_losses": 0,
+      "target_ties": 8,
+      "target_wins": 0
+    },
+    "RA_SACT": {
+      "bootstrap": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "repeats": 20000,
+        "seed": 20261010
+      },
+      "mean_delta_spearman": 0.0,
+      "target_losses": 0,
+      "target_ties": 8,
+      "target_wins": 0
+    },
+    "REGIME_GATE_REMOVED": {
+      "bootstrap": {
+        "ci95": [
+          -0.002842442645074227,
+          0.00032051282051281704
+        ],
+        "mean": -0.0012145748987854293,
+        "repeats": 20000,
+        "seed": 20261010
+      },
+      "mean_delta_spearman": -0.0012145748987854288,
+      "target_losses": 2,
+      "target_ties": 4,
+      "target_wins": 2
+    },
+    "SEQUENCE_ONLY": {
+      "bootstrap": {
+        "ci95": [
+          -0.018265118927125505,
+          -0.0011470985155195676
+        ],
+        "mean": -0.0098220310391363,
+        "repeats": 20000,
+        "seed": 20261010
+      },
+      "mean_delta_spearman": -0.009822031039136302,
+      "target_losses": 6,
+      "target_ties": 0,
+      "target_wins": 2
+    }
+  },
+  "source": {
+    "branch": "research/v49-publication-audit-sol2-20261011",
+    "head_sha": "763b054445b0ab2637a3a510a2aeadb9fe2642f3",
+    "repair_commit": "a7025a5b0401677056015c3577dbb3599403ef8e",
+    "workflow_artifact_id": 11691724459,
+    "workflow_artifact_sha256": "6110eebb979dafb583b44858229d29ab12902eedf8aeb48edde4612c54fbfb17",
+    "workflow_run_id": 38112886403
+  },
+  "status": "V49_FROZEN_MECHANISM_ABLATION_COMPLETE"
+}
