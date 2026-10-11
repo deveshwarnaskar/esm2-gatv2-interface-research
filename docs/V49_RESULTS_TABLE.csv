@@ -1,0 +1,15 @@
+system,arm,macro_spearman,reference_arm,delta_vs_reference,ci95_low,ci95_high,wins,losses,gate_status,notes
+JUN_bZIP,RA-SACT,0.6309003079,ACST,0.0156391877,0.0081278630,0.0239528341,34,18,eligible_6_of_6,sequence-aware expert selected 6/6
+JUN_bZIP,Always-on_SACT,0.6309003079,ACST,0.0156391877,0.0081278630,0.0239528341,,,not_applicable,same frozen outer predictions as RA-SACT in JUN
+JUN_bZIP,Gate_removed,0.6309003079,ACST,0.0156391877,,,,,not_applicable,gate behaviorally inactive because all folds select SACT
+JUN_bZIP,Sequence_only,0.6285874740,ACST,0.0133263538,0.0046957825,0.0222247603,34,18,not_applicable,most JUN gain associated with sequence channel
+JUN_bZIP,ACST,0.6152611202,ACST,0.0,,,,,not_applicable,matched experimental-only reference
+JUN_bZIP,Calibration_only,0.6128066686,ACST,-0.0024544515,-0.0081881812,0.0038984429,,,not_applicable,no significant improvement over ACST
+JUN_bZIP,Consensus,0.6127009802,ACST,,,,,,not_applicable,reference consensus arm
+MYO3_SH3,RA-SACT,0.7661099865,SIMPLE_SELECTOR,0.0,,,,,ineligible_4_of_4,exact fallback equality
+MYO3_SH3,SIMPLE_SELECTOR,0.7661099865,SIMPLE_SELECTOR,0.0,,,,,not_applicable,matched experimental-only reference
+MYO3_SH3,Gate_removed,0.7648954116,SIMPLE_SELECTOR,-0.0012145749,-0.0028424426,0.0003205128,,,not_applicable,CI crosses zero
+MYO3_SH3,Calibration_only,0.7599612011,SIMPLE_SELECTOR,,,,,,not_applicable,diagnostic ablation
+MYO3_SH3,Always-on_SACT,0.7587466262,SIMPLE_SELECTOR,-0.0073633603,-0.0116776316,-0.0031207827,3,5,not_applicable,significant negative transfer
+MYO3_SH3,Consensus,0.7576501350,SIMPLE_SELECTOR,,,,,,not_applicable,reference consensus arm
+MYO3_SH3,Sequence_only,0.7562879555,SIMPLE_SELECTOR,-0.0098220310,-0.0182651189,-0.0011470985,2,6,not_applicable,significant negative transfer
