@@ -1,7 +1,7 @@
 # V49 RA-SACT — final validated development architecture
 
 **Name:** Regime-Adaptive Sequence-Calibrated Transfer (RA-SACT)  
-**Status:** frozen V49 development architecture; V49 R1 PASS; prospectively confirmed protective fallback on Rockefeller C144.  
+**Status:** frozen V49 development architecture; V49 R1 PASS; prospectively confirmed protective fallback on Rockefeller C144; historical SACT implementation discrepancy disclosed and audited.  
 **Architecture search status:** STOP. No V50 is justified by current evidence.  
 **Protected original PINDER holdout:** SEALED.
 
@@ -31,7 +31,7 @@ The source contexts are compared with the target using only the sparse calibrati
 
 For centered calibration MSE:
 
-`d_cal(t,s) = mean_{m in A} ((y_t(m)-mean(y_t[A])) - (y_s(m)-mean(y_s[A])))^2`.
+`d_cal_centered(t,s) = mean_{m in A} ((y_t(m)-mean(y_t[A])) - (y_s(m)-mean(y_s[A])))^2`.
 
 The frozen ACST/SIMPLE_SELECTOR candidate family contains:
 
@@ -51,24 +51,38 @@ For context sequences `q_i` and `q_j`, use normalized unit-cost Levenshtein dist
 
 `d_seq(i,j) = Lev(q_i,q_j) / max(|q_i|, |q_j|)`.
 
-For one SACT candidate `(tau,beta)`, source weights for target `t` are
+### 4.1 Preregistered/canonical V49 formula
 
-`log w_s = -d_cal(t,s)/tau - beta*d_seq(t,s)`
+The V49 freeze describes one SACT candidate `(tau,beta)` as
 
-followed by a numerically stable softmax over sources.
+`log w_s = -d_cal_centered(t,s)/tau - beta*d_seq(t,s)`
 
-The target landscape prediction is
+followed by a numerically stable softmax over sources, with
 
 `y_hat_t = sum_s w_s y_s`.
 
-Frozen grid:
+The preregistered grid is:
 
 - `tau in {0.1, 1, 10, 100}`
-- `beta in {0, 0.5, 1, 2, 4, 8, 16}`
+- `beta in {0, 0.5, 1, 2, 4, 8, 16}`.
 
-As for ACST, candidate selection is leave-one-training-context-out and outer-training-only.
+`beta > 0` means the partner-sequence prior is actively influencing source weights. `beta = 0` removes the sequence term.
 
-`beta > 0` means the partner-sequence prior is actively influencing source weights. `beta = 0` collapses this part to calibration-only soft source weighting.
+### 4.2 Historical executable fidelity note
+
+The historical development scripts are **not byte-equivalent to that single prose formula in every system**. This was discovered after the V49 result and is preserved transparently rather than repaired post hoc.
+
+- **JUN/bZIP historical V36/V49 execution:** uses an uncentered/raw support MSE,
+  `d_cal_raw(t,s) = mean_{m in A}(y_t(m)-y_s(m))^2`,
+  with `log w_s = -d_cal_raw/tau - beta*d_seq`.
+- **MYO3 SH3 historical V37 execution:** uses the centered V26 calibration MSE but treats the first grid coordinate as a multiplier `kappa`,
+  `log w_s = -kappa*d_cal_centered - beta*d_seq`.
+- **Prospective Rockefeller execution:** uses the centered calibration MSE and the preregistered divisor form,
+  `log w_s = -d_cal_centered/tau - beta*d_seq`.
+
+A post-hoc protocol-fidelity audit evaluated the literal centered/divisor JUN formula while holding all folds, grids, gates, tie rules and metrics fixed. It changed every JUN target prediction but **all four frozen JUN R1 decision checks still passed**. Historical development numbers therefore remain reported as executed, while the literal-freeze result is reported as a sensitivity audit rather than substituted after outcome access.
+
+For SH3, the SACT parameterization mismatch cannot change final V49 predictions because the source-only gate is ineligible in all four folds and V49 returns the experimental-only predictor exactly.
 
 ## 5. Training-only regime gate
 
@@ -107,7 +121,7 @@ This equality is required, not approximate blending.
 Run training-only inner model selection over the union of:
 
 - the matched ACST candidate family; and
-- the full frozen SACT `(tau,beta)` grid.
+- the frozen system-specific SACT candidate implementation/grid used by that evaluation.
 
 Use SACT only if its best inner score is **strictly greater** than the best ACST inner score. Exact ties resolve to ACST.
 
@@ -115,6 +129,8 @@ Therefore sequence information needs to pass two barriers:
 
 1. source-only statistical eligibility;
 2. training-only predictive usefulness relative to ACST.
+
+For any new prospective implementation, the paper-facing canonical SACT definition is the centered/divisor formula in Section 4.1 unless a new protocol explicitly freezes something else before outcome access.
 
 ## 7. Pseudocode
 
@@ -136,7 +152,7 @@ ACST <- choose experimental-only candidate by
 IF NOT (rho > 0 AND p < 0.05):
     return ACST prediction
 
-SACT <- choose (tau,beta) by
+SACT <- choose the preregistered/frozen SACT candidates by
         leave-one-source-context-out inner Spearman
 
 IF inner_score(SACT) > inner_score(ACST):
@@ -144,6 +160,8 @@ IF inner_score(SACT) > inner_score(ACST):
 ELSE:
     return ACST prediction
 ```
+
+Historical development reproductions must use their archived system-specific executable definitions described in Section 4.2 rather than silently substituting the canonical prose formula.
 
 ## 8. Architecture diagram
 
@@ -177,7 +195,7 @@ Per outer training set it selects:
 
 - whether the sequence channel is statistically eligible;
 - the best ACST candidate;
-- if eligible, the best SACT `(tau,beta)` candidate;
+- if eligible, the best frozen SACT candidate;
 - final expert family under the conservative union rule.
 
 The only target-specific information used at inference is the preregistered sparse calibration panel plus target partner sequence when SACT is permitted.
@@ -188,14 +206,28 @@ This makes V49 computationally light, auditable, and directly tied to the experi
 
 ### JUN/bZIP — sequence-helpful regime
 
+Historical executed V49 evidence:
+
 - 52 partner contexts; 294 complete mutation features.
 - 12 calibration mutations; 282 disjoint evaluation mutations.
 - gate eligible: `6/6` folds.
 - sequence-aware expert selected: `6/6` folds.
-- RA-SACT Spearman: `0.6309003078546662`.
+- historical executable RA-SACT Spearman: `0.6309003078546662`.
 - ACST Spearman: `0.6152611201673314`.
 - paired improvement 95% CI: `[0.008127862951971208, 0.02395283411347964]`.
 - RA-SACT wins: `34/52` held-out partner identities.
+
+Literal freeze-wording sensitivity audit, using centered V25 calibration MSE with the same frozen gate/grid/selection rules:
+
+- RA-SACT Spearman: `0.629514616248405`.
+- mean improvement over ACST: `+0.014253496081073654`.
+- paired 95% CI: `[0.005548240317925561, 0.023189010553510737]`.
+- wins: `36/52`.
+- gate eligible and sequence expert selected: `6/6` folds.
+- all four frozen JUN R1 checks: **PASS**.
+- byte-identical predictions relative to historical executable: `0/52`.
+
+Thus the implementation discrepancy is real, but the JUN pass/fail conclusion is robust to the literal preregistered centered formulation.
 
 ### MYO3 SH3 — sequence-harmful regime
 
@@ -205,6 +237,7 @@ This makes V49 computationally light, auditable, and directly tied to the experi
 - RA-SACT exactly equals V26 SIMPLE_SELECTOR.
 - Spearman: `0.7661099865047234`.
 - historical always-on V37 SACT: approximately `0.758747`, i.e. worse than the simple calibrated selector.
+- V37's first SACT coordinate is a calibration multiplier rather than the divisor form written generically in the V49 freeze; because the gate is ineligible in all folds, this does not alter final V49 SH3 predictions.
 
 ### Rockefeller SARS-CoV-2 RBD antibody escape — prospective external context
 
@@ -217,9 +250,24 @@ This makes V49 computationally light, auditable, and directly tied to the experi
 - RA-SACT Spearman: `0.41087443383105116`.
 - RBD-position block bootstrap 95% CI: `[0.33157029755668427, 0.48830304759308873]`.
 - RA-SACT equals ACST exactly because the gate rejected sequence transfer.
+- prospective scorer uses the centered/divisor SACT definition but SACT was not selected.
 - no post-score tuning.
 
-## 11. What the architecture proves and does not prove
+## 11. Reproducibility evidence for the implementation audit
+
+Canonical successful JUN consistency audit:
+
+- Actions run `38138146294`;
+- job `114466197681`;
+- artifact `v49-jun-centering-consistency-audit`;
+- artifact ID `11702212245`;
+- artifact SHA-256 `4f90dc7902038717ef340100b9e46819efbf62551706c02b0ab84472450d6c25`;
+- committed summary `results/v49_jun_centering_consistency_20261011/summary.json`;
+- interpretation `docs/V49_PREREG_IMPLEMENTATION_CONSISTENCY_AUDIT_20261011.md`.
+
+The historical freeze and historical scorers were not rewritten.
+
+## 12. What the architecture proves and does not prove
 
 The current evidence supports this statement:
 
@@ -230,10 +278,11 @@ It does **not** prove:
 - that sequence transfer is universally superior;
 - that V49 beats ACST on every external system;
 - that V49 contains a newly invented mathematical primitive;
+- that one byte-identical SACT parameterization was used across all historical development systems;
 - that GATv2, ESM-2 or RFdiffusion are validated components of this final path;
 - worldwide novelty.
 
-## 12. Final paper-facing name and claim
+## 13. Final paper-facing name and claim
 
 Use **RA-SACT: Regime-Adaptive Sequence-Calibrated Transfer for Low-Shot Partner-Specific Mutation-Landscape Completion**.
 
@@ -241,4 +290,4 @@ Recommended one-sentence method claim:
 
 > RA-SACT uses complete mutation landscapes from related interaction contexts and a small calibration panel from an unseen context, while a training-only reliability gate admits partner-sequence-informed transfer only when source data support that relationship and otherwise returns the matched experimental-only calibrated-transfer predictor exactly.
 
-The novelty claim should be restricted to the full access regime + conservative reliability policy + controlled cross-regime evidence, subject to the separate exact-mechanism literature audit.
+The novelty claim should be restricted to the full access regime + conservative reliability policy + controlled cross-regime evidence, subject to the separate exact-mechanism literature audit. Historical implementation discrepancies must remain disclosed as reproducibility limitations rather than silently normalized after outcome access.
