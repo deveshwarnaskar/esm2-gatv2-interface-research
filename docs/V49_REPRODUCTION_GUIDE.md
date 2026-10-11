@@ -1,6 +1,6 @@
 # V49 RA-SACT reproduction guide
 
-This guide reproduces the frozen V49 development result, frozen mechanism ablation, and completed non-sensitive cyclin/SCAPER independent confirmation. It does not authorize architecture retuning or opening the protected original final holdout.
+This guide reproduces the frozen V49 development result, frozen mechanism ablation, completed non-sensitive cyclin/SCAPER independent confirmation, and the standalone reference-module regression. It does not authorize architecture retuning or opening the protected original final holdout.
 
 ## Canonical V49 development result
 
@@ -22,6 +22,18 @@ Expected development values:
 - SH3 RA-SACT = SIMPLE_SELECTOR = `0.7661099865047234`
 - SH3 gate eligible `0/4`
 - historical V37 expected/reproduced `0.7587466261808367 / 0.7587466261808368`
+
+## Frozen operator semantics
+
+The paper-facing implementation description must preserve the exact code that generated the frozen scores:
+
+- **ACST source matching** uses centered calibration MSE;
+- **SACT source weighting** uses raw/uncentered calibration MSE;
+- SACT then combines the raw calibration term with normalized Levenshtein partner-sequence distance;
+- gate-ineligible cases return ACST exactly;
+- exact ACST-vs-SACT inner-score ties return ACST.
+
+The distinction between centered ACST and raw SACT calibration distances is historical frozen behavior, not a new post-result choice. Changing it would define a new method version and is not a V49 reproduction.
 
 ## Frozen mechanism ablation
 
@@ -84,6 +96,31 @@ Committed summary:
 
 `results/v49_cyclin_scaper_independent_confirmation_20261011/summary.json`
 
+## Standalone reference implementation
+
+The publication branch contains a dataset-agnostic reference implementation:
+
+- module: `src/v49_ra_sact_reference.py`
+- exact-regression tests: `tests/test_v49_ra_sact_reference.py`
+- CI workflow: `.github/workflows/v49_reference_module_ci.yml`
+
+The regression tests compare the standalone implementation against the archived V25/V36/V49 operators for:
+
+1. normalized sequence-distance matrices;
+2. ACST anchor/evaluation geometry and predictions across all candidates;
+3. SACT predictions across the entire frozen `(tau,beta)` grid;
+4. the source-only Mantel gate;
+5. ACST and SACT source-only candidate selection;
+6. the complete source-policy-to-unseen-target prediction path.
+
+Canonical reference-module CI:
+
+- run: `38140133160`
+- job: `114472131962`
+- conclusion: `success`
+
+The module contains no biological outcome files, no protected-holdout access, and no embedded target sequences.
+
 ## Reproduction invariants
 
 A faithful reproduction must keep:
@@ -95,8 +132,10 @@ A faithful reproduction must keep:
 5. unchanged Mantel direction, alpha, permutations and seeds;
 6. unchanged ACST/SACT grids;
 7. exact ACST fallback for gate-ineligible cases and ties;
-8. frozen independent background/target/representation;
-9. protected original holdout sealed;
-10. expected JUN, SH3 and cyclin summary values.
+8. frozen ACST-centered versus SACT-raw calibration semantics;
+9. frozen independent background/target/representation;
+10. protected original holdout sealed;
+11. expected JUN, SH3 and cyclin summary values;
+12. standalone reference-module regression tests passing against archived code.
 
-Do not retrospectively lower failed qualification rules, change the cyclin partner representation because another representation scores better, or create V50 in response to any replication result.
+Do not retrospectively lower failed qualification rules, change the cyclin partner representation because another representation scores better, alter the two frozen calibration-distance definitions, or create V50 in response to any replication result.
