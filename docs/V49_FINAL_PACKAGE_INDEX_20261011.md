@@ -1,6 +1,6 @@
 # V49 RA-SACT final package index — 2026-10-11
 
-This is the entry point for the frozen V49 architecture/evidence package.
+This is the entry point for the frozen V49 architecture/evidence/publication-preparation package.
 
 ## Final architecture
 
@@ -12,6 +12,16 @@ This is the entry point for the frozen V49 architecture/evidence package.
 - `docs/V49_FINAL_EVIDENCE_TABLE_20261011.md` — positive, negative and fallback evidence across JUN, SH3, ParE3/ParD3 and Rockefeller.
 - `docs/FINAL_ROCKEFELLER_V49_RESULT_20261011.md` — prospective external C144 confirmation result.
 - `results/final_rockefeller_v49_repair_20261011/result.json` — machine-readable prospective result.
+- `docs/V49_FROZEN_MECHANISM_ABLATION_RESULT_20261011.md` — preserved successful pre-specified mechanism-ablation interpretation.
+- `results/v49_frozen_mechanism_ablation_20261011/summary.json` — machine-readable frozen ablation summary.
+- `docs/V49_EVIDENCE_INTEGRATION_STATUS_20261011.md` — reconciled branch/evidence/publication status after Rockefeller plus ablation integration.
+
+## Publication preparation
+
+- `docs/V49_MANUSCRIPT_DRAFT_20261011.md` — manuscript-preparation draft under the conservative frozen claim boundary.
+- `docs/V49_MANUSCRIPT_MECHANISM_ABLATION_ADDENDUM_20261011.md` — paper-facing frozen ablation subsection/table material.
+- `docs/V49_FIGURE_TABLE_PLAN_20261011.md` — figure/table plan restricted to committed frozen evidence.
+- `docs/V49_SYSTEMATIC_LITERATURE_REVIEW_PASS1_20261011.md` — first conventional literature-review pass for the narrow access-regime/mechanism claim.
 
 ## Novelty and claims
 
@@ -25,15 +35,20 @@ This is the entry point for the frozen V49 architecture/evidence package.
 - `docs/FINAL_ROCKEFELLER_V49_PREOUTCOME_HASH_AMENDMENT_20261011.md` — transparent pre-outcome correction of the LY-CoV016 representation-hash transcription defect.
 - `.github/workflows/v49_final_integrity_confirmation.yml` — executable V49 R1 audit.
 - `.github/workflows/final_rockefeller_one_shot_repair.yml` — prospective Rockefeller confirmation repair workflow.
+- `.github/workflows/v49_frozen_mechanism_ablation.yml` — executable pre-specified frozen mechanism-ablation diagnostic.
+
+Canonical successful frozen-ablation run: `38112886403`; artifact `v49-frozen-mechanism-ablation`, ID `11691724459`, digest `sha256:6110eebb979dafb583b44858229d29ab12902eedf8aeb48edde4612c54fbfb17`.
 
 ## Frozen status
 
 - V49 R1: **PASS**
 - prospective Rockefeller confirmation: **PASS**
+- frozen mechanism ablation: **PASS**
 - final architecture: **RA-SACT**
 - open-ended architecture search: **STOP**
 - operator-level mathematical novelty: **NOT ESTABLISHED**
 - narrow held-out-partner low-shot access regime: **POTENTIALLY DISTINCTIVE**
 - protected original PINDER holdout: **SEALED**
+- current package status: **MANUSCRIPT-PREPARATION READY UNDER THE CONSERVATIVE CLAIM BOUNDARY**
 
-The next project work is package cleanup, figures/tables and manuscript preparation plus conventional systematic literature review. Those tasks must not alter V49 based on outer outcomes.
+The remaining work is publication packaging rather than architecture search: a second conventional literature-review pass, frozen-result figures/tables, a clean byte-equivalent reference package, per-context supporting analyses already derivable from committed outputs, and manuscript editing. None of these tasks may retune V49 using Rockefeller outer outcomes or open the original protected PINDER holdout.
