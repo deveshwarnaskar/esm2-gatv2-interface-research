@@ -6,6 +6,7 @@ on:
       - research/v49-publication-audit-sol2-20261011
     paths:
       - scripts/experiments/run_v49_frozen_mechanism_ablation.py
+      - scripts/experiments/run_v37_sact_sh3_replication.py
       - .github/workflows/v49_frozen_mechanism_ablation.yml
   workflow_dispatch:
 
@@ -33,8 +34,10 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e '.[test]' openpyxl
 
-      - name: Compile frozen diagnostic script
-        run: python -m py_compile scripts/experiments/run_v49_frozen_mechanism_ablation.py
+      - name: Compile frozen diagnostic scripts
+        run: |
+          python -m py_compile scripts/experiments/run_v49_frozen_mechanism_ablation.py
+          python -m py_compile scripts/experiments/run_v37_sact_sh3_replication.py
 
       - name: Materialize exact frozen V49 public inputs
         run: |
