@@ -69,6 +69,7 @@ jobs:
 
       - name: Run pre-specified frozen mechanism ablations
         run: |
+          set -euo pipefail
           mkdir -p results/v49_frozen_mechanism_ablation_20261011
           python scripts/experiments/run_v49_frozen_mechanism_ablation.py \
             --jun-data3 /tmp/v49_inputs/jun_data3.xlsx \
@@ -76,30 +77,35 @@ jobs:
             --sh3-dms-dir /tmp/v49_inputs/sh3_dms \
             --sh3-target-tsv audit_sources/v49/sh3_targets_uniprot.tsv \
             --output results/v49_frozen_mechanism_ablation_20261011/result.json \
-            | tee results/v49_frozen_mechanism_ablation_20261011/run.log
+            2>&1 | tee results/v49_frozen_mechanism_ablation_20261011/run.log
 
       - name: Prove holdout stayed sealed and print summary
+        if: always()
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
           p = Path('results/v49_frozen_mechanism_ablation_20261011/result.json')
+          if not p.exists():
+              print('result.json was not produced; inspect the uploaded run.log for the exact frozen-ablation failure.')
+              raise SystemExit(1)
           d = json.loads(p.read_text())
           assert d['protected_holdout_opened'] is False
           assert d['posthoc_tuning'] is False
-          assert all(d['checks'].values())
           print(json.dumps({
               'status': d['status'],
               'jun_macro': d['jun']['macro'],
               'sh3_macro': d['sh3']['macro'],
               'checks': d['checks'],
           }, indent=2, sort_keys=True))
+          assert all(d['checks'].values())
           PY
 
       - name: Upload diagnostic artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: v49-frozen-mechanism-ablation
           path: results/v49_frozen_mechanism_ablation_20261011/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
