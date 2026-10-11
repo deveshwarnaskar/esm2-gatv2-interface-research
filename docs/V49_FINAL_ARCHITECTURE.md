@@ -28,9 +28,9 @@ The validated development systems use full proteins. The independent cyclin/SCAP
 
 ## 3. Experimental-only expert: ACST / SIMPLE_SELECTOR
 
-For each source, compute centered calibration MSE
+The frozen ACST matching family uses **centered** calibration MSE. For each source,
 
-`d_cal(t,s) = mean_{m in A} (((y_t(m)-mean(y_t[A])) - (y_s(m)-mean(y_s[A])))^2)`.
+`d_ACST(t,s) = mean_{m in A} (((y_t(m)-mean(y_t[A])) - (y_s(m)-mean(y_s[A])))^2)`.
 
 The frozen experimental-only family contains:
 
@@ -48,9 +48,13 @@ Use normalized unit-cost Levenshtein distance
 
 `d_seq(i,j) = Lev(q_i,q_j) / max(|q_i|, |q_j|)`.
 
+The frozen SACT implementation uses a distinct **raw / uncentered** calibration MSE,
+
+`d_SACT(t,s) = mean_{m in A} (y_t(m)-y_s(m))^2`.
+
 For one SACT candidate `(tau,beta)`, define
 
-`log w_s = -d_cal(t,s)/tau - beta*d_seq(t,s)`
+`log w_s = -d_SACT(t,s)/tau - beta*d_seq(t,s)`
 
 and normalize with a stable softmax. Then
 
@@ -59,9 +63,11 @@ and normalize with a stable softmax. Then
 Frozen grid:
 
 - `tau in {0.1,1,10,100}`
-- `beta in {0,0.5,1,2,4,8,16}`
+- `beta in {0,0.5,1,2,4,8,16}`.
 
 `beta > 0` means sequence information actively affects source weighting.
+
+**Implementation note:** ACST and SACT intentionally retain their historically frozen calibration-distance semantics. The standalone reference module `src/v49_ra_sact_reference.py` regression-locks this exact behavior against the archived V25/V36/V49 scorers. Unifying centered and raw calibration distances would define a new method version and is not permitted under V49.
 
 ## 5. Training-only reliability gate
 
@@ -116,7 +122,8 @@ IF NOT (rho > 0 AND p < 0.05):
     return ACST prediction
 
 SACT <- choose (tau,beta) by
-        leave-one-source-context-out inner Spearman
+        leave-one-source-context-out inner Spearman,
+        using frozen raw calibration MSE plus sequence distance
 
 IF inner_score(SACT) > inner_score(ACST):
     return SACT prediction
@@ -180,11 +187,16 @@ Validated core:
 
 - measured source landscapes;
 - sparse target calibration;
-- ACST/SIMPLE_SELECTOR family;
+- ACST/SIMPLE_SELECTOR family with centered calibration matching;
 - normalized partner-sequence distance;
-- SACT weighted transfer family;
+- SACT weighted transfer with raw calibration matching;
 - training-only reliability gate;
 - conservative expert selection and exact fallback.
+
+Reference implementation:
+
+- `src/v49_ra_sact_reference.py`
+- `tests/test_v49_ra_sact_reference.py`
 
 Not in validated V49 core:
 
