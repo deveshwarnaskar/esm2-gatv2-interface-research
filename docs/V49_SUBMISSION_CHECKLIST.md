@@ -1,6 +1,6 @@
 # V49 RA-SACT submission checklist
 
-**Packaging reconciliation:** 2026-10-12  
+**Packaging reconciliation:** 2026-10-13  
 **Current status:** **A — PUBLICATION-CANDIDATE** under the narrow claim boundary.
 
 ## Scientific status
@@ -43,6 +43,7 @@
 - [x] `docs/V49_VENUE_DECISION_20261012.md`
 - [x] `docs/V49_SYSTEMATIC_NOVELTY_REVIEW_20261012.md`
 - [x] `docs/V49_REFERENCE_VERIFICATION_20261012.md`
+- [x] `docs/V49_SOFTWARE_AND_RESEARCH_READINESS_20261013.md`
 - [x] `docs/V49_FINAL_ARCHITECTURE.md`
 - [x] `docs/V49_ARCHITECTURE_DIAGRAM.mmd`
 - [x] `docs/V49_EVIDENCE_TABLE.md` — reconciled 2026-10-12.
@@ -84,7 +85,12 @@ All figures are generated from frozen aggregate evidence only and do not tune or
 - [x] independent cyclin workflow verifies preregistration ancestry before scoring.
 - [x] frozen RA-SACT operators consolidated into `src/v49_ra_sact_reference.py`.
 - [x] exact-regression tests compare the reference module to archived V25/V36/V49 behavior.
-- [x] reference-module CI run `38140133160`, job `114472131962`, concluded `success`.
+- [x] reference-module CI run `38140133160`, job `114472131962`, concluded `success` with `6 passed`.
+- [x] minimal NumPy-only runtime requirements added in `requirements-ra-sact.txt`.
+- [x] reviewer-facing synthetic end-to-end API demo added in `examples/v49_ra_sact_synthetic_demo.py`.
+- [x] lightweight smoke tests isolated from the historical Torch-dependent test harness in `lightweight_tests/test_v49_ra_sact_lightweight.py`.
+- [x] lightweight quickstart added in `docs/V49_LIGHTWEIGHT_SOFTWARE_QUICKSTART_20261013.md`.
+- [x] dedicated NumPy-only CI run `38298339635`, job `114974811589`, concluded `success`; compile, smoke tests and synthetic demo all passed.
 - [x] final figure renderer updated for reconciled JUN/SH3/cyclin/retrospective-KRAS evidence.
 - [x] final figure renderer executed successfully in CI on the submission branch.
 - [ ] create the immutable final release/tag after human/domain-expert literature sign-off and final author metadata confirmation.
@@ -94,6 +100,7 @@ All figures are generated from frozen aggregate evidence only and do not tune or
 - [x] exact-mechanism internal literature audit completed.
 - [x] cross-check includes ProteinNPT, METALIC, PRIMO, FSFP, multi-source DMS transfer, SynFit, collaborative filtering, and source-selection/gating literature.
 - [x] bounded 2026-10-12 refresh checked additional 2026 neighboring mutation-aware few-shot, landscape, ESM-2 benchmark, and molecular-transfer work without identifying an exact formulation collision.
+- [x] targeted 2026-10-13 exact-mechanism refresh checked sibling/related DMS transfer, sparse target adaptation, mutation-landscape prediction and negative-transfer language; no exact full RA-SACT access-regime collision identified.
 - [x] submission-facing systematic novelty review completed in `docs/V49_SYSTEMATIC_NOVELTY_REVIEW_20261012.md`.
 - [x] core references verified against primary/official records in `docs/V49_REFERENCE_VERIFICATION_20261012.md`.
 - [x] venue reference style selected: Bioinformatics Advances / OUP author-year, <=50 references.
@@ -125,7 +132,7 @@ All figures are generated from frozen aggregate evidence only and do not tune or
 
 ## Final external blockers before formal submission
 
-The scientific/computational package and venue-specific drafting are complete. The remaining items require information or validation that cannot be truthfully manufactured by the repository workflow:
+The scientific/computational package, reviewer-facing lightweight software path, and venue-specific drafting are complete. The remaining items require information or validation that cannot be truthfully manufactured by the repository workflow:
 
 1. **Human/domain-expert literature sign-off** on the narrow novelty claim.
 2. **Author metadata and declarations**: final author list, affiliations, corresponding-author contact, funding, conflicts and contribution statements.
