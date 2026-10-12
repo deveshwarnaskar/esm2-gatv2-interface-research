@@ -2,6 +2,8 @@
 
 The final submission figure renderer is `scripts/figures/render_v49_publication_figures.py`. It reads no protected biological data and performs no model selection, tuning, or scientific rescoring. It renders only the frozen aggregate values already preserved in the V49 evidence package.
 
+## Local verification render
+
 A local verification render on 2026-10-12 produced the following vector/PDF files:
 
 | Figure file | SHA-256 |
@@ -19,6 +21,21 @@ A local verification render on 2026-10-12 produced the following vector/PDF file
 
 Local `SHA256SUMS.json` SHA-256: `202d537adb6e1a2d4e769dc07de5c21d9e115a396aaf001769855643cbd85b69`.
 
+## Canonical GitHub Actions render
+
+The submission-branch renderer was independently executed by GitHub Actions after the reconciliation commit:
+
+- workflow: `V49 publication figures`
+- run: `38224250929`
+- head: `646d392e1b5478273f70f2a44601f142b7b067d8`
+- conclusion: `success`
+- render job: `114727743105`
+- artifact: `v49-publication-figures`
+- artifact id: `11734719500`
+- artifact digest: `sha256:e241bbecb2028e034fed0138c4edb6bb0e8384f26216a91742a3eac14dd671f7`
+
+All workflow steps completed successfully, including rendering, file enumeration, and artifact upload.
+
 ## Figure content
 
 - **Figure 1:** frozen RA-SACT data flow and leakage barrier.
@@ -27,4 +44,4 @@ Local `SHA256SUMS.json` SHA-256: `202d537adb6e1a2d4e769dc07de5c21d9e115a396aaf00
 - **Figure 3B:** MYO3 SH3 frozen mechanism ablation.
 - **Figure 4:** evidence chronology from protocol freeze through independent confirmation, retrospective stress test, validation-search closure, and the submission snapshot.
 
-The GitHub Actions workflow `.github/workflows/v49_publication_figures.yml` is configured to render and upload the same PDF/SVG bundle on the submission branch whenever the renderer changes. The generated binaries are build artifacts; the source-of-truth scientific numbers remain the committed machine-readable result/evidence files.
+The generated binaries are build artifacts; the source-of-truth scientific numbers remain the committed machine-readable result/evidence files. Neither the local render nor the CI render reads the protected final holdout or performs any scientific selection/tuning.
