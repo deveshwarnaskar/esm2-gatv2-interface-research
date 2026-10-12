@@ -34,8 +34,10 @@ The demo contains no biological data. It fits a source-only policy on synthetic 
 
 ```bash
 python -m pip install pytest>=8
-PYTHONPATH=src python -m pytest -q tests/test_v49_ra_sact_lightweight.py
+PYTHONPATH=src python -m pytest -q lightweight_tests/test_v49_ra_sact_lightweight.py
 ```
+
+The lightweight tests live outside the legacy `tests/` tree so they do not load the historical Torch-dependent `tests/conftest.py`.
 
 These tests verify that:
 
