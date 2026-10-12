@@ -1,5 +1,8 @@
 # V49 RA-SACT submission checklist
 
+**Packaging reconciliation:** 2026-10-12  
+**Current status:** **A — PUBLICATION-CANDIDATE** under the narrow claim boundary.
+
 ## Scientific status
 
 - [x] V49 architecture frozen.
@@ -8,10 +11,13 @@
 - [x] Positive sequence-aware regime demonstrated in JUN/bZIP.
 - [x] Negative-transfer regime demonstrated in MYO3 SH3.
 - [x] Frozen mechanism ablation completed without post-hoc tuning.
+- [x] Historical SH3 reference equivalence preserved (`8/8` byte-equal targets).
 - [x] Outcome-blind BindingGYM qualification failure preserved.
-- [x] Frozen KRAS qualification abort preserved without threshold relaxation.
+- [x] Frozen pristine KRAS qualification abort preserved without threshold relaxation.
+- [x] Later KRAS six-partner analysis explicitly labeled retrospective stress-test evidence.
 - [x] Independent non-sensitive cyclin/SCAPER confirmation preregistered before outcome access.
 - [x] Cyclin/SCAPER independent confirmation completed successfully.
+- [x] ATGL and stricter exact-construct cyclin qualification failures preserved without rule weakening.
 - [x] Current decision: **A — PUBLICATION-CANDIDATE**.
 - [x] No V50 architecture search authorized.
 
@@ -20,57 +26,65 @@
 - [x] Do not claim first few-shot protein-fitness method.
 - [x] Do not claim first DMS-transfer method.
 - [x] Do not claim first collaborative-filtering or mixture-of-experts protein method.
-- [x] Do not claim sequence similarity, gating, KNN, ridge, or calibration as new primitives.
+- [x] Do not claim sequence similarity, gating, KNN, ridge, calibration, or negative-transfer avoidance as new primitives.
 - [x] Do not describe GATv2, ESM-2, RFdiffusion, or ProteinMPNN as components of the validated final core.
-- [x] Use narrow formulation/policy claim from `docs/V49_PAPER_CLAIM_BOUNDARY.md`.
+- [x] Use narrow formulation/policy claim from `docs/V49_PAPER_CLAIM_BOUNDARY.md` and the reconciled snapshot.
 - [x] Describe cyclin/SCAPER as orthogonal motif-level fallback confirmation, not identical-domain replication.
+- [x] Describe KRAS as retrospective stress-test evidence, not pristine independent validation.
 - [x] State that worldwide novelty is not proven by literature search.
 - [x] State the exact frozen calibration semantics: centered ACST matching; raw/uncentered SACT matching.
 
-## Manuscript package
+## Manuscript/evidence package
 
 - [x] `docs/V49_MANUSCRIPT_DRAFT.md`
 - [x] `docs/V49_FINAL_ARCHITECTURE.md`
 - [x] `docs/V49_ARCHITECTURE_DIAGRAM.mmd`
-- [x] `docs/V49_EVIDENCE_TABLE.md`
+- [x] `docs/V49_EVIDENCE_TABLE.md` — reconciled 2026-10-12.
 - [x] `docs/V49_RESULTS_TABLE.csv`
 - [x] `docs/V49_NOVELTY_AUDIT.md`
 - [x] `docs/V49_LIMITATIONS.md`
 - [x] `docs/V49_REPRODUCTION_GUIDE.md`
 - [x] `docs/V49_PAPER_CLAIM_BOUNDARY.md`
-- [x] `docs/V49_PUBLICATION_READINESS_DECISION.md`
+- [x] `docs/V49_PUBLICATION_READINESS_DECISION.md` — reconciled 2026-10-12.
 - [x] `docs/V49_FIGURE_TABLE_PLAN.md`
+- [x] `docs/V49_SUBMISSION_SNAPSHOT_20261012.md`
+- [x] `docs/V49_SUBMISSION_TABLES_20261012.md`
+- [x] `docs/V49_PUBLICATION_FIGURE_MANIFEST_20261012.md`
 
-## Figures/tables still to render
+## Figures and tables
 
-- [ ] Figure 1: RA-SACT architecture diagram exported to vector/PDF/SVG.
-- [ ] Figure 2: JUN/SH3/cyclin cross-regime performance.
-- [ ] Figure 3: JUN and SH3 mechanism ablations.
-- [ ] Figure 4: protocol-freeze / leakage-barrier chronology.
-- [ ] Table 1: dataset/access geometry.
-- [ ] Table 2: primary quantitative results.
-- [ ] Table 3: closest prior-art comparison.
-- [ ] Supplementary negative-checkpoint map.
-- [ ] Reproducibility/provenance table.
+- [x] Figure 1: RA-SACT architecture diagram rendered to vector SVG and PDF.
+- [x] Figure 2: JUN/SH3/cyclin/KRAS cross-regime performance rendered.
+- [x] Figure 3A: JUN mechanism ablation rendered.
+- [x] Figure 3B: SH3 mechanism ablation rendered.
+- [x] Figure 4: protocol-freeze / leakage-barrier chronology rendered.
+- [x] Table 1: dataset/access geometry completed in `docs/V49_SUBMISSION_TABLES_20261012.md`.
+- [x] Table 2: primary quantitative results completed.
+- [x] Table 3: closest prior-art comparison completed.
+- [x] Supplementary negative-checkpoint map completed.
+- [x] Reproducibility/provenance table completed.
+- [x] Figure hashes recorded in `docs/V49_PUBLICATION_FIGURE_MANIFEST_20261012.md`.
 
-All figures must be generated from committed machine-readable results without tuning or changing scientific decisions.
+All figures are generated from frozen aggregate evidence only and do not tune or change scientific decisions.
 
 ## Software/reproducibility
 
 - [x] canonical frozen architecture branch recorded.
 - [x] workflow run IDs and artifacts recorded.
 - [x] source hashes and qualification rules recorded.
-- [x] historical V37 verification repair documented.
+- [x] historical V37 verification repair documented as verification-only.
 - [x] independent cyclin workflow verifies preregistration ancestry before scoring.
 - [x] frozen RA-SACT operators consolidated into `src/v49_ra_sact_reference.py`.
 - [x] exact-regression tests compare the reference module to archived V25/V36/V49 behavior.
 - [x] reference-module CI run `38140133160`, job `114472131962`, concluded `success`.
-- [ ] tag/release the exact submission commit after manuscript figures are generated.
+- [x] final figure renderer updated for reconciled JUN/SH3/cyclin/retrospective-KRAS evidence.
+- [ ] tag/release the exact submission commit **after** external literature review and venue-specific manuscript freeze.
 
 ## Literature/references
 
 - [x] exact-mechanism internal literature audit completed.
-- [x] fresh cross-check includes ProteinNPT, METALIC, PRIMO, FSFP, multi-source DMS transfer, SynFit, collaborative filtering, and source-selection/gating literature.
+- [x] cross-check includes ProteinNPT, METALIC, PRIMO, FSFP, multi-source DMS transfer, SynFit, collaborative filtering, and source-selection/gating literature.
+- [x] bounded 2026-10-12 refresh checked additional 2026 neighboring mutation-aware few-shot, landscape, ESM-2 benchmark, and molecular MoE work without identifying an exact formulation collision.
 - [ ] before journal submission, have a human/domain expert perform a conventional systematic database review of the narrow claim.
 - [ ] resolve bibliography formatting and verify every DOI/title/author list against the final venue style.
 
@@ -80,10 +94,20 @@ All figures must be generated from committed machine-readable results without tu
 - [x] calibration/evaluation separation explicitly documented.
 - [x] no target outer outcomes used for gate/model selection.
 - [x] cyclin representation mismatch is reported as a limitation rather than repaired post hoc.
-- [ ] include a Data Availability statement with exact public dataset DOIs/PMCID and provenance hashes.
-- [ ] include a Code Availability statement pointing to the frozen release/tag.
-- [ ] include computational-resource statement for the final non-parametric method and reproduction workflows.
-- [ ] include explicit statement that no new wet-lab experiments were performed by this computational study if that remains true at submission.
+- [x] Data Availability statement drafted with public dataset DOI/PMCID/provenance hashes in `docs/V49_SUBMISSION_STATEMENTS.md`.
+- [x] Code Availability statement drafted; final immutable release identifier remains pending.
+- [x] computational-resource statement drafted for the final non-parametric method and reproduction workflows.
+- [x] explicit statement drafted that no new wet-lab experiment is claimed by this computational study.
+
+## Final external blockers before formal submission
+
+Only the following remain intentionally open:
+
+1. **Human/domain-expert systematic literature review** of the narrow novelty claim.
+2. **Venue selection and bibliography/style verification** against that venue's instructions.
+3. **Immutable repository release/tag** after the text/figures are frozen following items 1–2.
+
+These are submission-governance steps, not authorization to change V49 architecture, thresholds, folds, grids, datasets, calibration budgets, or already-observed scientific results.
 
 ## Final decision rule
 
