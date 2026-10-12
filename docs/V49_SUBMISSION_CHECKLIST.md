@@ -38,6 +38,11 @@
 
 - [x] `docs/V49_MANUSCRIPT_DRAFT.md`
 - [x] `docs/V49_MANUSCRIPT_FINALIZATION_ADDENDUM_20261012.md`
+- [x] `docs/V49_MANUSCRIPT_BIOINFORMATICS_ADVANCES_20261012.md`
+- [x] `docs/V49_COVER_LETTER_BIOINFORMATICS_ADVANCES_20261012.md`
+- [x] `docs/V49_VENUE_DECISION_20261012.md`
+- [x] `docs/V49_SYSTEMATIC_NOVELTY_REVIEW_20261012.md`
+- [x] `docs/V49_REFERENCE_VERIFICATION_20261012.md`
 - [x] `docs/V49_FINAL_ARCHITECTURE.md`
 - [x] `docs/V49_ARCHITECTURE_DIAGRAM.mmd`
 - [x] `docs/V49_EVIDENCE_TABLE.md` — reconciled 2026-10-12.
@@ -82,15 +87,30 @@ All figures are generated from frozen aggregate evidence only and do not tune or
 - [x] reference-module CI run `38140133160`, job `114472131962`, concluded `success`.
 - [x] final figure renderer updated for reconciled JUN/SH3/cyclin/retrospective-KRAS evidence.
 - [x] final figure renderer executed successfully in CI on the submission branch.
-- [ ] tag/release the exact submission commit **after** external literature review and venue-specific manuscript freeze.
+- [ ] create the immutable final release/tag after human/domain-expert literature sign-off and final author metadata confirmation.
 
 ## Literature/references
 
 - [x] exact-mechanism internal literature audit completed.
 - [x] cross-check includes ProteinNPT, METALIC, PRIMO, FSFP, multi-source DMS transfer, SynFit, collaborative filtering, and source-selection/gating literature.
 - [x] bounded 2026-10-12 refresh checked additional 2026 neighboring mutation-aware few-shot, landscape, ESM-2 benchmark, and molecular-transfer work without identifying an exact formulation collision.
-- [ ] before journal submission, have a human/domain expert perform a conventional systematic database review of the narrow claim.
-- [ ] resolve bibliography formatting and verify every DOI/title/author list against the final venue style.
+- [x] submission-facing systematic novelty review completed in `docs/V49_SYSTEMATIC_NOVELTY_REVIEW_20261012.md`.
+- [x] core references verified against primary/official records in `docs/V49_REFERENCE_VERIFICATION_20261012.md`.
+- [x] venue reference style selected: Bioinformatics Advances / OUP author-year, <=50 references.
+- [ ] obtain a human/domain-expert sign-off on the narrow novelty review before journal submission.
+
+## Venue and formatting
+
+- [x] primary venue selected: **Bioinformatics Advances**.
+- [x] article type selected: **Original Article**.
+- [x] primary category selected: **Sequence Analysis**.
+- [x] abstract rewritten to satisfy the <=200-word venue limit.
+- [x] keywords limited to five.
+- [x] figure/table package fits current venue limits.
+- [x] venue-specific manuscript draft created.
+- [x] venue-specific cover letter created.
+- [x] generative-AI disclosure included in both manuscript and cover letter, consistent with current journal policy.
+- [ ] fill final author names, affiliations, corresponding-author email, funding, conflict-of-interest, and CRediT contributions from the actual submitting authors.
 
 ## Reporting
 
@@ -105,11 +125,11 @@ All figures are generated from frozen aggregate evidence only and do not tune or
 
 ## Final external blockers before formal submission
 
-Only the following remain intentionally open:
+The scientific/computational package and venue-specific drafting are complete. The remaining items require information or validation that cannot be truthfully manufactured by the repository workflow:
 
-1. **Human/domain-expert systematic literature review** of the narrow novelty claim.
-2. **Venue selection and bibliography/style verification** against that venue's instructions.
-3. **Immutable repository release/tag** after the text/figures are frozen following items 1–2.
+1. **Human/domain-expert literature sign-off** on the narrow novelty claim.
+2. **Author metadata and declarations**: final author list, affiliations, corresponding-author contact, funding, conflicts and contribution statements.
+3. **Immutable final release/tag** after items 1–2 are confirmed and the submitted text is frozen.
 
 These are submission-governance steps, not authorization to change V49 architecture, thresholds, folds, grids, datasets, calibration budgets, or already-observed scientific results.
 
