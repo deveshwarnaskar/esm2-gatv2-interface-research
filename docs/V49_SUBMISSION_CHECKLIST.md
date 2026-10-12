@@ -37,11 +37,13 @@
 ## Manuscript/evidence package
 
 - [x] `docs/V49_MANUSCRIPT_DRAFT.md`
+- [x] `docs/V49_MANUSCRIPT_FINALIZATION_ADDENDUM_20261012.md`
 - [x] `docs/V49_FINAL_ARCHITECTURE.md`
 - [x] `docs/V49_ARCHITECTURE_DIAGRAM.mmd`
 - [x] `docs/V49_EVIDENCE_TABLE.md` — reconciled 2026-10-12.
 - [x] `docs/V49_RESULTS_TABLE.csv`
 - [x] `docs/V49_NOVELTY_AUDIT.md`
+- [x] `docs/V49_LITERATURE_REFRESH_20261012.md`
 - [x] `docs/V49_LIMITATIONS.md`
 - [x] `docs/V49_REPRODUCTION_GUIDE.md`
 - [x] `docs/V49_PAPER_CLAIM_BOUNDARY.md`
@@ -63,7 +65,8 @@
 - [x] Table 3: closest prior-art comparison completed.
 - [x] Supplementary negative-checkpoint map completed.
 - [x] Reproducibility/provenance table completed.
-- [x] Figure hashes recorded in `docs/V49_PUBLICATION_FIGURE_MANIFEST_20261012.md`.
+- [x] Local figure hashes recorded in `docs/V49_PUBLICATION_FIGURE_MANIFEST_20261012.md`.
+- [x] Canonical GitHub Actions figure render succeeded: run `38224250929`, artifact `11734719500`, digest `sha256:e241bbecb2028e034fed0138c4edb6bb0e8384f26216a91742a3eac14dd671f7`.
 
 All figures are generated from frozen aggregate evidence only and do not tune or change scientific decisions.
 
@@ -78,13 +81,14 @@ All figures are generated from frozen aggregate evidence only and do not tune or
 - [x] exact-regression tests compare the reference module to archived V25/V36/V49 behavior.
 - [x] reference-module CI run `38140133160`, job `114472131962`, concluded `success`.
 - [x] final figure renderer updated for reconciled JUN/SH3/cyclin/retrospective-KRAS evidence.
+- [x] final figure renderer executed successfully in CI on the submission branch.
 - [ ] tag/release the exact submission commit **after** external literature review and venue-specific manuscript freeze.
 
 ## Literature/references
 
 - [x] exact-mechanism internal literature audit completed.
 - [x] cross-check includes ProteinNPT, METALIC, PRIMO, FSFP, multi-source DMS transfer, SynFit, collaborative filtering, and source-selection/gating literature.
-- [x] bounded 2026-10-12 refresh checked additional 2026 neighboring mutation-aware few-shot, landscape, ESM-2 benchmark, and molecular MoE work without identifying an exact formulation collision.
+- [x] bounded 2026-10-12 refresh checked additional 2026 neighboring mutation-aware few-shot, landscape, ESM-2 benchmark, and molecular-transfer work without identifying an exact formulation collision.
 - [ ] before journal submission, have a human/domain expert perform a conventional systematic database review of the narrow claim.
 - [ ] resolve bibliography formatting and verify every DOI/title/author list against the final venue style.
 
