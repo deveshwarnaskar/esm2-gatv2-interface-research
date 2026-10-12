@@ -6,7 +6,7 @@ on:
       - research/v49-software-hardening-sol-20261013
     paths:
       - src/v49_ra_sact_reference.py
-      - tests/test_v49_ra_sact_lightweight.py
+      - lightweight_tests/test_v49_ra_sact_lightweight.py
       - examples/v49_ra_sact_synthetic_demo.py
       - requirements-ra-sact.txt
       - .github/workflows/v49_ra_sact_lightweight_ci.yml
@@ -38,7 +38,7 @@ jobs:
         run: python -m py_compile src/v49_ra_sact_reference.py
 
       - name: Run NumPy-only smoke tests
-        run: PYTHONPATH=src python -m pytest -q tests/test_v49_ra_sact_lightweight.py
+        run: PYTHONPATH=src python -m pytest -q lightweight_tests/test_v49_ra_sact_lightweight.py
 
       - name: Run synthetic API demo
         run: PYTHONPATH=src python examples/v49_ra_sact_synthetic_demo.py
