@@ -2,7 +2,7 @@
 """Render V49 publication figures from committed frozen aggregate results only.
 
 This script does not load raw biological sequences or protected holdout data and does
-not perform any model selection, tuning, or new scientific scoring. It renders the
+not perform model selection, tuning, or new scientific scoring. It renders the
 already-frozen aggregate values documented in the V49 evidence package.
 """
 from __future__ import annotations
@@ -28,13 +28,13 @@ def architecture(outdir: Path) -> None:
     ax.set_ylim(0, 8)
     ax.axis("off")
     boxes = {
-        "sources": (1.0, 6.5, "Measured sibling/context\nmutation landscapes"),
-        "seqs": (1.0, 4.5, "Partner/context\nsequences"),
-        "cal": (1.0, 2.5, "Sparse target\ncalibration panel"),
-        "gate": (5.0, 5.2, "Source-only reliability gate\nsequence distance vs\nlandscape distance"),
-        "acst": (5.0, 2.3, "ACST selector\ncentered calibration matching"),
-        "sact": (8.5, 4.0, "SACT selector\nraw calibration + sequence"),
-        "decision": (8.5, 1.8, "Conservative expert decision\nSACT only if gate eligible\nand inner score > ACST"),
+        "sources": (1.1, 6.5, "Measured sibling-context\nmutation landscapes"),
+        "seqs": (1.1, 4.6, "Partner/context\nsequences"),
+        "cal": (1.1, 2.5, "Sparse target\ncalibration panel"),
+        "gate": (5.0, 5.3, "Source-only reliability gate\nsequence distance vs\nlandscape distance"),
+        "acst": (5.0, 2.4, "ACST selector\nexperimental-only transfer"),
+        "sact": (8.3, 4.2, "SACT selector\ncalibration + sequence"),
+        "decision": (8.3, 1.8, "Conservative decision\nSACT only if eligible\nand source-inner better"),
         "out": (11.0, 1.8, "Predict unseen\ntarget remainder"),
     }
     for x, y, label in boxes.values():
@@ -88,26 +88,38 @@ def cross_regime(outdir: Path) -> None:
         "SH3\nAlways SACT",
         "Cyclin\nRA-SACT",
         "Cyclin\nSACT",
+        "KRAS\nRA-SACT",
+        "KRAS\nAlways SACT",
     ]
-    values = [0.6309003079, 0.6152611202, 0.7661099865, 0.7587466262, 0.8579108844, 0.7843338153]
-    fig, ax = plt.subplots(figsize=(11, 6))
+    values = [
+        0.6309003079,
+        0.6152611202,
+        0.7661099865,
+        0.7587466262,
+        0.8579108844,
+        0.7843338153,
+        0.7301910344,
+        0.7319669789,
+    ]
+    fig, ax = plt.subplots(figsize=(13, 6))
     x = np.arange(len(labels))
     ax.bar(x, values)
     ax.set_xticks(x, labels)
     ax.set_ylabel("Spearman correlation")
-    ax.set_ylim(0.55, 0.9)
-    ax.set_title("RA-SACT across sequence-helpful and sequence-harmful regimes")
+    ax.set_ylim(0.58, 0.90)
+    ax.set_title("RA-SACT across sequence-helpful and protection regimes")
     for i, value in enumerate(values):
-        ax.text(i, value + 0.004, f"{value:.3f}", ha="center", fontsize=9)
-    ax.text(0.5, 0.575, "JUN Δ=+0.01564; paired 95% CI [0.00813, 0.02395]", ha="center", fontsize=8)
-    ax.text(4.5, 0.575, "Cyclin gate ineligible; RA-SACT = ACST exactly", ha="center", fontsize=8)
+        ax.text(i, value + 0.004, f"{value:.3f}", ha="center", fontsize=8)
+    ax.text(0.5, 0.592, "JUN Δ=+0.01564; 95% CI [0.00813, 0.02395]", ha="center", fontsize=8)
+    ax.text(4.5, 0.592, "Cyclin: gate ineligible; RA-SACT = ACST", ha="center", fontsize=8)
+    ax.text(6.5, 0.608, "KRAS retrospective: gate ineligible 0/6; RA-SACT = ACST", ha="center", fontsize=8)
     save(fig, outdir, "Figure2_cross_regime_performance")
 
 
 def jun_ablation(outdir: Path) -> None:
-    labels = ["RA-SACT", "Always SACT", "Sequence only", "ACST", "Calibration only", "Consensus"]
-    values = [0.6309003079, 0.6309003079, 0.6285874740, 0.6152611202, 0.6128066686, 0.6127009802]
-    fig, ax = plt.subplots(figsize=(10, 5.5))
+    labels = ["RA-SACT", "Always SACT", "Gate removed", "Sequence only", "ACST", "Calibration only", "Consensus"]
+    values = [0.6309003079, 0.6309003079, 0.6309003079, 0.6285874740, 0.6152611202, 0.6128066686, 0.6127009802]
+    fig, ax = plt.subplots(figsize=(11, 5.5))
     x = np.arange(len(labels))
     ax.bar(x, values)
     ax.set_xticks(x, labels, rotation=20, ha="right")
@@ -137,23 +149,23 @@ def sh3_ablation(outdir: Path) -> None:
 def chronology(outdir: Path) -> None:
     events = [
         ("Protocol freeze", "341b9186"),
-        ("Implementation", "836a42e6"),
         ("R1 integrity PASS", "run 38077871933"),
         ("Frozen ablation", "run 38112886403"),
-        ("BindingGYM", "qualification abort"),
-        ("KRAS", "2797 < 3000; abort"),
+        ("SH3 equivalence", "run 38139415543"),
         ("Cyclin prereg", "8a29a2a2"),
-        ("Independent PASS", "run 38139315394"),
-        ("Reference regression", "run 38140133160"),
+        ("Cyclin PASS", "run 38139315394"),
+        ("KRAS retrospective", "run 38141108831"),
+        ("Validation search", "closed"),
+        ("Submission snapshot", "2026-10-12"),
     ]
-    fig, ax = plt.subplots(figsize=(13, 4.5))
+    fig, ax = plt.subplots(figsize=(14, 4.8))
     ax.set_xlim(-0.5, len(events) - 0.5)
     ax.set_ylim(-1, 1)
     ax.axis("off")
     ax.hlines(0, 0, len(events) - 1)
     for i, (name, detail) in enumerate(events):
         ax.plot(i, 0, "o")
-        y = 0.25 if i % 2 == 0 else -0.25
+        y = 0.30 if i % 2 == 0 else -0.30
         ax.vlines(i, 0, y * 0.75)
         ax.text(i, y, f"{name}\n{detail}", ha="center", va="bottom" if y > 0 else "top", fontsize=8)
     ax.set_title("V49 evidence chronology and outer-score isolation", fontsize=13)
