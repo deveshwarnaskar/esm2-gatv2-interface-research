@@ -1,0 +1,44 @@
+name: V49 RA-SACT lightweight CI
+
+on:
+  push:
+    branches:
+      - research/v49-software-hardening-sol-20261013
+    paths:
+      - src/v49_ra_sact_reference.py
+      - tests/test_v49_ra_sact_lightweight.py
+      - examples/v49_ra_sact_synthetic_demo.py
+      - requirements-ra-sact.txt
+      - .github/workflows/v49_ra_sact_lightweight_ci.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  numpy-only:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout software-hardening branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-ra-sact.txt
+
+      - name: Install minimal RA-SACT dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-ra-sact.txt pytest>=8
+
+      - name: Compile frozen reference implementation
+        run: python -m py_compile src/v49_ra_sact_reference.py
+
+      - name: Run NumPy-only smoke tests
+        run: PYTHONPATH=src python -m pytest -q tests/test_v49_ra_sact_lightweight.py
+
+      - name: Run synthetic API demo
+        run: PYTHONPATH=src python examples/v49_ra_sact_synthetic_demo.py
