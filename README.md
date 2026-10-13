@@ -1,78 +1,90 @@
-# ESM-2 + GATv2 interface research
+# RA-SACT V49 — low-shot sibling-context mutation-landscape completion
 
-**Status: trained development prototype; improvement and counterfactual hypothesis not established.**
+**Current status: frozen publication candidate.**
 
-This is the separate research repository. It contains none of the older numbered
-tutorials. Those remain in `deveshwarnaskar/esm2-gatv2-proj`.
+This repository records the research path that culminated in **V49 RA-SACT (Regime-Adaptive Sequence-Calibrated Transfer)**. Earlier ESM-2/GATv2, structural, and other neural experiments are preserved as research history, but they are **not components of the validated final V49 method**.
 
-The code puts one target-to-binder graph adapter inside frozen ESM-2. Tests show
-that it can change amino-acid predictions correctly as a computation. They do
-**not** show that the predictions are better, or that a designed protein binds.
+RA-SACT is a lightweight, non-parametric transfer policy for a narrow setting: matched mutation-response landscapes are available for related source contexts, a previously unseen target context provides only a small calibration panel, and the remaining target landscape must be ranked without using target evaluation outcomes for model selection. A source-only reliability test determines whether partner-sequence information is safe to admit. If not, RA-SACT returns the matched experimental-only ACST prediction exactly.
 
-## Read only these first
+## Start here
 
-1. [Canonical architecture](ARCHITECTURE.md) - inputs, outputs, mathematics, code-reading order and actual evidence.
-2. [Validation](docs/VALIDATION.md) - executed tests and experiments.
-3. [Novelty audit](docs/NOVELTY_AUDIT.md) - prior art and the bounded candidate contribution.
-4. [Continue the geometry diagnosis](docs/RUN_DIAGNOSIS.md) - pinned data preflight, cohort freeze, tests, and Stage A/B/C commands.
+1. [`docs/V49_FINAL_ARCHITECTURE.md`](docs/V49_FINAL_ARCHITECTURE.md) — frozen method and data flow.
+2. [`src/v49_ra_sact_reference.py`](src/v49_ra_sact_reference.py) — canonical dataset-agnostic implementation.
+3. [`docs/V49_LIGHTWEIGHT_SOFTWARE_QUICKSTART_20261013.md`](docs/V49_LIGHTWEIGHT_SOFTWARE_QUICKSTART_20261013.md) — NumPy-only setup and reviewer commands.
+4. [`docs/V49_SUBMISSION_SNAPSHOT_20261012.md`](docs/V49_SUBMISSION_SNAPSHOT_20261012.md) — reconciled quantitative evidence and provenance.
+5. [`docs/V49_SYSTEMATIC_NOVELTY_REVIEW_20261012.md`](docs/V49_SYSTEMATIC_NOVELTY_REVIEW_20261012.md) — narrow prior-art review and claim boundary.
+6. [`docs/V49_MANUSCRIPT_BIOINFORMATICS_ADVANCES_20261012.md`](docs/V49_MANUSCRIPT_BIOINFORMATICS_ADVANCES_20261012.md) — venue-specific manuscript draft.
+7. [`docs/V49_RELEASE_CANDIDATE_MANIFEST_20261013.md`](docs/V49_RELEASE_CANDIDATE_MANIFEST_20261013.md) — final non-human release-candidate bookkeeping.
+8. [`docs/V49_HUMAN_SIGNOFF_PACKET_20261013.md`](docs/V49_HUMAN_SIGNOFF_PACKET_20261013.md) — external novelty/author sign-off checklist.
 
-## The stronger research question
+## Minimal software path
 
-**When should ESM-2 trust target-interface geometry, and can GATv2 improve
-predictions with useful geometry without harming them when geometry is wrong?**
+Final RA-SACT does **not** require Torch, fair-esm, GATv2, RFdiffusion, ProteinMPNN, or a GPU.
 
-This is a proposed direction to test. The code includes deterministic real-data training, optional local frames and measured pilots. Matched counterfactual training remains conditional and unimplemented. ESM-2 and GATv2 remain the core components.
-Neither architectural novelty nor better biological performance is established.
+Requirements:
 
-## Simple layout
-
-```text
-README.md                 start here
-STATUS.md                 evidence and unfinished work
-src/interface_esm/        model code, with teaching docstrings
-tests/                    software checks
-docs/                     theory, prior art and experiment plans
-pyproject.toml            installation and test configuration
-```
-
-Code reading order: `graph.py` -> `adapter.py` -> `model.py` -> `objectives.py`
--> `baselines.py`. `smoke.py` runs an artificial one-step example.
-
-## Run it
-
-Use a fresh Python 3.10+ environment and an appropriate PyTorch installation.
+- Python 3.10+
+- NumPy 1.26+
 
 ```bash
 python -m venv .venv
-# PowerShell: .venv\Scripts\Activate.ps1
-# Linux/macOS: source .venv/bin/activate
-python -m pip install -e ".[test]"
-python -m pytest -q
-python -m interface_esm.smoke
+# Linux/macOS
+source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+
+python -m pip install --upgrade pip
+python -m pip install -r requirements-ra-sact.txt
+PYTHONPATH=src python examples/v49_ra_sact_synthetic_demo.py
 ```
 
-For the official pretrained ESM-2 8M checkpoint:
+Run the isolated lightweight tests:
 
-```powershell
-$env:RUN_PRETRAINED="1"
-python -m pytest -q
-python -m interface_esm.smoke --pretrained
+```bash
+python -m pip install 'pytest>=8'
+PYTHONPATH=src python -m pytest -q lightweight_tests/test_v49_ra_sact_lightweight.py
 ```
 
-Linux/macOS: `RUN_PRETRAINED=1 python -m pytest -q`.
-Without checkpoint opt-in, one integration test is skipped; the remaining tests
-use tiny random weights in the actual ESM-2 implementation. Artificial smoke-test
-loss is not a benchmark result. ESMC runs separately because its distribution and
-fair-esm share the `esm` import name.
+The stronger historical-equivalence suite is:
 
-## Detailed documents
+```bash
+python -m pytest -q tests/test_v49_ra_sact_reference.py
+```
 
-- [Novelty audit](docs/NOVELTY_AUDIT.md), including the LM-Design correction
-- [Project specification](docs/PROJECT_SPEC.md)
-- [Theory](docs/THEORY.md)
-- [Experiment matrix](docs/EXPERIMENT_MATRIX.md)
-- [Paper outline](docs/PAPER_OUTLINE.md), conditional on results
-- [Validation record](docs/VALIDATION.md)
-- [Origin and preservation record](docs/REPO_AUDIT.md)
+That suite regression-checks the compact implementation against archived V25/V36/V49 behavior for sequence distances, ACST predictions, SACT predictions, the source-only Mantel gate, candidate selection, and the final outer prediction.
 
-Tubulin/longevity is an optional future case study, not the primary validation.
+## Frozen evidence summary
+
+- **JUN/bZIP:** RA-SACT macro Spearman `0.6309003079` vs ACST `0.6152611202`; delta `+0.0156391877`; paired 95% CI `[+0.0081278630,+0.0239528341]`.
+- **MYO3 SH3:** RA-SACT equals the experimental-only fallback exactly at `0.7661099865`; always-on SACT is worse at `0.7587466262`.
+- **Cyclin/SCAPER:** prospectively frozen independent fallback/protection confirmation; RA-SACT = ACST `0.8579108844`, rejected SACT `0.7843338153`.
+- **KRAS:** retrospective six-partner stress test; RA-SACT = ACST `0.7301910344` with conservative rejection in all folds.
+- all ten frozen V49 integrity checks pass;
+- no post-hoc V49 tuning is authorized;
+- the protected final holdout remains sealed.
+
+See [`docs/V49_EVIDENCE_TABLE.md`](docs/V49_EVIDENCE_TABLE.md) for the full hierarchy, caveats, negative checkpoints, and provenance.
+
+## Novelty boundary
+
+RA-SACT does **not** claim invention of few-shot protein-fitness prediction, DMS transfer, collaborative filtering, sequence similarity, KNN, ridge regression, generic gating, mixture-of-experts, target-aware source selection, or negative-transfer avoidance.
+
+The potentially distinctive contribution is the complete operational combination: sibling-context measured landscapes, a wholly unseen target context with tiny calibration, a source-only test of whether partner sequence is a reliable transfer cue, source-only predictive comparison, exact fallback to the matched experimental-only predictor when unsupported, and strict isolation of target outer outcomes from routing/model selection.
+
+Repository and fresh literature audits have not identified an exact full-formulation collision. That supports a **narrow publication claim**; it does not prove worldwide novelty.
+
+## Submission state
+
+The architecture/science is frozen. Manuscript, figures, tables, reproducibility records, reference verification, venue selection, and software packaging are complete at release-candidate level.
+
+Remaining external steps before an immutable submission release:
+
+1. independent human/domain-expert sign-off on the narrow novelty review;
+2. real author names/order, affiliations, corresponding-author contact, funding, conflicts, and CRediT contributions;
+3. author approval of the final manuscript and AI-use disclosure;
+4. creation of the immutable release/tag after those confirmations.
+
+These steps must not be used to retune V49 or reopen sealed evaluation data.
+
+## Legacy research history
+
+The repository contains extensive earlier ESM-2/GATv2, structural, calibration, and successor experiments. They are retained for provenance and negative-result integrity. Documents such as `ARCHITECTURE.md`, older `docs/VALIDATION.md`, and `src/interface_esm/` describe those historical stages rather than the validated V49 core.
