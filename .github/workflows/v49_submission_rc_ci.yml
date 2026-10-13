@@ -1,0 +1,80 @@
+name: V49 RA-SACT submission RC CI
+
+on:
+  push:
+    branches:
+      - research/v49-final-rc-sol-20261013
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lightweight:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout release-candidate branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-ra-sact.txt
+
+      - name: Install minimal RA-SACT dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-ra-sact.txt 'pytest>=8'
+
+      - name: Compile frozen reference implementation
+        run: python -m py_compile src/v49_ra_sact_reference.py
+
+      - name: Run isolated NumPy-only smoke tests
+        run: PYTHONPATH=src python -m pytest -q lightweight_tests/test_v49_ra_sact_lightweight.py
+
+      - name: Run synthetic end-to-end API demo
+        run: PYTHONPATH=src python examples/v49_ra_sact_synthetic_demo.py
+
+  exact-regression:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout release-candidate branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install repository regression dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[test]' openpyxl
+
+      - name: Run exact V25/V36/V49 regression suite
+        run: python -m pytest -q tests/test_v49_ra_sact_reference.py
+
+  figures:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout release-candidate branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install plotting dependencies
+        run: python -m pip install 'numpy>=1.26,<3' matplotlib
+
+      - name: Render frozen submission figures
+        run: python scripts/figures/render_v49_publication_figures.py --outdir build/v49_submission_figures
+
+      - name: List generated figures
+        run: find build/v49_submission_figures -maxdepth 1 -type f -print | sort
