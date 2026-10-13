@@ -4,6 +4,16 @@ on:
   push:
     branches:
       - research/v49-final-rc-sol-20261013
+    paths:
+      - src/v49_ra_sact_reference.py
+      - lightweight_tests/test_v49_ra_sact_lightweight.py
+      - tests/test_v49_ra_sact_reference.py
+      - examples/v49_ra_sact_synthetic_demo.py
+      - requirements-ra-sact.txt
+      - pyproject.toml
+      - scripts/experiments/run_v49_regime_adaptive_selector.py
+      - scripts/figures/render_v49_publication_figures.py
+      - .github/workflows/v49_submission_rc_ci.yml
   workflow_dispatch:
 
 permissions:
