@@ -2,7 +2,7 @@
 
 ## Status
 
-**Release candidate only — not the immutable submitted release.**
+**Release candidate validated; not yet the immutable submitted release.**
 
 This branch is the final non-human packaging checkpoint for frozen V49 RA-SACT. It is derived from submission-package head `ae6fd7936a096ec1d4afa17faba9a90e367560e3` and does not authorize any change to the scientific method, thresholds, candidate grids, folds, calibration budgets, datasets, metrics, or reported outcomes.
 
@@ -41,19 +41,25 @@ The release candidate inherits the reconciled manuscript/evidence package, inclu
 - limitations and claim-boundary documents;
 - data/code/computational-resource statements;
 - publication figures and reproducible renderer;
-- lightweight reviewer quickstart.
+- lightweight reviewer quickstart;
+- RA-SACT-first top-level README;
+- human novelty/author sign-off packet;
+- post-RC release-finalization checklist.
 
-## Release-candidate CI
+## Release-candidate CI — PASS
 
 Workflow: `.github/workflows/v49_submission_rc_ci.yml`
 
-Required gates on the exact release-candidate state:
+**Tested executable commit:** `7e60a1a725c3bc09c06e06eb644a323f3d93a6d0`  
+**Workflow run:** `38364135241`
 
-1. NumPy-only compile, isolated smoke tests, and synthetic end-to-end API demo.
-2. Exact V25/V36/V49 regression suite against the archived implementation.
-3. Fresh rendering of the frozen submission figures from committed aggregate evidence.
+All three required gates completed successfully:
 
-The workflow-run identifier and final conclusions are to be recorded after this release-candidate workflow completes.
+1. **lightweight** — job `115185090391`: minimal NumPy-only dependency install, reference-module compilation, isolated smoke tests, and synthetic end-to-end API demo — **SUCCESS**.
+2. **exact-regression** — job `115185090111`: exact V25/V36/V49 historical regression suite against archived behavior — **SUCCESS**.
+3. **figures** — job `115185090503`: fresh rendering of the frozen submission figures from committed aggregate evidence — **SUCCESS**.
+
+The workflow is path-scoped to executable/runtime/test/figure files. Documentation-only commits after the tested executable commit do not change the tested scientific software state and do not trigger redundant heavy regression runs.
 
 ## Novelty status
 
@@ -65,9 +71,9 @@ The project does **not** claim invention of few-shot protein-fitness prediction,
 
 Repository and fresh literature audits have not identified an exact full-formulation collision. That is supportive evidence for narrow novelty, not proof of worldwide novelty.
 
-## Remaining human-only blockers
+## Remaining human-only / governance blockers
 
-The immutable release/tag and journal submission remain blocked only by items that must be supplied or validated by real people:
+The immutable release/tag and journal submission remain blocked only by items that must be supplied, validated, or authorized by real people:
 
 1. independent human/domain-expert review of the narrow novelty claim;
 2. final author list and affiliations;
@@ -75,6 +81,8 @@ The immutable release/tag and journal submission remain blocked only by items th
 4. funding statement;
 5. conflict-of-interest declaration;
 6. CRediT contribution statement;
-7. author approval of the final manuscript and AI-use disclosure.
+7. author approval of the final manuscript and AI-use disclosure;
+8. authorization of the repository software license;
+9. final `CITATION.cff` after the approved author list and release metadata are known.
 
-After those items are confirmed, freeze the exact approved text and create the immutable submission release/tag. Do not modify V49 scientific choices during that step.
+After those items are confirmed, freeze the exact approved text and create the immutable submission release/tag. Do not modify V49 scientific choices during that step. The exact human-facing sequence is recorded in `docs/V49_RELEASE_FINALIZATION_CHECKLIST_20261013.md`.
