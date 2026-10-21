@@ -99,3 +99,18 @@ ESMC artifacts:
 - `esmc-300m/site_llr_partial.json`: 29 residue-level ESMC logits relative to the original residue, allowing checkpoint inspection/replay.
 
 All files are on the isolated `research/v49-external-plm-benchmark-20261021` branch. The canonical frozen V49 code and held-out data were not changed.
+
+## Supported PyTorch 2.11 CPU numerical cross-check (completed)
+
+The initial ESMC experiment ran successfully but used Torch 2.5.1+cpu, outside the `esm==3.4.1.post1` declared Torch compatibility. To resolve this, we upgraded the **isolated benchmark environment only** to `torch==2.11.0+cpu`, loaded the same official checkpoint revision, recomputed all 29 masked sites and 294 mutant scores, and reevaluated the fixed JUN folds with no target-label training changes.
+
+Results from `esmc-300m-torch211/parity_result.json`:
+- 294 exact mutant identities matched; maximum absolute logit-difference-score discrepancy between Torch 2.5 and 2.11: **2.861023e-05**; mean absolute discrepancy **5.181954e-06**.
+- **Zero-shot macro Spearman:** 0.3178461967244557 with both runtimes, exact agreement at reported precision.
+- **ACST + ESMC 300M calibrated macro Spearman:** 0.6152938130535258 with both runtimes, exact agreement.
+- Checkpoint revision and 62-residue construct SHA were unchanged.
+- The supported-Torch inference completed on CPU in ~50 seconds and generated separately hashed outputs.
+- This is a **numerical-version cross-check**, not an out-of-family biological replication; residual limitations (one previously studied JUN assay family, custom ESMC-assisted baseline rather than published optimized few-shot protocol, and post-hoc baseline selection) still apply.
+
+The new supported-Torch ESMC artifacts and the exact model-score parity comparison script are stored under `esmc-300m-torch211/`, `run_esmc_parity.sh` and `compare_esmc_parity.py`. The original Torch 2.5 results remain archived for transparency.
+
