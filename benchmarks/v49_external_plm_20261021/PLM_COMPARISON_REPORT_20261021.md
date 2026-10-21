@@ -70,3 +70,32 @@ Raw metrics and per-context outcomes are stored in the JSON/CSV files. Download 
 ## Integrity
 
 This benchmark only reads the canonical V49 data and scientific implementation; it does not edit, re-fit, or overwrite the frozen candidate. No GitHub Actions jobs or Kaggle sessions were used. Raw public data and model weights are not included in the lightweight report archive.
+
+## New: Actual ESMC-300M comparison — completed 21 October 2026
+
+**Checkpoints genuinely executed:** `biohub/ESMC-300M`, Hugging Face revision `a59b831785f907e96e6a246b1d142bfb76df31ee`. The supplied reference scoring script ran 29 masked-residue forward passes on the exact **62-residue assayed JUN/bZIP construct**, yielding scores for the 294 frozen substitutions. The 52 held-out contexts and their mutation evaluation masks are the same as the frozen V49 replay. No fitting to held-out labels, no protected holdout, no Kaggle, no GitHub Actions.
+
+| Method | JUN macro Spearman | V49 minus method |
+|---|---:|---:|
+| V49 RA-SACT (source landscapes + 12 target calibrations) | **0.6309003079** | — |
+| ACST + ESMC-300M mutation-score residual, source-only tuned, 12 target calibrations | 0.6152938131 | +0.0156064948 |
+| ACST experimental baseline | 0.6152611202 | +0.0156391877 |
+| ESMC-300M masked-marginal scores, zero-shot | 0.3178461967 | +0.3130541111 |
+
+- **Paired context-bootstrap V49 minus ESMC-assisted:** 95% interval **[+0.0081752486,+0.0239128355]**, 34/52 partner-context wins.
+- **ESMC-assisted minus ACST:** +0.0000326929, 95% interval [-0.0000204066,+0.0000904848]. The small benefit is inconclusive.
+- All six folds of the ESMC-assisted custom baseline selected a strong residual penalty (lambda 1000), so the ESMC correction was effectively downweighted. The assist model is **not** the official fully tuned ESMC supervised/few-shot method.
+- **Unequal information baseline:** zero-shot ESMC sees the mutant protein sequence only. Its 0.3178 score cannot be called a fair comparison against an assay-conditioned predictor.
+- **More comparable experimental-data baseline:** the ACST+ESMC predictor receives the same source landscapes and 12 target calibration mutation measurements as V49, and uses training/source-only selection. This addresses label-access comparability, not architecture/optimization equivalence.
+- **Important runtime caveat:** local ESM package `esm==3.4.1.post1` currently declares `torch>=2.11`, but this resource-constrained exploratory run used `torch==2.5.1+cpu` with Transformers `4.57.6`. We verified the official model checkpoint revision, that the model loaded and forward passes completed, token identities/positions, finite logged outputs and prediction digests. We have **not** independently demonstrated numerical parity with the officially supported PyTorch version. Treat this as an exploratory result until repeated on a fully compatible environment.
+- **Post-hoc caveat:** the frozen V49 JUN results were already known when the external baseline was chosen. Bootstrap intervals apply to a fixed comparison, but cannot remove experiment-selection bias.
+- **Out-of-family/generalization caveat:** this new head-to-head only concerns JUN/bZIP. It does not prove V49 universally exceeds ESMC or any other external language model.
+
+ESMC artifacts:
+- `esmc-300m/esmc-300m_zero_shot.csv`: original 294 predicted substitution scores.
+- `esmc-300m/esmc-300m_provenance.json`: checkpoint SHA, CPU software version, input/output hashes and zero-shot score semantics.
+- `esmc-300m/esmc-300m_vs_v49.json`: frozen context-wise zero-shot external comparison, bootstrap.
+- `esmc-300m/esmc-300m_assisted_vs_v49.json`: source-only selected ACST+ESMC comparison on the equal experimental-calibration budget.
+- `esmc-300m/site_llr_partial.json`: 29 residue-level ESMC logits relative to the original residue, allowing checkpoint inspection/replay.
+
+All files are on the isolated `research/v49-external-plm-benchmark-20261021` branch. The canonical frozen V49 code and held-out data were not changed.
