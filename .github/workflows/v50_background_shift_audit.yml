@@ -1,0 +1,40 @@
+﻿name: V50 background-shift coverage tests
+on:
+  push:
+    branches: [research/v50-background-shift-benchmark-20261022]
+    paths:
+      - "benchmarks/v50_background_shift_20261022/**"
+      - ".github/workflows/v50_background_shift_audit.yml"
+  pull_request:
+    paths:
+      - "benchmarks/v50_background_shift_20261022/**"
+      - ".github/workflows/v50_background_shift_audit.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-software-contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify scripts compile
+        run: python -m py_compile benchmarks/v50_background_shift_20261022/assay_audit.py benchmarks/v50_background_shift_20261022/test_assay_audit.py
+      - name: Run six isolated software tests
+        run: python benchmarks/v50_background_shift_20261022/test_assay_audit.py
+      - name: Check evidence does NOT claim 20-substitution accuracy
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("benchmarks/v50_background_shift_20261022/orthologous_gfp_audit_result.json")
+          evidence = json.loads(p.read_text())
+          assert evidence["claims"]["actual_20_mutant_performance"] is False
+          assert evidence["claims"]["internal_v49_improvement"] is False
+          assert evidence["data"]["valid_rows"] == 89429
+          assert all(not fam["target_20_mutant_claim_validated"] for fam in evidence["families"].values())
+          assert sum(fam.get("fully_supported_at_or_above_target",0) for fam in evidence["families"].values()) == 0
+          print("V50 guarded evidence assertions passed")
+          PY
