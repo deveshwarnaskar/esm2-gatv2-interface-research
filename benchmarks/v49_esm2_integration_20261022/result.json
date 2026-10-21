@@ -1,0 +1,207 @@
+{
+  "data_workbook_sha256": "05a1bb524290bd5f9c85c3cb6db6654f831b7207e397feca7fdd2cbf59b7f236",
+  "esm2_source": "Official pretrained ESM-2 8M and 150M zero-shot masked-marginal substitution score CSVs from audited October 21 benchmark",
+  "folds": {
+    "0": {
+      "anchors": [
+        17,
+        30,
+        19,
+        42,
+        206,
+        27,
+        164,
+        69,
+        161,
+        29,
+        159,
+        82
+      ],
+      "n_train_contexts": 43,
+      "selected": "SACT"
+    },
+    "1": {
+      "anchors": [
+        30,
+        17,
+        42,
+        206,
+        19,
+        164,
+        29,
+        27,
+        69,
+        23,
+        82,
+        159
+      ],
+      "n_train_contexts": 43,
+      "selected": "SACT"
+    },
+    "2": {
+      "anchors": [
+        17,
+        42,
+        30,
+        206,
+        19,
+        164,
+        29,
+        69,
+        27,
+        159,
+        23,
+        161
+      ],
+      "n_train_contexts": 43,
+      "selected": "SACT"
+    },
+    "3": {
+      "anchors": [
+        42,
+        30,
+        17,
+        164,
+        19,
+        27,
+        29,
+        206,
+        69,
+        205,
+        168,
+        23
+      ],
+      "n_train_contexts": 43,
+      "selected": "SACT"
+    },
+    "4": {
+      "anchors": [
+        17,
+        30,
+        19,
+        42,
+        206,
+        164,
+        27,
+        69,
+        29,
+        23,
+        161,
+        237
+      ],
+      "n_train_contexts": 44,
+      "selected": "SACT"
+    },
+    "5": {
+      "anchors": [
+        17,
+        42,
+        30,
+        19,
+        69,
+        27,
+        29,
+        206,
+        161,
+        164,
+        234,
+        23
+      ],
+      "n_train_contexts": 44,
+      "selected": "SACT"
+    }
+  },
+  "frozen_v49_unchanged": true,
+  "interpretation": "Tests ESM-2 score residual added to frozen V49 on identical JUN mutation IDs. Does NOT test newly generated protein sequence design.",
+  "metrics": {
+    "V49": {
+      "macro_spearman": 0.6309003078546662
+    },
+    "V49_PLUS_ESM2_150M_LAMBDA_10": {
+      "difference_vs_V49": {
+        "ci95": [
+          -0.009707039691446687,
+          -0.0015832612891946611
+        ],
+        "losses": 32,
+        "mean": -0.005080682292358935,
+        "ties": 0,
+        "wins": 20
+      },
+      "macro_spearman": 0.6258196255623072
+    },
+    "V49_PLUS_ESM2_150M_LAMBDA_100": {
+      "difference_vs_V49": {
+        "ci95": [
+          -0.0004980128755840927,
+          0.0006825020602359618
+        ],
+        "losses": 26,
+        "mean": 9.589192757776105e-05,
+        "ties": 0,
+        "wins": 26
+      },
+      "macro_spearman": 0.6309961997822439
+    },
+    "V49_PLUS_ESM2_150M_LAMBDA_1000": {
+      "difference_vs_V49": {
+        "ci95": [
+          -6.903413430891997e-05,
+          0.00013949479124631658
+        ],
+        "losses": 22,
+        "mean": 3.2698031878988576e-05,
+        "ties": 2,
+        "wins": 28
+      },
+      "macro_spearman": 0.6309330058865451
+    },
+    "V49_PLUS_ESM2_8M_LAMBDA_10": {
+      "difference_vs_V49": {
+        "ci95": [
+          -0.008404573460888555,
+          -0.0018508333130920528
+        ],
+        "losses": 34,
+        "mean": -0.004707224982534005,
+        "ties": 0,
+        "wins": 18
+      },
+      "macro_spearman": 0.6261930828721323
+    },
+    "V49_PLUS_ESM2_8M_LAMBDA_100": {
+      "difference_vs_V49": {
+        "ci95": [
+          -0.0003994016828371023,
+          0.0002694420674235616
+        ],
+        "losses": 30,
+        "mean": -6.100716427632406e-05,
+        "ties": 0,
+        "wins": 22
+      },
+      "macro_spearman": 0.6308393006903898
+    },
+    "V49_PLUS_ESM2_8M_LAMBDA_1000": {
+      "difference_vs_V49": {
+        "ci95": [
+          -9.21936515928021e-05,
+          5.672915523048635e-05
+        ],
+        "losses": 29,
+        "mean": -1.977317450799103e-05,
+        "ties": 1,
+        "wins": 22
+      },
+      "macro_spearman": 0.6308805346801581
+    }
+  },
+  "n_contexts": 52,
+  "n_held_out_mutations": 282,
+  "n_mutations": 294,
+  "n_target_calibrations": 12,
+  "not_a_third_model": "GATv2 is NOT part of this test: no assay-matched target-binder structures or graph inputs were supplied.",
+  "original_protected_holdout_accessed": false,
+  "selection": "All six V49 policy fits training/source-only; residual beta uses only 12 target calibration outcomes; lambda grid predeclared; evaluate all, no held-out tuning",
+  "status": "EXPLORATORY_V49_ESM2_INTEGRATION_COMPLETE"
+}
