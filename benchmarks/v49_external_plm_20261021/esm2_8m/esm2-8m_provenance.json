@@ -1,0 +1,19 @@
+{
+  "model": "esm2-8m",
+  "repo": "facebook/esm2_t6_8M_UR50D",
+  "revision": "c731040fcd8d73dceaa04b0a8e6329b345b0f5df",
+  "scoring": "masked-marginal logit(mutant)-logit(wildtype) at mutated site on exact unmutated JUN bZIP 62-aa construct",
+  "aa_scope": "canonical_20_residues",
+  "residue_numbering": "one-based within experimental construct",
+  "n_positions": 29,
+  "n_mutation_keys": 294,
+  "sequence_sha256": "509c41d5a617f805275e75081aadd026a4ffccacbe1ca8e0ef3093a1cbbf8d60",
+  "predictions_sha256": "757d11f463dd3a7fa3e9e5faca9289ae200b7bec8f0c0fc6e5e1cd43542eabb9",
+  "training_data_from_this_benchmark": false,
+  "assay_outcomes_seen_during_inference": false,
+  "context_specific": false,
+  "calibration_labels_used": 0,
+  "runtime_seconds": 38.37,
+  "torch_version": "2.5.1+cpu",
+  "device": "cpu"
+}
