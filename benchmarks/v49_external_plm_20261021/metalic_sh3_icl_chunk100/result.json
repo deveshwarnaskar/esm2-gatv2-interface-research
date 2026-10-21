@@ -1,0 +1,44 @@
+{
+  "status": "OFFICIAL_METALIC_ICL_MY03_SH3_COMPARISON_COMPLETE",
+  "not_full_published_protocol": "Frozen pretrained in-context-only METALIC no test-time fine-tuning, 19 target calibration mutations on one train-selected site, no sibling source landscapes unlike V49",
+  "checksum_verified": true,
+  "official_checkpoint_sha256": "b358d266e1eaf544cfd418f6f2e271c38ae0c5af7da5f29a59967fade41c6558",
+  "source_repo_commit": "f066a1e02c0f16b84fca19053213506f12c7c5eb",
+  "calibration_mutations": 19,
+  "evaluation_sites_per_partner": 52,
+  "eval_mutations_per_partner": 988,
+  "metalic_macro_panel_spearman": 0.3939946018893387,
+  "v49_baseline_macro_panel_spearman": 0.7661099865047233,
+  "v49_minus_metalic_bootstrap_over_8_partners": {
+    "mean": 0.37211538461538457,
+    "ci95": [
+      0.34628447621457487,
+      0.39595563427800273
+    ],
+    "wins": 8,
+    "ties": 0,
+    "losses": 0
+  },
+  "metalic_per_partner": {
+    "Aim21": 0.4312078272604587,
+    "Arc18": 0.4559716599190284,
+    "Bbc1": 0.42540485829959523,
+    "Bzz1": 0.22705802968960867,
+    "Lsb3": 0.40057354925775973,
+    "Osh2": 0.3861673414304993,
+    "Pan1": 0.394804318488529,
+    "Srv2": 0.43076923076923074
+  },
+  "archived_v49_fallback_per_partner": {
+    "Aim21": 0.8602901484480433,
+    "Arc18": 0.8516194331983805,
+    "Bbc1": 0.810323886639676,
+    "Bzz1": 0.581612685560054,
+    "Lsb3": 0.7019230769230768,
+    "Osh2": 0.7369095816464237,
+    "Pan1": 0.7728070175438595,
+    "Srv2": 0.8133940620782726
+  },
+  "protected_final_holdout_opened": false,
+  "runtime_seconds": 224.38120079040527
+}
