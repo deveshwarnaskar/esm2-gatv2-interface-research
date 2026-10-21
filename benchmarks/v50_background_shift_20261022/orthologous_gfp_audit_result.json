@@ -1,0 +1,222 @@
+{
+  "claims": {
+    "actual_20_mutant_performance": false,
+    "de_novo_binding_prediction": false,
+    "internal_v49_improvement": false
+  },
+  "data": {
+    "raw_sha256": "41eb96cbaba255e64f4d229b20f6e53bf2e512ba0953bc032697e7b82c6f3ca8",
+    "rejected_rows": 4496,
+    "rejection_examples": [
+      "unrecognized substitution: C226*",
+      "unrecognized substitution: E5*",
+      "unrecognized substitution: E5*",
+      "unrecognized substitution: K2*",
+      "unrecognized substitution: K2*"
+    ],
+    "valid_rows": 89429
+  },
+  "families": {
+    "amacGFP": {
+      "by_mutation_count": {
+        "11-15": {
+          "n": 2,
+          "spearman": null
+        },
+        "16-19": {
+          "n": 0,
+          "spearman": null
+        },
+        "20+": {
+          "n": 0,
+          "spearman": null
+        },
+        "3-5": {
+          "n": 18684,
+          "spearman": 0.8855659632985433
+        },
+        "6-10": {
+          "n": 1079,
+          "spearman": 0.8386551294124471
+        }
+      },
+      "evaluation_protocol": "train WT and single-substitution records only; score >=3 substitutions",
+      "fully_supported_at_or_above_target": 0,
+      "fully_supported_fraction": 0.9389994774098532,
+      "fully_supported_heldout_count": 19765,
+      "heldout_multimutant_count": 21049,
+      "maximum_measured_substitutions": 43,
+      "measured_multimutant_baseline": {
+        "additive_mean_absolute_log10_error": 0.1367999341573394,
+        "additive_single_effect_spearman": 0.8859326386366175,
+        "extrapolation_warning": "This is a retrospective fluorescence assay, not protein interaction, de novo design, or validation at 20 substitutions.",
+        "mutation_burden_spearman": 0.20423299938987896,
+        "n_fully_supported": 19765
+      },
+      "measured_variants": 33511,
+      "measured_variants_at_or_above_target": 11,
+      "mutation_count_histogram": {
+        "0": 1,
+        "1": 1201,
+        "10": 20,
+        "11": 10,
+        "12": 4,
+        "13": 2,
+        "14": 6,
+        "16": 2,
+        "17": 3,
+        "18": 4,
+        "19": 1,
+        "2": 11260,
+        "20": 1,
+        "21": 4,
+        "22": 1,
+        "24": 1,
+        "3": 11641,
+        "4": 5762,
+        "41": 1,
+        "42": 2,
+        "43": 1,
+        "5": 2324,
+        "6": 857,
+        "7": 277,
+        "8": 98,
+        "9": 27
+      },
+      "single_variant_count": 1201,
+      "target_20_mutant_claim_validated": false,
+      "target_20_mutant_measurements_exist": true,
+      "target_substitutions": 20,
+      "twenty_substitution_status": "INSUFFICIENT FOR VALIDATION: no prospective independent 20-mutant holdout; retrospective counts are not a tested design claim",
+      "wildtype_variant_count": 1
+    },
+    "cgreGFP": {
+      "by_mutation_count": {
+        "11-15": {
+          "n": 5,
+          "spearman": null
+        },
+        "16-19": {
+          "n": 0,
+          "spearman": null
+        },
+        "20+": {
+          "n": 0,
+          "spearman": null
+        },
+        "3-5": {
+          "n": 9656,
+          "spearman": 0.850467704155303
+        },
+        "6-10": {
+          "n": 1034,
+          "spearman": 0.20822305265927685
+        }
+      },
+      "evaluation_protocol": "train WT and single-substitution records only; score >=3 substitutions",
+      "fully_supported_at_or_above_target": 0,
+      "fully_supported_fraction": 0.8103500530383392,
+      "fully_supported_heldout_count": 10695,
+      "heldout_multimutant_count": 13198,
+      "maximum_measured_substitutions": 23,
+      "measured_multimutant_baseline": {
+        "additive_mean_absolute_log10_error": 0.5497054341948923,
+        "additive_single_effect_spearman": 0.8230032716512827,
+        "extrapolation_warning": "This is a retrospective fluorescence assay, not protein interaction, de novo design, or validation at 20 substitutions.",
+        "mutation_burden_spearman": 0.34086436833623784,
+        "n_fully_supported": 10695
+      },
+      "measured_variants": 24516,
+      "measured_variants_at_or_above_target": 1,
+      "mutation_count_histogram": {
+        "0": 1,
+        "1": 1169,
+        "10": 33,
+        "11": 16,
+        "12": 3,
+        "13": 2,
+        "14": 1,
+        "2": 10148,
+        "23": 1,
+        "3": 6315,
+        "4": 3417,
+        "5": 1752,
+        "6": 935,
+        "7": 427,
+        "8": 220,
+        "9": 76
+      },
+      "single_variant_count": 1169,
+      "target_20_mutant_claim_validated": false,
+      "target_20_mutant_measurements_exist": true,
+      "target_substitutions": 20,
+      "twenty_substitution_status": "INSUFFICIENT FOR VALIDATION: no prospective independent 20-mutant holdout; retrospective counts are not a tested design claim",
+      "wildtype_variant_count": 1
+    },
+    "ppluGFP": {
+      "by_mutation_count": {
+        "11-15": {
+          "n": 1,
+          "spearman": null
+        },
+        "16-19": {
+          "n": 0,
+          "spearman": null
+        },
+        "20+": {
+          "n": 0,
+          "spearman": null
+        },
+        "3-5": {
+          "n": 13085,
+          "spearman": 0.9124814662822244
+        },
+        "6-10": {
+          "n": 499,
+          "spearman": 0.7724186988199797
+        }
+      },
+      "evaluation_protocol": "train WT and single-substitution records only; score >=3 substitutions",
+      "fully_supported_at_or_above_target": 0,
+      "fully_supported_fraction": 0.9521306419960751,
+      "fully_supported_heldout_count": 13585,
+      "heldout_multimutant_count": 14268,
+      "maximum_measured_substitutions": 13,
+      "measured_multimutant_baseline": {
+        "additive_mean_absolute_log10_error": 0.1630306644391287,
+        "additive_single_effect_spearman": 0.9107132193387569,
+        "extrapolation_warning": "This is a retrospective fluorescence assay, not protein interaction, de novo design, or validation at 20 substitutions.",
+        "mutation_burden_spearman": 0.2173476791598506,
+        "n_fully_supported": 13585
+      },
+      "measured_variants": 31402,
+      "measured_variants_at_or_above_target": 0,
+      "mutation_count_histogram": {
+        "0": 1,
+        "1": 1141,
+        "10": 6,
+        "11": 1,
+        "12": 1,
+        "13": 1,
+        "2": 15992,
+        "3": 8762,
+        "4": 3575,
+        "5": 1300,
+        "6": 409,
+        "7": 159,
+        "8": 45,
+        "9": 9
+      },
+      "single_variant_count": 1141,
+      "target_20_mutant_claim_validated": false,
+      "target_20_mutant_measurements_exist": false,
+      "target_substitutions": 20,
+      "twenty_substitution_status": "INSUFFICIENT FOR VALIDATION: no prospective independent 20-mutant holdout; retrospective counts are not a tested design claim",
+      "wildtype_variant_count": 1
+    }
+  },
+  "protocol_version": "v50-audit-20261022",
+  "reference_alignment": "gene-native numbering only; NO cross-homolog mutation IDs mapped",
+  "scope": "observed benign GFP fluorescence, not binding or structural geometry",
+  "v49_applicability": "NOT ELIGIBLE: these are differing mutable protein backgrounds, with no matched partner-specific response matrix and no sparse unseen-partner calibration"
+}
