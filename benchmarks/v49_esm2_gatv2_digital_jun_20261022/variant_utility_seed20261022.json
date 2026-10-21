@@ -1,0 +1,358 @@
+{
+  "data": {
+    "52_contexts": true,
+    "calibration": 12,
+    "evaluation": 282,
+    "mutations": 294
+  },
+  "folds": {
+    "0": {
+      "best_epoch": 9,
+      "chosen_alpha": 0.0,
+      "heldout_contexts": [
+        "ATF1",
+        "ATF6B",
+        "BATF3",
+        "CREB3L1",
+        "CREBRF",
+        "FOSB",
+        "JUNB",
+        "MAFG",
+        "NFIL3"
+      ],
+      "n_neural_train": 33,
+      "n_neural_val": 10,
+      "n_source": 43,
+      "val_spearman_by_alpha": {
+        "0.0": 0.6673834273678354,
+        "0.25": 0.669938823546633,
+        "0.5": 0.6693192249894805,
+        "1.0": 0.6609632857364229
+      }
+    },
+    "1": {
+      "best_epoch": 4,
+      "chosen_alpha": 0.0,
+      "heldout_contexts": [
+        "ATF2",
+        "ATF7",
+        "CEBPA",
+        "CREB3L2",
+        "CREBZF",
+        "FOSL1",
+        "JUND",
+        "MAFK",
+        "NRL"
+      ],
+      "n_neural_train": 33,
+      "n_neural_val": 10,
+      "n_source": 43,
+      "val_spearman_by_alpha": {
+        "0.0": 0.6365308470906718,
+        "0.25": 0.6344634671462639,
+        "0.5": 0.631246252589576,
+        "1.0": 0.622542013136304
+      }
+    },
+    "2": {
+      "best_epoch": 10,
+      "chosen_alpha": 0.25,
+      "heldout_contexts": [
+        "ATF3",
+        "BACH1",
+        "CEBPB",
+        "CREB3L3",
+        "CREM",
+        "FOSL2",
+        "MAF",
+        "NFE2",
+        "TEF"
+      ],
+      "n_neural_train": 33,
+      "n_neural_val": 10,
+      "n_source": 43,
+      "val_spearman_by_alpha": {
+        "0.0": 0.5586000677978619,
+        "0.25": 0.5635159211265255,
+        "0.5": 0.5634220101183093,
+        "1.0": 0.5572534749079685
+      }
+    },
+    "3": {
+      "best_epoch": 8,
+      "chosen_alpha": 0.25,
+      "heldout_contexts": [
+        "ATF4",
+        "BACH2",
+        "CEBPD",
+        "CREB3L4",
+        "DBP",
+        "HLF",
+        "MAFA",
+        "NFE2L1",
+        "XBP1"
+      ],
+      "n_neural_train": 33,
+      "n_neural_val": 10,
+      "n_source": 43,
+      "val_spearman_by_alpha": {
+        "0.0": 0.6139802337536724,
+        "0.25": 0.6181749104567901,
+        "0.5": 0.6168220568330159,
+        "1.0": 0.6074348087706996
+      }
+    },
+    "4": {
+      "best_epoch": 8,
+      "chosen_alpha": 0.0,
+      "heldout_contexts": [
+        "ATF5",
+        "BATF",
+        "CEBPE",
+        "CREB5",
+        "DDIT3",
+        "JDP2",
+        "MAFB",
+        "NFE2L2"
+      ],
+      "n_neural_train": 33,
+      "n_neural_val": 11,
+      "n_source": 44,
+      "val_spearman_by_alpha": {
+        "0.0": 0.4904989471678461,
+        "0.25": 0.4924006633264574,
+        "0.5": 0.4912341820697787,
+        "1.0": 0.48407320622130146
+      }
+    },
+    "5": {
+      "best_epoch": 7,
+      "chosen_alpha": 0.0,
+      "heldout_contexts": [
+        "ATF6",
+        "BATF2",
+        "CREB3",
+        "CREBL2",
+        "FOS",
+        "JUN",
+        "MAFF",
+        "NFE2L3"
+      ],
+      "n_neural_train": 33,
+      "n_neural_val": 11,
+      "n_source": 44,
+      "val_spearman_by_alpha": {
+        "0.0": 0.5292493432316259,
+        "0.25": 0.5315826706201521,
+        "0.5": 0.5320097334052636,
+        "1.0": 0.5276093422398774
+      }
+    }
+  },
+  "frozen_v49_changed": false,
+  "gate": {
+    "blend_alphas": [
+      0.0,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "min_source_validation_gain": 0.004
+  },
+  "hyperparameters": {
+    "hidden": 12,
+    "lr": 0.006,
+    "max_epochs": 90,
+    "patience": 13,
+    "weight_decay": 0.01
+  },
+  "method": "Neural GATv2 learns source-partner weights from source contexts; validation on disjoint outer-source contexts chooses convex blend with unchanged V49; target mutation outcomes withheld until scoring.",
+  "metrics": {
+    "GRAPH_ONLY": {
+      "difference_vs_V49": {
+        "ci95": [
+          -0.018376264167266735,
+          -0.0041816955401048255
+        ],
+        "losses": 36,
+        "mean": -0.010751462342997667,
+        "ties": 0,
+        "wins": 16
+      },
+      "macro_spearman": 0.6201488455116686
+    },
+    "TRAIN_SELECTED": {
+      "difference_vs_V49": {
+        "ci95": [
+          -0.00024407883684042552,
+          0.0018327269387915358
+        ],
+        "losses": 5,
+        "mean": 0.0007253869033720842,
+        "ties": 34,
+        "wins": 13
+      },
+      "macro_spearman": 0.6316256947580382
+    },
+    "V49": {
+      "macro_spearman": 0.6309003078546662
+    }
+  },
+  "original_final_holdout_opened": false,
+  "posthoc_exploratory": true,
+  "scope": "Source-context graph attention using ESM2 partner embeddings and V49 calibration. No 3D interface graphs; no de novo binder generation.",
+  "status": "PARTNER_GRAPH_GATV2_ESM2_V49_EXPLORATORY_COMPLETE",
+  "variant_selection": {
+    "by_model": {
+      "GRAPH_ONLY": {
+        "10": {
+          "delta_vs_v49": {
+            "ci95": [
+              -0.04615384615384615,
+              0.032692307692307694
+            ],
+            "losses": 17,
+            "mean": -0.007692307692307691,
+            "ties": 23,
+            "wins": 12
+          },
+          "mean_precision_at_k": 0.2865384615384615
+        },
+        "20": {
+          "delta_vs_v49": {
+            "ci95": [
+              -0.012499999999999994,
+              0.03365384615384616
+            ],
+            "losses": 15,
+            "mean": 0.010576923076923078,
+            "ties": 19,
+            "wins": 18
+          },
+          "mean_precision_at_k": 0.3836538461538461
+        },
+        "5": {
+          "delta_vs_v49": {
+            "ci95": [
+              -0.06923076923076922,
+              0.03076923076923077
+            ],
+            "losses": 12,
+            "mean": -0.019230769230769225,
+            "ties": 34,
+            "wins": 6
+          },
+          "mean_precision_at_k": 0.18846153846153843
+        }
+      },
+      "TRAIN_SELECTED": {
+        "10": {
+          "delta_vs_v49": {
+            "ci95": [
+              -0.00576923076923077,
+              0.021153846153846165
+            ],
+            "losses": 2,
+            "mean": 0.005769230769230772,
+            "ties": 48,
+            "wins": 2
+          },
+          "mean_precision_at_k": 0.3
+        },
+        "20": {
+          "delta_vs_v49": {
+            "ci95": [
+              -5.337610695313253e-19,
+              0.01346153846153846
+            ],
+            "losses": 1,
+            "mean": 0.005769230769230768,
+            "ties": 46,
+            "wins": 5
+          },
+          "mean_precision_at_k": 0.37884615384615383
+        },
+        "5": {
+          "delta_vs_v49": {
+            "ci95": [
+              0.0,
+              0.026923076923076918
+            ],
+            "losses": 0,
+            "mean": 0.011538461538461536,
+            "ties": 49,
+            "wins": 3
+          },
+          "mean_precision_at_k": 0.2192307692307692
+        }
+      },
+      "V49": {
+        "10": {
+          "mean_precision_at_k": 0.2942307692307692
+        },
+        "20": {
+          "mean_precision_at_k": 0.37307692307692314
+        },
+        "5": {
+          "mean_precision_at_k": 0.20769230769230765
+        }
+      }
+    },
+    "definition": "Among the top k predicted unmeasured variants, fraction also in top k by held-out measured response; NOT physical stability or de novo design success",
+    "random_baseline_expected_precision": {
+      "10": 0.03546099290780142,
+      "20": 0.07092198581560284,
+      "5": 0.01773049645390071
+    },
+    "retrospective_examples": [
+      {
+        "labels_not_used_for_ranking": true,
+        "partner": "ATF1",
+        "top_ten_by_combined_prediction": [
+          "K39R",
+          "T48Q",
+          "S43T",
+          "R30L",
+          "S47R",
+          "S47A",
+          "R30S",
+          "T37L",
+          "T37E",
+          "S43R"
+        ]
+      },
+      {
+        "labels_not_used_for_ranking": true,
+        "partner": "ATF2",
+        "top_ten_by_combined_prediction": [
+          "S43E",
+          "S47A",
+          "T37E",
+          "K39R",
+          "S47R",
+          "M51A",
+          "R30S",
+          "T48Q",
+          "S43T",
+          "S43R"
+        ]
+      },
+      {
+        "labels_not_used_for_ranking": true,
+        "partner": "ATF3",
+        "top_ten_by_combined_prediction": [
+          "T37E",
+          "S47A",
+          "K36A",
+          "S43R",
+          "S47V",
+          "R30S",
+          "M51A",
+          "S47R",
+          "K39R",
+          "T37L"
+        ]
+      }
+    ]
+  }
+}
