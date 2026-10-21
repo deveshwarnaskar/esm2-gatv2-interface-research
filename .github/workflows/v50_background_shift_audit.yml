@@ -1,4 +1,4 @@
-﻿name: V50 background-shift coverage tests
+name: V50 background-shift coverage tests
 on:
   push:
     branches: [research/v50-background-shift-benchmark-20261022]
@@ -22,7 +22,7 @@ jobs:
           python-version: '3.11'
       - name: Verify scripts compile
         run: python -m py_compile benchmarks/v50_background_shift_20261022/assay_audit.py benchmarks/v50_background_shift_20261022/test_assay_audit.py
-      - name: Run six isolated software tests
+      - name: Run seven isolated software tests
         run: python benchmarks/v50_background_shift_20261022/test_assay_audit.py
       - name: Check evidence does NOT claim 20-substitution accuracy
         run: |
@@ -34,6 +34,10 @@ jobs:
           assert evidence["claims"]["actual_20_mutant_performance"] is False
           assert evidence["claims"]["internal_v49_improvement"] is False
           assert evidence["data"]["valid_rows"] == 89429
+          avgfp = json.loads(Path("benchmarks/v50_background_shift_20261022/avgfp_audit_result.json").read_text())
+          assert avgfp["data"]["valid_rows"] == 51715
+          assert avgfp["families"]["avGFP"]["maximum_measured_substitutions"] == 15
+          assert avgfp["families"]["avGFP"]["target_20_mutant_claim_validated"] is False
           assert all(not fam["target_20_mutant_claim_validated"] for fam in evidence["families"].values())
           assert sum(fam.get("fully_supported_at_or_above_target",0) for fam in evidence["families"].values()) == 0
           print("V50 guarded evidence assertions passed")

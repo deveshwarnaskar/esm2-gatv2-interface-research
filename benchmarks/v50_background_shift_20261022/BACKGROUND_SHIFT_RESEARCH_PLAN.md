@@ -1,4 +1,4 @@
-﻿# V50 — 20-substitution background-shift benchmark
+# V50 — 20-substitution background-shift benchmark
 22 October 2026. An investigation, not validated novelty or a de novo binder result.
 
 ## Research decision
@@ -51,6 +51,19 @@ Within-gene additive Spearman on fully supported >=3-substitution records: amacG
 
 GFP fluorescence is NOT protein-protein binding and these 3 GFP homologs do not constitute matched V49 partner landscapes. This phase only audits multi-mutant coverage and the extent of background extrapolation. The dataset cannot validate original binder design or a joint 3D V49/GATv2 system.
 
+## Additional executed avGFP audit and cross-homolog opportunity
+
+The independently released Sarkisyan avGFP records, reproduced in the same eLife 2022 source repository, use an already log10-transformed fluorescence column, so the parser requires explicit gene name avGFP rather than silently treating it as linear intensity.
+
+- Original file: data/final_datasets/avGFP__rf_aminoacid_genotypes_to_brightness.csv
+- Raw SHA256: d1dff2f960eea251d3d21e4c04a7704622ae3ac7f77f8e7e04eaa09c597ef1e8.
+- Real output: 51,715 usable, 2,310 rejected (e.g. stop variants), maximum 15 mutations relative to avGFP, ZERO at/above 20.
+- WT/single-only additive log-brightness retrospective Spearman >=3 mutations: 0.83780665 on 30,717 fully single-effect-covered multi-mutants.
+- Combined source records across all four GFPs: 141,144 usable and 6,806 rejected (these are parsing/filter counts, not a claim that all assay quality is homogeneous).
+
+**Crucial opportunity:** According to Somermeyer et al., amacGFP and avGFP have ~82% sequence identity, representing ~18% divergence between their respective natural/wildtype reference sequences. For a GFP-length protein, their inter-reference background shift exceeds 20 amino-acid changes. Both backgrounds have experimental fluorescence landscapes. This supports an *honest cross-homolog altered-background study* after independent sequence alignment, without treating 20 random mutations in a single background as already measured. The different reference sequences and fluorescence scales must be aligned/normalized with train-only parameters. The dataset still has NO multiple binding partners or validated X-E complex geometry, so frozen V49 is not directly applicable.
+
+Next meaningful non-binding experiment should hold out **one entire GFP reference background** and test whether single-mutant effect patterns from the other measured homologs transfer to it, against mutation-count, same-homolog additive, alignment-aware transfer, published Fitness Translocation and matched experimental-budget controls. Do not score cross-homolog effects using residue number equality without an explicit alignment, and do not select the best mapping on target test outcomes.
 ## Explicit go/no-go gates
 - A public assay has measured outcomes at approximately 20 substitutions and enough independent holdout observations to evaluate => MAY PROCEED; otherwise STOP with a coverage report.
 - Same mutant background, partner and structural inputs are matched and verified => MAY TEST STRUCTURE; otherwise STOP with a data-contract error.

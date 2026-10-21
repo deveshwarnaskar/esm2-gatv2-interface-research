@@ -37,23 +37,39 @@ def mutations(text: str) -> tuple[str, ...]:
         out.append(unit)
     return tuple(out)
 
-def load(path: Path) -> tuple[list[dict], dict]:
+def load(path: Path, gene_override: str | None = None) -> tuple[list[dict], dict]:
+    """Read public 2022 mixed GFP or legacy 2016 avGFP fluorescence export.
+
+    The former stores linear brightness and a gene column; the latter stores
+    log10 brightness without an explicit gene column. No cross-assay scaling
+    or per-family normalization is inferred by this read operation.
+    """
     if not path.is_file():
         raise FileNotFoundError(path)
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     records, invalid, examples = [], 0, []
     with path.open(newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
-        required = {"gene", "aa_genotype_native", "replicates_mean_brightness"}
-        if not reader.fieldnames or not required <= set(reader.fieldnames):
-            raise ValueError("missing required columns: " + repr(required))
+        fields = set(reader.fieldnames or [])
+        if "aa_genotype_native" not in fields:
+            raise ValueError("missing aa_genotype_native column")
+        if not ({"replicates_mean_brightness", "log_brightness"} & fields):
+            raise ValueError("missing brightness column")
+        if "gene" not in fields and not gene_override:
+            raise ValueError("gene name must be explicit if source has no gene column")
         for row in reader:
             try:
                 m = mutations(row["aa_genotype_native"])
-                signal = float(row["replicates_mean_brightness"])
-                if not math.isfinite(signal) or signal <= 0:
-                    raise ValueError("signal not positive finite")
-                gene = row["gene"].strip()
+                if "log_brightness" in fields:
+                    log_signal = float(row["log_brightness"])
+                else:
+                    signal = float(row["replicates_mean_brightness"])
+                    if not math.isfinite(signal) or signal <= 0:
+                        raise ValueError("signal not positive finite")
+                    log_signal = math.log10(signal)
+                if not math.isfinite(log_signal):
+                    raise ValueError("non-finite log brightness")
+                gene = str(row.get("gene") or gene_override or "").strip()
                 if not gene:
                     raise ValueError("missing family")
             except (ValueError, TypeError) as e:
@@ -61,13 +77,12 @@ def load(path: Path) -> tuple[list[dict], dict]:
                 if len(examples) < 5:
                     examples.append(str(e))
                 continue
-            records.append({"gene":gene, "muts":m, "n":len(m),
-                            "log_signal":math.log10(signal)})
+            records.append({"gene": gene, "muts": m, "n": len(m),
+                            "log_signal": log_signal})
     if not records:
         raise ValueError("no usable measurements")
-    return records, {"raw_sha256":digest, "valid_rows":len(records),
-                     "rejected_rows":invalid, "rejection_examples":examples}
-
+    return records, {"raw_sha256": digest, "valid_rows": len(records),
+                     "rejected_rows": invalid, "rejection_examples": examples}
 def ranks(x: list[float]) -> list[float]:
     order = sorted(range(len(x)), key=lambda i: x[i])
     result = [0.0] * len(x)
@@ -167,11 +182,12 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--gene",type=str,default=None,help="required if input lacks a gene column")
     p.add_argument("--target-substitutions",type=int,default=20)
     args=p.parse_args()
     if not 1<=args.target_substitutions<=1000:
         p.error("target-substitutions must be 1..1000")
-    rows,prov=load(args.input)
+    rows,prov=load(args.input,args.gene)
     result=audit(rows,prov,args.target_substitutions)
     args.out.parent.mkdir(parents=True,exist_ok=True)
     args.out.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n",encoding="utf-8")

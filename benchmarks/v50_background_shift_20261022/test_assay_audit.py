@@ -38,6 +38,18 @@ class CoverageTests(unittest.TestCase):
         self.assertIn("NOT ELIGIBLE",r["v49_applicability"])
         self.assertFalse(r["claims"]["internal_v49_improvement"])
 
+    def test_av_gfp_requires_gene_tag_and_parses_existing_log10_measurement(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/"native.csv"
+            p.write_text("aa_genotype_native,log_brightness\nwt,3.7\nA5C,3.2\n")
+            with self.assertRaises(ValueError):
+                m.load(p)
+            rec, meta=m.load(p, "avGFP")
+            self.assertEqual(meta["valid_rows"], 2)
+            self.assertEqual(rec[0]["gene"], "avGFP")
+            self.assertAlmostEqual(rec[0]["log_signal"],3.7)
+            self.assertEqual(rec[1]["n"],1)
     def test_spearman_and_const(self):
         self.assertAlmostEqual(m.spearman([1,2,3],[2,4,6]),1.0)
         self.assertEqual(m.spearman([1,2,3],[3,2,1]),-1.0)
