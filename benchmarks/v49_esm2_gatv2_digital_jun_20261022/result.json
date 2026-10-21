@@ -1,0 +1,222 @@
+{
+  "components": {
+    "ESM2": "pretrained 8M/150M mutation scores",
+    "GATv2": "NEW trainable 1-head attention on mutation similarity graph; target residuals attached only at anchor nodes",
+    "V49": "frozen source-only policy"
+  },
+  "data": {
+    "contexts": 52,
+    "matched_mutations": 294,
+    "target_anchor_labels": 12,
+    "target_evaluation_mutations": 282,
+    "workbook_sha256": "05a1bb524290bd5f9c85c3cb6db6654f831b7207e397feca7fdd2cbf59b7f236"
+  },
+  "folds": {
+    "0": {
+      "best_epoch": 54,
+      "gatv2_gate_after_training": 0.6076899766921997,
+      "heldout_contexts": [
+        "ATF1",
+        "ATF6B",
+        "BATF3",
+        "CREB3L1",
+        "CREBRF",
+        "FOSB",
+        "JUNB",
+        "MAFG",
+        "NFIL3"
+      ],
+      "inner_val_mse_normalized": 0.30528193712234497,
+      "n_inner_train": 32,
+      "n_inner_val": 11,
+      "n_source": 43,
+      "selected_scale": 0.25,
+      "source_val_macro_spearman_by_scale": {
+        "0.0": 0.6912120919434742,
+        "0.25": 0.6917084265805271,
+        "0.5": 0.6906760135645343,
+        "1.0": 0.6838128968734299
+      }
+    },
+    "1": {
+      "best_epoch": 54,
+      "gatv2_gate_after_training": 0.6163768172264099,
+      "heldout_contexts": [
+        "ATF2",
+        "ATF7",
+        "CEBPA",
+        "CREB3L2",
+        "CREBZF",
+        "FOSL1",
+        "JUND",
+        "MAFK",
+        "NRL"
+      ],
+      "inner_val_mse_normalized": 0.23308344185352325,
+      "n_inner_train": 32,
+      "n_inner_val": 11,
+      "n_source": 43,
+      "selected_scale": 0.0,
+      "source_val_macro_spearman_by_scale": {
+        "0.0": 0.62716838414034,
+        "0.25": 0.6257145998976346,
+        "0.5": 0.6246785384353241,
+        "1.0": 0.6214167787813952
+      }
+    },
+    "2": {
+      "best_epoch": 8,
+      "gatv2_gate_after_training": 0.2074965238571167,
+      "heldout_contexts": [
+        "ATF3",
+        "BACH1",
+        "CEBPB",
+        "CREB3L3",
+        "CREM",
+        "FOSL2",
+        "MAF",
+        "NFE2",
+        "TEF"
+      ],
+      "inner_val_mse_normalized": 0.14816389977931976,
+      "n_inner_train": 32,
+      "n_inner_val": 11,
+      "n_source": 43,
+      "selected_scale": 0.0,
+      "source_val_macro_spearman_by_scale": {
+        "0.0": 0.5367081737431972,
+        "0.25": 0.5364433938324378,
+        "0.5": 0.536183770392474,
+        "1.0": 0.5358843059187213
+      }
+    },
+    "3": {
+      "best_epoch": 54,
+      "gatv2_gate_after_training": 0.6202136278152466,
+      "heldout_contexts": [
+        "ATF4",
+        "BACH2",
+        "CEBPD",
+        "CREB3L4",
+        "DBP",
+        "HLF",
+        "MAFA",
+        "NFE2L1",
+        "XBP1"
+      ],
+      "inner_val_mse_normalized": 0.22013622522354126,
+      "n_inner_train": 32,
+      "n_inner_val": 11,
+      "n_source": 43,
+      "selected_scale": 0.0,
+      "source_val_macro_spearman_by_scale": {
+        "0.0": 0.5921805622893038,
+        "0.25": 0.5921805622893038,
+        "0.5": 0.5921777894701024,
+        "1.0": 0.5921777894701024
+      }
+    },
+    "4": {
+      "best_epoch": 54,
+      "gatv2_gate_after_training": 0.602545440196991,
+      "heldout_contexts": [
+        "ATF5",
+        "BATF",
+        "CEBPE",
+        "CREB5",
+        "DDIT3",
+        "JDP2",
+        "MAFB",
+        "NFE2L2"
+      ],
+      "inner_val_mse_normalized": 0.08838123828172684,
+      "n_inner_train": 33,
+      "n_inner_val": 11,
+      "n_source": 44,
+      "selected_scale": 0.5,
+      "source_val_macro_spearman_by_scale": {
+        "0.0": 0.4904989471678461,
+        "0.25": 0.4927143810638242,
+        "0.5": 0.4937326381081046,
+        "1.0": 0.49187436278364877
+      }
+    },
+    "5": {
+      "best_epoch": 54,
+      "gatv2_gate_after_training": 0.6055900454521179,
+      "heldout_contexts": [
+        "ATF6",
+        "BATF2",
+        "CREB3",
+        "CREBL2",
+        "FOS",
+        "JUN",
+        "MAFF",
+        "NFE2L3"
+      ],
+      "inner_val_mse_normalized": 0.3176953196525574,
+      "n_inner_train": 33,
+      "n_inner_val": 11,
+      "n_source": 44,
+      "selected_scale": 0.5,
+      "source_val_macro_spearman_by_scale": {
+        "0.0": 0.5292492414454455,
+        "0.25": 0.5293890499083377,
+        "0.5": 0.5294288422961755,
+        "1.0": 0.5276977761333286
+      }
+    }
+  },
+  "frozen_v49_modified": false,
+  "hyperparameters": {
+    "epochs_max": 55,
+    "gate_permutations": 5000,
+    "hidden_dim": 16,
+    "lr": 0.012,
+    "patience": 10,
+    "source_only_strength_choices": [
+      0.0,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "weight_decay": 0.003
+  },
+  "input_caveat": "No matched target-binder 3D structures in this JUN benchmark; no structural interface edges",
+  "metrics": {
+    "V49": {
+      "macro_spearman": 0.6309003078546662
+    },
+    "V49_PLUS_GATV2_ESM2_RAW_NO_SELECTION": {
+      "delta": {
+        "ci95": [
+          -0.005877405762353944,
+          -0.001010221818843617
+        ],
+        "losses": 24,
+        "mean": -0.0033123388936204716,
+        "ties": 8,
+        "wins": 20
+      },
+      "macro_spearman": 0.6275879689610456
+    },
+    "V49_PLUS_GATV2_ESM2_SOURCE_SELECTED": {
+      "delta": {
+        "ci95": [
+          -0.0011952369353236893,
+          2.0642831676129667e-05
+        ],
+        "losses": 16,
+        "mean": -0.0005601268050286629,
+        "ties": 27,
+        "wins": 9
+      },
+      "macro_spearman": 0.6303401810496376
+    }
+  },
+  "posthoc_exploratory": true,
+  "protected_original_holdout_opened": false,
+  "scope": "Exploratory cross-context mutation-response ranking, NOT de novo design, NOT original 3D target-binder adapter",
+  "status": "DIGITAL_JUN_MUTATION_GRAPH_GATV2_EVALUATED",
+  "training_label_access": "Source context labels only; each outer heldout context supplies 12 anchor measurements and 282 evaluation responses are never used for fit/selection"
+}
