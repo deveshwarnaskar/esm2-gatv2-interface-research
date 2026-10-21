@@ -1,0 +1,118 @@
+{
+  "status": "PUBLISHED_OHE_RIDGE_FAMILY_ADAPTATION_COMPLETE",
+  "identity": "exploratory adaptation of ProteinNPT paper's one-hot linear ridge and optional unsupervised covariate baseline, NOT actual ProteinNPT architecture",
+  "official_source": "OATML-Markslab/ProteinNPT commit ba50f15671870039aff8cff97081073dfcc73eb2",
+  "source_only_choice": {
+    "0": {
+      "feature": "OHE_PLUS_ESMC",
+      "lambda": 100.0,
+      "source_only_best_score": 0.6189380441387443
+    },
+    "1": {
+      "feature": "OHE",
+      "lambda": 0.01,
+      "source_only_best_score": 0.6057673690143809
+    },
+    "2": {
+      "feature": "OHE_PLUS_ESMC",
+      "lambda": 1000.0,
+      "source_only_best_score": 0.6183995227629239
+    },
+    "3": {
+      "feature": "OHE",
+      "lambda": 0.01,
+      "source_only_best_score": 0.6318453727545364
+    },
+    "4": {
+      "feature": "OHE",
+      "lambda": 0.01,
+      "source_only_best_score": 0.5987061976960258
+    },
+    "5": {
+      "feature": "OHE",
+      "lambda": 0.01,
+      "source_only_best_score": 0.615167204212817
+    }
+  },
+  "target_labels_per_context": 12,
+  "num_contexts": 52,
+  "macro_spearman": 0.6152192172936236,
+  "v49_macro_spearman": 0.6309003078546662,
+  "acst_macro_spearman": 0.6152611201673314,
+  "v49_minus_method": {
+    "mean": 0.015681090561042516,
+    "ci95": [
+      0.008236828950044071,
+      0.0240166125099175
+    ],
+    "wins": 34,
+    "ties": 0,
+    "losses": 18
+  },
+  "method_minus_acst": {
+    "mean": -4.190287370772334e-05,
+    "ci95": [
+      -0.00011605768543879056,
+      9.406793818282801e-06
+    ],
+    "wins": 7,
+    "ties": 35,
+    "losses": 10
+  },
+  "per_context": {
+    "ATF1": 0.35054678413658463,
+    "ATF2": 0.7178560143579498,
+    "ATF3": 0.9425938862595888,
+    "ATF4": 0.6972715775256778,
+    "ATF5": 0.36871794467035895,
+    "ATF6": 0.4902435559256107,
+    "ATF6B": 0.5340686930932066,
+    "ATF7": 0.913995174954068,
+    "BACH1": 0.4620793502535464,
+    "BACH2": 0.4300302789424497,
+    "BATF": 0.9281433633144006,
+    "BATF2": 0.9405380110825694,
+    "BATF3": 0.8309848000618584,
+    "CEBPA": 0.5294828393016767,
+    "CEBPB": 0.7441612636622458,
+    "CEBPD": 0.7302239068531224,
+    "CEBPE": 0.8732533154465416,
+    "CREB3": 0.5667079857265971,
+    "CREB3L1": 0.5548259689890334,
+    "CREB3L2": 0.44640290069967714,
+    "CREB3L3": 0.3484662941084087,
+    "CREB3L4": 0.42336821596642327,
+    "CREB5": 0.9443629449100903,
+    "CREBL2": 0.3112957284404004,
+    "CREBRF": 0.41786358610020763,
+    "CREBZF": 0.34577952959414127,
+    "CREM": 0.5696574870216861,
+    "DBP": 0.33083135857122564,
+    "DDIT3": 0.9077360463893627,
+    "FOS": 0.912729115435893,
+    "FOSB": 0.915937607773584,
+    "FOSL1": 0.9247561457530954,
+    "FOSL2": 0.9338615002591251,
+    "HLF": 0.614803264464369,
+    "JDP2": 0.7994793958980423,
+    "JUN": 0.9194457591688315,
+    "JUNB": 0.9155748062717571,
+    "JUND": 0.9429529420231963,
+    "MAF": 0.5980726571544537,
+    "MAFA": 0.5202929381329797,
+    "MAFB": 0.4656923823189384,
+    "MAFF": 0.5182766607599942,
+    "MAFG": 0.40664777566024657,
+    "MAFK": 0.2784707542124171,
+    "NFE2": 0.3626958184986493,
+    "NFE2L1": 0.32143062585131943,
+    "NFE2L2": 0.32134340366135217,
+    "NFE2L3": 0.2881577683533815,
+    "NFIL3": 0.3659299958984167,
+    "NRL": 0.714782368596159,
+    "TEF": 0.4433961431203766,
+    "XBP1": 0.8551806636431426
+  },
+  "comparison_caveat": "Custom transfer-based adaptation of a published OHE/ridge baseline family. It is not ProteinNPT official trained model nor an equal pretrained compute comparison. JUN previously inspected; exploratory not prospective.",
+  "protected_final_holdout_opened": false
+}
