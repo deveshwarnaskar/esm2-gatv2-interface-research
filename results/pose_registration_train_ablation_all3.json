@@ -1,0 +1,44 @@
+{
+  "interpretation": "Historical five-complex validation ablation, not an independent/holdout result",
+  "only_split_scored": "val",
+  "protected_original_final_holdout_opened": false,
+  "seeds": {
+    "17": {
+      "base_gate": -0.001854326226748526,
+      "contrast_gate": 0.006632864009588957,
+      "full_minus_no_base_nll": -5.626678466796875e-06,
+      "full_minus_no_contrast_nll": -9.489059448242187e-06,
+      "full_minus_plain_nll": -1.506805419921875e-05,
+      "full_nll": 2.514861249923706,
+      "n_val": 5,
+      "no_ordinary_graph_path_nll": 2.5148668766021727,
+      "no_registration_contrast_nll": 2.5148707389831544,
+      "plain_esm_nll": 2.5148763179779055
+    },
+    "27": {
+      "base_gate": -0.006094427779316902,
+      "contrast_gate": -0.0005131484940648079,
+      "full_minus_no_base_nll": -0.00017242431640625,
+      "full_minus_no_contrast_nll": 6.67572021484375e-07,
+      "full_minus_plain_nll": -0.00017161369323730468,
+      "full_nll": 2.514704704284668,
+      "n_val": 5,
+      "no_ordinary_graph_path_nll": 2.514877128601074,
+      "no_registration_contrast_nll": 2.5147040367126463,
+      "plain_esm_nll": 2.5148763179779055
+    },
+    "7": {
+      "base_gate": -0.003922800999134779,
+      "contrast_gate": -0.006521995645016432,
+      "full_minus_no_base_nll": -9.298324584960938e-06,
+      "full_minus_no_contrast_nll": 5.102157592773437e-06,
+      "full_minus_plain_nll": -4.0531158447265625e-06,
+      "full_nll": 2.5148722648620607,
+      "n_val": 5,
+      "no_ordinary_graph_path_nll": 2.5148815631866457,
+      "no_registration_contrast_nll": 2.514867162704468,
+      "plain_esm_nll": 2.5148763179779055
+    }
+  },
+  "status": "REAL_PILOT_VALIDATION_NEW_ADAPTER_ABLATION"
+}

@@ -1,0 +1,111 @@
+{
+  "arch": "ESM-2 8M + GATv2 + separate matched-geometry-registration residual gate",
+  "best_epoch": 3,
+  "checkpoint": "pose_registration_train_seed17.pt",
+  "delta_vs_plain": -1.506805419921875e-05,
+  "epochs": 3,
+  "history": [
+    {
+      "base_gate": -0.000691364926751703,
+      "epoch": 1,
+      "registration_gate": 0.002482626587152481,
+      "val_macro_example_nll": 2.51487512588501
+    },
+    {
+      "base_gate": -0.0008222008473239839,
+      "epoch": 2,
+      "registration_gate": 0.00461534271016717,
+      "val_macro_example_nll": 2.5148700714111327
+    },
+    {
+      "base_gate": -0.001854326226748526,
+      "epoch": 3,
+      "registration_gate": 0.006632864009588957,
+      "val_macro_example_nll": 2.514861249923706
+    }
+  ],
+  "interpretation": "Historical tiny pilot 6 train 5 val, experimental geometry-registration architecture, not independent family confirmation or binding/design success",
+  "lr": 0.001,
+  "manifest_file": "results/pilot_manifest.json",
+  "mean_plain_esm_val_nll": 2.5148763179779055,
+  "mean_val_nll": 2.514861249923706,
+  "original_reserved_final_holdout_untouched": true,
+  "rows": [
+    {
+      "example_id": "1z5y__B1_P0AA86--1z5y__A1_P36655",
+      "family": "seq_694bb2c5670146d5",
+      "n_masked": 2,
+      "nll": 3.1121747493743896,
+      "positions": [
+        2,
+        100
+      ],
+      "top1": 0.0,
+      "top5": 0.0
+    },
+    {
+      "example_id": "2oxg__B1_Q9LCU9--2oxg__A1_Q9LCU8",
+      "family": "seq_3e681bb234928e91",
+      "n_masked": 5,
+      "nll": 2.6323890686035156,
+      "positions": [
+        18,
+        34,
+        58,
+        75,
+        78
+      ],
+      "top1": 0.20000000298023224,
+      "top5": 0.6000000238418579
+    },
+    {
+      "example_id": "2zae__A1_O59425--2zae__B1_O59248",
+      "family": "seq_8cfe4bf0697acdaa",
+      "n_masked": 4,
+      "nll": 2.147793769836426,
+      "positions": [
+        11,
+        18,
+        28,
+        40
+      ],
+      "top1": 0.0,
+      "top5": 1.0
+    },
+    {
+      "example_id": "3dss__B1_Q08603--3dss__A1_Q08602",
+      "family": "seq_e74dbe84f6c0048d",
+      "n_masked": 6,
+      "nll": 2.001645803451538,
+      "positions": [
+        10,
+        13,
+        138,
+        164,
+        173,
+        291
+      ],
+      "top1": 0.3333333432674408,
+      "top5": 0.6666666865348816
+    },
+    {
+      "example_id": "6p7y__A1_J7H333--6p7y__B1_P52799",
+      "family": "seq_1f24b13f687789cf",
+      "n_masked": 4,
+      "nll": 2.680302858352661,
+      "positions": [
+        62,
+        63,
+        86,
+        91
+      ],
+      "top1": 0.0,
+      "top5": 0.5
+    }
+  ],
+  "seed": 17,
+  "split_test_not_read_for_fit_or_selection": true,
+  "status": "PILOT_TRAINING_COMPLETE",
+  "train_examples": 6,
+  "val_examples": 5
+}

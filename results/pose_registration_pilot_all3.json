@@ -1,0 +1,337 @@
+{
+  "control": "Within each receiving binder residue, cyclically permute edge feature rows; fixed graph edges, source residues, target sequences and masked binder labels. Not a physical wrong-docking pose.",
+  "did_not_train_or_change_any_checkpoint": true,
+  "full_model": "archived trained official frozen ESM-2 8M + legacy target-interface GATv2 adapter",
+  "n_val_complexes": 5,
+  "never_scored_protected_original_final_holdout": true,
+  "only_split_scored": "val",
+  "primary_sign": "true_geometry_nll - matched_feature_shuffle_nll < 0 would favor correct geometry",
+  "scientific_interpretation": "Old 5-complex pilot exploratory diagnosis. NOT prospective, NOT validated design improvement.",
+  "seeds": {
+    "17": {
+      "checkpoint_gate": -0.0019366596825420856,
+      "mean_plain_nll": 2.5148763179779055,
+      "mean_shuffled_nll": 2.514935302734375,
+      "mean_true_minus_shuffled_nll": -1.52587890625e-06,
+      "mean_true_nll": 2.514933776855469,
+      "mean_zero_edge_features_nll": 2.514925813674927,
+      "n_examples": 5,
+      "n_nontrivial_shuffled_examples": 5,
+      "rows": [
+        {
+          "example_id": "1z5y__B1_P0AA86--1z5y__A1_P36655",
+          "family": "seq_694bb2c5670146d5",
+          "masked_positions": [
+            2,
+            100
+          ],
+          "matched_feature_shuffle_nll": 3.1121907234191895,
+          "n_edges": 32,
+          "n_masked": 2,
+          "n_registration_shuffled_edges": 26,
+          "plain_esm2_nll": 3.1122400760650635,
+          "true_geometry_nll": 3.1121883392333984,
+          "true_minus_plain_nll": -5.173683166503906e-05,
+          "true_minus_shuffled_nll": -2.384185791015625e-06,
+          "zero_edge_feature_nll": 3.1122002601623535
+        },
+        {
+          "example_id": "2oxg__B1_Q9LCU9--2oxg__A1_Q9LCU8",
+          "family": "seq_3e681bb234928e91",
+          "masked_positions": [
+            18,
+            34,
+            58,
+            75,
+            78
+          ],
+          "matched_feature_shuffle_nll": 2.632523775100708,
+          "n_edges": 97,
+          "n_masked": 5,
+          "n_registration_shuffled_edges": 89,
+          "plain_esm2_nll": 2.6324431896209717,
+          "true_geometry_nll": 2.6325230598449707,
+          "true_minus_plain_nll": 7.987022399902344e-05,
+          "true_minus_shuffled_nll": -7.152557373046875e-07,
+          "zero_edge_feature_nll": 2.6324832439422607
+        },
+        {
+          "example_id": "2zae__A1_O59425--2zae__B1_O59248",
+          "family": "seq_8cfe4bf0697acdaa",
+          "masked_positions": [
+            11,
+            18,
+            28,
+            40
+          ],
+          "matched_feature_shuffle_nll": 2.1477479934692383,
+          "n_edges": 47,
+          "n_masked": 4,
+          "n_registration_shuffled_edges": 40,
+          "plain_esm2_nll": 2.147705554962158,
+          "true_geometry_nll": 2.1477489471435547,
+          "true_minus_plain_nll": 4.3392181396484375e-05,
+          "true_minus_shuffled_nll": 9.5367431640625e-07,
+          "zero_edge_feature_nll": 2.147728443145752
+        },
+        {
+          "example_id": "3dss__B1_Q08603--3dss__A1_Q08602",
+          "family": "seq_e74dbe84f6c0048d",
+          "masked_positions": [
+            10,
+            13,
+            138,
+            164,
+            173,
+            291
+          ],
+          "matched_feature_shuffle_nll": 2.0017311573028564,
+          "n_edges": 58,
+          "n_masked": 6,
+          "n_registration_shuffled_edges": 37,
+          "plain_esm2_nll": 2.0016300678253174,
+          "true_geometry_nll": 2.001729965209961,
+          "true_minus_plain_nll": 9.989738464355469e-05,
+          "true_minus_shuffled_nll": -1.1920928955078125e-06,
+          "zero_edge_feature_nll": 2.0017001628875732
+        },
+        {
+          "example_id": "6p7y__A1_J7H333--6p7y__B1_P52799",
+          "family": "seq_1f24b13f687789cf",
+          "masked_positions": [
+            62,
+            63,
+            86,
+            91
+          ],
+          "matched_feature_shuffle_nll": 2.680482864379883,
+          "n_edges": 74,
+          "n_masked": 4,
+          "n_registration_shuffled_edges": 67,
+          "plain_esm2_nll": 2.6803627014160156,
+          "true_geometry_nll": 2.680478572845459,
+          "true_minus_plain_nll": 0.00011587142944335938,
+          "true_minus_shuffled_nll": -4.291534423828125e-06,
+          "zero_edge_feature_nll": 2.6805169582366943
+        }
+      ]
+    },
+    "27": {
+      "checkpoint_gate": -0.000489424099214375,
+      "mean_plain_nll": 2.5148763179779055,
+      "mean_shuffled_nll": 2.5148951530456545,
+      "mean_true_minus_shuffled_nll": -9.5367431640625e-08,
+      "mean_true_nll": 2.5148950576782227,
+      "mean_zero_edge_features_nll": 2.5148887634277344,
+      "n_examples": 5,
+      "n_nontrivial_shuffled_examples": 5,
+      "rows": [
+        {
+          "example_id": "1z5y__B1_P0AA86--1z5y__A1_P36655",
+          "family": "seq_694bb2c5670146d5",
+          "masked_positions": [
+            2,
+            100
+          ],
+          "matched_feature_shuffle_nll": 3.1122076511383057,
+          "n_edges": 32,
+          "n_masked": 2,
+          "n_registration_shuffled_edges": 26,
+          "plain_esm2_nll": 3.1122400760650635,
+          "true_geometry_nll": 3.1122071743011475,
+          "true_minus_plain_nll": -3.2901763916015625e-05,
+          "true_minus_shuffled_nll": -4.76837158203125e-07,
+          "zero_edge_feature_nll": 3.112203598022461
+        },
+        {
+          "example_id": "2oxg__B1_Q9LCU9--2oxg__A1_Q9LCU8",
+          "family": "seq_3e681bb234928e91",
+          "masked_positions": [
+            18,
+            34,
+            58,
+            75,
+            78
+          ],
+          "matched_feature_shuffle_nll": 2.632471799850464,
+          "n_edges": 97,
+          "n_masked": 5,
+          "n_registration_shuffled_edges": 89,
+          "plain_esm2_nll": 2.6324431896209717,
+          "true_geometry_nll": 2.6324715614318848,
+          "true_minus_plain_nll": 2.8371810913085938e-05,
+          "true_minus_shuffled_nll": -2.384185791015625e-07,
+          "zero_edge_feature_nll": 2.6324713230133057
+        },
+        {
+          "example_id": "2zae__A1_O59425--2zae__B1_O59248",
+          "family": "seq_8cfe4bf0697acdaa",
+          "masked_positions": [
+            11,
+            18,
+            28,
+            40
+          ],
+          "matched_feature_shuffle_nll": 2.147757053375244,
+          "n_edges": 47,
+          "n_masked": 4,
+          "n_registration_shuffled_edges": 40,
+          "plain_esm2_nll": 2.147705554962158,
+          "true_geometry_nll": 2.1477577686309814,
+          "true_minus_plain_nll": 5.221366882324219e-05,
+          "true_minus_shuffled_nll": 7.152557373046875e-07,
+          "zero_edge_feature_nll": 2.14772891998291
+        },
+        {
+          "example_id": "3dss__B1_Q08603--3dss__A1_Q08602",
+          "family": "seq_e74dbe84f6c0048d",
+          "masked_positions": [
+            10,
+            13,
+            138,
+            164,
+            173,
+            291
+          ],
+          "matched_feature_shuffle_nll": 2.0016162395477295,
+          "n_edges": 58,
+          "n_masked": 6,
+          "n_registration_shuffled_edges": 37,
+          "plain_esm2_nll": 2.0016300678253174,
+          "true_geometry_nll": 2.0016164779663086,
+          "true_minus_plain_nll": -1.3589859008789062e-05,
+          "true_minus_shuffled_nll": 2.384185791015625e-07,
+          "zero_edge_feature_nll": 2.0016191005706787
+        },
+        {
+          "example_id": "6p7y__A1_J7H333--6p7y__B1_P52799",
+          "family": "seq_1f24b13f687789cf",
+          "masked_positions": [
+            62,
+            63,
+            86,
+            91
+          ],
+          "matched_feature_shuffle_nll": 2.6804230213165283,
+          "n_edges": 74,
+          "n_masked": 4,
+          "n_registration_shuffled_edges": 67,
+          "plain_esm2_nll": 2.6803627014160156,
+          "true_geometry_nll": 2.680422306060791,
+          "true_minus_plain_nll": 5.9604644775390625e-05,
+          "true_minus_shuffled_nll": -7.152557373046875e-07,
+          "zero_edge_feature_nll": 2.6804208755493164
+        }
+      ]
+    },
+    "7": {
+      "checkpoint_gate": 0.004689715337008238,
+      "mean_plain_nll": 2.5148763179779055,
+      "mean_shuffled_nll": 2.5147007942199706,
+      "mean_true_minus_shuffled_nll": -1.8596649169921875e-06,
+      "mean_true_nll": 2.514698934555054,
+      "mean_zero_edge_features_nll": 2.514734649658203,
+      "n_examples": 5,
+      "n_nontrivial_shuffled_examples": 5,
+      "rows": [
+        {
+          "example_id": "1z5y__B1_P0AA86--1z5y__A1_P36655",
+          "family": "seq_694bb2c5670146d5",
+          "masked_positions": [
+            2,
+            100
+          ],
+          "matched_feature_shuffle_nll": 3.1116621494293213,
+          "n_edges": 32,
+          "n_masked": 2,
+          "n_registration_shuffled_edges": 26,
+          "plain_esm2_nll": 3.1122400760650635,
+          "true_geometry_nll": 3.1116654872894287,
+          "true_minus_plain_nll": -0.0005745887756347656,
+          "true_minus_shuffled_nll": 3.337860107421875e-06,
+          "zero_edge_feature_nll": 3.111748218536377
+        },
+        {
+          "example_id": "2oxg__B1_Q9LCU9--2oxg__A1_Q9LCU8",
+          "family": "seq_3e681bb234928e91",
+          "masked_positions": [
+            18,
+            34,
+            58,
+            75,
+            78
+          ],
+          "matched_feature_shuffle_nll": 2.6318867206573486,
+          "n_edges": 97,
+          "n_masked": 5,
+          "n_registration_shuffled_edges": 89,
+          "plain_esm2_nll": 2.6324431896209717,
+          "true_geometry_nll": 2.6318836212158203,
+          "true_minus_plain_nll": -0.0005595684051513672,
+          "true_minus_shuffled_nll": -3.0994415283203125e-06,
+          "zero_edge_feature_nll": 2.6319875717163086
+        },
+        {
+          "example_id": "2zae__A1_O59425--2zae__B1_O59248",
+          "family": "seq_8cfe4bf0697acdaa",
+          "masked_positions": [
+            11,
+            18,
+            28,
+            40
+          ],
+          "matched_feature_shuffle_nll": 2.1478264331817627,
+          "n_edges": 47,
+          "n_masked": 4,
+          "n_registration_shuffled_edges": 40,
+          "plain_esm2_nll": 2.147705554962158,
+          "true_geometry_nll": 2.1478333473205566,
+          "true_minus_plain_nll": 0.0001277923583984375,
+          "true_minus_shuffled_nll": 6.9141387939453125e-06,
+          "zero_edge_feature_nll": 2.147794723510742
+        },
+        {
+          "example_id": "3dss__B1_Q08603--3dss__A1_Q08602",
+          "family": "seq_e74dbe84f6c0048d",
+          "masked_positions": [
+            10,
+            13,
+            138,
+            164,
+            173,
+            291
+          ],
+          "matched_feature_shuffle_nll": 2.001645803451538,
+          "n_edges": 58,
+          "n_masked": 6,
+          "n_registration_shuffled_edges": 37,
+          "plain_esm2_nll": 2.0016300678253174,
+          "true_geometry_nll": 2.0016446113586426,
+          "true_minus_plain_nll": 1.4543533325195312e-05,
+          "true_minus_shuffled_nll": -1.1920928955078125e-06,
+          "zero_edge_feature_nll": 2.0017290115356445
+        },
+        {
+          "example_id": "6p7y__A1_J7H333--6p7y__B1_P52799",
+          "family": "seq_1f24b13f687789cf",
+          "masked_positions": [
+            62,
+            63,
+            86,
+            91
+          ],
+          "matched_feature_shuffle_nll": 2.680482864379883,
+          "n_edges": 74,
+          "n_masked": 4,
+          "n_registration_shuffled_edges": 67,
+          "plain_esm2_nll": 2.6803627014160156,
+          "true_geometry_nll": 2.6804676055908203,
+          "true_minus_plain_nll": 0.0001049041748046875,
+          "true_minus_shuffled_nll": -1.52587890625e-05,
+          "zero_edge_feature_nll": 2.6804137229919434
+        }
+      ]
+    }
+  },
+  "status": "REAL_PILOT_VALIDATION_GEOMETRY_REGISTRATION_AUDIT"
+}
