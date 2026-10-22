@@ -1,0 +1,20 @@
+{
+  "task": "masked interface residue reconstruction; source-train-only larger development audit",
+  "data": "292 original TRAIN complexes only; homology-component train/dev split frozen before fitting; original validation and test excluded",
+  "arms": [
+    "distance_gatv2",
+    "oriented_gatv2",
+    "oriented_mean"
+  ],
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "epochs": 5,
+  "lr": 0.001,
+  "checkpoint": "fixed final epoch; no validation selection",
+  "primary": "paired per-family macro development NLL delta vs ESM2; lower better",
+  "claim_boundary": "development only; no mutation-effect, binding, novelty or independent test claim",
+  "reason": "small20/6 diagnostic complete and neutral; expand precision without selecting a winning arm"
+}
