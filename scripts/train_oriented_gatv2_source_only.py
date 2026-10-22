@@ -33,9 +33,9 @@ def run(args):
     protocol=json.loads((root/"configs/oriented_gatv2_source_only_20261022.json").read_text())
     model,alpha=load_small_esm2()
     model.requires_grad_(False).eval()
-    tr=ComplexDataset(root/"results/oriented_gatv2_source_only_manifest_20261022.json","train",alpha,mask_seed=2026)
-    va=ComplexDataset(root/"results/oriented_gatv2_source_only_manifest_20261022.json","val",alpha,mask_seed=2026)
-    assert len(tr)+len(va)==292 and len(tr)>0 and len(va)>=64
+    tr=ComplexDataset(root/"results/oriented_gatv2_qualified_source_manifest_20261022.json","train",alpha,mask_seed=2026)
+    va=ComplexDataset(root/"results/oriented_gatv2_qualified_source_manifest_20261022.json","val",alpha,mask_seed=2026)
+    assert len(tr)==222 and len(va)==62
     # No test Dataset is constructed and no test forward is called.
     cache={}; oriented={}
     for ds in (tr,va):
@@ -48,7 +48,7 @@ def run(args):
             g=build_oriented_interface_graph(pair.target.backbone,pair.binder.backbone)
             assert torch.equal(g.edge_index,x.graph.edge_index)
             oriented[s.example_id]=g
-    manifest_sha=hashlib.sha256((root/"results/oriented_gatv2_source_only_manifest_20261022.json").read_bytes()).hexdigest()
+    manifest_sha=hashlib.sha256((root/"results/oriented_gatv2_qualified_source_manifest_20261022.json").read_bytes()).hexdigest()
     def evaluate(adapter,arm,shuffle=False):
         rows=[]
         with torch.no_grad():
