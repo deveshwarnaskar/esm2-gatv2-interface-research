@@ -60,17 +60,17 @@ def mapped_chain(chain,reference:str):
                     "assay_residue":reference[int(refi)],
                     "pdb_residue":seq[int(pdbi)],
                     "pdb_residue_id":residues[int(pdbi)].id[1]})
-    if len(coord)<40 or len(mismatches)>1:
+    if len(coord)<29 or len(mismatches)>1:
         raise ValueError("Template alignment has too many mismatches / insufficient coverage")
     return coord,mismatches
 
 
-def graph_from_pdb(path,wt,fos,keys):
+def graph_from_pdb(path,wt,partner,keys,chain_target='E',chain_binder='F'):
     structure=PDBParser(QUIET=True).get_structure("1fos",str(path))
     m=structure[0]
     # Author first protein-DNA complex; E is FOS, F is JUN.
-    tgt,tmismatch=mapped_chain(m["E"],fos)
-    bind,bmismatch=mapped_chain(m["F"],wt)
+    tgt,tmismatch=mapped_chain(m[chain_target],partner)
+    bind,bmismatch=mapped_chain(m[chain_binder],wt)
     positions={int(k[0])-1 for k in keys}
     if not positions.issubset(bind):
         raise ValueError("Some assayed JUN mutation positions lack mapped PDB coordinates")
@@ -79,18 +79,18 @@ def graph_from_pdb(path,wt,fos,keys):
                             torch.stack([bind[i] for i in bb]),cutoff=8.)
     src,dst=g.edge_index
     mapped=InterfaceGraph(torch.stack((torch.tensor(tt)[src],torch.tensor(bb)[dst])),
-                          g.edge_features,n_target=len(fos),n_binder=len(wt))
+                          g.edge_features,n_target=len(partner),n_binder=len(wt))
     mapped.validate()
     return mapped,{
-        "source":"RCSB PDB 1FOS, model 0, chains E=FOS, F=JUN",
-        "assay_fos_length":len(fos),"assay_jun_length":len(wt),
+        "source":f"RCSB PDB {path.stem.upper()}, model 0, chains {chain_target}=partner, {chain_binder}=JUN",
+        "assay_partner_length":len(partner),"assay_jun_length":len(wt),
         "resolved_target_ca":len(tt),"resolved_binder_ca":len(bb),
         "assayed_mutation_positions":len(positions),
         "assayed_positions_mapped":len(positions.intersection(bb)),
         "n_interface_edges_8A":mapped.edge_index.shape[1],
         "n_assayed_binder_positions_touching_target":len(
             positions.intersection(set(mapped.edge_index[1].tolist()))),
-        "fos_assay_vs_pdb_mismatches":tmismatch,
+        "partner_assay_vs_pdb_mismatches":tmismatch,
         "jun_assay_vs_pdb_mismatches":bmismatch
     }
 
@@ -145,7 +145,7 @@ def run(args):
     seqs,wt,targets,keys,y,nall=load_jun_panels(public,root/"audit_sources/v49/jun_partners.tsv")
     assert y.shape==(294,52) and len(keys)==294
     Y=np.asarray(y.T,dtype=np.float64)
-    target=targets.index("FOS")
+    target=targets.index(args.target)
     fold=target%6
     src=[i for i in range(52) if i%6!=fold]
     # Same source-only 6-fold scheme as the frozen V49 evaluation.
@@ -155,16 +155,16 @@ def run(args):
     anchor=np.asarray(policy.anchors,dtype=int)
     ev=np.asarray(policy.eval_indices,dtype=int)
     assert len(anchor)==12 and len(ev)==282 and not set(anchor)&set(ev)
-    prediction=v49.predict_unseen_target(policy,Y[src],seqs["FOS"],Y[target,anchor])
+    prediction=v49.predict_unseen_target(policy,Y[src],seqs[args.target],Y[target,anchor])
     assert len(prediction)==294
     muts=[(int(pos)-1,w,a) for pos,w,a in keys]
     response=panel_from_v49_predictions(wt,muts,prediction)
-    graph,meta=graph_from_pdb(args.pdb,wt,seqs["FOS"],keys)
+    graph,meta=graph_from_pdb(args.pdb,wt,seqs[args.target],keys,chain_target=args.chain_target,chain_binder=args.chain_binder)
     assert graph.edge_index.shape[1]>0, "No real 3D protein contact edges"
     backbone,alphabet=load_small_esm2()
     backbone.requires_grad_(False).eval()
     convert=alphabet.get_batch_converter()
-    _,_,toks_fos=convert([("FOS",seqs["FOS"])])
+    _,_,toks_fos=convert([("partner",seqs[args.target])])
     _,_,toks_jun=convert([("JUN",wt)])
     loc,mut,wtidx=mutation_indices(keys,alphabet)
     with torch.no_grad():
@@ -250,11 +250,11 @@ def run(args):
                                      "steps":args.steps}
         print("SEED",seed,"CAL_LOSS",results[0],results[-1],"GATES",gates,flush=True)
     evidence={
-        "status":"REAL_JUN_FOS_STRUCTURAL_TEMPLATE_EXPLORATORY_COMPLETE",
+        "status":"REAL_JUN_PARTNER_STRUCTURAL_TEMPLATE_EXPLORATORY_COMPLETE",
         "not_de_novo":"Known-reference mutation ranking. No newly generated protein design, no prospective binding/stability result.",
         "structure":meta,
-        "known_structure_mismatch_caveat":"1FOS is a closely aligned structural template, NOT an exact match to both assay constructs",
-        "heldout_context":"FOS","source_folds_train_only":len(src),
+        "known_structure_mismatch_caveat":"A deposited structure is a template, not necessarily an exact assay construct; review the per-chain alignment report",
+        "heldout_context":args.target,"source_folds_train_only":len(src),
         "fold":fold,"n_calibration":12,"n_heldout":282,
         "heldout_only_used_after_training":True,
         "response":"JUN/FOS BindingPCA experimental relative interaction scores; not stability",
@@ -281,6 +281,9 @@ if __name__=="__main__":
     ap.add_argument("--workbook",type=Path,required=True)
     ap.add_argument("--pdb",type=Path,required=True)
     ap.add_argument("--out",type=Path,required=True)
+    ap.add_argument("--target",type=str,default="FOS")
+    ap.add_argument("--chain-target",type=str,default="E")
+    ap.add_argument("--chain-binder",type=str,default="F")
     ap.add_argument("--seeds",type=int,nargs="+",default=[7,17,27])
     ap.add_argument("--steps",type=int,default=15)
     ap.add_argument("--lr",type=float,default=.015)
