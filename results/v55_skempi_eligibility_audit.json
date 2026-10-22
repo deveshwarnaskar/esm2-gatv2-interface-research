@@ -1,0 +1,112 @@
+{
+  "all_interaction_keys": 348,
+  "all_pdb_codes": 345,
+  "bytes": 1602208,
+  "columns_header": 29,
+  "data_source": "https://life.bsc.es/pid/skempi2/database/download/skempi_v2.csv",
+  "duplicate_identical_complex_mutation_affinities_reference_groups": 16,
+  "eligible_complexes": 343,
+  "eligible_exact_positive_raw_affinities": 6611,
+  "eligible_exact_positive_single_mutant_raw_affinities": 4829,
+  "excluded_affinity_reason": {
+    "not_exact_positive_wt_or_mut": 474
+  },
+  "excluded_affinity_rows": 474,
+  "largest_eligible_complex_counts": [
+    295,
+    295,
+    284,
+    275,
+    259,
+    248,
+    245,
+    218,
+    200,
+    130,
+    117,
+    111,
+    94,
+    92,
+    92
+  ],
+  "mutation_count_per_row": {
+    "1": 5112,
+    "2": 911,
+    "3": 336,
+    "4": 263,
+    "5": 177,
+    "6": 67,
+    "7": 40,
+    "8": 66,
+    "9": 55,
+    "10": 17,
+    "11": 14,
+    "12": 4,
+    "13": 6,
+    "14": 6,
+    "15": 4,
+    "16": 2,
+    "18": 1,
+    "20": 1,
+    "22": 1,
+    "27": 2
+  },
+  "number_of_eligible_rows_per_complex_thresholds": {
+    "1": {
+      "complexes": 343,
+      "rows": 6611
+    },
+    "10": {
+      "complexes": 123,
+      "rows": 5889
+    },
+    "100": {
+      "complexes": 12,
+      "rows": 2677
+    },
+    "12": {
+      "complexes": 108,
+      "rows": 5733
+    },
+    "2": {
+      "complexes": 251,
+      "rows": 6519
+    },
+    "20": {
+      "complexes": 76,
+      "rows": 5236
+    },
+    "25": {
+      "complexes": 58,
+      "rows": 4851
+    },
+    "5": {
+      "complexes": 185,
+      "rows": 6321
+    },
+    "50": {
+      "complexes": 27,
+      "rows": 3781
+    }
+  },
+  "risk_and_restrictions": [
+    "No de novo training or fitness success claimed from this dataset inventory.",
+    "Not all exact affinity records are independent: repeated literature, different experimental methods and protein families need deduplication.",
+    "Some SKEMPI records are censored or multi-mutant: raw numeric exactness is only a first eligibility filter.",
+    "Structural files, N/CA/C residue coordinates and mutation-to-sequence chain alignment NOT YET validated.",
+    "Complex PDB IDs alone do NOT enforce protein-family separation, and raw rows must never be randomly split into train/validation/test.",
+    "No experimental labels from this new source were used to fit or select any neural model.",
+    "The original protected holdout and older PINDER validation/test were not read.",
+    "For V49 source-only transfer, \u226512 exact measurements per complex is necessary but far from sufficient; matched homolog/partner contexts remain unverified."
+  ],
+  "row_widths": {
+    "29": 7085
+  },
+  "rows_total": 7085,
+  "schema": "skempi2-raw-table-eligibility-audit-v1",
+  "sha256": "76f8e60d09eaa4f05fb265063886859a86895c0b2fb225e31fe82928a883972d",
+  "single_mutant_records_by_pdb_notation": 5112,
+  "single_mutant_records_with_basic_notation": 5059,
+  "temperature_field_empty_count": 2,
+  "temperature_field_nonempty_count": 6609
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "v55-provisional-v49-sibling-opportunity-v1",
+  "source_sha256": "76f8e60d09eaa4f05fb265063886859a86895c0b2fb225e31fe82928a883972d",
+  "measurements_eligible_for_name_based_pair_inventory": 4829,
+  "mutable_protein_name_keys": 235,
+  "families_with_at_least_n_contexts_of_12_or_more_rows": {
+    "1": 65,
+    "2": 17,
+    "3": 5,
+    "4": 1,
+    "5": 0,
+    "10": 0
+  },
+  "families_with_3plus_distinct_partner_names_and_12plus_rows_each": 5,
+  "name_pseudonymized_candidate_count_summaries": [
+    {
+      "family_name_sha256_prefix": "3eebdfeb865c0b",
+      "eligible_contexts_with_12plus_rows": 4,
+      "different_partner_names": 4,
+      "total_eligible_rows": 817
+    },
+    {
+      "family_name_sha256_prefix": "97f4932448a29d",
+      "eligible_contexts_with_12plus_rows": 3,
+      "different_partner_names": 3,
+      "total_eligible_rows": 105
+    },
+    {
+      "family_name_sha256_prefix": "eecbf230fe9023",
+      "eligible_contexts_with_12plus_rows": 3,
+      "different_partner_names": 3,
+      "total_eligible_rows": 94
+    },
+    {
+      "family_name_sha256_prefix": "c3eee1a7ce0e8e",
+      "eligible_contexts_with_12plus_rows": 3,
+      "different_partner_names": 3,
+      "total_eligible_rows": 79
+    },
+    {
+      "family_name_sha256_prefix": "51e3babd751fb6",
+      "eligible_contexts_with_12plus_rows": 3,
+      "different_partner_names": 3,
+      "total_eligible_rows": 45
+    }
+  ],
+  "exact_duplicate_groups": 10,
+  "decision_notes": [
+    "This is NOT a validated V49 transfer cohort. Protein name similarity is not sequence homology.",
+    "A source family with 3 partners is only a candidate after structure residue alignment, exact reference sequence and assay endpoint harmonization.",
+    "No V49 training or model evaluation was done. No held-out outcome was used to select a model.",
+    "Availability of 12 measured anchors does not imply a de novo protein can supply them."
+  ]
+}

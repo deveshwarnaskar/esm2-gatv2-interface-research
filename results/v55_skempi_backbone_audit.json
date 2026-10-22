@@ -1,0 +1,76 @@
+{
+  "counts": {
+    "aligned_mutation_without_exact_positive_affinity": 283,
+    "aligned_single_exact_affinity_rows": 4829,
+    "not_single_clean_mutation": 1973,
+    "partner_backbones_present": 7085,
+    "rows": 7085,
+    "single_mutation_wt_and_backbone_aligned": 5112
+  },
+  "largest_interaction_counts": [
+    245,
+    209,
+    205,
+    205,
+    204,
+    203,
+    156,
+    138,
+    134,
+    101,
+    95,
+    82,
+    78,
+    68,
+    62
+  ],
+  "limitations": [
+    "Residue-number/identity and backbone correspondence is necessary, but not sufficient to establish assay construct equivalence.",
+    "Experiment temperature, duplicate references, measurement method and single-mutant identity uniqueness need separate validation.",
+    "No interface contact requirement or functional target/binder role assignment was inferred from structure.",
+    "Protein name and PDB identifiers are not a homolog-disjoint split; do not train models with random row partitions.",
+    "Original PINDER final holdout, PINDER test and original V49 targets were not opened.",
+    "No structural-response model trained and no de novo sequence generation performed."
+  ],
+  "missing_structure_codes": [],
+  "pdb_files_parsed": 345,
+  "qualified_interactions": 316,
+  "qualified_measurements_per_interaction": {
+    "1": {
+      "interactions": 316,
+      "rows": 4829
+    },
+    "10": {
+      "interactions": 98,
+      "rows": 4162
+    },
+    "100": {
+      "interactions": 10,
+      "rows": 1800
+    },
+    "12": {
+      "interactions": 85,
+      "rows": 4027
+    },
+    "2": {
+      "interactions": 220,
+      "rows": 4733
+    },
+    "20": {
+      "interactions": 57,
+      "rows": 3593
+    },
+    "5": {
+      "interactions": 155,
+      "rows": 4547
+    },
+    "50": {
+      "interactions": 19,
+      "rows": 2394
+    }
+  },
+  "schema": "v55-skempi-backbone-alignment-v1",
+  "scope": "Official SKEMPI2 cleaned PDB files + CSV. Alignment eligibility only, no predictive training.",
+  "source_sha256": "76f8e60d09eaa4f05fb265063886859a86895c0b2fb225e31fe82928a883972d",
+  "structure_archive_extracted": "official SKEMPI2_PDBs.tgz; no model-derived or fabricated structures"
+}

@@ -1,0 +1,87 @@
+{
+  "status": "PROVISIONAL_STRUCTURAL_SOURCE_FAMILY_SCREEN",
+  "source_sha256": "76f8e60d09eaa4f05fb265063886859a86895c0b2fb225e31fe82928a883972d",
+  "context_qualifications": "At least 12 exact single-mutant affinity records per context, three distinct partner names, mutated chain PDB local sequence aligned across partners",
+  "pair_acceptance": "local aligned length>=20, residue identity>=80%, shorter-sequence coverage>=60%",
+  "candidate_families_before_sequence_alignment": 5,
+  "candidate_families_all_cross_partner_pairs_supported": 5,
+  "families": [
+    {
+      "family_sha256_prefix": "3eebdfeb865c0b",
+      "contexts_with_12plus_rows": 4,
+      "distinct_partner_names": 4,
+      "aligned_mutation_records": 817,
+      "shared_mutated_sites_in_at_least_two_contexts": 11,
+      "shared_mutated_sites_in_at_least_three_contexts": 11,
+      "sites_mutated_in_all_contexts": 10,
+      "cross_partner_pairs_checked": 6,
+      "cross_partner_sequence_supported_pairs": 6,
+      "pair_alignment_min_coverage": 1.0,
+      "pair_alignment_min_identity": 1.0,
+      "all_partner_pairs_pass": true
+    },
+    {
+      "family_sha256_prefix": "eecbf230fe9023",
+      "contexts_with_12plus_rows": 3,
+      "distinct_partner_names": 3,
+      "aligned_mutation_records": 94,
+      "shared_mutated_sites_in_at_least_two_contexts": 11,
+      "shared_mutated_sites_in_at_least_three_contexts": 0,
+      "sites_mutated_in_all_contexts": 0,
+      "cross_partner_pairs_checked": 3,
+      "cross_partner_sequence_supported_pairs": 3,
+      "pair_alignment_min_coverage": 1.0,
+      "pair_alignment_min_identity": 1.0,
+      "all_partner_pairs_pass": true
+    },
+    {
+      "family_sha256_prefix": "c3eee1a7ce0e8e",
+      "contexts_with_12plus_rows": 3,
+      "distinct_partner_names": 3,
+      "aligned_mutation_records": 79,
+      "shared_mutated_sites_in_at_least_two_contexts": 27,
+      "shared_mutated_sites_in_at_least_three_contexts": 25,
+      "sites_mutated_in_all_contexts": 25,
+      "cross_partner_pairs_checked": 3,
+      "cross_partner_sequence_supported_pairs": 3,
+      "pair_alignment_min_coverage": 1.0,
+      "pair_alignment_min_identity": 0.996,
+      "all_partner_pairs_pass": true
+    },
+    {
+      "family_sha256_prefix": "97f4932448a29d",
+      "contexts_with_12plus_rows": 3,
+      "distinct_partner_names": 3,
+      "aligned_mutation_records": 72,
+      "shared_mutated_sites_in_at_least_two_contexts": 24,
+      "shared_mutated_sites_in_at_least_three_contexts": 24,
+      "sites_mutated_in_all_contexts": 24,
+      "cross_partner_pairs_checked": 3,
+      "cross_partner_sequence_supported_pairs": 3,
+      "pair_alignment_min_coverage": 1.0,
+      "pair_alignment_min_identity": 0.99,
+      "all_partner_pairs_pass": true
+    },
+    {
+      "family_sha256_prefix": "51e3babd751fb6",
+      "contexts_with_12plus_rows": 3,
+      "distinct_partner_names": 3,
+      "aligned_mutation_records": 45,
+      "shared_mutated_sites_in_at_least_two_contexts": 9,
+      "shared_mutated_sites_in_at_least_three_contexts": 5,
+      "sites_mutated_in_all_contexts": 5,
+      "cross_partner_pairs_checked": 3,
+      "cross_partner_sequence_supported_pairs": 3,
+      "pair_alignment_min_coverage": 1.0,
+      "pair_alignment_min_identity": 0.994,
+      "all_partner_pairs_pass": true
+    }
+  ],
+  "caveats": [
+    "Family/partner names are exploratory group keys, not proof of homologous PPI contexts.",
+    "Local sequence correspondence does not prove matched wildtype assay constructs or shared experimental conditions.",
+    "Only alignment opportunity was assessed; no V49 response scores or held-out labels were fitted or evaluated.",
+    "Same-protein contexts used in prior development cannot automatically become independent confirmation sets.",
+    "No final holdout or legacy PINDER validation/test data were accessed."
+  ]
+}
