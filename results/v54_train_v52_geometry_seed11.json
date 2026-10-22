@@ -1,0 +1,89 @@
+{
+  "status": "TRAINED_GEOMETRY_PILOT_ONLY",
+  "claim": "No evidence-conditioned V49 training, no de novo design, no biological or publication claim",
+  "architecture": "v52_oriented",
+  "data": "Historical PINDER pilot train/val only; test and sealed holdout untouched",
+  "train_examples": 6,
+  "validation_examples": 5,
+  "manifest_sha256": "b7c51ff7c09b3deeaeb53ebc1f7307ca0574216b0701a7c39b3379304d6e13d4",
+  "seed": 11,
+  "epochs": 3,
+  "learning_rate": 0.001,
+  "history": [
+    {
+      "epoch": 1,
+      "mean_train_nll": 3.0800490379333496,
+      "macro_val_nll": 2.5149935245513917,
+      "geometry_gate": 0.0028206983115524054,
+      "evidence_gate": 0.0
+    },
+    {
+      "epoch": 2,
+      "mean_train_nll": 2.8524153232574463,
+      "macro_val_nll": 2.5151115894317626,
+      "geometry_gate": 0.005876542534679174,
+      "evidence_gate": 0.0
+    },
+    {
+      "epoch": 3,
+      "mean_train_nll": 2.858725666999817,
+      "macro_val_nll": 2.515211296081543,
+      "geometry_gate": 0.009771803393959999,
+      "evidence_gate": 0.0
+    }
+  ],
+  "initial_mean_validation_nll": 2.514900064468384,
+  "best_epoch": 1,
+  "mean_plain_esm2_validation_nll": 2.514900064468384,
+  "mean_trained_v52_geometry_validation_nll": 2.5149935245513917,
+  "delta_vs_esm2": 9.34600830078125e-05,
+  "max_adapter_param_change_from_initial": 0.0044093504548072815,
+  "active_gradient_params_last_train_step": 85953,
+  "inactive_gradient_params_last_train_step": 27139,
+  "evidence_residual_gate": 0.0,
+  "geometry_gate": 0.0028206983115524054,
+  "rows": [
+    {
+      "example_id": "1z5y__B1_P0AA86--1z5y__A1_P36655",
+      "family": "seq_694bb2c5670146d5",
+      "n_masked": 2,
+      "plain_esm2_nll": 3.112267255783081,
+      "v52_geometry_only_nll": 3.1123828887939453,
+      "native_minus_plain_nll": 0.00011563301086425781
+    },
+    {
+      "example_id": "2oxg__B1_Q9LCU9--2oxg__A1_Q9LCU8",
+      "family": "seq_3e681bb234928e91",
+      "n_masked": 5,
+      "plain_esm2_nll": 2.6324622631073,
+      "v52_geometry_only_nll": 2.6326441764831543,
+      "native_minus_plain_nll": 0.0001819133758544922
+    },
+    {
+      "example_id": "2zae__A1_O59425--2zae__B1_O59248",
+      "family": "seq_8cfe4bf0697acdaa",
+      "n_masked": 4,
+      "plain_esm2_nll": 2.147716999053955,
+      "v52_geometry_only_nll": 2.147681951522827,
+      "native_minus_plain_nll": -3.504753112792969e-05
+    },
+    {
+      "example_id": "3dss__B1_Q08603--3dss__A1_Q08602",
+      "family": "seq_e74dbe84f6c0048d",
+      "n_masked": 6,
+      "plain_esm2_nll": 2.0016541481018066,
+      "v52_geometry_only_nll": 2.001926898956299,
+      "native_minus_plain_nll": 0.0002727508544921875
+    },
+    {
+      "example_id": "6p7y__A1_J7H333--6p7y__B1_P52799",
+      "family": "seq_1f24b13f687789cf",
+      "n_masked": 4,
+      "plain_esm2_nll": 2.6803996562957764,
+      "v52_geometry_only_nll": 2.6803317070007324,
+      "native_minus_plain_nll": -6.794929504394531e-05
+    }
+  ],
+  "elapsed_seconds": 10.821600912999997,
+  "checkpoint_file": "v54_train_v52_geometry_seed11.pt"
+}

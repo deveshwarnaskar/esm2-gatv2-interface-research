@@ -1,0 +1,121 @@
+{
+  "status": "TRAINED_PILOT_NEGATIVE_OR_NEAR_NULL",
+  "interpretation": "Only software and small pilot masked-residue evaluation. No published design improvement or V49 evidence transfer.",
+  "manifest_sha256": "b7c51ff7c09b3deeaeb53ebc1f7307ca0574216b0701a7c39b3379304d6e13d4",
+  "splits": {
+    "training_complexes": 6,
+    "validation_complexes": 5,
+    "protected_final_holdout_read": false,
+    "pilot_test_read": false
+  },
+  "comparison": "Official ESM2 8M frozen baseline vs trained 31-D oriented interface GATv2 branch vs trained 16-D CA-distance interface GATv2",
+  "training": {
+    "epochs": 3,
+    "seeds": [
+      7,
+      11,
+      23
+    ],
+    "validation_selects_best_epoch": true,
+    "v49_response_panels_supplied": false
+  },
+  "baseline_mean_esm2_nll": 2.514900064468384,
+  "groups": {
+    "v52_oriented": {
+      "mean_val_nll": 2.5149457772572834,
+      "sd_val_nll": 4.255681032486879e-05,
+      "mean_delta_nll_vs_esm2": 4.571278889968037e-05,
+      "individual_deltas": [
+        3.190040588352261e-05,
+        9.34600830078125e-05,
+        1.1777877807706005e-05
+      ],
+      "runs_better_than_esm2": 0
+    },
+    "gatv2_ca_baseline": {
+      "mean_val_nll": 2.5149268945058187,
+      "sd_val_nll": 3.1163938017898334e-05,
+      "mean_delta_nll_vs_esm2": 2.6830037434866227e-05,
+      "individual_deltas": [
+        -2.6226043701171875e-06,
+        2.3651123046697364e-05,
+        5.9461593628018505e-05
+      ],
+      "runs_better_than_esm2": 1
+    }
+  },
+  "rows": [
+    {
+      "arch": "v52_oriented",
+      "seed": 7,
+      "best_epoch": 1,
+      "validation_nll": 2.5149319648742674,
+      "esm2_nll": 2.514900064468384,
+      "delta_vs_esm2": 3.190040588352261e-05,
+      "active_gradient_parameters": 85953,
+      "inactive_gradient_parameters": 27139,
+      "checkpoint": "v54_train_v52_geometry_seed7.pt"
+    },
+    {
+      "arch": "v52_oriented",
+      "seed": 11,
+      "best_epoch": 1,
+      "validation_nll": 2.5149935245513917,
+      "esm2_nll": 2.514900064468384,
+      "delta_vs_esm2": 9.34600830078125e-05,
+      "active_gradient_parameters": 85953,
+      "inactive_gradient_parameters": 27139,
+      "checkpoint": "v54_train_v52_geometry_seed11.pt"
+    },
+    {
+      "arch": "v52_oriented",
+      "seed": 23,
+      "best_epoch": 1,
+      "validation_nll": 2.5149118423461916,
+      "esm2_nll": 2.514900064468384,
+      "delta_vs_esm2": 1.1777877807706005e-05,
+      "active_gradient_parameters": 85953,
+      "inactive_gradient_parameters": 27139,
+      "checkpoint": "v54_train_v52_geometry_seed23.pt"
+    },
+    {
+      "arch": "gatv2_ca_baseline",
+      "seed": 7,
+      "best_epoch": 1,
+      "validation_nll": 2.5148974418640138,
+      "esm2_nll": 2.514900064468384,
+      "delta_vs_esm2": -2.6226043701171875e-06,
+      "active_gradient_parameters": 84033,
+      "inactive_gradient_parameters": 0,
+      "checkpoint": "v54_gatv2_ca_seed7.pt"
+    },
+    {
+      "arch": "gatv2_ca_baseline",
+      "seed": 11,
+      "best_epoch": 1,
+      "validation_nll": 2.5149237155914306,
+      "esm2_nll": 2.514900064468384,
+      "delta_vs_esm2": 2.3651123046697364e-05,
+      "active_gradient_parameters": 84033,
+      "inactive_gradient_parameters": 0,
+      "checkpoint": "v54_gatv2_ca_seed11.pt"
+    },
+    {
+      "arch": "gatv2_ca_baseline",
+      "seed": 23,
+      "best_epoch": 1,
+      "validation_nll": 2.514959526062012,
+      "esm2_nll": 2.514900064468384,
+      "delta_vs_esm2": 5.9461593628018505e-05,
+      "active_gradient_parameters": 84033,
+      "inactive_gradient_parameters": 0,
+      "checkpoint": "v54_gatv2_ca_seed23.pt"
+    }
+  ],
+  "warnings": [
+    "V52 without measured response input is an ordinary graph adapter; its novel response-specific path was not trained.",
+    "Only 6 train and 5 validation complexes; generalization and publishability cannot be inferred.",
+    "Small deltas are near numerical/measurement noise and must not be advertised as useful gains.",
+    "Original historical Stage C negative result remains preserved."
+  ]
+}
