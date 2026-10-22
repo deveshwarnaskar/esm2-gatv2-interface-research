@@ -1,0 +1,160 @@
+{
+  "architecture": "Original GATv2 weights loaded from historical checkpoint; V49 response embedded inside receiver GATv2 and intermediate pretrained ESM2",
+  "arms": {
+    "ESM2_NATIVE_UNMASKED_LOGIT_MARGIN": {
+      "mae": 4.387804521313796,
+      "precision_at_10": 0.0,
+      "precision_at_5": 0.0,
+      "spearman": 0.5399420106213083
+    },
+    "INTERNAL_GEOM_FEATURE_SHUFFLE_SEED_17": {
+      "mae": 0.13525411761398856,
+      "precision_at_10": 0.1,
+      "precision_at_5": 0.0,
+      "spearman": 0.7217574682662397
+    },
+    "INTERNAL_GEOM_FEATURE_SHUFFLE_SEED_27": {
+      "mae": 0.1352385755971814,
+      "precision_at_10": 0.1,
+      "precision_at_5": 0.0,
+      "spearman": 0.7217574682662397
+    },
+    "INTERNAL_GEOM_FEATURE_SHUFFLE_SEED_7": {
+      "mae": 0.13525008817091055,
+      "precision_at_10": 0.1,
+      "precision_at_5": 0.0,
+      "spearman": 0.7217440906297417
+    },
+    "INTERNAL_NO_V49_SEED_17": {
+      "mae": 0.1352541188821725,
+      "precision_at_10": 0.1,
+      "precision_at_5": 0.0,
+      "spearman": 0.7217574682662397
+    },
+    "INTERNAL_NO_V49_SEED_27": {
+      "mae": 0.13523857813354925,
+      "precision_at_10": 0.1,
+      "precision_at_5": 0.0,
+      "spearman": 0.7217574682662397
+    },
+    "INTERNAL_NO_V49_SEED_7": {
+      "mae": 0.1352500873254546,
+      "precision_at_10": 0.1,
+      "precision_at_5": 0.0,
+      "spearman": 0.7217440906297417
+    },
+    "INTERNAL_SEED_17": {
+      "mae": 0.13525411761398856,
+      "precision_at_10": 0.1,
+      "precision_at_5": 0.0,
+      "spearman": 0.7217574682662397
+    },
+    "INTERNAL_SEED_27": {
+      "mae": 0.1352385755971814,
+      "precision_at_10": 0.1,
+      "precision_at_5": 0.0,
+      "spearman": 0.7217574682662397
+    },
+    "INTERNAL_SEED_7": {
+      "mae": 0.13525008817091055,
+      "precision_at_10": 0.1,
+      "precision_at_5": 0.0,
+      "spearman": 0.7217440906297417
+    },
+    "V49": {
+      "mae": 0.3227090829349121,
+      "precision_at_10": 0.1,
+      "precision_at_5": 0.0,
+      "spearman": 0.7217440906297417
+    },
+    "V49_PLUS_ESM2_RIDGE_12": {
+      "mae": 0.13015393858928134,
+      "precision_at_10": 0.1,
+      "precision_at_5": 0.0,
+      "spearman": 0.7229635959729035
+    }
+  },
+  "assay_data_sha256": "05a1bb524290bd5f9c85c3cb6db6654f831b7207e397feca7fdd2cbf59b7f236",
+  "fold": 1,
+  "heldout_context": "ATF2",
+  "heldout_only_used_after_training": true,
+  "known_structure_mismatch_caveat": "A deposited structure is a template, not necessarily an exact assay construct; review the per-chain alignment report",
+  "mutations_assayed": 294,
+  "n_calibration": 12,
+  "n_esm2_trainable_weights": 0,
+  "n_heldout": 282,
+  "not_de_novo": "Known-reference mutation ranking. No newly generated protein design, no prospective binding/stability result.",
+  "official_v49_unmodified": true,
+  "original_frozen_holdout_unopened": true,
+  "pdb_file_sha256": "9e4395220d7fd109268ef2f1aa50eba244dc7f2ac6e7a7fb3a45cc538f85d7af",
+  "response": "JUN/FOS BindingPCA experimental relative interaction scores; not stability",
+  "seed_protocol": "Fixed steps and learning rate; all seeds reported, no heldout optimization",
+  "source_folds_train_only": 43,
+  "status": "REAL_JUN_PARTNER_STRUCTURAL_TEMPLATE_EXPLORATORY_COMPLETE",
+  "structure": {
+    "assay_jun_length": 62,
+    "assay_partner_length": 62,
+    "assayed_mutation_positions": 29,
+    "assayed_positions_mapped": 29,
+    "jun_assay_vs_pdb_mismatches": [
+      {
+        "assay_position_one_based": 20,
+        "assay_residue": "C",
+        "pdb_residue": "S",
+        "pdb_residue_id": 269
+      }
+    ],
+    "n_assayed_binder_positions_touching_target": 15,
+    "n_interface_edges_8A": 36,
+    "partner_assay_vs_pdb_mismatches": [
+      {
+        "assay_position_one_based": 20,
+        "assay_residue": "C",
+        "pdb_residue": "S",
+        "pdb_residue_id": 351
+      }
+    ],
+    "resolved_binder_ca": 58,
+    "resolved_target_ca": 58,
+    "source": "RCSB PDB 1T2K, model 0, chains D=partner, C=JUN"
+  },
+  "training": {
+    "17": {
+      "attention_gate": -0.0040383851155638695,
+      "head_bias": -0.4320470094680786,
+      "head_scalar": -1.4998458937043324e-06,
+      "mean_abs_score_change_from_edge_feature_shuffling": 0.0,
+      "mean_abs_score_change_from_v49_path": 1.2681838912342869e-09,
+      "n_train_mutations": 12,
+      "response_hidden_gate": -0.0057752700522542,
+      "steps": 15,
+      "training_anchor_mse_end": 0.004353838041424751,
+      "training_anchor_mse_start": 0.004323268309235573
+    },
+    "27": {
+      "attention_gate": 0.004050068557262421,
+      "head_bias": -0.43204420804977417,
+      "head_scalar": -1.2170247828180436e-05,
+      "mean_abs_score_change_from_edge_feature_shuffling": 0.0,
+      "mean_abs_score_change_from_v49_path": 1.1836383428942554e-08,
+      "n_train_mutations": 12,
+      "response_hidden_gate": 0.0058145783841609955,
+      "steps": 15,
+      "training_anchor_mse_end": 0.00435395585373044,
+      "training_anchor_mse_start": 0.004323268309235573
+    },
+    "7": {
+      "attention_gate": -0.004057995975017548,
+      "head_bias": -0.43202972412109375,
+      "head_scalar": 2.036080331890844e-06,
+      "mean_abs_score_change_from_edge_feature_shuffling": 0.0,
+      "mean_abs_score_change_from_v49_path": 1.6909118549790492e-09,
+      "n_train_mutations": 12,
+      "response_hidden_gate": 0.005744299851357937,
+      "steps": 15,
+      "training_anchor_mse_end": 0.0043539186008274555,
+      "training_anchor_mse_start": 0.004323268309235573
+    }
+  },
+  "warning": "Single partner known structure, structural-template mismatch and only 12 calibration labels; exploratory and not independent confirmation"
+}
