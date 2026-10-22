@@ -1,0 +1,36 @@
+{
+  "task": "known-reference measured JUN mutation-response regression/ranking; NOT masked-native reconstruction",
+  "evaluation": "three leave-one-structured-partner-out exploratory folds: FOS, JUN, ATF2; previously studied contexts, not independent confirmation",
+  "base": "V52 77690438dcf24e07064bbe69ff5111918f244859",
+  "v49": "unchanged frozen reference implementation; 5000 gate permutations; each outer target uses all51 other contexts",
+  "reliability": "three context-level source-only crossfit folds among49 backgrounds excluding all three structured contexts; OOF errors exclude each fold's12 calibration anchors; heuristic 1/(1+RMSE/source_scale), multiplied by allowed12-target-anchor fit factor",
+  "internal_features": "V49 response panel plus selected policy family, source-only gate decision, allowed-anchor calibration error and source-derived residue reliability",
+  "arms": [
+    "internal",
+    "graph_only",
+    "late_fusion"
+  ],
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "steps": 100,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "selection": "fixed final step; no seed, hyperparameter or architecture selection using target evaluation outcomes",
+  "controls": [
+    "frozen_V49",
+    "internal_evidence_off",
+    "target_identity_permutation",
+    "geometry_feature_permutation"
+  ],
+  "primary": "mean heldout282-mutation Spearman over three partner contexts and all seeds",
+  "secondary": [
+    "MAE",
+    "precision_at_5",
+    "precision_at_10"
+  ],
+  "claim_boundary": "exploratory integration test only; no independent generalization, biological design, best-model or novelty claim",
+  "original_final_holdout": "excluded"
+}
