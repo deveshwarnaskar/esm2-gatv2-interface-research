@@ -1,0 +1,35 @@
+name: V51 GFP homolog transfer software contracts
+on:
+  push:
+    branches: [research/v51-gfp-homolog-transfer-ablation-20261022]
+  pull_request:
+    paths:
+      - "benchmarks/v51_gfp_cross_homolog_20261022/**"
+      - ".github/workflows/v51_gfp_transfer.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  software-only:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Syntax check
+        run: python -m py_compile benchmarks/v51_gfp_cross_homolog_20261022/run_transfer.py benchmarks/v51_gfp_cross_homolog_20261022/test_transfer.py
+      - name: Run software contracts
+        run: python benchmarks/v51_gfp_cross_homolog_20261022/test_transfer.py
+      - name: Verify no inflated biological claims
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          d=json.loads(Path('benchmarks/v51_gfp_cross_homolog_20261022/homolog_transfer_result.json').read_text())
+          assert '20-mutant extrapolation' in d['not_claimed']
+          assert 'binding' in d['not_claimed']
+          assert 'V49 accuracy' in d['not_claimed']
+          assert all(x['matched_single_mutations']==744 for x in d['comparisons'])
+          print('Real-data evidence has valid guarded scope')
+          PY
