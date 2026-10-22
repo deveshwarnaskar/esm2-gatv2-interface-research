@@ -1,0 +1,196 @@
+{
+  "status": "COMPLETE",
+  "task": "measured known-reference mutation-response prediction",
+  "original_final_holdout_scored": false,
+  "contexts": {
+    "FOS": {
+      "V49": {
+        "spearman": 0.9498301173941115,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.7,
+        "mae": 0.4462338303961355
+      },
+      "internal": {
+        "spearman": 0.832332373978428,
+        "mae": 0.3962023306659194,
+        "precision_at_5": 0.06666666666666667,
+        "precision_at_10": 0.2333333333333333,
+        "seed_spearman": [
+          0.8910616251527391,
+          0.7205074619118623,
+          0.8854280348706823
+        ]
+      },
+      "graph_only": {
+        "spearman": 0.8727870120242466,
+        "mae": 0.4123439183801327,
+        "precision_at_5": 0.06666666666666667,
+        "precision_at_10": 0.26666666666666666,
+        "seed_spearman": [
+          0.9191315076692077,
+          0.77862205528121,
+          0.9206074731223218
+        ]
+      },
+      "late_fusion": {
+        "spearman": 0.8860137969808103,
+        "mae": 0.4402864891916005,
+        "precision_at_5": 0.13333333333333333,
+        "precision_at_10": 0.39999999999999997,
+        "seed_spearman": [
+          0.9275424398829083,
+          0.8122207920042402,
+          0.9182781590552821
+        ]
+      }
+    },
+    "JUN": {
+      "V49": {
+        "spearman": 0.95873587756359,
+        "precision_at_5": 0.6,
+        "precision_at_10": 0.7,
+        "mae": 0.4822339302635626
+      },
+      "internal": {
+        "spearman": 0.8784789769996513,
+        "mae": 0.5131869015072519,
+        "precision_at_5": 0.4666666666666666,
+        "precision_at_10": 0.5333333333333333,
+        "seed_spearman": [
+          0.8990122220762573,
+          0.8476196234944474,
+          0.888805085428249
+        ]
+      },
+      "graph_only": {
+        "spearman": 0.8769314520095574,
+        "mae": 0.5172183984795907,
+        "precision_at_5": 0.4666666666666666,
+        "precision_at_10": 0.5666666666666668,
+        "seed_spearman": [
+          0.8905966185080672,
+          0.8523863429314309,
+          0.8878113945891742
+        ]
+      },
+      "late_fusion": {
+        "spearman": 0.8669372873345979,
+        "mae": 0.5224940920365317,
+        "precision_at_5": 0.5333333333333333,
+        "precision_at_10": 0.6333333333333333,
+        "seed_spearman": [
+          0.865038911531282,
+          0.86197275724593,
+          0.8738001932265816
+        ]
+      }
+    },
+    "ATF2": {
+      "V49": {
+        "spearman": 0.7254020715537671,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.2,
+        "mae": 0.29358373106794156
+      },
+      "internal": {
+        "spearman": 0.4383649032177051,
+        "mae": 0.5233020657061404,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.10000000000000002,
+        "seed_spearman": [
+          0.42336554043912367,
+          0.4201217311410776,
+          0.471607438072914
+        ]
+      },
+      "graph_only": {
+        "spearman": 0.43962757373463396,
+        "mae": 0.5253340283466006,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.10000000000000002,
+        "seed_spearman": [
+          0.4293191237862137,
+          0.42126525150893057,
+          0.4682983459087576
+        ]
+      },
+      "late_fusion": {
+        "spearman": 0.4576624114188652,
+        "mae": 0.49730324195631853,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.06666666666666667,
+        "seed_spearman": [
+          0.47223458167194243,
+          0.42928755256407825,
+          0.47146510002057485
+        ]
+      }
+    }
+  },
+  "macro": {
+    "V49": {
+      "spearman": 0.8779893555038228,
+      "mae": 0.4073504972425465,
+      "precision_at_5": 0.3333333333333333,
+      "precision_at_10": 0.5333333333333333
+    },
+    "internal": {
+      "spearman": 0.7163920847319281,
+      "mae": 0.4775637659597705,
+      "precision_at_5": 0.17777777777777778,
+      "precision_at_10": 0.2888888888888889,
+      "delta_spearman_vs_V49": -0.16159727077189479,
+      "mean_abs_evidence_effect": 0.00488116848282516,
+      "mean_abs_target_identity_effect": 0.07277660734123653,
+      "mean_abs_geometry_effect": 0.004891950184375876,
+      "evidence_off_spearman": 0.7116074689901184,
+      "target_identity_shuffled_spearman": 0.7742929331981182,
+      "geometry_shuffled_spearman": 0.7235780159532181,
+      "seed_macro_spearman": {
+        "7": 0.7378131292227067,
+        "17": 0.6627496055157958,
+        "27": 0.7486135194572818
+      }
+    },
+    "graph_only": {
+      "spearman": 0.7297820125894794,
+      "mae": 0.4849654484021079,
+      "precision_at_5": 0.17777777777777778,
+      "precision_at_10": 0.3111111111111111,
+      "delta_spearman_vs_V49": -0.14820734291434345,
+      "mean_abs_evidence_effect": 0.0,
+      "mean_abs_target_identity_effect": 0.07410763907763693,
+      "mean_abs_geometry_effect": 0.0049900871235877275,
+      "evidence_off_spearman": 0.7297820125894794,
+      "target_identity_shuffled_spearman": 0.7808590933844943,
+      "geometry_shuffled_spearman": 0.7350255865134875,
+      "seed_macro_spearman": {
+        "7": 0.7463490833211628,
+        "17": 0.6840912165738571,
+        "27": 0.7589057378734179
+      }
+    },
+    "late_fusion": {
+      "spearman": 0.7368711652447578,
+      "mae": 0.4866946077281503,
+      "precision_at_5": 0.2222222222222222,
+      "precision_at_10": 0.3666666666666667,
+      "delta_spearman_vs_V49": -0.14111819025906502,
+      "mean_abs_evidence_effect": 0.05434156420071506,
+      "mean_abs_target_identity_effect": 0.05382429839422306,
+      "mean_abs_geometry_effect": 0.005246684967359114,
+      "evidence_off_spearman": 0.8020451076660426,
+      "target_identity_shuffled_spearman": 0.7721630945553051,
+      "geometry_shuffled_spearman": 0.7404752788858179,
+      "seed_macro_spearman": {
+        "7": 0.7549386443620443,
+        "17": 0.7011603672714162,
+        "27": 0.7545144841008128
+      }
+    }
+  },
+  "fits": 27,
+  "evidence": "reused three-context single-family exploratory evaluation; no independent statistical or novelty claim",
+  "decision": "NO_SUPERIORITY_ESTABLISHED",
+  "reason": "Even a positive macro result in three previously examined related contexts would require new independent contexts/families and a fresh exact-mechanism prior-art audit."
+}
