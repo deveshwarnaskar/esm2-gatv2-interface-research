@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 from interface_esm.data.dataset import read_manifest,write_manifest
-root=Path('/mnt/d/ESM2_GATv2_Trained_Audit_20261022')
+root=Path(__file__).resolve().parents[1]
 source=root/'results/oriented_gatv2_source_only_manifest_20261022.json'
 d=read_manifest(source);keep=[];excluded=[]
 for r in d['payload']['records']:

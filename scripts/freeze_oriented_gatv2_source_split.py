@@ -2,7 +2,7 @@
 import gzip,json,hashlib
 from pathlib import Path
 from interface_esm.data.dataset import read_manifest,write_manifest,digest
-root=Path('/mnt/d/ESM2_GATv2_Trained_Audit_20261022')
+root=Path(__file__).resolve().parents[1]
 source=root/'results/diagnosis_cohort_20260929_446644d3018d/manifest.json.gz'
 doc=json.load(gzip.open(source,'rt'))
 assert digest(doc['payload'])==doc['sha256']

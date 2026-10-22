@@ -7,7 +7,7 @@ from interface_esm.adapter import CrossInterfaceAdapter
 from interface_esm.data.dataset import ComplexDataset,read_manifest
 from interface_esm.oriented_graph import build_oriented_interface_graph
 from train_oriented_gatv2_source_only import forward
-root=Path('/mnt/d/ESM2_GATv2_Trained_Audit_20261022')
+root=Path(__file__).resolve().parents[1]
 torch.set_num_threads(2);torch.manual_seed(61)
 model,alpha=load_small_esm2();model.requires_grad_(False).eval()
 ds=ComplexDataset(root/'results/oriented_gatv2_qualified_source_manifest_20261022.json','train',alpha)

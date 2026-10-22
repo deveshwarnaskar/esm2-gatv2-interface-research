@@ -1,0 +1,89 @@
+{
+  "status": "COMPLETE",
+  "train": 222,
+  "development": 62,
+  "development_components": 38,
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "primary": "component-macro NLL averaged over all three fixed seeds; lower is better",
+  "baseline_nll": 2.6738403735453624,
+  "baseline_top1": 0.18022660971864274,
+  "arms": {
+    "distance_gatv2": {
+      "nll": 2.671042253120601,
+      "delta_vs_esm2": -0.0027981204247613696,
+      "paired_95_interval": [
+        -0.045903479970163745,
+        0.04050975201248428
+      ],
+      "top1": 0.15302144401646847,
+      "seed_deltas": [
+        -0.019188861784182092,
+        0.021491107606051246,
+        -0.010696607096153388
+      ],
+      "native_minus_shuffled_nll": -0.05254966280265155,
+      "native_minus_shuffled_95_interval": [
+        -0.09117896378911723,
+        -0.017291917128608236
+      ]
+    },
+    "oriented_gatv2": {
+      "nll": 2.6647493281211077,
+      "delta_vs_esm2": -0.009091045424255002,
+      "paired_95_interval": [
+        -0.04885419577534434,
+        0.034025991220048964
+      ],
+      "top1": 0.15965956719428823,
+      "seed_deltas": [
+        -0.058155778834694305,
+        0.029833973604336123,
+        0.0010486689575931521
+      ],
+      "native_minus_shuffled_nll": -0.032678390804090005,
+      "native_minus_shuffled_95_interval": [
+        -0.0668947202202521,
+        0.002902513925443598
+      ],
+      "delta_vs_distance_gatv2": {
+        "mean": -0.006292924999493632,
+        "paired_95_interval": [
+          -0.031927247810781975,
+          0.021599508497798594
+        ]
+      },
+      "delta_vs_oriented_mean": {
+        "mean": 0.012831802152053711,
+        "paired_95_interval": [
+          -0.0054973830613824215,
+          0.03267356957521354
+        ]
+      }
+    },
+    "oriented_mean": {
+      "nll": 2.651917525969054,
+      "delta_vs_esm2": -0.021922847576308715,
+      "paired_95_interval": [
+        -0.06609512583815572,
+        0.022561287360581654
+      ],
+      "top1": 0.17130848092860296,
+      "seed_deltas": [
+        -0.02633258114781296,
+        0.01881025945931149,
+        -0.05824622104042456
+      ],
+      "native_minus_shuffled_nll": -0.057887714125259664,
+      "native_minus_shuffled_95_interval": [
+        -0.10098800810892677,
+        -0.01944620051927753
+      ]
+    }
+  },
+  "confidence_interval": "paired 20k component bootstrap after averaging seeds; descriptive development intervals, no independent confirmation",
+  "protected_final_holdout_scored": false
+}
