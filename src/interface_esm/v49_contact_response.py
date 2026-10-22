@@ -113,3 +113,29 @@ class ContactResponseModel(nn.Module):
         # Equal eligibility mask across full and control arms.
         valid=contact[positions].to(correction.dtype)*panel.reliability[positions]
         return v49_prediction+valid*correction
+
+def calibrate_response_residual(v49_scores,neural_scores,anchors,target_calibration,source_scale):
+    """Fixed low-shot residual calibration using ONLY permitted target anchors.
+
+    Shrink a source-trained neural residual toward zero, allow no sign reversal,
+    and compare against a V49 intercept-only control on the exact same anchors.
+    No full target outcome vector is accepted. Strength = the fixed anchor count.
+    This is an inference safeguard, not a new architecture or probability model.
+    """
+    base=np.asarray(v49_scores,float);neural=np.asarray(neural_scores,float)
+    a=np.asarray(anchors,int);cal=np.asarray(target_calibration,float)
+    if base.ndim!=1 or neural.shape!=base.shape or cal.shape!=(len(a),) or len(a)<2:
+        raise ValueError("calibration shapes disagree")
+    if len(set(a.tolist()))!=len(a) or np.any(a<0) or np.any(a>=len(base)):
+        raise ValueError("invalid calibration indices")
+    if source_scale<=0 or not all(np.isfinite(x).all() for x in (base,neural,cal)):
+        raise ValueError("invalid calibration values or source scale")
+    correction=neural-base
+    residual=cal-base[a]
+    x=correction[a]-correction[a].mean()
+    y=residual-residual.mean()
+    alpha=float(np.clip(np.dot(x,y)/(np.dot(x,x)+len(a)*source_scale**2),0.,1.))
+    intercept=float(residual.mean()-alpha*correction[a].mean())
+    return base+intercept+alpha*correction,base+float(residual.mean()),dict(
+        alpha=alpha,intercept=intercept,anchor_count=len(a),
+        strength=len(a),scope="allowed calibration only; no outer evaluation values")

@@ -72,3 +72,16 @@ def test_internal_evidence_changes_response_with_one_neighbor(data):
  changed=PolicyEvidencePanel(p.scores.flip(1),p.available,p.reliability,torch.tensor([0.,0.,.9]))
  a=net(bt,t,g,p,pos,mut,wt,base,v);c=net(bt,t,g,changed,pos,mut,wt,base,v)
  assert not torch.equal(a,c)
+
+def test_residual_calibration_is_anchor_only_and_shrinks():
+ from interface_esm.v49_contact_response import calibrate_response_residual
+ b=np.array([0.,1.,2.,3.]);n=b+np.array([.5,.8,10.,20.])
+ a,control,meta=calibrate_response_residual(b,n,[0,1],[.2,1.3],1.)
+ assert 0<=meta["alpha"]<=1
+ np.testing.assert_allclose(control,b+.25)
+ # Hidden outcome values cannot affect this API: it accepts only two anchors.
+ with pytest.raises(ValueError):
+  calibrate_response_residual(b,n,[0,1],[.2,1.3,999.,-999.],1.)
+ same,_,m=calibrate_response_residual(b,b,[0,1],[.2,1.3],1.)
+ assert m["alpha"]==0
+ np.testing.assert_allclose(same,control)

@@ -1,0 +1,9 @@
+{
+  "scope": "post-fit inference calibration audit, not an independent test",
+  "reason": "raw source-trained corrections overrode a strong V49 baseline; use only the12 target measurements already permitted by the deployment contract",
+  "rule": "center neural correction and observed residual on12 anchors; ridge slope dot(x,y)/(dot(x,x)+12*source_scale^2), clipped[0,1]; global intercept matches calibration residual mean",
+  "controls": "V49 alone and V49 with intercept-only calibration using the same12 observations",
+  "selection": "one fixed formula for every context, arm and seed; no target evaluation outcomes accepted by calibrator or used to tune its strength",
+  "raw_results": "unchanged and separately reported",
+  "novelty": "none asserted for ordinary calibration"
+}
