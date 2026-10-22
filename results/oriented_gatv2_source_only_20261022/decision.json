@@ -1,0 +1,21 @@
+{
+  "decision": "NO_PROMOTION",
+  "scope": "18 completed trained development fits: 9 small20/6 + 9 qualified222/62",
+  "reasons": [
+    "All three primary paired component-bootstrap intervals versus ESM-2 include zero",
+    "All trained alternatives have lower component-macro top1 recovery than plain ESM-2",
+    "Orientation-aware GATv2 did not beat orientation-aware mean aggregation on mean NLL",
+    "Strong training-seed variability; no winning seed selected"
+  ],
+  "usable_finding": "Target identity/registration has predictive influence in distance-GATv2 and oriented-mean controls; no complete physical-pose specificity claim",
+  "next_boundary": "Do not use original final holdout for architecture selection. Do not claim improved mutation effects, affinity, de novo success, broad SOTA or novelty.",
+  "preserved": [
+    "V49",
+    "V52/V53 branches",
+    "PR5",
+    "PR6",
+    "all negative results",
+    "original final holdout"
+  ],
+  "official_esm2_8m_checkpoint_sha256": "46f002a9870c9bdecd0ea887acb1f9a38a6b561e8f8bf8a6990b679b9d31b928"
+}

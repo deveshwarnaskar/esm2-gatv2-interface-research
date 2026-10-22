@@ -1,0 +1,24 @@
+{
+  "task": "masked interface residue prediction with frozen official ESM-2 8M and internal layer-3 adapter",
+  "data": "existing expanded_manifest.json; train20 val6 only; test excluded",
+  "arms": [
+    "distance_gatv2",
+    "oriented_gatv2",
+    "oriented_mean"
+  ],
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "epochs": 3,
+  "lr": 0.001,
+  "checkpoint": "fixed final epoch; validation not used for checkpoint or parameter selection",
+  "primary": "paired validation per-example NLL delta vs ESM2; lower better",
+  "secondary": [
+    "top1",
+    "top5",
+    "target-identity permutation control"
+  ],
+  "claim_boundary": "historical development diagnostic, no biological improvement or novelty claim"
+}
