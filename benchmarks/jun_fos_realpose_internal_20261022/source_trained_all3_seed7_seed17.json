@@ -1,0 +1,306 @@
+{
+  "contexts": {
+    "ATF2": {
+      "calibration_mutations": 12,
+      "competing_arms": {
+        "SOURCE_TRAINED_SEED_17": {
+          "mae": 0.7475215460286073,
+          "precision_at_10": 0.1,
+          "precision_at_5": 0.2,
+          "spearman": 0.6794006604806692
+        },
+        "SOURCE_TRAINED_SEED_7": {
+          "mae": 0.747033472232362,
+          "precision_at_10": 0.1,
+          "precision_at_5": 0.2,
+          "spearman": 0.6795644027514054
+        },
+        "V49": {
+          "mae": 0.29358373134274096,
+          "precision_at_10": 0.2,
+          "precision_at_5": 0.2,
+          "spearman": 0.7254020715537671
+        },
+        "V49_PLUS_ESM2_RIDGE_12": {
+          "mae": 0.14263800058662,
+          "precision_at_10": 0.2,
+          "precision_at_5": 0.2,
+          "spearman": 0.7252672249778667
+        }
+      },
+      "geometry": {
+        "assay_jun_length": 62,
+        "assay_partner_length": 62,
+        "assayed_mutation_positions": 29,
+        "assayed_positions_mapped": 29,
+        "jun_assay_vs_pdb_mismatches": [
+          {
+            "assay_position_one_based": 20,
+            "assay_residue": "C",
+            "pdb_residue": "S",
+            "pdb_residue_id": 269
+          }
+        ],
+        "n_assayed_binder_positions_touching_target": 15,
+        "n_interface_edges_8A": 36,
+        "partner_assay_vs_pdb_mismatches": [
+          {
+            "assay_position_one_based": 20,
+            "assay_residue": "C",
+            "pdb_residue": "S",
+            "pdb_residue_id": 351
+          }
+        ],
+        "resolved_binder_ca": 58,
+        "resolved_target_ca": 58,
+        "source": "RCSB PDB 1T2K, model 0, chains D=partner, C=JUN"
+      },
+      "heldout_mutations": 282,
+      "n_background_contexts_V49_source_training": 49,
+      "n_source_contexts_V49_target": 51,
+      "training": {
+        "ATF2/seed_17": {
+          "heldout_score_abs_diff_from_geometry_feature_shuffle": 2.5997505872510374e-05,
+          "heldout_score_abs_diff_from_internal_V49_ablation": 0.03366987779736519,
+          "learning_rate": 0.003,
+          "n_supervised_train_mutation_rows": 588,
+          "source_loss_end": 0.03704005479812622,
+          "source_loss_start": 0.04315312020480633,
+          "source_model_gates": {
+            "attention_condition_gate": 0.0008637086139060557,
+            "gate": 0.04043184965848923,
+            "response_hidden_gate": -0.042111363261938095
+          },
+          "steps": 15,
+          "target_calibration_mutation_rows": 12,
+          "train_contexts": [
+            "FOS",
+            "JUN"
+          ]
+        },
+        "ATF2/seed_7": {
+          "heldout_score_abs_diff_from_geometry_feature_shuffle": 2.580579894129187e-05,
+          "heldout_score_abs_diff_from_internal_V49_ablation": 0.03923758491873741,
+          "learning_rate": 0.003,
+          "n_supervised_train_mutation_rows": 588,
+          "source_loss_end": 0.036232924088835716,
+          "source_loss_start": 0.04315312020480633,
+          "source_model_gates": {
+            "attention_condition_gate": 0.0009836036479100585,
+            "gate": 0.04041925072669983,
+            "response_hidden_gate": -0.04365656524896622
+          },
+          "steps": 15,
+          "target_calibration_mutation_rows": 12,
+          "train_contexts": [
+            "FOS",
+            "JUN"
+          ]
+        }
+      }
+    },
+    "FOS": {
+      "calibration_mutations": 12,
+      "competing_arms": {
+        "SOURCE_TRAINED_SEED_17": {
+          "mae": 0.35209630477425463,
+          "precision_at_10": 0.4,
+          "precision_at_5": 0.2,
+          "spearman": 0.9248117967209274
+        },
+        "SOURCE_TRAINED_SEED_7": {
+          "mae": 0.3517360804046848,
+          "precision_at_10": 0.4,
+          "precision_at_5": 0.2,
+          "spearman": 0.9247267149527999
+        },
+        "V49": {
+          "mae": 0.44623382947251433,
+          "precision_at_10": 0.7,
+          "precision_at_5": 0.2,
+          "spearman": 0.9498301173941115
+        },
+        "V49_PLUS_ESM2_RIDGE_12": {
+          "mae": 0.2863469700838905,
+          "precision_at_10": 0.7,
+          "precision_at_5": 0.2,
+          "spearman": 0.9515922196736339
+        }
+      },
+      "geometry": {
+        "assay_jun_length": 62,
+        "assay_partner_length": 62,
+        "assayed_mutation_positions": 29,
+        "assayed_positions_mapped": 29,
+        "jun_assay_vs_pdb_mismatches": [
+          {
+            "assay_position_one_based": 20,
+            "assay_residue": "C",
+            "pdb_residue": "S",
+            "pdb_residue_id": 278
+          }
+        ],
+        "n_assayed_binder_positions_touching_target": 17,
+        "n_interface_edges_8A": 48,
+        "partner_assay_vs_pdb_mismatches": [
+          {
+            "assay_position_one_based": 20,
+            "assay_residue": "C",
+            "pdb_residue": "S",
+            "pdb_residue_id": 154
+          }
+        ],
+        "resolved_binder_ca": 55,
+        "resolved_target_ca": 58,
+        "source": "RCSB PDB 1FOS, model 0, chains E=partner, F=JUN"
+      },
+      "heldout_mutations": 282,
+      "n_background_contexts_V49_source_training": 49,
+      "n_source_contexts_V49_target": 51,
+      "training": {
+        "FOS/seed_17": {
+          "heldout_score_abs_diff_from_geometry_feature_shuffle": 8.86978432390606e-06,
+          "heldout_score_abs_diff_from_internal_V49_ablation": 0.009092096239328384,
+          "learning_rate": 0.003,
+          "n_supervised_train_mutation_rows": 588,
+          "source_loss_end": 0.19642192870378494,
+          "source_loss_start": 0.19711138308048248,
+          "source_model_gates": {
+            "attention_condition_gate": -7.047428516671062e-05,
+            "gate": -0.038663581013679504,
+            "response_hidden_gate": -0.040960896760225296
+          },
+          "steps": 15,
+          "target_calibration_mutation_rows": 12,
+          "train_contexts": [
+            "JUN",
+            "ATF2"
+          ]
+        },
+        "FOS/seed_7": {
+          "heldout_score_abs_diff_from_geometry_feature_shuffle": 8.739689292269759e-06,
+          "heldout_score_abs_diff_from_internal_V49_ablation": 0.011091986671090126,
+          "learning_rate": 0.003,
+          "n_supervised_train_mutation_rows": 588,
+          "source_loss_end": 0.19628481566905975,
+          "source_loss_start": 0.19711138308048248,
+          "source_model_gates": {
+            "attention_condition_gate": 0.000660472724121064,
+            "gate": -0.03862149640917778,
+            "response_hidden_gate": -0.04354659095406532
+          },
+          "steps": 15,
+          "target_calibration_mutation_rows": 12,
+          "train_contexts": [
+            "JUN",
+            "ATF2"
+          ]
+        }
+      }
+    },
+    "JUN": {
+      "calibration_mutations": 12,
+      "competing_arms": {
+        "SOURCE_TRAINED_SEED_17": {
+          "mae": 0.4082355360989294,
+          "precision_at_10": 0.6,
+          "precision_at_5": 0.6,
+          "spearman": 0.961288330607417
+        },
+        "SOURCE_TRAINED_SEED_7": {
+          "mae": 0.40806256933798285,
+          "precision_at_10": 0.6,
+          "precision_at_5": 0.6,
+          "spearman": 0.9615248472207025
+        },
+        "V49": {
+          "mae": 0.4822339283527235,
+          "precision_at_10": 0.7,
+          "precision_at_5": 0.6,
+          "spearman": 0.95873587756359
+        },
+        "V49_PLUS_ESM2_RIDGE_12": {
+          "mae": 0.23059282092765393,
+          "precision_at_10": 0.5,
+          "precision_at_5": 0.6,
+          "spearman": 0.9583725409563032
+        }
+      },
+      "geometry": {
+        "assay_jun_length": 62,
+        "assay_partner_length": 62,
+        "assayed_mutation_positions": 29,
+        "assayed_positions_mapped": 29,
+        "jun_assay_vs_pdb_mismatches": [],
+        "n_assayed_binder_positions_touching_target": 15,
+        "n_interface_edges_8A": 35,
+        "partner_assay_vs_pdb_mismatches": [],
+        "resolved_binder_ca": 36,
+        "resolved_target_ca": 36,
+        "source": "RCSB PDB 1JUN, model 0, chains A=partner, B=JUN"
+      },
+      "heldout_mutations": 282,
+      "n_background_contexts_V49_source_training": 49,
+      "n_source_contexts_V49_target": 51,
+      "training": {
+        "JUN/seed_17": {
+          "heldout_score_abs_diff_from_geometry_feature_shuffle": 1.6782300349404977e-07,
+          "heldout_score_abs_diff_from_internal_V49_ablation": 0.003619647119194269,
+          "learning_rate": 0.003,
+          "n_supervised_train_mutation_rows": 588,
+          "source_loss_end": 0.17136457562446594,
+          "source_loss_start": 0.17167390882968903,
+          "source_model_gates": {
+            "attention_condition_gate": -0.0002153632085537538,
+            "gate": -0.0018012349028140306,
+            "response_hidden_gate": -0.042874131351709366
+          },
+          "steps": 15,
+          "target_calibration_mutation_rows": 12,
+          "train_contexts": [
+            "FOS",
+            "ATF2"
+          ]
+        },
+        "JUN/seed_7": {
+          "heldout_score_abs_diff_from_geometry_feature_shuffle": 1.0547063311605598e-07,
+          "heldout_score_abs_diff_from_internal_V49_ablation": 0.0043599712662398815,
+          "learning_rate": 0.003,
+          "n_supervised_train_mutation_rows": 588,
+          "source_loss_end": 0.17132767289876938,
+          "source_loss_start": 0.17167390882968903,
+          "source_model_gates": {
+            "attention_condition_gate": 0.0002019762177951634,
+            "gate": -0.001047417870722711,
+            "response_hidden_gate": -0.04367091506719589
+          },
+          "steps": 15,
+          "target_calibration_mutation_rows": 12,
+          "train_contexts": [
+            "FOS",
+            "ATF2"
+          ]
+        }
+      }
+    }
+  },
+  "frozen_ESM2_checkpoint": "official esm2_t6_8M_UR50D",
+  "frozen_V49_code_changed": false,
+  "method_warning": "Exploratory retrospective three-context posthoc source-trained evaluation; STRUCTURES do not represent fully matched original assay constructs",
+  "not_de_novo": "No newly generated proteins; no claims about better binding or stability of novel designs",
+  "original_GATv2_checkpoint": "results/pilot_checkpoints/gatv2-7/best.pt",
+  "original_reserved_final_holdout_opened": false,
+  "outcome_test_access": "Target unseen 282 mutation labels read ONLY after training and prediction; source partners fully measured and used in training",
+  "status": "THREE_REAL_STRUCTURES_SOURCE_TRAINED_INTERNAL_MODEL_EVALUATION",
+  "task": "JUN mutation-response regression/ranking across FOS,JUN,ATF2 contexts",
+  "training_config": {
+    "lr": 0.003,
+    "seeds": [
+      7,
+      17
+    ],
+    "steps": 15,
+    "trained_module": "original graph base gate, V49 graph attention gate, V49 hidden gate, V49 projections and scalar response head",
+    "two_source_partners_per_fold": true
+  }
+}
