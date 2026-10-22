@@ -1,0 +1,356 @@
+{
+  "alpha_strengths_predeclared": [
+    0.0,
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "comparison_scope": "REAL 3D PDB + genuine official ProteinMPNN backbone-only probabilities + frozen source-only V49; 282 heldout experimental SINGLE MUTATION responses/context, not measured newly designed proteins",
+  "frozen_holdout_untouched": true,
+  "frozen_v49_reference_unchanged": true,
+  "physical_validation_status": "NOT RUN: no AF3/Boltz complex refold or experimental binding",
+  "source_workbook_sha256": "05a1bb524290bd5f9c85c3cb6db6654f831b7207e397feca7fdd2cbf59b7f236",
+  "status": "FAMILY_GUIDED_PROTEINMPNN_DESIGN_TIME_PRIOR_BENCHMARK",
+  "structures": {
+    "ATF2": {
+      "baseline_and_predeclared_fusions": {
+        "MPNN_ONLY": {
+          "spearman": 0.5558212651444879,
+          "top_10_precision": 0.1,
+          "top_20_precision": 0.1,
+          "top_5_precision": 0.0
+        },
+        "MPNN_PLUS_V49_ALPHA_0": {
+          "spearman": 0.5558212651444879,
+          "top_10_precision": 0.1,
+          "top_20_precision": 0.1,
+          "top_5_precision": 0.0
+        },
+        "MPNN_PLUS_V49_ALPHA_0.25": {
+          "spearman": 0.6126441139335844,
+          "top_10_precision": 0.1,
+          "top_20_precision": 0.1,
+          "top_5_precision": 0.0
+        },
+        "MPNN_PLUS_V49_ALPHA_0.5": {
+          "spearman": 0.6459490777591175,
+          "top_10_precision": 0.1,
+          "top_20_precision": 0.1,
+          "top_5_precision": 0.0
+        },
+        "MPNN_PLUS_V49_ALPHA_1": {
+          "spearman": 0.6785145258390387,
+          "top_10_precision": 0.1,
+          "top_20_precision": 0.15,
+          "top_5_precision": 0.0
+        },
+        "MPNN_PLUS_V49_ALPHA_2": {
+          "spearman": 0.6998465049988215,
+          "top_10_precision": 0.2,
+          "top_20_precision": 0.2,
+          "top_5_precision": 0.0
+        },
+        "V49_ONLY": {
+          "spearman": 0.7217440906297417,
+          "top_10_precision": 0.1,
+          "top_20_precision": 0.25,
+          "top_5_precision": 0.0
+        }
+      },
+      "bias_abs_max": 1.9459464110024163,
+      "bias_file": "atf2_v49_bias_alpha_1.jsonl",
+      "bias_nonzero_entries": 294,
+      "binder_chain": "C",
+      "evaluated_mutation_count": 282,
+      "frozen_12_anchors": [
+        30,
+        17,
+        42,
+        206,
+        19,
+        164,
+        29,
+        27,
+        69,
+        23,
+        82,
+        159
+      ],
+      "mapping": {
+        "n_assayed_positions": 29,
+        "n_assayed_positions_aligned": 29,
+        "n_resolved": 62,
+        "pdb_chain": "C",
+        "reference_1based_to_pdb_1based": {
+          "28": 25,
+          "29": 26,
+          "30": 27,
+          "31": 28,
+          "32": 29,
+          "33": 30,
+          "34": 31,
+          "35": 32,
+          "36": 33,
+          "37": 34,
+          "38": 35,
+          "39": 36,
+          "40": 37,
+          "41": 38,
+          "42": 39,
+          "43": 40,
+          "44": 41,
+          "45": 42,
+          "46": 43,
+          "47": 44,
+          "48": 45,
+          "49": 46,
+          "51": 48,
+          "52": 49,
+          "53": 50,
+          "54": 51,
+          "55": 52,
+          "56": 53,
+          "57": 54
+        }
+      },
+      "mpnn": {
+        "chain_decoded_exactly": true,
+        "design_mask_count": 62,
+        "mpnn_output_file": "1t2k.npz",
+        "number_of_mpnn_output_positions": 403
+      },
+      "n_support_mutant_identities": 294,
+      "native_MPNN_sampling_bias_format_verified": true,
+      "parent_PDB_construct_is_exact_assay": false,
+      "pdb": "1t2k.pdb",
+      "v49_source_context_count": 43
+    },
+    "FOS": {
+      "baseline_and_predeclared_fusions": {
+        "MPNN_ONLY": {
+          "spearman": 0.7123626217063926,
+          "top_10_precision": 0.0,
+          "top_20_precision": 0.4,
+          "top_5_precision": 0.0
+        },
+        "MPNN_PLUS_V49_ALPHA_0": {
+          "spearman": 0.7123626217063926,
+          "top_10_precision": 0.0,
+          "top_20_precision": 0.4,
+          "top_5_precision": 0.0
+        },
+        "MPNN_PLUS_V49_ALPHA_0.25": {
+          "spearman": 0.790618584587197,
+          "top_10_precision": 0.0,
+          "top_20_precision": 0.45,
+          "top_5_precision": 0.0
+        },
+        "MPNN_PLUS_V49_ALPHA_0.5": {
+          "spearman": 0.8363577939849332,
+          "top_10_precision": 0.0,
+          "top_20_precision": 0.45,
+          "top_5_precision": 0.0
+        },
+        "MPNN_PLUS_V49_ALPHA_1": {
+          "spearman": 0.8844894598939796,
+          "top_10_precision": 0.0,
+          "top_20_precision": 0.5,
+          "top_5_precision": 0.0
+        },
+        "MPNN_PLUS_V49_ALPHA_2": {
+          "spearman": 0.9219099198117713,
+          "top_10_precision": 0.3,
+          "top_20_precision": 0.55,
+          "top_5_precision": 0.0
+        },
+        "V49_ONLY": {
+          "spearman": 0.9558061751705181,
+          "top_10_precision": 0.8,
+          "top_20_precision": 0.8,
+          "top_5_precision": 0.4
+        }
+      },
+      "bias_abs_max": 2.0,
+      "bias_file": "fos_v49_bias_alpha_1.jsonl",
+      "bias_nonzero_entries": 294,
+      "binder_chain": "F",
+      "evaluated_mutation_count": 282,
+      "frozen_12_anchors": [
+        17,
+        42,
+        30,
+        19,
+        69,
+        27,
+        29,
+        206,
+        161,
+        164,
+        234,
+        23
+      ],
+      "mapping": {
+        "n_assayed_positions": 29,
+        "n_assayed_positions_aligned": 29,
+        "n_resolved": 57,
+        "pdb_chain": "F",
+        "reference_1based_to_pdb_1based": {
+          "28": 21,
+          "29": 22,
+          "30": 23,
+          "31": 24,
+          "32": 25,
+          "33": 26,
+          "34": 27,
+          "35": 28,
+          "36": 29,
+          "37": 30,
+          "38": 31,
+          "39": 32,
+          "40": 33,
+          "41": 34,
+          "42": 35,
+          "43": 36,
+          "44": 37,
+          "45": 38,
+          "46": 39,
+          "47": 40,
+          "48": 41,
+          "49": 42,
+          "51": 44,
+          "52": 45,
+          "53": 46,
+          "54": 47,
+          "55": 48,
+          "56": 49,
+          "57": 50
+        }
+      },
+      "mpnn": {
+        "chain_decoded_exactly": true,
+        "design_mask_count": 57,
+        "mpnn_output_file": "1fos.npz",
+        "number_of_mpnn_output_positions": 314
+      },
+      "n_support_mutant_identities": 294,
+      "native_MPNN_sampling_bias_format_verified": true,
+      "parent_PDB_construct_is_exact_assay": false,
+      "pdb": "1fos.pdb",
+      "v49_source_context_count": 44
+    },
+    "JUN": {
+      "baseline_and_predeclared_fusions": {
+        "MPNN_ONLY": {
+          "spearman": 0.5522387340903114,
+          "top_10_precision": 0.0,
+          "top_20_precision": 0.1,
+          "top_5_precision": 0.0
+        },
+        "MPNN_PLUS_V49_ALPHA_0": {
+          "spearman": 0.5522387340903114,
+          "top_10_precision": 0.0,
+          "top_20_precision": 0.1,
+          "top_5_precision": 0.0
+        },
+        "MPNN_PLUS_V49_ALPHA_0.25": {
+          "spearman": 0.6743096671349732,
+          "top_10_precision": 0.2,
+          "top_20_precision": 0.1,
+          "top_5_precision": 0.0
+        },
+        "MPNN_PLUS_V49_ALPHA_0.5": {
+          "spearman": 0.7644722616044978,
+          "top_10_precision": 0.2,
+          "top_20_precision": 0.2,
+          "top_5_precision": 0.0
+        },
+        "MPNN_PLUS_V49_ALPHA_1": {
+          "spearman": 0.8664130623523612,
+          "top_10_precision": 0.3,
+          "top_20_precision": 0.4,
+          "top_5_precision": 0.2
+        },
+        "MPNN_PLUS_V49_ALPHA_2": {
+          "spearman": 0.929836972095053,
+          "top_10_precision": 0.5,
+          "top_20_precision": 0.5,
+          "top_5_precision": 0.6
+        },
+        "V49_ONLY": {
+          "spearman": 0.963512228898852,
+          "top_10_precision": 0.7,
+          "top_20_precision": 0.75,
+          "top_5_precision": 0.6
+        }
+      },
+      "bias_abs_max": 2.0,
+      "bias_file": "jun_v49_bias_alpha_1.jsonl",
+      "bias_nonzero_entries": 294,
+      "binder_chain": "B",
+      "evaluated_mutation_count": 282,
+      "frozen_12_anchors": [
+        17,
+        42,
+        30,
+        19,
+        69,
+        27,
+        29,
+        206,
+        161,
+        164,
+        234,
+        23
+      ],
+      "mapping": {
+        "n_assayed_positions": 29,
+        "n_assayed_positions_aligned": 29,
+        "n_resolved": 43,
+        "pdb_chain": "B",
+        "reference_1based_to_pdb_1based": {
+          "28": 5,
+          "29": 6,
+          "30": 7,
+          "31": 8,
+          "32": 9,
+          "33": 10,
+          "34": 11,
+          "35": 12,
+          "36": 13,
+          "37": 14,
+          "38": 15,
+          "39": 16,
+          "40": 17,
+          "41": 18,
+          "42": 19,
+          "43": 20,
+          "44": 21,
+          "45": 22,
+          "46": 23,
+          "47": 24,
+          "48": 25,
+          "49": 26,
+          "51": 28,
+          "52": 29,
+          "53": 30,
+          "54": 31,
+          "55": 32,
+          "56": 33,
+          "57": 34
+        }
+      },
+      "mpnn": {
+        "chain_decoded_exactly": true,
+        "design_mask_count": 43,
+        "mpnn_output_file": "1jun.npz",
+        "number_of_mpnn_output_positions": 86
+      },
+      "n_support_mutant_identities": 294,
+      "native_MPNN_sampling_bias_format_verified": true,
+      "parent_PDB_construct_is_exact_assay": false,
+      "pdb": "1jun.pdb",
+      "v49_source_context_count": 44
+    }
+  }
+}
