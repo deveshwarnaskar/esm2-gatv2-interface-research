@@ -1,0 +1,130 @@
+{
+  "status": "POSTHOC_PUBLICATION_DISJOINT_SENSITIVITY",
+  "source_sha256": "76f8e60d09eaa4f05fb265063886859a86895c0b2fb225e31fe82928a883972d",
+  "fixed_candidate_families": 5,
+  "families_eligible_after_temperature_and_reference_mapping": 2,
+  "eligible_exact_temperature_affinity_records_from_candidate_families": 939,
+  "invalid_temperature_or_unsupported_units": 221,
+  "held_out_contexts_assessed": 7,
+  "held_out_contexts_with_4plus_valid_matches": 3,
+  "macro_spearman_defined": 3,
+  "macro_spearman_mean": 0.4153749156371582,
+  "macro_source_median_mae": 0.89312008600211,
+  "macro_zero_effect_mae": 1.214250452112641,
+  "macro_source_global_mean_mae": 0.9119311357912936,
+  "source_outcomes_sharing_target_reference_excluded": true,
+  "families": [
+    {
+      "family_id": "51e3babd751fb6",
+      "n_contexts": 3,
+      "n_leave_one_partner_contexts_with_4plus_exact_mutant_matches": 3
+    },
+    {
+      "family_id": "3eebdfeb865c0b",
+      "n_contexts": 4,
+      "n_leave_one_partner_contexts_with_4plus_exact_mutant_matches": 0
+    }
+  ],
+  "per_heldout_context": [
+    {
+      "family_id": "51e3babd751fb6",
+      "target_context_id": "5dff89af9b9f8d",
+      "source_contexts": 2,
+      "target_unique_aligned_single_variants": 11,
+      "target_variants_with_source_match": 8,
+      "source_coverage": 0.7272727272727273,
+      "spearman": 0.4910267673844362,
+      "source_median_mae": 0.721589298574629,
+      "zero_effect_mae": 1.3044404886650107,
+      "source_global_mean_mae": 1.067777977534926,
+      "difference_in_mae_vs_zero": -0.5828511900903818
+    },
+    {
+      "family_id": "51e3babd751fb6",
+      "target_context_id": "ab29498332b7da",
+      "source_contexts": 1,
+      "target_unique_aligned_single_variants": 12,
+      "target_variants_with_source_match": 5,
+      "source_coverage": 0.4166666666666667,
+      "spearman": 0.3,
+      "source_median_mae": 1.1455081431847776,
+      "zero_effect_mae": 1.3297810686266454,
+      "source_global_mean_mae": 1.1379003896675512,
+      "difference_in_mae_vs_zero": -0.1842729254418678
+    },
+    {
+      "family_id": "51e3babd751fb6",
+      "target_context_id": "6a8022e8804c70",
+      "source_contexts": 2,
+      "target_unique_aligned_single_variants": 13,
+      "target_variants_with_source_match": 8,
+      "source_coverage": 0.6153846153846154,
+      "spearman": 0.45509797952703845,
+      "source_median_mae": 0.8122628162469235,
+      "zero_effect_mae": 1.0085297990462665,
+      "source_global_mean_mae": 0.5301150401714033,
+      "difference_in_mae_vs_zero": -0.19626698279934296
+    },
+    {
+      "family_id": "3eebdfeb865c0b",
+      "target_context_id": "1574f1bcea3523",
+      "source_contexts": 0,
+      "target_unique_aligned_single_variants": 191,
+      "target_variants_with_source_match": 0,
+      "source_coverage": 0.0,
+      "spearman": null,
+      "source_median_mae": null,
+      "zero_effect_mae": null,
+      "source_global_mean_mae": null,
+      "difference_in_mae_vs_zero": null
+    },
+    {
+      "family_id": "3eebdfeb865c0b",
+      "target_context_id": "72d23904732730",
+      "source_contexts": 0,
+      "target_unique_aligned_single_variants": 190,
+      "target_variants_with_source_match": 0,
+      "source_coverage": 0.0,
+      "spearman": null,
+      "source_median_mae": null,
+      "zero_effect_mae": null,
+      "source_global_mean_mae": null,
+      "difference_in_mae_vs_zero": null
+    },
+    {
+      "family_id": "3eebdfeb865c0b",
+      "target_context_id": "058c80809fd17e",
+      "source_contexts": 0,
+      "target_unique_aligned_single_variants": 191,
+      "target_variants_with_source_match": 0,
+      "source_coverage": 0.0,
+      "spearman": null,
+      "source_median_mae": null,
+      "zero_effect_mae": null,
+      "source_global_mean_mae": null,
+      "difference_in_mae_vs_zero": null
+    },
+    {
+      "family_id": "3eebdfeb865c0b",
+      "target_context_id": "904977c35529ac",
+      "source_contexts": 0,
+      "target_unique_aligned_single_variants": 191,
+      "target_variants_with_source_match": 0,
+      "source_coverage": 0.0,
+      "spearman": null,
+      "source_median_mae": null,
+      "zero_effect_mae": null,
+      "source_global_mean_mae": null,
+      "difference_in_mae_vs_zero": null
+    }
+  ],
+  "limitations": [
+    "No trained V49, ESM2, or GATv2. This is a source-only same-mutation median transfer check.",
+    "Entire held-out partner excluded from source target-effect predictions; source context outcomes remain available.",
+    "Candidate family and context criteria were frozen before this outcome check; no seed/model selected.",
+    "Potential same-protein/assay literature overlap and complex family leakage remain; not independent prospective evidence.",
+    "Measured affinity ratios are interaction change endpoints, not sequence-design or binder-generation success.",
+    "Insufficient overlapping variants cannot be rescued by invented nearest-neighbor or synthetic targets.",
+    "Legacy sealed final holdout and original PINDER test/validation were not read."
+  ]
+}
