@@ -1,0 +1,72 @@
+{
+  "claim_type": "STRUCTURAL SOFTWARE FEASIBILITY ONLY",
+  "source": "historical PINDER pilot validation records; original project sealed final holdout never accessed",
+  "mutation_memory": "deterministic RANDOM synthetic numbers, not V49, no assay evidence",
+  "reference": {
+    "example_id": "2zae__A1_O59425--2zae__B1_O59248",
+    "n_target": 105,
+    "n_binder": 98,
+    "contact_edges": 47,
+    "n_evidence_receiver_rows": 21
+  },
+  "all_five_validation_graphs": [
+    {
+      "example_id": "1z5y__B1_P0AA86--1z5y__A1_P36655",
+      "n_target": 136,
+      "n_binder": 118,
+      "contacts": 32,
+      "receivers_with_contacts": 13,
+      "oriented_edge_width": 31,
+      "same_contacts_as_ca_only": true
+    },
+    {
+      "example_id": "2oxg__B1_Q9LCU9--2oxg__A1_Q9LCU8",
+      "n_target": 112,
+      "n_binder": 108,
+      "contacts": 97,
+      "receivers_with_contacts": 30,
+      "oriented_edge_width": 31,
+      "same_contacts_as_ca_only": true
+    },
+    {
+      "example_id": "2zae__A1_O59425--2zae__B1_O59248",
+      "n_target": 105,
+      "n_binder": 98,
+      "contacts": 47,
+      "receivers_with_contacts": 21,
+      "oriented_edge_width": 31,
+      "same_contacts_as_ca_only": true
+    },
+    {
+      "example_id": "3dss__B1_Q08603--3dss__A1_Q08602",
+      "n_target": 327,
+      "n_binder": 313,
+      "contacts": 58,
+      "receivers_with_contacts": 34,
+      "oriented_edge_width": 31,
+      "same_contacts_as_ca_only": true
+    },
+    {
+      "example_id": "6p7y__A1_J7H333--6p7y__B1_P52799",
+      "n_target": 430,
+      "n_binder": 137,
+      "contacts": 74,
+      "receivers_with_contacts": 26,
+      "oriented_edge_width": 31,
+      "same_contacts_as_ca_only": true
+    }
+  ],
+  "real_esm2_8m": {
+    "internal_conditioning_changed_logits": true,
+    "max_abs_logit_delta": 0.14156150817871094,
+    "mean_abs_logit_delta": 0.003930249251425266,
+    "zero_confidence_reproduced_unconditioned": true
+  },
+  "not_tested": [
+    "biological binding affinity",
+    "real mutation-response transfer",
+    "structure-prediction confidence",
+    "de novo success",
+    "new architecture novelty"
+  ]
+}
