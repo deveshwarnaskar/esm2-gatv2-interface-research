@@ -1,0 +1,61 @@
+{
+  "claim": "zero-shot software and masked-token baseline only; NOT design improvement",
+  "model": "official ESM-2 8M",
+  "data": "historical PINDER pilot validation, original sealed holdout untouched",
+  "response_evidence": "none",
+  "training": "none",
+  "examples": [
+    {
+      "example_id": "1z5y__B1_P0AA86--1z5y__A1_P36655",
+      "positions": 12,
+      "contacts": 32,
+      "esm2_nll": 2.4683430194854736,
+      "v52_untrained_zero_gate_nll": 2.4683430194854736,
+      "esm2_recovery": 0.4166666567325592,
+      "v52_recovery": 0.4166666567325592,
+      "max_logit_delta": 0.0
+    },
+    {
+      "example_id": "2oxg__B1_Q9LCU9--2oxg__A1_Q9LCU8",
+      "positions": 12,
+      "contacts": 97,
+      "esm2_nll": 2.681044578552246,
+      "v52_untrained_zero_gate_nll": 2.681044578552246,
+      "esm2_recovery": 0.0833333358168602,
+      "v52_recovery": 0.0833333358168602,
+      "max_logit_delta": 0.0
+    },
+    {
+      "example_id": "2zae__A1_O59425--2zae__B1_O59248",
+      "positions": 12,
+      "contacts": 47,
+      "esm2_nll": 2.296760082244873,
+      "v52_untrained_zero_gate_nll": 2.296760082244873,
+      "esm2_recovery": 0.3333333432674408,
+      "v52_recovery": 0.3333333432674408,
+      "max_logit_delta": 0.0
+    },
+    {
+      "example_id": "3dss__B1_Q08603--3dss__A1_Q08602",
+      "positions": 12,
+      "contacts": 58,
+      "esm2_nll": 2.81435227394104,
+      "v52_untrained_zero_gate_nll": 2.81435227394104,
+      "esm2_recovery": 0.1666666716337204,
+      "v52_recovery": 0.1666666716337204,
+      "max_logit_delta": 0.0
+    },
+    {
+      "example_id": "6p7y__A1_J7H333--6p7y__B1_P52799",
+      "positions": 12,
+      "contacts": 74,
+      "esm2_nll": 3.045680284500122,
+      "v52_untrained_zero_gate_nll": 3.045680284500122,
+      "esm2_recovery": 0.0,
+      "v52_recovery": 0.0,
+      "max_logit_delta": 0.0
+    }
+  ],
+  "mean_esm2_nll": 2.661236047744751,
+  "mean_v52_nll": 2.661236047744751
+}
