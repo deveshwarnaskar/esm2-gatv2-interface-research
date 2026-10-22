@@ -1,0 +1,2103 @@
+{
+  "task": "measured fluorescence homolog transfer, NO binder / de novo outcome",
+  "assay_reference": "Somermeyer et al eLife 2022",
+  "alignment": "matching author pseudo position + identical WT AA + identical mutant AA",
+  "not_claimed": [
+    "V49 accuracy",
+    "GATv2 architecture improvement",
+    "20-mutant extrapolation",
+    "binding"
+  ],
+  "sources": {
+    "avGFP": {
+      "gene": "avGFP",
+      "n_wt": 1,
+      "n_singles": 1084,
+      "raw_sha256": "d1dff2f960eea251d3d21e4c04a7704622ae3ac7f77f8e7e04eaa09c597ef1e8",
+      "rejected": {
+        "not_same_single_mutation": 52940
+      }
+    },
+    "amacGFP": {
+      "gene": "amacGFP",
+      "n_wt": 1,
+      "n_singles": 1201,
+      "raw_sha256": "41eb96cbaba255e64f4d229b20f6e53bf2e512ba0953bc032697e7b82c6f3ca8",
+      "rejected": {
+        "not_same_single_mutation": 34298
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "source": "avGFP",
+      "target": "amacGFP",
+      "matched_single_mutations": 744,
+      "matched_aligned_positions": 184,
+      "target_calibration": 12,
+      "repeats": 30,
+      "source_only_position_bootstrap_95ci": {
+        "lower": 0.41787318469682533,
+        "upper": 0.5740307288687472,
+        "resampled_positions": 184,
+        "draws": 1500,
+        "note": "Exploratory clustered bootstrap, not an independent protein-family interval"
+      },
+      "summary": {
+        "source_only": {
+          "spearman": 0.49702336354873894,
+          "mae_log10": 0.1962571415693115,
+          "sign_accuracy": 0.7062841530054644
+        },
+        "permuted_source": {
+          "spearman": -0.010956305416449966,
+          "mae_log10": 0.29106994467401637,
+          "sign_accuracy": 0.6414389799635701
+        },
+        "target_12_mean": {
+          "spearman": null,
+          "mae_log10": 0.23834867357886516,
+          "sign_accuracy": 0.7364754098360656
+        },
+        "target_12_ridge_source": {
+          "spearman": 0.3966562647119962,
+          "mae_log10": 0.19670557618941908,
+          "sign_accuracy": 0.7287795992714026
+        },
+        "target_12_guarded_source": {
+          "spearman": 0.4277356078349519,
+          "mae_log10": 0.19651980409896927,
+          "sign_accuracy": 0.7287795992714026
+        }
+      },
+      "trials": [
+        {
+          "trial": 0,
+          "anchor_rho": 0.6783216783216783,
+          "slope": 0.33385321075571506,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4964912410059072,
+              "mae_log10": 0.1954553489488556,
+              "sign_accuracy": 0.7076502732240437
+            },
+            "permuted_source": {
+              "spearman": -0.03884461112265388,
+              "mae_log10": 0.29124098661993253,
+              "sign_accuracy": 0.6311475409836066
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.28649008321663266,
+              "sign_accuracy": 0.7390710382513661
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4964912410059072,
+              "mae_log10": 0.2676953568407195,
+              "sign_accuracy": 0.7390710382513661
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4964912410059072,
+              "mae_log10": 0.2676953568407195,
+              "sign_accuracy": 0.7390710382513661
+            }
+          }
+        },
+        {
+          "trial": 1,
+          "anchor_rho": 0.46153846153846156,
+          "slope": 0.3722067119576599,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.49742459913741394,
+              "mae_log10": 0.1946552689499375,
+              "sign_accuracy": 0.7062841530054644
+            },
+            "permuted_source": {
+              "spearman": 0.008472427110212533,
+              "mae_log10": 0.2908362987919848,
+              "sign_accuracy": 0.6352459016393442
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.30727049692902714,
+              "sign_accuracy": 0.7349726775956285
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.49742459913741394,
+              "mae_log10": 0.22242831896859624,
+              "sign_accuracy": 0.7349726775956285
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.49742459913741394,
+              "mae_log10": 0.22242831896859624,
+              "sign_accuracy": 0.7349726775956285
+            }
+          }
+        },
+        {
+          "trial": 2,
+          "anchor_rho": 0.3916083916083916,
+          "slope": 0.35416844896922495,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.5003807686309918,
+              "mae_log10": 0.19435086605636875,
+              "sign_accuracy": 0.7062841530054644
+            },
+            "permuted_source": {
+              "spearman": -0.055821467591925314,
+              "mae_log10": 0.28389456381694167,
+              "sign_accuracy": 0.6215846994535519
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.2724919181529515,
+              "sign_accuracy": 0.7377049180327869
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.5003807686309918,
+              "mae_log10": 0.20414865754299244,
+              "sign_accuracy": 0.7377049180327869
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.5003807686309918,
+              "mae_log10": 0.20414865754299244,
+              "sign_accuracy": 0.7377049180327869
+            }
+          }
+        },
+        {
+          "trial": 3,
+          "anchor_rho": 0.6643356643356644,
+          "slope": 0.5224402921644228,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.49461574401113556,
+              "mae_log10": 0.1956559341678072,
+              "sign_accuracy": 0.7049180327868853
+            },
+            "permuted_source": {
+              "spearman": -0.011152722533190324,
+              "mae_log10": 0.2846426443012655,
+              "sign_accuracy": 0.6475409836065574
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.2954412617189814,
+              "sign_accuracy": 0.7363387978142076
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.49461574401113556,
+              "mae_log10": 0.17854105899956746,
+              "sign_accuracy": 0.7363387978142076
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.49461574401113556,
+              "mae_log10": 0.17854105899956746,
+              "sign_accuracy": 0.7363387978142076
+            }
+          }
+        },
+        {
+          "trial": 4,
+          "anchor_rho": 0.08391608391608392,
+          "slope": -0.008395576817019034,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.5029825881760625,
+              "mae_log10": 0.19766980138864632,
+              "sign_accuracy": 0.7090163934426229
+            },
+            "permuted_source": {
+              "spearman": -0.032815522057488826,
+              "mae_log10": 0.29438705540381516,
+              "sign_accuracy": 0.6352459016393442
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.18949909245283686,
+              "sign_accuracy": 0.7377049180327869
+            },
+            "target_12_ridge_source": {
+              "spearman": -0.5029825881760625,
+              "mae_log10": 0.19034945145917687,
+              "sign_accuracy": 0.7377049180327869
+            },
+            "target_12_guarded_source": {
+              "spearman": -0.5029825881760625,
+              "mae_log10": 0.19034945145917687,
+              "sign_accuracy": 0.7377049180327869
+            }
+          }
+        },
+        {
+          "trial": 5,
+          "anchor_rho": 0.7762237762237763,
+          "slope": 0.4646646945109503,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.49308768252104784,
+              "mae_log10": 0.1945594259430847,
+              "sign_accuracy": 0.7049180327868853
+            },
+            "permuted_source": {
+              "spearman": -0.021390811003988562,
+              "mae_log10": 0.2836886263667189,
+              "sign_accuracy": 0.6284153005464481
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.3248080490386786,
+              "sign_accuracy": 0.7363387978142076
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.49308768252104784,
+              "mae_log10": 0.1822605888923314,
+              "sign_accuracy": 0.7363387978142076
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.49308768252104784,
+              "mae_log10": 0.1822605888923314,
+              "sign_accuracy": 0.7363387978142076
+            }
+          }
+        },
+        {
+          "trial": 6,
+          "anchor_rho": 0.38461538461538464,
+          "slope": 0.04572769324608556,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4994230263767981,
+              "mae_log10": 0.19807487590086734,
+              "sign_accuracy": 0.7049180327868853
+            },
+            "permuted_source": {
+              "spearman": 0.04024417409920936,
+              "mae_log10": 0.28998116511200234,
+              "sign_accuracy": 0.6584699453551912
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.18066379008129055,
+              "sign_accuracy": 0.7349726775956285
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4994230263767981,
+              "mae_log10": 0.17496775471850257,
+              "sign_accuracy": 0.7349726775956285
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4994230263767981,
+              "mae_log10": 0.17496775471850257,
+              "sign_accuracy": 0.7349726775956285
+            }
+          }
+        },
+        {
+          "trial": 7,
+          "anchor_rho": 0.6993006993006993,
+          "slope": 0.41111611716157587,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.49371258303030885,
+              "mae_log10": 0.19527865743081324,
+              "sign_accuracy": 0.7062841530054644
+            },
+            "permuted_source": {
+              "spearman": -0.039829368659573566,
+              "mae_log10": 0.2814234200402193,
+              "sign_accuracy": 0.6407103825136612
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.29245838077340397,
+              "sign_accuracy": 0.7377049180327869
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.49371258303030885,
+              "mae_log10": 0.21717322751673487,
+              "sign_accuracy": 0.7377049180327869
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.49371258303030885,
+              "mae_log10": 0.21717322751673487,
+              "sign_accuracy": 0.7377049180327869
+            }
+          }
+        },
+        {
+          "trial": 8,
+          "anchor_rho": 0.48951048951048953,
+          "slope": 0.35439573445264677,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.49628671420520165,
+              "mae_log10": 0.19590308381350058,
+              "sign_accuracy": 0.7090163934426229
+            },
+            "permuted_source": {
+              "spearman": 0.006990013187312925,
+              "mae_log10": 0.29319660743170484,
+              "sign_accuracy": 0.6407103825136612
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.22554871821506217,
+              "sign_accuracy": 0.7377049180327869
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.49628671420520165,
+              "mae_log10": 0.18518639039120463,
+              "sign_accuracy": 0.7377049180327869
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.49628671420520165,
+              "mae_log10": 0.18518639039120463,
+              "sign_accuracy": 0.7377049180327869
+            }
+          }
+        },
+        {
+          "trial": 9,
+          "anchor_rho": 0.8181818181818182,
+          "slope": 0.0438061150097326,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4923173645273061,
+              "mae_log10": 0.19485649209696937,
+              "sign_accuracy": 0.7021857923497268
+            },
+            "permuted_source": {
+              "spearman": -0.010094323110062985,
+              "mae_log10": 0.29351428505656146,
+              "sign_accuracy": 0.639344262295082
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.18600109022684447,
+              "sign_accuracy": 0.7349726775956285
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4923173645273061,
+              "mae_log10": 0.17801816778439947,
+              "sign_accuracy": 0.7349726775956285
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4923173645273061,
+              "mae_log10": 0.17801816778439947,
+              "sign_accuracy": 0.7349726775956285
+            }
+          }
+        },
+        {
+          "trial": 10,
+          "anchor_rho": 0.34965034965034963,
+          "slope": 0.2476775032517556,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.5003365896182441,
+              "mae_log10": 0.1974722038836181,
+              "sign_accuracy": 0.7090163934426229
+            },
+            "permuted_source": {
+              "spearman": -0.015459380809108024,
+              "mae_log10": 0.29518608318187284,
+              "sign_accuracy": 0.6270491803278688
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.19827417543668283,
+              "sign_accuracy": 0.7363387978142076
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.5003365896182441,
+              "mae_log10": 0.18317016634448902,
+              "sign_accuracy": 0.7363387978142076
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.5003365896182441,
+              "mae_log10": 0.18317016634448902,
+              "sign_accuracy": 0.7363387978142076
+            }
+          }
+        },
+        {
+          "trial": 11,
+          "anchor_rho": 0.43356643356643354,
+          "slope": 0.1613996681810259,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4993682309392418,
+              "mae_log10": 0.19617893318335652,
+              "sign_accuracy": 0.703551912568306
+            },
+            "permuted_source": {
+              "spearman": 0.009553650316933934,
+              "mae_log10": 0.29998786657026755,
+              "sign_accuracy": 0.6543715846994536
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.23893118770607333,
+              "sign_accuracy": 0.7336065573770492
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4993682309392418,
+              "mae_log10": 0.2224915814091593,
+              "sign_accuracy": 0.7336065573770492
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4993682309392418,
+              "mae_log10": 0.2224915814091593,
+              "sign_accuracy": 0.7336065573770492
+            }
+          }
+        },
+        {
+          "trial": 12,
+          "anchor_rho": 0.38461538461538464,
+          "slope": 0.491459760303718,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.49882260177487653,
+              "mae_log10": 0.19557311281971362,
+              "sign_accuracy": 0.7062841530054644
+            },
+            "permuted_source": {
+              "spearman": -0.03800019231944192,
+              "mae_log10": 0.2918968898765334,
+              "sign_accuracy": 0.6270491803278688
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.3041753693495239,
+              "sign_accuracy": 0.7336065573770492
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.49882260177487653,
+              "mae_log10": 0.1666849753211974,
+              "sign_accuracy": 0.73224043715847
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.49882260177487653,
+              "mae_log10": 0.1666849753211974,
+              "sign_accuracy": 0.73224043715847
+            }
+          }
+        },
+        {
+          "trial": 13,
+          "anchor_rho": 0.6503496503496503,
+          "slope": -0.017749663068910602,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4978792085213606,
+              "mae_log10": 0.1961545696580477,
+              "sign_accuracy": 0.7062841530054644
+            },
+            "permuted_source": {
+              "spearman": -0.026543387232442765,
+              "mae_log10": 0.2891598744362483,
+              "sign_accuracy": 0.6516393442622951
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.22538929642523672,
+              "sign_accuracy": 0.7377049180327869
+            },
+            "target_12_ridge_source": {
+              "spearman": -0.4978792085213606,
+              "mae_log10": 0.22711848321898523,
+              "sign_accuracy": 0.7377049180327869
+            },
+            "target_12_guarded_source": {
+              "spearman": -0.4978792085213606,
+              "mae_log10": 0.22711848321898523,
+              "sign_accuracy": 0.7377049180327869
+            }
+          }
+        },
+        {
+          "trial": 14,
+          "anchor_rho": 0.2727272727272727,
+          "slope": 0.15434095010329013,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.5003549771436329,
+              "mae_log10": 0.19645653678591338,
+              "sign_accuracy": 0.7090163934426229
+            },
+            "permuted_source": {
+              "spearman": -0.023299839991815258,
+              "mae_log10": 0.2914904791469692,
+              "sign_accuracy": 0.6379781420765027
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.22063394133331782,
+              "sign_accuracy": 0.7363387978142076
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.5003549771436329,
+              "mae_log10": 0.20503347964732127,
+              "sign_accuracy": 0.7363387978142076
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.5003549771436329,
+              "mae_log10": 0.20503347964732127,
+              "sign_accuracy": 0.7363387978142076
+            }
+          }
+        },
+        {
+          "trial": 15,
+          "anchor_rho": 0.8391608391608392,
+          "slope": 0.5031770674729197,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4899079256139238,
+              "mae_log10": 0.19534615429263774,
+              "sign_accuracy": 0.703551912568306
+            },
+            "permuted_source": {
+              "spearman": 0.011475896294723946,
+              "mae_log10": 0.28718328242588353,
+              "sign_accuracy": 0.662568306010929
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.32338165357294285,
+              "sign_accuracy": 0.7363387978142076
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4899079256139238,
+              "mae_log10": 0.2759961539615402,
+              "sign_accuracy": 0.7363387978142076
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4899079256139238,
+              "mae_log10": 0.2759961539615402,
+              "sign_accuracy": 0.7363387978142076
+            }
+          }
+        },
+        {
+          "trial": 16,
+          "anchor_rho": 0.3356643356643357,
+          "slope": 0.4406025343574209,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.5000071745003389,
+              "mae_log10": 0.19592062128945928,
+              "sign_accuracy": 0.7062841530054644
+            },
+            "permuted_source": {
+              "spearman": -0.05610153316165728,
+              "mae_log10": 0.2942066947969742,
+              "sign_accuracy": 0.6297814207650273
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.2224513939186759,
+              "sign_accuracy": 0.7363387978142076
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.5000071745003389,
+              "mae_log10": 0.1514465707279276,
+              "sign_accuracy": 0.6953551912568307
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.5000071745003389,
+              "mae_log10": 0.1514465707279276,
+              "sign_accuracy": 0.6953551912568307
+            }
+          }
+        },
+        {
+          "trial": 17,
+          "anchor_rho": 0.7552447552447552,
+          "slope": 0.033183182872022224,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4949286378915866,
+              "mae_log10": 0.19831245554506607,
+              "sign_accuracy": 0.703551912568306
+            },
+            "permuted_source": {
+              "spearman": -0.032935423408568094,
+              "mae_log10": 0.2985309694702877,
+              "sign_accuracy": 0.6297814207650273
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.18591982184342834,
+              "sign_accuracy": 0.7349726775956285
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4949286378915866,
+              "mae_log10": 0.1819914142368709,
+              "sign_accuracy": 0.7349726775956285
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4949286378915866,
+              "mae_log10": 0.1819914142368709,
+              "sign_accuracy": 0.7349726775956285
+            }
+          }
+        },
+        {
+          "trial": 18,
+          "anchor_rho": 0.5594405594405595,
+          "slope": 0.15109444867536603,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.49525019012425897,
+              "mae_log10": 0.19590113520886088,
+              "sign_accuracy": 0.7076502732240437
+            },
+            "permuted_source": {
+              "spearman": -0.031907894223572666,
+              "mae_log10": 0.29333227804027046,
+              "sign_accuracy": 0.6338797814207651
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.18067493810446564,
+              "sign_accuracy": 0.7418032786885246
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.49525019012425897,
+              "mae_log10": 0.1719763505303211,
+              "sign_accuracy": 0.6038251366120219
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.49525019012425897,
+              "mae_log10": 0.1719763505303211,
+              "sign_accuracy": 0.6038251366120219
+            }
+          }
+        },
+        {
+          "trial": 19,
+          "anchor_rho": 0.6223776223776224,
+          "slope": 0.20237215220367125,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.49537737305777174,
+              "mae_log10": 0.19772030562739046,
+              "sign_accuracy": 0.7076502732240437
+            },
+            "permuted_source": {
+              "spearman": 0.016711660013248197,
+              "mae_log10": 0.28081325008649366,
+              "sign_accuracy": 0.639344262295082
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.189303588718198,
+              "sign_accuracy": 0.7377049180327869
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.49537737305777174,
+              "mae_log10": 0.16986335804000843,
+              "sign_accuracy": 0.7377049180327869
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.49537737305777174,
+              "mae_log10": 0.16986335804000843,
+              "sign_accuracy": 0.7377049180327869
+            }
+          }
+        },
+        {
+          "trial": 20,
+          "anchor_rho": 0.6783216783216783,
+          "slope": 0.5133709625001046,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4945850573423087,
+              "mae_log10": 0.1968891958861656,
+              "sign_accuracy": 0.7090163934426229
+            },
+            "permuted_source": {
+              "spearman": 0.00044053573722641407,
+              "mae_log10": 0.2930613433381145,
+              "sign_accuracy": 0.6489071038251366
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.24624341781568843,
+              "sign_accuracy": 0.7377049180327869
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4945850573423087,
+              "mae_log10": 0.17369131252510797,
+              "sign_accuracy": 0.7363387978142076
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4945850573423087,
+              "mae_log10": 0.17369131252510797,
+              "sign_accuracy": 0.7363387978142076
+            }
+          }
+        },
+        {
+          "trial": 21,
+          "anchor_rho": 0.3916083916083916,
+          "slope": 0.02179378631935774,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4980399234479284,
+              "mae_log10": 0.1976733440161393,
+              "sign_accuracy": 0.7062841530054644
+            },
+            "permuted_source": {
+              "spearman": -0.024107544934018003,
+              "mae_log10": 0.30045349245414477,
+              "sign_accuracy": 0.6461748633879781
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.18657412249461822,
+              "sign_accuracy": 0.7336065573770492
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4980399234479284,
+              "mae_log10": 0.18385237634597637,
+              "sign_accuracy": 0.7336065573770492
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4980399234479284,
+              "mae_log10": 0.18385237634597637,
+              "sign_accuracy": 0.7336065573770492
+            }
+          }
+        },
+        {
+          "trial": 22,
+          "anchor_rho": 0.8811188811188811,
+          "slope": 0.4433337908692306,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4869867566678414,
+              "mae_log10": 0.19538905369662238,
+              "sign_accuracy": 0.703551912568306
+            },
+            "permuted_source": {
+              "spearman": 0.020947154588576367,
+              "mae_log10": 0.28453150916815967,
+              "sign_accuracy": 0.6407103825136612
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.3397700594473024,
+              "sign_accuracy": 0.7336065573770492
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4869867566678414,
+              "mae_log10": 0.22372785294202255,
+              "sign_accuracy": 0.7336065573770492
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4869867566678414,
+              "mae_log10": 0.22372785294202255,
+              "sign_accuracy": 0.7336065573770492
+            }
+          }
+        },
+        {
+          "trial": 23,
+          "anchor_rho": 0.5804195804195804,
+          "slope": 0.03081223586857508,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4972288224735823,
+              "mae_log10": 0.198358065803793,
+              "sign_accuracy": 0.703551912568306
+            },
+            "permuted_source": {
+              "spearman": -0.04009630902399474,
+              "mae_log10": 0.29621858697687775,
+              "sign_accuracy": 0.6270491803278688
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.18104149873548758,
+              "sign_accuracy": 0.7349726775956285
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4972288224735823,
+              "mae_log10": 0.17716929087274244,
+              "sign_accuracy": 0.7349726775956285
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4972288224735823,
+              "mae_log10": 0.17716929087274244,
+              "sign_accuracy": 0.7349726775956285
+            }
+          }
+        },
+        {
+          "trial": 24,
+          "anchor_rho": 0.7062937062937062,
+          "slope": 0.24720259741454384,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4931334218728885,
+              "mae_log10": 0.1958123791527181,
+              "sign_accuracy": 0.7076502732240437
+            },
+            "permuted_source": {
+              "spearman": -0.009792902311177324,
+              "mae_log10": 0.296522038123649,
+              "sign_accuracy": 0.6639344262295082
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.23854454459200383,
+              "sign_accuracy": 0.7404371584699454
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4931334218728885,
+              "mae_log10": 0.21418873853969098,
+              "sign_accuracy": 0.7404371584699454
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4931334218728885,
+              "mae_log10": 0.21418873853969098,
+              "sign_accuracy": 0.7404371584699454
+            }
+          }
+        },
+        {
+          "trial": 25,
+          "anchor_rho": 0.4125874125874126,
+          "slope": 0.026626004815197106,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.49960255715713314,
+              "mae_log10": 0.1959640867038344,
+              "sign_accuracy": 0.7090163934426229
+            },
+            "permuted_source": {
+              "spearman": -0.03305520238011066,
+              "mae_log10": 0.29425793342259704,
+              "sign_accuracy": 0.6407103825136612
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.2105071320508951,
+              "sign_accuracy": 0.7377049180327869
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.49960255715713314,
+              "mae_log10": 0.2070644910356327,
+              "sign_accuracy": 0.7377049180327869
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.49960255715713314,
+              "mae_log10": 0.2070644910356327,
+              "sign_accuracy": 0.7377049180327869
+            }
+          }
+        },
+        {
+          "trial": 26,
+          "anchor_rho": 0.36363636363636365,
+          "slope": 0.4202319825595431,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.5020937150061451,
+              "mae_log10": 0.1959319281578138,
+              "sign_accuracy": 0.7076502732240437
+            },
+            "permuted_source": {
+              "spearman": -0.002558741948153114,
+              "mae_log10": 0.2965616643976566,
+              "sign_accuracy": 0.6366120218579235
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.21335698128674632,
+              "sign_accuracy": 0.7377049180327869
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.5020937150061451,
+              "mae_log10": 0.15227066196957093,
+              "sign_accuracy": 0.6980874316939891
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.5020937150061451,
+              "mae_log10": 0.15227066196957093,
+              "sign_accuracy": 0.6980874316939891
+            }
+          }
+        },
+        {
+          "trial": 27,
+          "anchor_rho": 0.5944055944055944,
+          "slope": 0.08110125537310889,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4971312859828345,
+              "mae_log10": 0.19630622799084474,
+              "sign_accuracy": 0.7076502732240437
+            },
+            "permuted_source": {
+              "spearman": 0.07564009928284673,
+              "mae_log10": 0.28785519651740143,
+              "sign_accuracy": 0.6885245901639344
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.2361151075154197,
+              "sign_accuracy": 0.7390710382513661
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4971312859828345,
+              "mae_log10": 0.2314233216126066,
+              "sign_accuracy": 0.7390710382513661
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4971312859828345,
+              "mae_log10": 0.2314233216126066,
+              "sign_accuracy": 0.7390710382513661
+            }
+          }
+        },
+        {
+          "trial": 28,
+          "anchor_rho": 0.42657342657342656,
+          "slope": 0.5087749450514648,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4982994598503794,
+              "mae_log10": 0.19747253545886095,
+              "sign_accuracy": 0.7049180327868853
+            },
+            "permuted_source": {
+              "spearman": 0.013907608283785173,
+              "mae_log10": 0.2866084269714929,
+              "sign_accuracy": 0.6420765027322405
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.22903980421744918,
+              "sign_accuracy": 0.7336065573770492
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4982994598503794,
+              "mae_log10": 0.15620527857759228,
+              "sign_accuracy": 0.7240437158469946
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4982994598503794,
+              "mae_log10": 0.15620527857759228,
+              "sign_accuracy": 0.7240437158469946
+            }
+          }
+        },
+        {
+          "trial": 29,
+          "anchor_rho": -0.22377622377622378,
+          "slope": -0.05676223217521159,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.5046446858537179,
+              "mae_log10": 0.1964216472216385,
+              "sign_accuracy": 0.7049180327868853
+            },
+            "permuted_source": {
+              "spearman": 0.010734796415368753,
+              "mae_log10": 0.28743482787745034,
+              "sign_accuracy": 0.6366120218579235
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.2194592919960894,
+              "sign_accuracy": 0.7336065573770492
+            },
+            "target_12_ridge_source": {
+              "spearman": -0.5046446858537179,
+              "mae_log10": 0.22503245470958394,
+              "sign_accuracy": 0.7336065573770492
+            },
+            "target_12_guarded_source": {
+              "spearman": null,
+              "mae_log10": 0.2194592919960894,
+              "sign_accuracy": 0.7336065573770492
+            }
+          }
+        }
+      ],
+      "status": "EXPLORATORY: not V49 or internal ESM/GAT, and not a 20-additional-mutant result"
+    },
+    {
+      "source": "amacGFP",
+      "target": "avGFP",
+      "matched_single_mutations": 744,
+      "matched_aligned_positions": 184,
+      "target_calibration": 12,
+      "repeats": 30,
+      "source_only_position_bootstrap_95ci": {
+        "lower": 0.41787318469682533,
+        "upper": 0.5740307288687472,
+        "resampled_positions": 184,
+        "draws": 1500,
+        "note": "Exploratory clustered bootstrap, not an independent protein-family interval"
+      },
+      "summary": {
+        "source_only": {
+          "spearman": 0.49702336354873894,
+          "mae_log10": 0.1962571415693115,
+          "sign_accuracy": 0.7062841530054644
+        },
+        "permuted_source": {
+          "spearman": -0.0012954343080975612,
+          "mae_log10": 0.2899119827454618,
+          "sign_accuracy": 0.6443533697632058
+        },
+        "target_12_mean": {
+          "spearman": null,
+          "mae_log10": 0.23016731920946418,
+          "sign_accuracy": 0.8033242258652095
+        },
+        "target_12_ridge_source": {
+          "spearman": 0.3966562647119962,
+          "mae_log10": 0.19450424093149848,
+          "sign_accuracy": 0.8003642987249544
+        },
+        "target_12_guarded_source": {
+          "spearman": 0.4277356078349519,
+          "mae_log10": 0.19439028937251637,
+          "sign_accuracy": 0.8003642987249544
+        }
+      },
+      "trials": [
+        {
+          "trial": 0,
+          "anchor_rho": 0.6783216783216783,
+          "slope": 0.10780841087555308,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4964912410059072,
+              "mae_log10": 0.1954553489488556,
+              "sign_accuracy": 0.7076502732240437
+            },
+            "permuted_source": {
+              "spearman": -0.04098276519806225,
+              "mae_log10": 0.28873846387123553,
+              "sign_accuracy": 0.6202185792349727
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.16975572757969035,
+              "sign_accuracy": 0.8046448087431693
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4964912410059072,
+              "mae_log10": 0.1607161023807938,
+              "sign_accuracy": 0.8046448087431693
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4964912410059072,
+              "mae_log10": 0.1607161023807938,
+              "sign_accuracy": 0.8046448087431693
+            }
+          }
+        },
+        {
+          "trial": 1,
+          "anchor_rho": 0.46153846153846156,
+          "slope": 0.6458121983357966,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.49742459913741394,
+              "mae_log10": 0.1946552689499375,
+              "sign_accuracy": 0.7062841530054644
+            },
+            "permuted_source": {
+              "spearman": 0.003964332116890937,
+              "mae_log10": 0.28556294870513244,
+              "sign_accuracy": 0.6653005464480874
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.3082239821980875,
+              "sign_accuracy": 0.8019125683060109
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.49742459913741394,
+              "mae_log10": 0.21400686509059955,
+              "sign_accuracy": 0.7991803278688525
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.49742459913741394,
+              "mae_log10": 0.21400686509059955,
+              "sign_accuracy": 0.7991803278688525
+            }
+          }
+        },
+        {
+          "trial": 2,
+          "anchor_rho": 0.3916083916083916,
+          "slope": 0.7236545194907793,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.5003807686309918,
+              "mae_log10": 0.19435086605636875,
+              "sign_accuracy": 0.7062841530054644
+            },
+            "permuted_source": {
+              "spearman": 0.054813182589075554,
+              "mae_log10": 0.28214609486528136,
+              "sign_accuracy": 0.6434426229508197
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.2717348259970401,
+              "sign_accuracy": 0.8073770491803278
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.5003807686309918,
+              "mae_log10": 0.2002587547913201,
+              "sign_accuracy": 0.8005464480874317
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.5003807686309918,
+              "mae_log10": 0.2002587547913201,
+              "sign_accuracy": 0.8005464480874317
+            }
+          }
+        },
+        {
+          "trial": 3,
+          "anchor_rho": 0.6643356643356644,
+          "slope": 0.7452082092350968,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.49461574401113556,
+              "mae_log10": 0.1956559341678072,
+              "sign_accuracy": 0.7049180327868853
+            },
+            "permuted_source": {
+              "spearman": 0.031495597564439176,
+              "mae_log10": 0.27497682977659016,
+              "sign_accuracy": 0.6420765027322405
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.32249745564071036,
+              "sign_accuracy": 0.8019125683060109
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.49461574401113556,
+              "mae_log10": 0.22680309658112907,
+              "sign_accuracy": 0.7991803278688525
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.49461574401113556,
+              "mae_log10": 0.22680309658112907,
+              "sign_accuracy": 0.7991803278688525
+            }
+          }
+        },
+        {
+          "trial": 4,
+          "anchor_rho": 0.08391608391608392,
+          "slope": -0.006090355033223998,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.5029825881760625,
+              "mae_log10": 0.19766980138864632,
+              "sign_accuracy": 0.7090163934426229
+            },
+            "permuted_source": {
+              "spearman": -0.043904270687870596,
+              "mae_log10": 0.29250721409201247,
+              "sign_accuracy": 0.6379781420765027
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.17562160579030056,
+              "sign_accuracy": 0.8046448087431693
+            },
+            "target_12_ridge_source": {
+              "spearman": -0.5029825881760625,
+              "mae_log10": 0.17630190642866098,
+              "sign_accuracy": 0.8046448087431693
+            },
+            "target_12_guarded_source": {
+              "spearman": -0.5029825881760625,
+              "mae_log10": 0.17630190642866098,
+              "sign_accuracy": 0.8046448087431693
+            }
+          }
+        },
+        {
+          "trial": 5,
+          "anchor_rho": 0.7762237762237763,
+          "slope": 1.2709645668545135,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.49308768252104784,
+              "mae_log10": 0.1945594259430847,
+              "sign_accuracy": 0.7049180327868853
+            },
+            "permuted_source": {
+              "spearman": -0.05499283574894731,
+              "mae_log10": 0.2952611210252584,
+              "sign_accuracy": 0.6475409836065574
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.4168737632153916,
+              "sign_accuracy": 0.8019125683060109
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.49308768252104784,
+              "mae_log10": 0.23095078739054248,
+              "sign_accuracy": 0.7868852459016393
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.49308768252104784,
+              "mae_log10": 0.23095078739054248,
+              "sign_accuracy": 0.7868852459016393
+            }
+          }
+        },
+        {
+          "trial": 6,
+          "anchor_rho": 0.38461538461538464,
+          "slope": 0.04902008877837547,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4994230263767981,
+              "mae_log10": 0.19807487590086734,
+              "sign_accuracy": 0.7049180327868853
+            },
+            "permuted_source": {
+              "spearman": 0.031099669168338957,
+              "mae_log10": 0.2986010093240388,
+              "sign_accuracy": 0.6584699453551912
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.17007822980191256,
+              "sign_accuracy": 0.8032786885245902
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4994230263767981,
+              "mae_log10": 0.16483063582201848,
+              "sign_accuracy": 0.8032786885245902
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4994230263767981,
+              "mae_log10": 0.16483063582201848,
+              "sign_accuracy": 0.8032786885245902
+            }
+          }
+        },
+        {
+          "trial": 7,
+          "anchor_rho": 0.6993006993006993,
+          "slope": 0.7246764184301282,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.49371258303030885,
+              "mae_log10": 0.19527865743081324,
+              "sign_accuracy": 0.7062841530054644
+            },
+            "permuted_source": {
+              "spearman": -0.0766791627391759,
+              "mae_log10": 0.29230335987704203,
+              "sign_accuracy": 0.6297814207650273
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.2609474561962659,
+              "sign_accuracy": 0.8046448087431693
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.49371258303030885,
+              "mae_log10": 0.18116520172659267,
+              "sign_accuracy": 0.7937158469945356
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.49371258303030885,
+              "mae_log10": 0.18116520172659267,
+              "sign_accuracy": 0.7937158469945356
+            }
+          }
+        },
+        {
+          "trial": 8,
+          "anchor_rho": 0.48951048951048953,
+          "slope": 0.21144198818942525,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.49628671420520165,
+              "mae_log10": 0.19590308381350058,
+              "sign_accuracy": 0.7090163934426229
+            },
+            "permuted_source": {
+              "spearman": -0.006619815088803334,
+              "mae_log10": 0.29101635054257385,
+              "sign_accuracy": 0.6297814207650273
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.1952902423736339,
+              "sign_accuracy": 0.8046448087431693
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.49628671420520165,
+              "mae_log10": 0.17375626803296812,
+              "sign_accuracy": 0.8046448087431693
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.49628671420520165,
+              "mae_log10": 0.17375626803296812,
+              "sign_accuracy": 0.8046448087431693
+            }
+          }
+        },
+        {
+          "trial": 9,
+          "anchor_rho": 0.8181818181818182,
+          "slope": 0.24515249873676265,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4923173645273061,
+              "mae_log10": 0.19485649209696937,
+              "sign_accuracy": 0.7021857923497268
+            },
+            "permuted_source": {
+              "spearman": 0.018944046331913558,
+              "mae_log10": 0.29882785541070034,
+              "sign_accuracy": 0.6584699453551912
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.2971256369093807,
+              "sign_accuracy": 0.8032786885245902
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4923173645273061,
+              "mae_log10": 0.29712632662899935,
+              "sign_accuracy": 0.8032786885245902
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4923173645273061,
+              "mae_log10": 0.29712632662899935,
+              "sign_accuracy": 0.8032786885245902
+            }
+          }
+        },
+        {
+          "trial": 10,
+          "anchor_rho": 0.34965034965034963,
+          "slope": 0.2056687575287446,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.5003365896182441,
+              "mae_log10": 0.1974722038836181,
+              "sign_accuracy": 0.7090163934426229
+            },
+            "permuted_source": {
+              "spearman": 0.0026478342508688105,
+              "mae_log10": 0.29254141423260677,
+              "sign_accuracy": 0.6325136612021858
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.17134410050591986,
+              "sign_accuracy": 0.8060109289617486
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.5003365896182441,
+              "mae_log10": 0.1570842275771698,
+              "sign_accuracy": 0.7991803278688525
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.5003365896182441,
+              "mae_log10": 0.1570842275771698,
+              "sign_accuracy": 0.7991803278688525
+            }
+          }
+        },
+        {
+          "trial": 11,
+          "anchor_rho": 0.43356643356643354,
+          "slope": 0.07573661572803699,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4993682309392418,
+              "mae_log10": 0.19617893318335652,
+              "sign_accuracy": 0.703551912568306
+            },
+            "permuted_source": {
+              "spearman": 0.03592570619800036,
+              "mae_log10": 0.2950016115007939,
+              "sign_accuracy": 0.662568306010929
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.18083589948360657,
+              "sign_accuracy": 0.8005464480874317
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4993682309392418,
+              "mae_log10": 0.17082681017304452,
+              "sign_accuracy": 0.8005464480874317
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4993682309392418,
+              "mae_log10": 0.17082681017304452,
+              "sign_accuracy": 0.8005464480874317
+            }
+          }
+        },
+        {
+          "trial": 12,
+          "anchor_rho": 0.38461538461538464,
+          "slope": 1.2782088816351975,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.49882260177487653,
+              "mae_log10": 0.19557311281971362,
+              "sign_accuracy": 0.7062841530054644
+            },
+            "permuted_source": {
+              "spearman": -0.04282078345972029,
+              "mae_log10": 0.2822832770180348,
+              "sign_accuracy": 0.6243169398907104
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.39575313002959933,
+              "sign_accuracy": 0.8032786885245902
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.49882260177487653,
+              "mae_log10": 0.2390026649081969,
+              "sign_accuracy": 0.7868852459016393
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.49882260177487653,
+              "mae_log10": 0.2390026649081969,
+              "sign_accuracy": 0.7868852459016393
+            }
+          }
+        },
+        {
+          "trial": 13,
+          "anchor_rho": 0.6503496503496503,
+          "slope": -0.010912397785350827,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4978792085213606,
+              "mae_log10": 0.1961545696580477,
+              "sign_accuracy": 0.7062841530054644
+            },
+            "permuted_source": {
+              "spearman": 0.005282023183395863,
+              "mae_log10": 0.2850904040728085,
+              "sign_accuracy": 0.6653005464480874
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.17006634054326047,
+              "sign_accuracy": 0.8073770491803278
+            },
+            "target_12_ridge_source": {
+              "spearman": -0.4978792085213606,
+              "mae_log10": 0.17155396469565662,
+              "sign_accuracy": 0.8073770491803278
+            },
+            "target_12_guarded_source": {
+              "spearman": -0.4978792085213606,
+              "mae_log10": 0.17155396469565662,
+              "sign_accuracy": 0.8073770491803278
+            }
+          }
+        },
+        {
+          "trial": 14,
+          "anchor_rho": 0.2727272727272727,
+          "slope": 0.10512298869995468,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.5003549771436329,
+              "mae_log10": 0.19645653678591338,
+              "sign_accuracy": 0.7090163934426229
+            },
+            "permuted_source": {
+              "spearman": -0.04167017105569147,
+              "mae_log10": 0.298677793762993,
+              "sign_accuracy": 0.6489071038251366
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.1790639041231785,
+              "sign_accuracy": 0.8032786885245902
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.5003549771436329,
+              "mae_log10": 0.16696473733143277,
+              "sign_accuracy": 0.8032786885245902
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.5003549771436329,
+              "mae_log10": 0.16696473733143277,
+              "sign_accuracy": 0.8032786885245902
+            }
+          }
+        },
+        {
+          "trial": 15,
+          "anchor_rho": 0.8391608391608392,
+          "slope": 0.19000555947205355,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4899079256139238,
+              "mae_log10": 0.19534615429263774,
+              "sign_accuracy": 0.703551912568306
+            },
+            "permuted_source": {
+              "spearman": 0.002600259205977702,
+              "mae_log10": 0.28905086313705575,
+              "sign_accuracy": 0.657103825136612
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.19059941294216756,
+              "sign_accuracy": 0.8032786885245902
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4899079256139238,
+              "mae_log10": 0.1595673002450827,
+              "sign_accuracy": 0.8032786885245902
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4899079256139238,
+              "mae_log10": 0.1595673002450827,
+              "sign_accuracy": 0.8032786885245902
+            }
+          }
+        },
+        {
+          "trial": 16,
+          "anchor_rho": 0.3356643356643357,
+          "slope": 1.0119686966006958,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.5000071745003389,
+              "mae_log10": 0.19592062128945928,
+              "sign_accuracy": 0.7062841530054644
+            },
+            "permuted_source": {
+              "spearman": -0.014755392524256313,
+              "mae_log10": 0.2902232621502581,
+              "sign_accuracy": 0.6379781420765027
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.30984138141438977,
+              "sign_accuracy": 0.8005464480874317
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.5000071745003389,
+              "mae_log10": 0.27812367681685635,
+              "sign_accuracy": 0.7950819672131147
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.5000071745003389,
+              "mae_log10": 0.27812367681685635,
+              "sign_accuracy": 0.7950819672131147
+            }
+          }
+        },
+        {
+          "trial": 17,
+          "anchor_rho": 0.7552447552447552,
+          "slope": 0.03156970325781393,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4949286378915866,
+              "mae_log10": 0.19831245554506607,
+              "sign_accuracy": 0.703551912568306
+            },
+            "permuted_source": {
+              "spearman": 0.01868622324297634,
+              "mae_log10": 0.2901693850103833,
+              "sign_accuracy": 0.6543715846994536
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.1708441024214481,
+              "sign_accuracy": 0.8019125683060109
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4949286378915866,
+              "mae_log10": 0.1673239469398282,
+              "sign_accuracy": 0.8019125683060109
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4949286378915866,
+              "mae_log10": 0.1673239469398282,
+              "sign_accuracy": 0.8019125683060109
+            }
+          }
+        },
+        {
+          "trial": 18,
+          "anchor_rho": 0.5594405594405595,
+          "slope": 0.5166682015772566,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.49525019012425897,
+              "mae_log10": 0.19590113520886088,
+              "sign_accuracy": 0.7076502732240437
+            },
+            "permuted_source": {
+              "spearman": 0.0015804705266783872,
+              "mae_log10": 0.29290200790408993,
+              "sign_accuracy": 0.6475409836065574
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.20755199407240438,
+              "sign_accuracy": 0.8073770491803278
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.49525019012425897,
+              "mae_log10": 0.22279420404563333,
+              "sign_accuracy": 0.8073770491803278
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.49525019012425897,
+              "mae_log10": 0.22279420404563333,
+              "sign_accuracy": 0.8073770491803278
+            }
+          }
+        },
+        {
+          "trial": 19,
+          "anchor_rho": 0.6223776223776224,
+          "slope": 0.17281403487097258,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.49537737305777174,
+              "mae_log10": 0.19772030562739046,
+              "sign_accuracy": 0.7076502732240437
+            },
+            "permuted_source": {
+              "spearman": 0.029503166922353212,
+              "mae_log10": 0.2869220279679557,
+              "sign_accuracy": 0.6256830601092896
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.17387543818101092,
+              "sign_accuracy": 0.8032786885245902
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.49537737305777174,
+              "mae_log10": 0.15967897131596115,
+              "sign_accuracy": 0.8032786885245902
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.49537737305777174,
+              "mae_log10": 0.15967897131596115,
+              "sign_accuracy": 0.8032786885245902
+            }
+          }
+        },
+        {
+          "trial": 20,
+          "anchor_rho": 0.6783216783216783,
+          "slope": 0.37651388360126026,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4945850573423087,
+              "mae_log10": 0.1968891958861656,
+              "sign_accuracy": 0.7090163934426229
+            },
+            "permuted_source": {
+              "spearman": 0.02068159099394304,
+              "mae_log10": 0.28680936799395157,
+              "sign_accuracy": 0.6489071038251366
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.22909777969125683,
+              "sign_accuracy": 0.8019125683060109
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4945850573423087,
+              "mae_log10": 0.1924269962059042,
+              "sign_accuracy": 0.8019125683060109
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4945850573423087,
+              "mae_log10": 0.1924269962059042,
+              "sign_accuracy": 0.8019125683060109
+            }
+          }
+        },
+        {
+          "trial": 21,
+          "anchor_rho": 0.3916083916083916,
+          "slope": 0.024530703390515565,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4980399234479284,
+              "mae_log10": 0.1976733440161393,
+              "sign_accuracy": 0.7062841530054644
+            },
+            "permuted_source": {
+              "spearman": -0.042081733437604775,
+              "mae_log10": 0.29735821480614405,
+              "sign_accuracy": 0.6598360655737705
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.17294558480191258,
+              "sign_accuracy": 0.8032786885245902
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4980399234479284,
+              "mae_log10": 0.17020716133759117,
+              "sign_accuracy": 0.8032786885245902
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4980399234479284,
+              "mae_log10": 0.17020716133759117,
+              "sign_accuracy": 0.8032786885245902
+            }
+          }
+        },
+        {
+          "trial": 22,
+          "anchor_rho": 0.8811188811188811,
+          "slope": 0.8065435349292445,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4869867566678414,
+              "mae_log10": 0.19538905369662238,
+              "sign_accuracy": 0.703551912568306
+            },
+            "permuted_source": {
+              "spearman": -0.06255078177118863,
+              "mae_log10": 0.295236812143215,
+              "sign_accuracy": 0.6325136612021858
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.3470976942527323,
+              "sign_accuracy": 0.8005464480874317
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4869867566678414,
+              "mae_log10": 0.20757679972753326,
+              "sign_accuracy": 0.7950819672131147
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4869867566678414,
+              "mae_log10": 0.20757679972753326,
+              "sign_accuracy": 0.7950819672131147
+            }
+          }
+        },
+        {
+          "trial": 23,
+          "anchor_rho": 0.5804195804195804,
+          "slope": 0.031643237376917654,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4972288224735823,
+              "mae_log10": 0.198358065803793,
+              "sign_accuracy": 0.703551912568306
+            },
+            "permuted_source": {
+              "spearman": -0.05976566827502953,
+              "mae_log10": 0.2962725666025803,
+              "sign_accuracy": 0.6270491803278688
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.17055543977595627,
+              "sign_accuracy": 0.8019125683060109
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4972288224735823,
+              "mae_log10": 0.16708703318873863,
+              "sign_accuracy": 0.8019125683060109
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4972288224735823,
+              "mae_log10": 0.16708703318873863,
+              "sign_accuracy": 0.8019125683060109
+            }
+          }
+        },
+        {
+          "trial": 24,
+          "anchor_rho": 0.7062937062937062,
+          "slope": 0.1105092756927612,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4931334218728885,
+              "mae_log10": 0.1958123791527181,
+              "sign_accuracy": 0.7076502732240437
+            },
+            "permuted_source": {
+              "spearman": 0.022145923340295606,
+              "mae_log10": 0.28572174655704374,
+              "sign_accuracy": 0.6475409836065574
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.1815333625441712,
+              "sign_accuracy": 0.8032786885245902
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4931334218728885,
+              "mae_log10": 0.1677916217032363,
+              "sign_accuracy": 0.8032786885245902
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4931334218728885,
+              "mae_log10": 0.1677916217032363,
+              "sign_accuracy": 0.8032786885245902
+            }
+          }
+        },
+        {
+          "trial": 25,
+          "anchor_rho": 0.4125874125874126,
+          "slope": 0.020894941467256057,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.49960255715713314,
+              "mae_log10": 0.1959640867038344,
+              "sign_accuracy": 0.7090163934426229
+            },
+            "permuted_source": {
+              "spearman": 0.007668057010384791,
+              "mae_log10": 0.28662003075906667,
+              "sign_accuracy": 0.6489071038251366
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.18970205256693992,
+              "sign_accuracy": 0.8019125683060109
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.49960255715713314,
+              "mae_log10": 0.18711093460012423,
+              "sign_accuracy": 0.8019125683060109
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.49960255715713314,
+              "mae_log10": 0.18711093460012423,
+              "sign_accuracy": 0.8019125683060109
+            }
+          }
+        },
+        {
+          "trial": 26,
+          "anchor_rho": 0.36363636363636365,
+          "slope": 1.0954200035418047,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.5020937150061451,
+              "mae_log10": 0.1959319281578138,
+              "sign_accuracy": 0.7076502732240437
+            },
+            "permuted_source": {
+              "spearman": 0.005030808589440304,
+              "mae_log10": 0.2961830253043618,
+              "sign_accuracy": 0.6584699453551912
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.2891667293884336,
+              "sign_accuracy": 0.8032786885245902
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.5020937150061451,
+              "mae_log10": 0.2712727058113541,
+              "sign_accuracy": 0.796448087431694
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.5020937150061451,
+              "mae_log10": 0.2712727058113541,
+              "sign_accuracy": 0.796448087431694
+            }
+          }
+        },
+        {
+          "trial": 27,
+          "anchor_rho": 0.5944055944055944,
+          "slope": 0.036283789926549063,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4971312859828345,
+              "mae_log10": 0.19630622799084474,
+              "sign_accuracy": 0.7076502732240437
+            },
+            "permuted_source": {
+              "spearman": 0.09586200214207022,
+              "mae_log10": 0.279845830627481,
+              "sign_accuracy": 0.6557377049180327
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.17270781928734064,
+              "sign_accuracy": 0.8046448087431693
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4971312859828345,
+              "mae_log10": 0.16969141070972643,
+              "sign_accuracy": 0.8046448087431693
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4971312859828345,
+              "mae_log10": 0.16969141070972643,
+              "sign_accuracy": 0.8046448087431693
+            }
+          }
+        },
+        {
+          "trial": 28,
+          "anchor_rho": 0.42657342657342656,
+          "slope": 0.8716880770575198,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.4982994598503794,
+              "mae_log10": 0.19747253545886095,
+              "sign_accuracy": 0.7049180327868853
+            },
+            "permuted_source": {
+              "spearman": 0.006354404468590879,
+              "mae_log10": 0.2925788894472361,
+              "sign_accuracy": 0.6311475409836066
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.24412884000455376,
+              "sign_accuracy": 0.8019125683060109
+            },
+            "target_12_ridge_source": {
+              "spearman": 0.4982994598503794,
+              "mae_log10": 0.20954792441756656,
+              "sign_accuracy": 0.7923497267759563
+            },
+            "target_12_guarded_source": {
+              "spearman": 0.4982994598503794,
+              "mae_log10": 0.20954792441756656,
+              "sign_accuracy": 0.7923497267759563
+            }
+          }
+        },
+        {
+          "trial": 29,
+          "anchor_rho": -0.22377622377622378,
+          "slope": -0.025840706996850565,
+          "n_heldout": 732,
+          "methods": {
+            "source_only": {
+              "spearman": 0.5046446858537179,
+              "mae_log10": 0.1964216472216385,
+              "sign_accuracy": 0.7049180327868853
+            },
+            "permuted_source": {
+              "spearman": 0.053675052897789864,
+              "mae_log10": 0.27792970387592875,
+              "sign_accuracy": 0.6311475409836066
+            },
+            "target_12_mean": {
+              "spearman": null,
+              "mae_log10": 0.1701596445512295,
+              "sign_accuracy": 0.8019125683060109
+            },
+            "target_12_ridge_source": {
+              "spearman": -0.5046446858537179,
+              "mae_log10": 0.17357819132069283,
+              "sign_accuracy": 0.8019125683060109
+            },
+            "target_12_guarded_source": {
+              "spearman": null,
+              "mae_log10": 0.1701596445512295,
+              "sign_accuracy": 0.8019125683060109
+            }
+          }
+        }
+      ],
+      "status": "EXPLORATORY: not V49 or internal ESM/GAT, and not a 20-additional-mutant result"
+    }
+  ]
+}
