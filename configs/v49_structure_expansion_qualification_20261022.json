@@ -1,0 +1,28 @@
+{
+  "purpose": "outcome-blind expansion of matched JUN assay structural contexts",
+  "preexisting_experimental_contexts": [
+    "FOS",
+    "JUN",
+    "ATF2"
+  ],
+  "inventory": "all RCSB experimental and computational entries linked to JUN UniProt P05412, queried20261022",
+  "candidates": {
+    "ATF3": "ma-t3vr3-242",
+    "BATF2": "ma-t3vr3-243",
+    "JDP2": "ma-t3vr3-244",
+    "BATF3": "ma-t3vr3-245"
+  },
+  "candidate_status": "existing predicted complexes, NOT experimentally verified structures",
+  "qualify": {
+    "max_aligned_sequence_mismatches": 1,
+    "min_fraction_assay_residues_aligned": 0.8,
+    "all29_assayed_mutation_positions_required": true,
+    "min_contacting_mutated_positions": 10,
+    "ca_cutoff_angstrom": 8,
+    "min_mean_domain_plddt": 70
+  },
+  "promotion": "at least3 newly qualified distinct contexts before expanded training; otherwise report qualification failure without relaxing thresholds",
+  "outcomes": "no new context response magnitudes used for structure selection or eligibility",
+  "protected_final_holdout": "excluded",
+  "novelty": "not established"
+}
