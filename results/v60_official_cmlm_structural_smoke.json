@@ -1,0 +1,28 @@
+{
+  "status": "OFFICIAL_LMDESIGN_CMLM_STRUCTURE_ENCODER_CPU_PASS",
+  "byprot_source_commit": "dd279dc85f76ee2c28c819b71bf3911b90159f0a",
+  "official_checkpoint": "Zenodo protein_mpnn_cmlm.zip, md5 ce6b55d78450fb022d3174993ae5bdef",
+  "checkpoint_inner_md5": "983a18405ca5597e143916a4eb3983b4",
+  "strict_load": true,
+  "original_source_unmodified": true,
+  "pdb": "ByProt/examples/3uat.pdb",
+  "input_atoms": [
+    "N",
+    "CA",
+    "C",
+    "O"
+  ],
+  "target_pdb_chain_A_complete_residues": 276,
+  "binder_pdb_chain_B_complete_residues": 14,
+  "n_residues": 290,
+  "n_chains": 2,
+  "structural_embedding_shape": [
+    1,
+    290,
+    128
+  ],
+  "structural_embedding_abs_mean": 0.23874053359031677,
+  "finite": true,
+  "original_official_650M_LMDesign_inference_complete": false,
+  "binding_affinity_evaluated": false
+}
