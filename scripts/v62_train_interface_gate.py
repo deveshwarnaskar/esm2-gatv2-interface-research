@@ -191,7 +191,7 @@ if __name__=="__main__":
     p.add_argument("--guard",type=float,default=0.3)
     p.add_argument("--lr",type=float,default=0.0005)
     p.add_argument("--epochs",type=int,default=4)
-    p.add_argument("--inject-after-layer",type=int,choices=(3,6),default=6)
+    p.add_argument("--inject-after-layer",type=int,choices=(1,3,6),default=6)
     p.add_argument("--iterations",type=int,default=5)
     p.add_argument("--out",required=True,type=Path)
     run(p.parse_args())
