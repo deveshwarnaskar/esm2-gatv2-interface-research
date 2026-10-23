@@ -1,0 +1,39 @@
+{
+  "graph_degree": {
+    "total_binder_residues": 6409,
+    "no_interchain_edges": 5395,
+    "with_one_target_neighbor": 379,
+    "with_two_plus_target_neighbors": 635,
+    "max_target_neighbors": 12,
+    "mean_neighbor_count_on_interface": 2.4388560157790926,
+    "share_one_neighbor_among_interface": 0.373767258382643
+  },
+  "gradient_norm_by_component": {
+    "structure.graph.gate": 0.0009560422622598708,
+    "structure.graph.query.weight": 1.2758565389958676e-05,
+    "structure.graph.key.weight": 3.217195990146138e-05,
+    "structure.graph.edge.weight": 1.63819295266876e-05,
+    "structure.graph.score.weight": 2.956480602733791e-05,
+    "structure.graph.value.weight": 0.00025158285279758275,
+    "structure.graph.edge_value.weight": 8.227690705098212e-05,
+    "structure.graph.output.weight": 0.00023183449229691178,
+    "structure.cross_attention.q_proj_weight": 0.002961803460493684,
+    "structure.cross_attention.k_proj_weight": 0.0009819288970902562,
+    "structure.cross_attention.v_proj_weight": 0.003617005655542016,
+    "structure.cross_attention.in_proj_bias": 0.0008428320870734751,
+    "structure.cross_attention.out_proj.weight": 0.008677255362272263,
+    "structure.cross_attention.out_proj.bias": 0.001135792932473123,
+    "structure.struct_to_hidden.weight": 0.00027048782794736326,
+    "confidence_gate.0.weight": 0.0034241860266774893,
+    "confidence_gate.0.bias": 0.002610800787806511,
+    "confidence_gate.2.weight": 0.015457422472536564,
+    "confidence_gate.2.bias": 0.0070985774509608746
+  },
+  "trained_graph_gate_tanh": 0.21691766381263733,
+  "learned_structure_router_mean": 0.35322317481040955,
+  "learned_relative_latent_change": 0.15000000596046448,
+  "learned_probability_fusion_weight": 0.08532311022281647,
+  "graph_gradients_nonzero": true,
+  "checkpoint": "v62_midlayer_gatv2_seed7.pt",
+  "no_original_holdout": true
+}
