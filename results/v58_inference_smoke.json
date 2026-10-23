@@ -1,0 +1,173 @@
+{
+  "status": "INTERLAYER_ESM2_GATV2_INFERENCE_WORKS_NOT_VALIDATED_BINDER_DESIGN",
+  "model": "V58 frozen official ESM2 8M + trained internal GATv2",
+  "graph_location": "between transformer layers 3 and 4",
+  "input_complex_sha256": "e46e41fcde02de105600a2cda0c3a25fc006c6c93e0525e559edfe6d70ba7ce9",
+  "target_chain": "A",
+  "binder_chain": "B",
+  "n_target": 196,
+  "n_binder": 75,
+  "n_contacts": 18,
+  "checkpoint_seed": 7,
+  "input_requires_experiment": false,
+  "binding_affinity_predicted": false,
+  "measured_mutation_panels_used": false,
+  "masking": "all selected residues masked simultaneously before any binder ESM-2 forward",
+  "predictions": [
+    {
+      "binder_position_1based": 16,
+      "pdb_residue_id": "(' ', 16, ' ')",
+      "input_aa": "Y",
+      "esm2_input_aa_probability": 0.019326934590935707,
+      "interlayer_input_aa_probability": 0.02013397216796875,
+      "esm2_top1": "S",
+      "gatv2_top1": "S",
+      "gatv2_top5": [
+        {
+          "aa": "S",
+          "prob": 0.13694816827774048
+        },
+        {
+          "aa": "P",
+          "prob": 0.09674407541751862
+        },
+        {
+          "aa": "A",
+          "prob": 0.09142483025789261
+        },
+        {
+          "aa": "R",
+          "prob": 0.09015154838562012
+        },
+        {
+          "aa": "L",
+          "prob": 0.08357609808444977
+        }
+      ]
+    },
+    {
+      "binder_position_1based": 21,
+      "pdb_residue_id": "(' ', 21, ' ')",
+      "input_aa": "F",
+      "esm2_input_aa_probability": 0.06881833076477051,
+      "interlayer_input_aa_probability": 0.06957512348890305,
+      "esm2_top1": "L",
+      "gatv2_top1": "L",
+      "gatv2_top5": [
+        {
+          "aa": "L",
+          "prob": 0.12957072257995605
+        },
+        {
+          "aa": "S",
+          "prob": 0.1200970858335495
+        },
+        {
+          "aa": "A",
+          "prob": 0.0814804807305336
+        },
+        {
+          "aa": "P",
+          "prob": 0.07298991829156876
+        },
+        {
+          "aa": "F",
+          "prob": 0.06957512348890305
+        }
+      ]
+    },
+    {
+      "binder_position_1based": 22,
+      "pdb_residue_id": "(' ', 22, ' ')",
+      "input_aa": "E",
+      "esm2_input_aa_probability": 0.028775179758667946,
+      "interlayer_input_aa_probability": 0.02734941430389881,
+      "esm2_top1": "L",
+      "gatv2_top1": "L",
+      "gatv2_top5": [
+        {
+          "aa": "L",
+          "prob": 0.14227987825870514
+        },
+        {
+          "aa": "S",
+          "prob": 0.09717946499586105
+        },
+        {
+          "aa": "P",
+          "prob": 0.07662685960531235
+        },
+        {
+          "aa": "A",
+          "prob": 0.07264606654644012
+        },
+        {
+          "aa": "F",
+          "prob": 0.0705021396279335
+        }
+      ]
+    },
+    {
+      "binder_position_1based": 23,
+      "pdb_residue_id": "(' ', 23, ' ')",
+      "input_aa": "Q",
+      "esm2_input_aa_probability": 0.033945482224226,
+      "interlayer_input_aa_probability": 0.03252732753753662,
+      "esm2_top1": "L",
+      "gatv2_top1": "L",
+      "gatv2_top5": [
+        {
+          "aa": "L",
+          "prob": 0.11665459722280502
+        },
+        {
+          "aa": "S",
+          "prob": 0.10504120588302612
+        },
+        {
+          "aa": "A",
+          "prob": 0.08325283229351044
+        },
+        {
+          "aa": "R",
+          "prob": 0.08319762349128723
+        },
+        {
+          "aa": "P",
+          "prob": 0.07427379488945007
+        }
+      ]
+    },
+    {
+      "binder_position_1based": 24,
+      "pdb_residue_id": "(' ', 24, ' ')",
+      "input_aa": "R",
+      "esm2_input_aa_probability": 0.0780487060546875,
+      "interlayer_input_aa_probability": 0.07767380028963089,
+      "esm2_top1": "L",
+      "gatv2_top1": "L",
+      "gatv2_top5": [
+        {
+          "aa": "L",
+          "prob": 0.1097557470202446
+        },
+        {
+          "aa": "S",
+          "prob": 0.09847895801067352
+        },
+        {
+          "aa": "R",
+          "prob": 0.07767380028963089
+        },
+        {
+          "aa": "A",
+          "prob": 0.07689982652664185
+        },
+        {
+          "aa": "P",
+          "prob": 0.07634909451007843
+        }
+      ]
+    }
+  ]
+}
