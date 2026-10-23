@@ -1,0 +1,27 @@
+{
+  "n_train": 222,
+  "n_dev": 62,
+  "geometry_source_exact_aligned_PINDER_NCACO": true,
+  "graph_cutoff_angstrom": 12.0,
+  "cohort_sha256": "59eed864168e2c571f23dc5311ee1e79b2e6d6b208b489406b328f03600e3272",
+  "distribution": {
+    "train": {
+      "n_binder_positions": 23484,
+      "zero_neighbor": 16305,
+      "one_neighbor": 875,
+      "two_plus_neighbors": 6304,
+      "max_degree": 35,
+      "n_edges": 46903
+    },
+    "val": {
+      "n_binder_positions": 6409,
+      "zero_neighbor": 3960,
+      "one_neighbor": 253,
+      "two_plus_neighbors": 2196,
+      "max_degree": 32,
+      "n_edges": 17025
+    }
+  },
+  "seconds": 2.496441333000007,
+  "graph_output_local_only": "/mnt/d/V62_FusionGate_CausalAudit_20261024/results/v62_esmcmlm_12A_cache.pt"
+}
