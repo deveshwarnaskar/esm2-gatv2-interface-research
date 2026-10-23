@@ -1,0 +1,148 @@
+{
+  "pilot": {
+    "status": "COMPLETED_TRAINED_DEVELOPMENT_COMPARISON_NO_PUBLISHABLE_CLAIM",
+    "split": "v56",
+    "seeds": [
+      7,
+      11,
+      23
+    ],
+    "epoch_selection": "fixed_final_epoch_3",
+    "stats": {
+      "gatv2": {
+        "means": {
+          "esm_nll": 2.514900064468384,
+          "cura_nll": 2.511138288180033,
+          "always_on_nll": 2.4884766419728597,
+          "counterfactual_nll": 2.511034925778707,
+          "esm_top1": 0.1066666692495346,
+          "cura_top1": 0.1066666692495346,
+          "always_on_top1": 0.12333333591620127,
+          "mean_utility": 0.12530680149793624
+        },
+        "delta_cura_vs_esm": -0.0037617762883508377,
+        "delta_always_on_vs_cura": -0.02266164620717337,
+        "delta_native_vs_cf": 0.0001033624013260237,
+        "native_wins_fraction": 0.4,
+        "n_complexes": 5,
+        "n_families": 5,
+        "per_seed_cura_nll": {
+          "7": 2.5119410037994383,
+          "11": 2.5110795974731444,
+          "23": 2.510394263267517
+        }
+      },
+      "mean": {
+        "means": {
+          "esm_nll": 2.514900064468384,
+          "cura_nll": 2.511021645863851,
+          "always_on_nll": 2.4877392133076985,
+          "counterfactual_nll": 2.5110216856002805,
+          "esm_top1": 0.1066666692495346,
+          "cura_top1": 0.1066666692495346,
+          "always_on_top1": 0.12333333591620127,
+          "mean_utility": 0.1253171687324842
+        },
+        "delta_cura_vs_esm": -0.003878418604533085,
+        "delta_always_on_vs_cura": -0.023282432556152255,
+        "delta_native_vs_cf": -3.973642970223068e-08,
+        "native_wins_fraction": 0.6,
+        "n_complexes": 5,
+        "n_families": 5,
+        "per_seed_cura_nll": {
+          "7": 2.511773610115051,
+          "11": 2.511069655418396,
+          "23": 2.5102216720581056
+        }
+      }
+    },
+    "paired_family_bootstrap_95ci": {
+      "gatv2_delta": [
+        -0.008235589663187663,
+        0.000715923309326172
+      ],
+      "mean_delta": [
+        -0.008484856287638346,
+        0.0007303237915039062
+      ],
+      "gatv2_minus_mean": [
+        -1.5981992085774624e-05,
+        0.0002561569213867191
+      ]
+    },
+    "note": "These are historical train-derived development complexes, not independent validation. Counterfactual is a shifted target registration with fixed geometry features, not a physically valid perturbed pose."
+  },
+  "qualified_source": {
+    "status": "COMPLETED_TRAINED_DEVELOPMENT_COMPARISON_NO_PUBLISHABLE_CLAIM",
+    "split": "v56_large",
+    "seeds": [
+      7,
+      11,
+      23
+    ],
+    "epoch_selection": "fixed_final_epoch_3",
+    "stats": {
+      "gatv2": {
+        "means": {
+          "esm_nll": 2.6866691208654836,
+          "cura_nll": 2.84573354195523,
+          "always_on_nll": 3.02867046799711,
+          "counterfactual_nll": 2.839630179507758,
+          "esm_top1": 0.1768817219042009,
+          "cura_top1": 0.14852790702735222,
+          "always_on_top1": 0.11837557703256607,
+          "mean_utility": 0.7002467247106695
+        },
+        "delta_cura_vs_esm": 0.1590644210897465,
+        "delta_always_on_vs_cura": 0.18293692604187983,
+        "delta_native_vs_cf": 0.006103362447472005,
+        "native_wins_fraction": 0.4838709677419355,
+        "n_complexes": 62,
+        "n_families": 47,
+        "per_seed_cura_nll": {
+          "7": 2.8232201760815037,
+          "11": 2.9103355292351014,
+          "23": 2.803644920549085
+        }
+      },
+      "mean": {
+        "means": {
+          "esm_nll": 2.6866691208654836,
+          "cura_nll": 2.8339804596798395,
+          "always_on_nll": 2.9967858836215036,
+          "counterfactual_nll": 2.843174426786361,
+          "esm_top1": 0.1768817219042009,
+          "cura_top1": 0.13087557728893015,
+          "always_on_top1": 0.12280466055036872,
+          "mean_utility": 0.7187758046452717
+        },
+        "delta_cura_vs_esm": 0.14731133881435587,
+        "delta_always_on_vs_cura": 0.16280542394166408,
+        "delta_native_vs_cf": -0.009193967106521317,
+        "native_wins_fraction": 0.46774193548387094,
+        "n_complexes": 62,
+        "n_families": 47,
+        "per_seed_cura_nll": {
+          "7": 2.853849632124747,
+          "11": 2.8474684588370787,
+          "23": 2.8006232880776927
+        }
+      }
+    },
+    "paired_family_bootstrap_95ci": {
+      "gatv2_delta": [
+        0.061423943116027974,
+        0.31772123935938446
+      ],
+      "mean_delta": [
+        0.03140696650701212,
+        0.3134810752620652
+      ],
+      "gatv2_minus_mean": [
+        -0.03360375670394718,
+        0.06903423710635928
+      ]
+    },
+    "note": "These are historical train-derived development complexes, not independent validation. Counterfactual is a shifted target registration with fixed geometry features, not a physically valid perturbed pose."
+  }
+}
