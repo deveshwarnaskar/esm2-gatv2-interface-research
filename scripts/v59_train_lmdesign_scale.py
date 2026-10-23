@@ -1,4 +1,4 @@
-﻿"""Matched LM-Design-inspired structural baseline vs + GATv2 interface branch.
+"""Matched LM-Design-inspired structural baseline vs + GATv2 interface branch.
 
 NOT official LM-Design 650M reproduction. Uses a pretrained official CA-only
 ProteinMPNN structure encoder plus ESM-2 8M structural cross-attention adapter.
@@ -37,7 +37,7 @@ def evaluate(net,items,structures):
             graph=row_graph(r)
             s=structures[r["example_id"]]
             fused=net(binder_tokens(r,net.backbone),r["target_h"],
-                      s["binder_structure"],graph)
+                      s["binder_structure"],graph,s["target_structure"])
             masked=r["mask"].nonzero().flatten()
             native=r["labels"][masked]
             z=fused[0,masked+1]
@@ -66,7 +66,9 @@ def run(args):
         raise ValueError("No nonhistorical/holdout records allowed")
     backbone,alphabet=load_small_esm2()
     backbone.eval()
-    adapter=LMDesignScaledAdapter(backbone.embed_dim,use_graph=args.arm=="lm_gatv2",
+    adapter=LMDesignScaledAdapter(backbone.embed_dim,use_graph=args.arm in ("lm_gatv2","lm_struct_gatv2","lm_struct_mean"),
+                                  graph_position=("structure" if args.arm in ("lm_struct_gatv2","lm_struct_mean") else "query"),
+                                  attention=("mean" if args.arm=="lm_struct_mean" else "gatv2"),
                                   max_relative_change=args.cap)
     net=LMDesignScaledESM(backbone,adapter)
     with torch.inference_mode():
@@ -86,7 +88,7 @@ def run(args):
             graph=row_graph(r)
             optimizer.zero_grad(set_to_none=True)
             logits=net(binder_tokens(r,backbone),r["target_h"],
-                       geom["binder_structure"],graph)
+                       geom["binder_structure"],graph,geom["target_structure"])
             loss,parts=masked_loss(logits,r["base_logits"],r["labels"],r["mask"],
                                   kl_weight=args.kl,guard_weight=args.guard)
             if not torch.isfinite(loss):raise FloatingPointError("Nonfinite LM-Design-style loss")
@@ -108,7 +110,7 @@ def run(args):
         "pretrained_structural_source":"Official CA-ProteinMPNN v_48_020; NOT LM-Design's ProteinMPNN-CMLM",
         "esm":"Official frozen esm2_t6_8M_UR50D (8M), not published 650M",
         "decoder":"cross-attention+bottleneck FFN after last ESM transformer, before LM head",
-        "arm":args.arm,"includes_GATv2":args.arm=="lm_gatv2",
+        "arm":args.arm,"includes_GATv2":args.arm in ("lm_gatv2","lm_struct_gatv2","lm_struct_mean"),
         "seed":args.seed,"epochs":args.epochs,"lr":args.lr,
         "train_count":222,"val_count":62,
         "trainable_parameters":sum(p.numel() for p in adapter.parameters()),
@@ -138,7 +140,7 @@ if __name__=="__main__":
     p.add_argument("--esm-cache",type=Path,required=True)
     p.add_argument("--structure-cache",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
-    p.add_argument("--arm",choices=("lm_only","lm_gatv2"),default="lm_only")
+    p.add_argument("--arm",choices=("lm_only","lm_gatv2","lm_struct_gatv2","lm_struct_mean"),default="lm_only")
     p.add_argument("--seed",type=int,default=7)
     p.add_argument("--epochs",type=int,default=2)
     p.add_argument("--lr",type=float,default=0.0005)

@@ -1,4 +1,4 @@
-﻿"""Tests real official ESM2 8M + pretrained MPNN structural features + GATv2."""
+"""Tests real official ESM2 8M + pretrained MPNN structural features + GATv2."""
 import unittest
 import torch
 from pathlib import Path
@@ -62,6 +62,36 @@ class TestLMStyle(unittest.TestCase):
         self.assertGreater(float(adapter.graph.query.weight.grad.abs().sum()),0.)
         self.assertGreater(float(adapter.graph.gate.grad.abs().sum()),0.)
 
+    def test_pretrained_structure_key_gatv2_is_inside_esm_and_receives_gradients(self):
+        """New contribution: GATv2 operates on pretrained MPNN structural keys/values."""
+        b=self.tokens()
+        adapter=LMDesignScaledAdapter(self.esm.embed_dim,use_graph=True,
+                                     graph_position="structure")
+        model=LMDesignScaledESM(self.esm,adapter)
+        with torch.no_grad():
+            baseline=self.esm(b)["logits"]
+        old=len(self.esm.layers[-1]._forward_hooks)
+        out=model(b,self.row["target_h"],self.features["binder_structure"],
+                  self.graph,self.features["target_structure"])
+        self.assertEqual(len(self.esm.layers[-1]._forward_hooks),old)
+        self.assertGreater(float((out-baseline).abs().max()),0)
+        loss,_=masked_loss(out,self.row["base_logits"],self.row["labels"],self.row["mask"])
+        loss.backward()
+        self.assertTrue(torch.isfinite(loss))
+        self.assertGreater(float(adapter.graph.query.weight.grad.abs().sum()),0)
+        self.assertGreater(float(adapter.struct_to_hidden.weight.grad.abs().sum()),0)
+        self.assertGreater(float(adapter.cross_attention.k_proj_weight.grad.abs().sum()),0)
+        self.assertGreater(float(adapter.router[0].weight.grad.abs().sum()),0)
+        with torch.no_grad():
+            self.assertTrue(torch.equal(baseline,self.esm(b)["logits"]))
+
+    def test_missing_target_structure_rejected_for_structure_gatv2(self):
+        adapter=LMDesignScaledAdapter(self.esm.embed_dim,use_graph=True,
+                                      graph_position="structure")
+        net=LMDesignScaledESM(self.esm,adapter)
+        with self.assertRaises(ValueError):
+            net(self.tokens(),self.row["target_h"],
+                self.features["binder_structure"],self.graph)
     def test_feature_misalignment_fails(self):
         adapter=LMDesignScaledAdapter(self.esm.embed_dim,use_graph=True)
         model=LMDesignScaledESM(self.esm,adapter)
@@ -72,4 +102,3 @@ class TestLMStyle(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
-
