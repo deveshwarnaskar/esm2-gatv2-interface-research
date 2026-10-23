@@ -1,0 +1,84 @@
+{
+  "status": "TRAINED_LMDESIGN_SCALED_SEQUENCE_REFINEMENT_NOT_AFFINITY_VALIDATION",
+  "official_paper_model": false,
+  "model": "ESM2 8M + pretrained CA-ProteinMPNN structure adapter",
+  "optional_gatv2": true,
+  "input_complex_sha256": "304ee44a7ea797effa003de75e22b877c4dfb2f423bc6c1e8ed4823a17cf18a0",
+  "target_chain": "A",
+  "binder_chain": "B",
+  "n_target": 196,
+  "n_binder": 75,
+  "interface_edges": 18,
+  "input_binder_sequence": "GRQFGHLTRVRHVITYSLSPFEQRAFPHYFSKGIPNVLRRTRACILRVAPPFVAFYLVYTWGTQEFEKSKRKNPA",
+  "final_candidate_sequence": "GRQFGHLTRVRHVITSSLSPLLLLAFPHYFSKGIPNVLRRTRACILRVAPPFVAFYLVYTWGTQEFEKSKRKNPA",
+  "selected_positions_1based": [
+    16,
+    21,
+    22,
+    23,
+    24
+  ],
+  "changes": [
+    {
+      "position_1based": 16,
+      "from": "Y",
+      "to": "S",
+      "pdb_residue_id": "(' ', 16, ' ')"
+    },
+    {
+      "position_1based": 21,
+      "from": "F",
+      "to": "L",
+      "pdb_residue_id": "(' ', 21, ' ')"
+    },
+    {
+      "position_1based": 22,
+      "from": "E",
+      "to": "L",
+      "pdb_residue_id": "(' ', 22, ' ')"
+    },
+    {
+      "position_1based": 23,
+      "from": "Q",
+      "to": "L",
+      "pdb_residue_id": "(' ', 23, ' ')"
+    },
+    {
+      "position_1based": 24,
+      "from": "R",
+      "to": "L",
+      "pdb_residue_id": "(' ', 24, ' ')"
+    }
+  ],
+  "iterative_refinement_trace": [
+    {
+      "iteration": 1,
+      "proposed_sequence": "GRQFGHLTRVRHVITSSLSPLLLLAFPHYFSKGIPNVLRRTRACILRVAPPFVAFYLVYTWGTQEFEKSKRKNPA",
+      "changed_positions_from_input": 5
+    },
+    {
+      "iteration": 2,
+      "proposed_sequence": "GRQFGHLTRVRHVITSSLSPLLLLAFPHYFSKGIPNVLRRTRACILRVAPPFVAFYLVYTWGTQEFEKSKRKNPA",
+      "changed_positions_from_input": 5
+    },
+    {
+      "iteration": 3,
+      "proposed_sequence": "GRQFGHLTRVRHVITSSLSPLLLLAFPHYFSKGIPNVLRRTRACILRVAPPFVAFYLVYTWGTQEFEKSKRKNPA",
+      "changed_positions_from_input": 5
+    },
+    {
+      "iteration": 4,
+      "proposed_sequence": "GRQFGHLTRVRHVITSSLSPLLLLAFPHYFSKGIPNVLRRTRACILRVAPPFVAFYLVYTWGTQEFEKSKRKNPA",
+      "changed_positions_from_input": 5
+    },
+    {
+      "iteration": 5,
+      "proposed_sequence": "GRQFGHLTRVRHVITSSLSPLLLLAFPHYFSKGIPNVLRRTRACILRVAPPFVAFYLVYTWGTQEFEKSKRKNPA",
+      "changed_positions_from_input": 5
+    }
+  ],
+  "iterations": 5,
+  "binding_affinity_predicted": false,
+  "experimental_binding_verified": false,
+  "important_limit": "native binder sequence fixed outside design positions; true de novo conditioning requires upstream binder sequence"
+}
