@@ -1,0 +1,174 @@
+{
+  "status": "FULL_LM_STYLE_STRUCTURAL_GATV2_INFERENCE_SMOKE_NOT_BINDING_VALIDATION",
+  "architecture": "official ESM2 8M + official pretrained CA-ProteinMPNN + in-transformer cross-attention FFN and structural-key GATv2",
+  "comparison_to_published_LMDesign": "small-model-inspired adaptation, not original ESM2 650M/CMLM implementation",
+  "target_chain": "A",
+  "binder_chain": "B",
+  "target_length": 196,
+  "binder_length": 75,
+  "interface_edges": 18,
+  "target_binder_PDB_SHA256": "304ee44a7ea797effa003de75e22b877c4dfb2f423bc6c1e8ed4823a17cf18a0",
+  "checkpoint_seed": 7,
+  "proteinmpnn_weights_sha256": "f28f40170e21858c5ff31ef50b6e63414ff76dc331b19f85aa8586a12031744a",
+  "measured_response_data_required": false,
+  "binding_affinity_predicted": false,
+  "binding_specificity_predicted": false,
+  "original_binder_sequence": "GRQFGHLTRVRHVITYSLSPFEQRAFPHYFSKGIPNVLRRTRACILRVAPPFVAFYLVYTWGTQEFEKSKRKNPA",
+  "proposed_binder_sequence": "GRQFGHLTRVRHVITSSLSPLLLLAFPHYFSKGIPNVLRRTRACILRVAPPFVAFYLVYTWGTQEFEKSKRKNPA",
+  "n_mutated_residues": 5,
+  "refinement_trace": [
+    {
+      "iteration": 1,
+      "updated_positions": 5,
+      "mean_top_candidate_probability": 0.11959490925073624
+    },
+    {
+      "iteration": 2,
+      "updated_positions": 0,
+      "mean_top_candidate_probability": 0.8316997289657593
+    }
+  ],
+  "residue_predictions": [
+    {
+      "binder_position_1based": 16,
+      "pdb_residue_id": "(' ', 16, ' ')",
+      "original_aa": "Y",
+      "proposed_aa": "S",
+      "top5_final_iteration": [
+        {
+          "aa": "S",
+          "prob": 0.7653847932815552
+        },
+        {
+          "aa": "L",
+          "prob": 0.035381678491830826
+        },
+        {
+          "aa": "A",
+          "prob": 0.026052355766296387
+        },
+        {
+          "aa": "F",
+          "prob": 0.02252776362001896
+        },
+        {
+          "aa": "P",
+          "prob": 0.02248435840010643
+        }
+      ]
+    },
+    {
+      "binder_position_1based": 21,
+      "pdb_residue_id": "(' ', 21, ' ')",
+      "original_aa": "F",
+      "proposed_aa": "L",
+      "top5_final_iteration": [
+        {
+          "aa": "L",
+          "prob": 0.8526630401611328
+        },
+        {
+          "aa": "S",
+          "prob": 0.027350710704922676
+        },
+        {
+          "aa": "P",
+          "prob": 0.019803065806627274
+        },
+        {
+          "aa": "F",
+          "prob": 0.01938910223543644
+        },
+        {
+          "aa": "A",
+          "prob": 0.013097233138978481
+        }
+      ]
+    },
+    {
+      "binder_position_1based": 22,
+      "pdb_residue_id": "(' ', 22, ' ')",
+      "original_aa": "E",
+      "proposed_aa": "L",
+      "top5_final_iteration": [
+        {
+          "aa": "L",
+          "prob": 0.8548633456230164
+        },
+        {
+          "aa": "S",
+          "prob": 0.021508391946554184
+        },
+        {
+          "aa": "P",
+          "prob": 0.02005884051322937
+        },
+        {
+          "aa": "F",
+          "prob": 0.019273756071925163
+        },
+        {
+          "aa": "A",
+          "prob": 0.013652374036610126
+        }
+      ]
+    },
+    {
+      "binder_position_1based": 23,
+      "pdb_residue_id": "(' ', 23, ' ')",
+      "original_aa": "Q",
+      "proposed_aa": "L",
+      "top5_final_iteration": [
+        {
+          "aa": "L",
+          "prob": 0.855440080165863
+        },
+        {
+          "aa": "S",
+          "prob": 0.022705625742673874
+        },
+        {
+          "aa": "P",
+          "prob": 0.019701553508639336
+        },
+        {
+          "aa": "F",
+          "prob": 0.0166083462536335
+        },
+        {
+          "aa": "A",
+          "prob": 0.015635935589671135
+        }
+      ]
+    },
+    {
+      "binder_position_1based": 24,
+      "pdb_residue_id": "(' ', 24, ' ')",
+      "original_aa": "R",
+      "proposed_aa": "L",
+      "top5_final_iteration": [
+        {
+          "aa": "L",
+          "prob": 0.8301476240158081
+        },
+        {
+          "aa": "S",
+          "prob": 0.022217923775315285
+        },
+        {
+          "aa": "P",
+          "prob": 0.020589619874954224
+        },
+        {
+          "aa": "F",
+          "prob": 0.017714789137244225
+        },
+        {
+          "aa": "A",
+          "prob": 0.01725943200290203
+        }
+      ]
+    }
+  ],
+  "claim_warning": "fixed-backbone sequence heuristic; no independent binding/stability/de novo validation"
+}
