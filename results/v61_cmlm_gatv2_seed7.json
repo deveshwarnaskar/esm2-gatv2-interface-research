@@ -1,0 +1,3085 @@
+{
+  "status": "V61_TRAINED_WHOLE_BINDER_MASK_PREDICT_ON_SOURCE_DERIVED_DEV",
+  "architecture": "Official original pretrained ProteinMPNN-CMLM encoder plus frozen original ESM-2 8M + structural cross-attention",
+  "structural_gatv2_on_pretrained_cmlm_keys": true,
+  "attention_type": "cmlm_gatv2",
+  "training_mask_fraction_schedule": [
+    1.0,
+    0.6,
+    0.3
+  ],
+  "masking_covers_all_binder_residues_not_just_interface": true,
+  "decoding": "fully masked binder; repeated whole-sequence predicted amino acid reassignment and confidence remasking",
+  "original_lmdesign_decoder_used": false,
+  "original_cmlm_decoder_used_for_initialization": false,
+  "exact_650m_reproduction": false,
+  "original_cmlm_weights_sha256": "2d0829e7a98c88ed709ca9861246aef378a68bcd19c78e65490478145e92e53a",
+  "source_manifest_sha256": "59eed864168e2c571f23dc5311ee1e79b2e6d6b208b489406b328f03600e3272",
+  "split": "PINDER 2024-02 original TRAIN-derived 222 fit / 62 repeated development; not independent holdout",
+  "train_count": 222,
+  "dev_count": 62,
+  "iterations": 5,
+  "seed": 7,
+  "epochs": 2,
+  "trainable_parameters": 470002,
+  "final_holdout_accessed": false,
+  "no_binding_affinity_validation": true,
+  "means": {
+    "macro_full_sequence_recovery": 0.0757262178606564,
+    "macro_one_step_full_mask_recovery": 0.07829779556261436,
+    "macro_interface_recovery": 0.10178571554922289,
+    "residue_weighted_full_recovery": 0.07817132177723889,
+    "total_residues_predicted": 6409
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 3.2656147018209234
+    },
+    {
+      "epoch": 2,
+      "train_loss": 3.138291000245928
+    }
+  ],
+  "per_complex": [
+    {
+      "id": "1al0__F13_P03643--1al0__A12_P69486",
+      "family": "seq_d4f21036d6e0e404",
+      "length": 143,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.06293706595897675,
+      "one_step_full_mask_recovery": 0.07692307978868484,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 143,
+      "mean_final_iteration_confidence": 0.8729619383811951,
+      "mutations_vs_native": 134,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 143,
+          "positions_to_remask": 114,
+          "confidence_mean": 0.14781787991523743,
+          "unmasked_after_pass": 29
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 143,
+          "positions_to_remask": 85,
+          "confidence_mean": 0.3096243143081665,
+          "unmasked_after_pass": 58
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 143,
+          "positions_to_remask": 57,
+          "confidence_mean": 0.521141529083252,
+          "unmasked_after_pass": 86
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 143,
+          "positions_to_remask": 28,
+          "confidence_mean": 0.7125816345214844,
+          "unmasked_after_pass": 115
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 143,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8729619383811951,
+          "unmasked_after_pass": 143
+        }
+      ]
+    },
+    {
+      "id": "1th8__A1_O32727--1th8__B1_O32726",
+      "family": "seq_b0f611887b252eb2",
+      "length": 115,
+      "interface_residue_count": 3,
+      "full_sequence_recovery": 0.14782609045505524,
+      "one_step_full_mask_recovery": 0.12173912674188614,
+      "interface_recovery": 0.3333333432674408,
+      "complete_binder_predictions": 115,
+      "mean_final_iteration_confidence": 0.8877733945846558,
+      "mutations_vs_native": 98,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 115,
+          "positions_to_remask": 92,
+          "confidence_mean": 0.14875097572803497,
+          "unmasked_after_pass": 23
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 115,
+          "positions_to_remask": 69,
+          "confidence_mean": 0.3070640563964844,
+          "unmasked_after_pass": 46
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 115,
+          "positions_to_remask": 46,
+          "confidence_mean": 0.5243266820907593,
+          "unmasked_after_pass": 69
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 115,
+          "positions_to_remask": 22,
+          "confidence_mean": 0.7248850464820862,
+          "unmasked_after_pass": 93
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 115,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8877733945846558,
+          "unmasked_after_pass": 115
+        }
+      ]
+    },
+    {
+      "id": "1vqp__D1_P20276--1vqp__BA1_P60619",
+      "family": "seq_f23cf628280876a6",
+      "length": 73,
+      "interface_residue_count": 4,
+      "full_sequence_recovery": 0.12328767031431198,
+      "one_step_full_mask_recovery": 0.054794520139694214,
+      "interface_recovery": 0.25,
+      "complete_binder_predictions": 73,
+      "mean_final_iteration_confidence": 0.8442925810813904,
+      "mutations_vs_native": 64,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 73,
+          "positions_to_remask": 58,
+          "confidence_mean": 0.14644008874893188,
+          "unmasked_after_pass": 15
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 73,
+          "positions_to_remask": 43,
+          "confidence_mean": 0.322488009929657,
+          "unmasked_after_pass": 30
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 73,
+          "positions_to_remask": 29,
+          "confidence_mean": 0.5846041440963745,
+          "unmasked_after_pass": 44
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 73,
+          "positions_to_remask": 14,
+          "confidence_mean": 0.7821873426437378,
+          "unmasked_after_pass": 59
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 73,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8442925810813904,
+          "unmasked_after_pass": 73
+        }
+      ]
+    },
+    {
+      "id": "3ag2__B1_P68530--3ag2__E1_P00426",
+      "family": "seq_ba8963db39c440f4",
+      "length": 105,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.10476190596818924,
+      "one_step_full_mask_recovery": 0.08571428805589676,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 105,
+      "mean_final_iteration_confidence": 0.8963515758514404,
+      "mutations_vs_native": 94,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 105,
+          "positions_to_remask": 84,
+          "confidence_mean": 0.1481640338897705,
+          "unmasked_after_pass": 21
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 105,
+          "positions_to_remask": 63,
+          "confidence_mean": 0.30571773648262024,
+          "unmasked_after_pass": 42
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 105,
+          "positions_to_remask": 42,
+          "confidence_mean": 0.495682030916214,
+          "unmasked_after_pass": 63
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 105,
+          "positions_to_remask": 20,
+          "confidence_mean": 0.7253721952438354,
+          "unmasked_after_pass": 85
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 105,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8963515758514404,
+          "unmasked_after_pass": 105
+        }
+      ]
+    },
+    {
+      "id": "3asn__E1_P00426--3asn__I1_P04038",
+      "family": "seq_412a464cab6bd12a",
+      "length": 72,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.0555555559694767,
+      "one_step_full_mask_recovery": 0.0972222238779068,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 72,
+      "mean_final_iteration_confidence": 0.9462330341339111,
+      "mutations_vs_native": 68,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 72,
+          "positions_to_remask": 57,
+          "confidence_mean": 0.14440228044986725,
+          "unmasked_after_pass": 15
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 72,
+          "positions_to_remask": 43,
+          "confidence_mean": 0.32958948612213135,
+          "unmasked_after_pass": 29
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 72,
+          "positions_to_remask": 28,
+          "confidence_mean": 0.5045328140258789,
+          "unmasked_after_pass": 44
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 72,
+          "positions_to_remask": 14,
+          "confidence_mean": 0.7383187413215637,
+          "unmasked_after_pass": 58
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 72,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.9462330341339111,
+          "unmasked_after_pass": 72
+        }
+      ]
+    },
+    {
+      "id": "3cc4__A1_P20276--3cc4__Z1_P60619",
+      "family": "seq_f23cf628280876a6",
+      "length": 73,
+      "interface_residue_count": 4,
+      "full_sequence_recovery": 0.09589041024446487,
+      "one_step_full_mask_recovery": 0.054794520139694214,
+      "interface_recovery": 0.25,
+      "complete_binder_predictions": 73,
+      "mean_final_iteration_confidence": 0.8139054179191589,
+      "mutations_vs_native": 66,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 73,
+          "positions_to_remask": 58,
+          "confidence_mean": 0.14546695351600647,
+          "unmasked_after_pass": 15
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 73,
+          "positions_to_remask": 43,
+          "confidence_mean": 0.27568551898002625,
+          "unmasked_after_pass": 30
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 73,
+          "positions_to_remask": 29,
+          "confidence_mean": 0.5200815200805664,
+          "unmasked_after_pass": 44
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 73,
+          "positions_to_remask": 14,
+          "confidence_mean": 0.6773216724395752,
+          "unmasked_after_pass": 59
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 73,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8139054179191589,
+          "unmasked_after_pass": 73
+        }
+      ]
+    },
+    {
+      "id": "3dxk__F1_Q148J6--3dxk__G1_Q3SYX9",
+      "family": "seq_bbeb0ae7f246a4a2",
+      "length": 134,
+      "interface_residue_count": 4,
+      "full_sequence_recovery": 0.05970149114727974,
+      "one_step_full_mask_recovery": 0.08208955079317093,
+      "interface_recovery": 0.25,
+      "complete_binder_predictions": 134,
+      "mean_final_iteration_confidence": 0.8628550171852112,
+      "mutations_vs_native": 126,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 134,
+          "positions_to_remask": 107,
+          "confidence_mean": 0.15008896589279175,
+          "unmasked_after_pass": 27
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 134,
+          "positions_to_remask": 80,
+          "confidence_mean": 0.3158232569694519,
+          "unmasked_after_pass": 54
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 134,
+          "positions_to_remask": 53,
+          "confidence_mean": 0.49110355973243713,
+          "unmasked_after_pass": 81
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 134,
+          "positions_to_remask": 26,
+          "confidence_mean": 0.6938683986663818,
+          "unmasked_after_pass": 108
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 134,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8628550171852112,
+          "unmasked_after_pass": 134
+        }
+      ]
+    },
+    {
+      "id": "3jc9__CA1_Q306N5--3jc9__GB1_Q306N3",
+      "family": "seq_2c373b1f3919e7e5",
+      "length": 155,
+      "interface_residue_count": 3,
+      "full_sequence_recovery": 0.05806451663374901,
+      "one_step_full_mask_recovery": 0.05161290243268013,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 155,
+      "mean_final_iteration_confidence": 0.8627904057502747,
+      "mutations_vs_native": 146,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 155,
+          "positions_to_remask": 124,
+          "confidence_mean": 0.15027597546577454,
+          "unmasked_after_pass": 31
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 155,
+          "positions_to_remask": 93,
+          "confidence_mean": 0.3086872696876526,
+          "unmasked_after_pass": 62
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 155,
+          "positions_to_remask": 62,
+          "confidence_mean": 0.507154107093811,
+          "unmasked_after_pass": 93
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 155,
+          "positions_to_remask": 30,
+          "confidence_mean": 0.7161163091659546,
+          "unmasked_after_pass": 125
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 155,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8627904057502747,
+          "unmasked_after_pass": 155
+        }
+      ]
+    },
+    {
+      "id": "4b95__C1_P40337--4b95__B1_Q15369",
+      "family": "seq_a41748d0627bcf82",
+      "length": 87,
+      "interface_residue_count": 4,
+      "full_sequence_recovery": 0.09195402264595032,
+      "one_step_full_mask_recovery": 0.08045977354049683,
+      "interface_recovery": 0.75,
+      "complete_binder_predictions": 87,
+      "mean_final_iteration_confidence": 0.8571429252624512,
+      "mutations_vs_native": 79,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 87,
+          "positions_to_remask": 69,
+          "confidence_mean": 0.14661064743995667,
+          "unmasked_after_pass": 18
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 87,
+          "positions_to_remask": 52,
+          "confidence_mean": 0.3398072123527527,
+          "unmasked_after_pass": 35
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 87,
+          "positions_to_remask": 34,
+          "confidence_mean": 0.497061163187027,
+          "unmasked_after_pass": 53
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 87,
+          "positions_to_remask": 17,
+          "confidence_mean": 0.6790472865104675,
+          "unmasked_after_pass": 70
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 87,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8571429252624512,
+          "unmasked_after_pass": 87
+        }
+      ]
+    },
+    {
+      "id": "4nwr__A1_B0BGB0--4nwr__B1_Q4Q413",
+      "family": "seq_1af951c64061af1d",
+      "length": 113,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.0796460211277008,
+      "one_step_full_mask_recovery": 0.08849557489156723,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 113,
+      "mean_final_iteration_confidence": 0.8930588960647583,
+      "mutations_vs_native": 104,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 113,
+          "positions_to_remask": 90,
+          "confidence_mean": 0.14941413700580597,
+          "unmasked_after_pass": 23
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 113,
+          "positions_to_remask": 67,
+          "confidence_mean": 0.3258669674396515,
+          "unmasked_after_pass": 46
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 113,
+          "positions_to_remask": 45,
+          "confidence_mean": 0.5309038162231445,
+          "unmasked_after_pass": 68
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 113,
+          "positions_to_remask": 22,
+          "confidence_mean": 0.7391650676727295,
+          "unmasked_after_pass": 91
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 113,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8930588960647583,
+          "unmasked_after_pass": 113
+        }
+      ]
+    },
+    {
+      "id": "5kz5__CA1_Q16595--5kz5__BA1_Q9H1K1",
+      "family": "seq_1e86175771fd6d19",
+      "length": 118,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.09322033822536469,
+      "one_step_full_mask_recovery": 0.11016949266195297,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 118,
+      "mean_final_iteration_confidence": 0.8947585821151733,
+      "mutations_vs_native": 107,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 118,
+          "positions_to_remask": 94,
+          "confidence_mean": 0.14791053533554077,
+          "unmasked_after_pass": 24
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 118,
+          "positions_to_remask": 70,
+          "confidence_mean": 0.33508217334747314,
+          "unmasked_after_pass": 48
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 118,
+          "positions_to_remask": 47,
+          "confidence_mean": 0.5130366086959839,
+          "unmasked_after_pass": 71
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 118,
+          "positions_to_remask": 23,
+          "confidence_mean": 0.7367390990257263,
+          "unmasked_after_pass": 95
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 118,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8947585821151733,
+          "unmasked_after_pass": 118
+        }
+      ]
+    },
+    {
+      "id": "5lzw__LB1_G1SFR8--5lzw__EC1_G1SK22",
+      "family": "seq_d1a2c61af0ce3e85",
+      "length": 68,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.05882352963089943,
+      "one_step_full_mask_recovery": 0.04411764815449715,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 68,
+      "mean_final_iteration_confidence": 0.9588161706924438,
+      "mutations_vs_native": 64,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 68,
+          "positions_to_remask": 54,
+          "confidence_mean": 0.14994941651821136,
+          "unmasked_after_pass": 14
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 68,
+          "positions_to_remask": 40,
+          "confidence_mean": 0.31966641545295715,
+          "unmasked_after_pass": 28
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 68,
+          "positions_to_remask": 27,
+          "confidence_mean": 0.5251618027687073,
+          "unmasked_after_pass": 41
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 68,
+          "positions_to_remask": 13,
+          "confidence_mean": 0.7481900453567505,
+          "unmasked_after_pass": 55
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 68,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.9588161706924438,
+          "unmasked_after_pass": 68
+        }
+      ]
+    },
+    {
+      "id": "5mrf__H1_Q12487--5mrf__EA1_Q06090",
+      "family": "seq_57c32101077b8aa9",
+      "length": 138,
+      "interface_residue_count": 3,
+      "full_sequence_recovery": 0.08695652335882187,
+      "one_step_full_mask_recovery": 0.08695652335882187,
+      "interface_recovery": 0.3333333432674408,
+      "complete_binder_predictions": 138,
+      "mean_final_iteration_confidence": 0.8561668992042542,
+      "mutations_vs_native": 126,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 138,
+          "positions_to_remask": 110,
+          "confidence_mean": 0.1510201096534729,
+          "unmasked_after_pass": 28
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 138,
+          "positions_to_remask": 82,
+          "confidence_mean": 0.3108300268650055,
+          "unmasked_after_pass": 56
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 138,
+          "positions_to_remask": 55,
+          "confidence_mean": 0.504082441329956,
+          "unmasked_after_pass": 83
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 138,
+          "positions_to_remask": 27,
+          "confidence_mean": 0.7134490013122559,
+          "unmasked_after_pass": 111
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 138,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8561668992042542,
+          "unmasked_after_pass": 138
+        }
+      ]
+    },
+    {
+      "id": "5w97__O1_P68530--5w97__U1_P00429",
+      "family": "seq_ba8963db39c440f4",
+      "length": 79,
+      "interface_residue_count": 3,
+      "full_sequence_recovery": 0.06329113990068436,
+      "one_step_full_mask_recovery": 0.025316456332802773,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 79,
+      "mean_final_iteration_confidence": 0.8747932314872742,
+      "mutations_vs_native": 74,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 79,
+          "positions_to_remask": 63,
+          "confidence_mean": 0.14414814114570618,
+          "unmasked_after_pass": 16
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 79,
+          "positions_to_remask": 47,
+          "confidence_mean": 0.3030499517917633,
+          "unmasked_after_pass": 32
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 79,
+          "positions_to_remask": 31,
+          "confidence_mean": 0.47710120677948,
+          "unmasked_after_pass": 48
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 79,
+          "positions_to_remask": 15,
+          "confidence_mean": 0.7126442790031433,
+          "unmasked_after_pass": 64
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 79,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8747932314872742,
+          "unmasked_after_pass": 79
+        }
+      ]
+    },
+    {
+      "id": "5xdx__B1_P68530--5xdx__E1_P00426",
+      "family": "seq_ba8963db39c440f4",
+      "length": 105,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.10476190596818924,
+      "one_step_full_mask_recovery": 0.08571428805589676,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 105,
+      "mean_final_iteration_confidence": 0.8963638544082642,
+      "mutations_vs_native": 94,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 105,
+          "positions_to_remask": 84,
+          "confidence_mean": 0.14832420647144318,
+          "unmasked_after_pass": 21
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 105,
+          "positions_to_remask": 63,
+          "confidence_mean": 0.31917956471443176,
+          "unmasked_after_pass": 42
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 105,
+          "positions_to_remask": 42,
+          "confidence_mean": 0.520159125328064,
+          "unmasked_after_pass": 63
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 105,
+          "positions_to_remask": 20,
+          "confidence_mean": 0.7358242273330688,
+          "unmasked_after_pass": 85
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 105,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8963638544082642,
+          "unmasked_after_pass": 105
+        }
+      ]
+    },
+    {
+      "id": "5z62__B1_P00403--5z62__N1_O00483",
+      "family": "seq_ba8963db39c440f4",
+      "length": 79,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.050632912665605545,
+      "one_step_full_mask_recovery": 0.10126582533121109,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 79,
+      "mean_final_iteration_confidence": 0.8729221224784851,
+      "mutations_vs_native": 75,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 79,
+          "positions_to_remask": 63,
+          "confidence_mean": 0.14480383694171906,
+          "unmasked_after_pass": 16
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 79,
+          "positions_to_remask": 47,
+          "confidence_mean": 0.29884183406829834,
+          "unmasked_after_pass": 32
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 79,
+          "positions_to_remask": 31,
+          "confidence_mean": 0.4841178357601166,
+          "unmasked_after_pass": 48
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 79,
+          "positions_to_remask": 15,
+          "confidence_mean": 0.7117211818695068,
+          "unmasked_after_pass": 64
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 79,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8729221224784851,
+          "unmasked_after_pass": 79
+        }
+      ]
+    },
+    {
+      "id": "6cqr__B1_P01911--6cqr__A1_P01903",
+      "family": "seq_4ae43b2030661725",
+      "length": 179,
+      "interface_residue_count": 7,
+      "full_sequence_recovery": 0.08379888534545898,
+      "one_step_full_mask_recovery": 0.07821229100227356,
+      "interface_recovery": 0.2857142984867096,
+      "complete_binder_predictions": 179,
+      "mean_final_iteration_confidence": 0.8840904831886292,
+      "mutations_vs_native": 164,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 179,
+          "positions_to_remask": 143,
+          "confidence_mean": 0.1486624777317047,
+          "unmasked_after_pass": 36
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 179,
+          "positions_to_remask": 107,
+          "confidence_mean": 0.3177621364593506,
+          "unmasked_after_pass": 72
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 179,
+          "positions_to_remask": 71,
+          "confidence_mean": 0.5118704438209534,
+          "unmasked_after_pass": 108
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 179,
+          "positions_to_remask": 35,
+          "confidence_mean": 0.7250068783760071,
+          "unmasked_after_pass": 144
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 179,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8840904831886292,
+          "unmasked_after_pass": 179
+        }
+      ]
+    },
+    {
+      "id": "6gyb__F1_Q8PJB6--6gyb__D1_Q8PJB3",
+      "family": "seq_9bce347a81da5c5e",
+      "length": 111,
+      "interface_residue_count": 1,
+      "full_sequence_recovery": 0.07207207381725311,
+      "one_step_full_mask_recovery": 0.07207207381725311,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 111,
+      "mean_final_iteration_confidence": 0.8891080617904663,
+      "mutations_vs_native": 103,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 111,
+          "positions_to_remask": 88,
+          "confidence_mean": 0.1487269550561905,
+          "unmasked_after_pass": 23
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 111,
+          "positions_to_remask": 66,
+          "confidence_mean": 0.340023934841156,
+          "unmasked_after_pass": 45
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 111,
+          "positions_to_remask": 44,
+          "confidence_mean": 0.5529218912124634,
+          "unmasked_after_pass": 67
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 111,
+          "positions_to_remask": 22,
+          "confidence_mean": 0.73802649974823,
+          "unmasked_after_pass": 89
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 111,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8891080617904663,
+          "unmasked_after_pass": 111
+        }
+      ]
+    },
+    {
+      "id": "6juw__Q1_P00423--6juw__Z1_P10175",
+      "family": "seq_9b433befe3ed7e1d",
+      "length": 43,
+      "interface_residue_count": 1,
+      "full_sequence_recovery": 0.04651162773370743,
+      "one_step_full_mask_recovery": 0.06976744532585144,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 43,
+      "mean_final_iteration_confidence": 0.8810815215110779,
+      "mutations_vs_native": 41,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 43,
+          "positions_to_remask": 34,
+          "confidence_mean": 0.17894652485847473,
+          "unmasked_after_pass": 9
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 43,
+          "positions_to_remask": 25,
+          "confidence_mean": 0.3517332375049591,
+          "unmasked_after_pass": 18
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 43,
+          "positions_to_remask": 17,
+          "confidence_mean": 0.5319725275039673,
+          "unmasked_after_pass": 26
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 43,
+          "positions_to_remask": 8,
+          "confidence_mean": 0.7180222868919373,
+          "unmasked_after_pass": 35
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 43,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8810815215110779,
+          "unmasked_after_pass": 43
+        }
+      ]
+    },
+    {
+      "id": "6mte__D1_G1TT27--6mte__RA1_G1SY53",
+      "family": "seq_f23cf628280876a6",
+      "length": 91,
+      "interface_residue_count": 5,
+      "full_sequence_recovery": 0.032967034727334976,
+      "one_step_full_mask_recovery": 0.010989011265337467,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 91,
+      "mean_final_iteration_confidence": 0.8960224986076355,
+      "mutations_vs_native": 88,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 91,
+          "positions_to_remask": 72,
+          "confidence_mean": 0.14759695529937744,
+          "unmasked_after_pass": 19
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 91,
+          "positions_to_remask": 54,
+          "confidence_mean": 0.33867621421813965,
+          "unmasked_after_pass": 37
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 91,
+          "positions_to_remask": 36,
+          "confidence_mean": 0.4980998635292053,
+          "unmasked_after_pass": 55
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 91,
+          "positions_to_remask": 18,
+          "confidence_mean": 0.7358318567276001,
+          "unmasked_after_pass": 73
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 91,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8960224986076355,
+          "unmasked_after_pass": 91
+        }
+      ]
+    },
+    {
+      "id": "6nht__S1_UNDEFINED--6nht__U1_Q9I2D8",
+      "family": "seq_a9c05f91e3222555",
+      "length": 118,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.09322033822536469,
+      "one_step_full_mask_recovery": 0.12711864709854126,
+      "interface_recovery": 0.5,
+      "complete_binder_predictions": 118,
+      "mean_final_iteration_confidence": 0.9172140955924988,
+      "mutations_vs_native": 107,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 118,
+          "positions_to_remask": 94,
+          "confidence_mean": 0.14944350719451904,
+          "unmasked_after_pass": 24
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 118,
+          "positions_to_remask": 70,
+          "confidence_mean": 0.3421074151992798,
+          "unmasked_after_pass": 48
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 118,
+          "positions_to_remask": 47,
+          "confidence_mean": 0.5051968097686768,
+          "unmasked_after_pass": 71
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 118,
+          "positions_to_remask": 23,
+          "confidence_mean": 0.6789059042930603,
+          "unmasked_after_pass": 95
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 118,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.9172140955924988,
+          "unmasked_after_pass": 118
+        }
+      ]
+    },
+    {
+      "id": "6nmf__L1_P00430--6nmf__M1_P10175",
+      "family": "seq_b5fece4559c5dc31",
+      "length": 43,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.04651162773370743,
+      "one_step_full_mask_recovery": 0.06976744532585144,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 43,
+      "mean_final_iteration_confidence": 0.880291223526001,
+      "mutations_vs_native": 41,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 43,
+          "positions_to_remask": 34,
+          "confidence_mean": 0.1803451031446457,
+          "unmasked_after_pass": 9
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 43,
+          "positions_to_remask": 25,
+          "confidence_mean": 0.3515581786632538,
+          "unmasked_after_pass": 18
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 43,
+          "positions_to_remask": 17,
+          "confidence_mean": 0.5326419472694397,
+          "unmasked_after_pass": 26
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 43,
+          "positions_to_remask": 8,
+          "confidence_mean": 0.7178232669830322,
+          "unmasked_after_pass": 35
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 43,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.880291223526001,
+          "unmasked_after_pass": 43
+        }
+      ]
+    },
+    {
+      "id": "6owg__UD1_K9YHS7--6owg__XD1_K9YFK1",
+      "family": "seq_7c2df8621f513464",
+      "length": 94,
+      "interface_residue_count": 3,
+      "full_sequence_recovery": 0.11702127754688263,
+      "one_step_full_mask_recovery": 0.09574468433856964,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 94,
+      "mean_final_iteration_confidence": 0.900199830532074,
+      "mutations_vs_native": 83,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 94,
+          "positions_to_remask": 75,
+          "confidence_mean": 0.14684736728668213,
+          "unmasked_after_pass": 19
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 94,
+          "positions_to_remask": 56,
+          "confidence_mean": 0.32379308342933655,
+          "unmasked_after_pass": 38
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 94,
+          "positions_to_remask": 37,
+          "confidence_mean": 0.5218622088432312,
+          "unmasked_after_pass": 57
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 94,
+          "positions_to_remask": 18,
+          "confidence_mean": 0.7398338913917542,
+          "unmasked_after_pass": 76
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 94,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.900199830532074,
+          "unmasked_after_pass": 94
+        }
+      ]
+    },
+    {
+      "id": "6rfr__X1_Q6CA88--6rfr__GA1_B5RSK9",
+      "family": "seq_b3fea0c8298d5cf8",
+      "length": 90,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.07777778059244156,
+      "one_step_full_mask_recovery": 0.08888889104127884,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 90,
+      "mean_final_iteration_confidence": 0.9046743512153625,
+      "mutations_vs_native": 83,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 90,
+          "positions_to_remask": 72,
+          "confidence_mean": 0.1476321518421173,
+          "unmasked_after_pass": 18
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 90,
+          "positions_to_remask": 54,
+          "confidence_mean": 0.3243439793586731,
+          "unmasked_after_pass": 36
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 90,
+          "positions_to_remask": 36,
+          "confidence_mean": 0.5162459015846252,
+          "unmasked_after_pass": 54
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 90,
+          "positions_to_remask": 17,
+          "confidence_mean": 0.7322744727134705,
+          "unmasked_after_pass": 73
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 90,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.9046743512153625,
+          "unmasked_after_pass": 90
+        }
+      ]
+    },
+    {
+      "id": "6snt__O1_P48589--6snt__FA1_P05759",
+      "family": "seq_d1a2c61af0ce3e85",
+      "length": 73,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.054794520139694214,
+      "one_step_full_mask_recovery": 0.054794520139694214,
+      "interface_recovery": 0.5,
+      "complete_binder_predictions": 73,
+      "mean_final_iteration_confidence": 0.9538259506225586,
+      "mutations_vs_native": 69,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 73,
+          "positions_to_remask": 58,
+          "confidence_mean": 0.14557985961437225,
+          "unmasked_after_pass": 15
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 73,
+          "positions_to_remask": 43,
+          "confidence_mean": 0.31800758838653564,
+          "unmasked_after_pass": 30
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 73,
+          "positions_to_remask": 29,
+          "confidence_mean": 0.5542833805084229,
+          "unmasked_after_pass": 44
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 73,
+          "positions_to_remask": 14,
+          "confidence_mean": 0.7265827655792236,
+          "unmasked_after_pass": 59
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 73,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.9538259506225586,
+          "unmasked_after_pass": 73
+        }
+      ]
+    },
+    {
+      "id": "6ted__Q1_Q92541--6ted__S1_Q8WVC0",
+      "family": "seq_3144e70499ea9c2c",
+      "length": 125,
+      "interface_residue_count": 1,
+      "full_sequence_recovery": 0.06400000303983688,
+      "one_step_full_mask_recovery": 0.1120000034570694,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 125,
+      "mean_final_iteration_confidence": 0.8798469305038452,
+      "mutations_vs_native": 117,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 125,
+          "positions_to_remask": 100,
+          "confidence_mean": 0.1504131257534027,
+          "unmasked_after_pass": 25
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 125,
+          "positions_to_remask": 75,
+          "confidence_mean": 0.31890416145324707,
+          "unmasked_after_pass": 50
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 125,
+          "positions_to_remask": 50,
+          "confidence_mean": 0.5084100961685181,
+          "unmasked_after_pass": 75
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 125,
+          "positions_to_remask": 24,
+          "confidence_mean": 0.6701245903968811,
+          "unmasked_after_pass": 101
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 125,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8798469305038452,
+          "unmasked_after_pass": 125
+        }
+      ]
+    },
+    {
+      "id": "6vk9__CA1_Q74D22--6vk9__M1_Q74D23",
+      "family": "seq_e7e698ab7d8869d9",
+      "length": 61,
+      "interface_residue_count": 4,
+      "full_sequence_recovery": 0.016393441706895828,
+      "one_step_full_mask_recovery": 0.032786883413791656,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 61,
+      "mean_final_iteration_confidence": 0.9378416538238525,
+      "mutations_vs_native": 60,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 61,
+          "positions_to_remask": 48,
+          "confidence_mean": 0.15727047622203827,
+          "unmasked_after_pass": 13
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 61,
+          "positions_to_remask": 36,
+          "confidence_mean": 0.306425541639328,
+          "unmasked_after_pass": 25
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 61,
+          "positions_to_remask": 24,
+          "confidence_mean": 0.5306500792503357,
+          "unmasked_after_pass": 37
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 61,
+          "positions_to_remask": 12,
+          "confidence_mean": 0.7241712808609009,
+          "unmasked_after_pass": 49
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 61,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.9378416538238525,
+          "unmasked_after_pass": 61
+        }
+      ]
+    },
+    {
+      "id": "6x6j__D1_O25263--6x6j__T1_O25262",
+      "family": "seq_74b9e647a64e35ba",
+      "length": 135,
+      "interface_residue_count": 6,
+      "full_sequence_recovery": 0.05925925821065903,
+      "one_step_full_mask_recovery": 0.1111111119389534,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 135,
+      "mean_final_iteration_confidence": 0.8415799140930176,
+      "mutations_vs_native": 127,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 135,
+          "positions_to_remask": 108,
+          "confidence_mean": 0.1534094661474228,
+          "unmasked_after_pass": 27
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 135,
+          "positions_to_remask": 81,
+          "confidence_mean": 0.30941420793533325,
+          "unmasked_after_pass": 54
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 135,
+          "positions_to_remask": 54,
+          "confidence_mean": 0.4976843297481537,
+          "unmasked_after_pass": 81
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 135,
+          "positions_to_remask": 26,
+          "confidence_mean": 0.701838493347168,
+          "unmasked_after_pass": 109
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 135,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8415799140930176,
+          "unmasked_after_pass": 135
+        }
+      ]
+    },
+    {
+      "id": "6x6k__S1_Q6VRP0--6x6k__T1_A0A2J9KJM4",
+      "family": "seq_1c486bbb708ba2bb",
+      "length": 155,
+      "interface_residue_count": 5,
+      "full_sequence_recovery": 0.07096774131059647,
+      "one_step_full_mask_recovery": 0.05806451663374901,
+      "interface_recovery": 0.20000000298023224,
+      "complete_binder_predictions": 155,
+      "mean_final_iteration_confidence": 0.8680879473686218,
+      "mutations_vs_native": 144,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 155,
+          "positions_to_remask": 124,
+          "confidence_mean": 0.1527865082025528,
+          "unmasked_after_pass": 31
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 155,
+          "positions_to_remask": 93,
+          "confidence_mean": 0.30851390957832336,
+          "unmasked_after_pass": 62
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 155,
+          "positions_to_remask": 62,
+          "confidence_mean": 0.512350857257843,
+          "unmasked_after_pass": 93
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 155,
+          "positions_to_remask": 30,
+          "confidence_mean": 0.7166231274604797,
+          "unmasked_after_pass": 125
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 155,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8680879473686218,
+          "unmasked_after_pass": 155
+        }
+      ]
+    },
+    {
+      "id": "6ydw__N1_F1S8U4--6ydw__C1_A0A286ZU56",
+      "family": "seq_2d9651d8d604bd14",
+      "length": 140,
+      "interface_residue_count": 3,
+      "full_sequence_recovery": 0.12142857164144516,
+      "one_step_full_mask_recovery": 0.10000000149011612,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 140,
+      "mean_final_iteration_confidence": 0.8723135590553284,
+      "mutations_vs_native": 123,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 140,
+          "positions_to_remask": 112,
+          "confidence_mean": 0.1533842831850052,
+          "unmasked_after_pass": 28
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 140,
+          "positions_to_remask": 84,
+          "confidence_mean": 0.31538769602775574,
+          "unmasked_after_pass": 56
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 140,
+          "positions_to_remask": 56,
+          "confidence_mean": 0.5002663731575012,
+          "unmasked_after_pass": 84
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 140,
+          "positions_to_remask": 27,
+          "confidence_mean": 0.7149842381477356,
+          "unmasked_after_pass": 113
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 140,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8723135590553284,
+          "unmasked_after_pass": 140
+        }
+      ]
+    },
+    {
+      "id": "6ywv__V1_Q1K8Y7--6ywv__EA1_Q7S300",
+      "family": "seq_89e217d59c8d885f",
+      "length": 137,
+      "interface_residue_count": 1,
+      "full_sequence_recovery": 0.058394160121679306,
+      "one_step_full_mask_recovery": 0.07299269735813141,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 137,
+      "mean_final_iteration_confidence": 0.8704414367675781,
+      "mutations_vs_native": 129,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 137,
+          "positions_to_remask": 109,
+          "confidence_mean": 0.14987145364284515,
+          "unmasked_after_pass": 28
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 137,
+          "positions_to_remask": 82,
+          "confidence_mean": 0.3118508756160736,
+          "unmasked_after_pass": 55
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 137,
+          "positions_to_remask": 54,
+          "confidence_mean": 0.5032220482826233,
+          "unmasked_after_pass": 83
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 137,
+          "positions_to_remask": 27,
+          "confidence_mean": 0.7422569990158081,
+          "unmasked_after_pass": 110
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 137,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8704414367675781,
+          "unmasked_after_pass": 137
+        }
+      ]
+    },
+    {
+      "id": "7ane__QC1_Q4Q183--7ane__GB1_Q4Q2H6",
+      "family": "seq_9b9abaaab3fd83d6",
+      "length": 170,
+      "interface_residue_count": 4,
+      "full_sequence_recovery": 0.05882352963089943,
+      "one_step_full_mask_recovery": 0.05882352963089943,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 170,
+      "mean_final_iteration_confidence": 0.8830500245094299,
+      "mutations_vs_native": 160,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 170,
+          "positions_to_remask": 136,
+          "confidence_mean": 0.14879807829856873,
+          "unmasked_after_pass": 34
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 170,
+          "positions_to_remask": 102,
+          "confidence_mean": 0.31734752655029297,
+          "unmasked_after_pass": 68
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 170,
+          "positions_to_remask": 68,
+          "confidence_mean": 0.5047444701194763,
+          "unmasked_after_pass": 102
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 170,
+          "positions_to_remask": 33,
+          "confidence_mean": 0.7201520204544067,
+          "unmasked_after_pass": 137
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 170,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8830500245094299,
+          "unmasked_after_pass": 170
+        }
+      ]
+    },
+    {
+      "id": "7bc3__B20_Q6SQI6--7bc3__A14_Q80AG2",
+      "family": "seq_cb1e83c34e96efa1",
+      "length": 58,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.1034482792019844,
+      "one_step_full_mask_recovery": 0.12068965286016464,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 58,
+      "mean_final_iteration_confidence": 0.8576850891113281,
+      "mutations_vs_native": 52,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 58,
+          "positions_to_remask": 46,
+          "confidence_mean": 0.16553252935409546,
+          "unmasked_after_pass": 12
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 58,
+          "positions_to_remask": 34,
+          "confidence_mean": 0.32718318700790405,
+          "unmasked_after_pass": 24
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 58,
+          "positions_to_remask": 23,
+          "confidence_mean": 0.5008248686790466,
+          "unmasked_after_pass": 35
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 58,
+          "positions_to_remask": 11,
+          "confidence_mean": 0.6486783623695374,
+          "unmasked_after_pass": 47
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 58,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8576850891113281,
+          "unmasked_after_pass": 58
+        }
+      ]
+    },
+    {
+      "id": "7ckc__PG1_P45689--7ckc__OG1_O85043",
+      "family": "seq_7c2df8621f513464",
+      "length": 80,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.11249999701976776,
+      "one_step_full_mask_recovery": 0.10000000149011612,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 80,
+      "mean_final_iteration_confidence": 0.8677293658256531,
+      "mutations_vs_native": 71,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 80,
+          "positions_to_remask": 64,
+          "confidence_mean": 0.14402443170547485,
+          "unmasked_after_pass": 16
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 80,
+          "positions_to_remask": 48,
+          "confidence_mean": 0.2779642343521118,
+          "unmasked_after_pass": 32
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 80,
+          "positions_to_remask": 32,
+          "confidence_mean": 0.4722348749637604,
+          "unmasked_after_pass": 48
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 80,
+          "positions_to_remask": 15,
+          "confidence_mean": 0.7080191373825073,
+          "unmasked_after_pass": 65
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 80,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8677293658256531,
+          "unmasked_after_pass": 80
+        }
+      ]
+    },
+    {
+      "id": "7d58__P1_Q9H1D9--7d58__Q1_O15318",
+      "family": "seq_36988fe1dbf9e279",
+      "length": 86,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.03488372266292572,
+      "one_step_full_mask_recovery": 0.058139536529779434,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 86,
+      "mean_final_iteration_confidence": 0.85116046667099,
+      "mutations_vs_native": 83,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 86,
+          "positions_to_remask": 68,
+          "confidence_mean": 0.14596758782863617,
+          "unmasked_after_pass": 18
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 86,
+          "positions_to_remask": 51,
+          "confidence_mean": 0.32783767580986023,
+          "unmasked_after_pass": 35
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 86,
+          "positions_to_remask": 34,
+          "confidence_mean": 0.4818093180656433,
+          "unmasked_after_pass": 52
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 86,
+          "positions_to_remask": 17,
+          "confidence_mean": 0.7100076079368591,
+          "unmasked_after_pass": 69
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 86,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.85116046667099,
+          "unmasked_after_pass": 86
+        }
+      ]
+    },
+    {
+      "id": "7dkf__SB1_P00423--7dkf__TB1_P00426",
+      "family": "seq_9b433befe3ed7e1d",
+      "length": 109,
+      "interface_residue_count": 4,
+      "full_sequence_recovery": 0.0917431190609932,
+      "one_step_full_mask_recovery": 0.0917431190609932,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 109,
+      "mean_final_iteration_confidence": 0.8899444937705994,
+      "mutations_vs_native": 99,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 109,
+          "positions_to_remask": 87,
+          "confidence_mean": 0.1490471214056015,
+          "unmasked_after_pass": 22
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 109,
+          "positions_to_remask": 65,
+          "confidence_mean": 0.3090941607952118,
+          "unmasked_after_pass": 44
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 109,
+          "positions_to_remask": 43,
+          "confidence_mean": 0.5723110437393188,
+          "unmasked_after_pass": 66
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 109,
+          "positions_to_remask": 21,
+          "confidence_mean": 0.7146874666213989,
+          "unmasked_after_pass": 88
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 109,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8899444937705994,
+          "unmasked_after_pass": 109
+        }
+      ]
+    },
+    {
+      "id": "7ekq__R1_A0A2K3DG79--7ekq__F1_A8IL21",
+      "family": "seq_cc0f147b34b639b7",
+      "length": 172,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.0872092992067337,
+      "one_step_full_mask_recovery": 0.0872092992067337,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 172,
+      "mean_final_iteration_confidence": 0.8658108115196228,
+      "mutations_vs_native": 157,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 172,
+          "positions_to_remask": 137,
+          "confidence_mean": 0.15066096186637878,
+          "unmasked_after_pass": 35
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 172,
+          "positions_to_remask": 103,
+          "confidence_mean": 0.30723652243614197,
+          "unmasked_after_pass": 69
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 172,
+          "positions_to_remask": 68,
+          "confidence_mean": 0.5186061859130859,
+          "unmasked_after_pass": 104
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 172,
+          "positions_to_remask": 34,
+          "confidence_mean": 0.7228102684020996,
+          "unmasked_after_pass": 138
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 172,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8658108115196228,
+          "unmasked_after_pass": 172
+        }
+      ]
+    },
+    {
+      "id": "7jqb__R1_G1SFR8--7jqb__K1_P62979",
+      "family": "seq_d1a2c61af0ce3e85",
+      "length": 68,
+      "interface_residue_count": 3,
+      "full_sequence_recovery": 0.05882352963089943,
+      "one_step_full_mask_recovery": 0.04411764815449715,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 68,
+      "mean_final_iteration_confidence": 0.9582102298736572,
+      "mutations_vs_native": 64,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 68,
+          "positions_to_remask": 54,
+          "confidence_mean": 0.14981763064861298,
+          "unmasked_after_pass": 14
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 68,
+          "positions_to_remask": 40,
+          "confidence_mean": 0.3190007209777832,
+          "unmasked_after_pass": 28
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 68,
+          "positions_to_remask": 27,
+          "confidence_mean": 0.5248663425445557,
+          "unmasked_after_pass": 41
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 68,
+          "positions_to_remask": 13,
+          "confidence_mean": 0.7469154000282288,
+          "unmasked_after_pass": 55
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 68,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.9582102298736572,
+          "unmasked_after_pass": 68
+        }
+      ]
+    },
+    {
+      "id": "7ncs__D1_P0AC02--7ncs__E1_P0A937",
+      "family": "seq_ced7b7f1ec39029a",
+      "length": 83,
+      "interface_residue_count": 1,
+      "full_sequence_recovery": 0.07228915393352509,
+      "one_step_full_mask_recovery": 0.07228915393352509,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 83,
+      "mean_final_iteration_confidence": 0.9385913014411926,
+      "mutations_vs_native": 77,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 83,
+          "positions_to_remask": 66,
+          "confidence_mean": 0.1444173902273178,
+          "unmasked_after_pass": 17
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 83,
+          "positions_to_remask": 49,
+          "confidence_mean": 0.3022463321685791,
+          "unmasked_after_pass": 34
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 83,
+          "positions_to_remask": 33,
+          "confidence_mean": 0.49049437046051025,
+          "unmasked_after_pass": 50
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 83,
+          "positions_to_remask": 16,
+          "confidence_mean": 0.721082866191864,
+          "unmasked_after_pass": 67
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 83,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.9385913014411926,
+          "unmasked_after_pass": 83
+        }
+      ]
+    },
+    {
+      "id": "7nrd__PA1_P0CX45--7nrd__DC1_P0CX25",
+      "family": "seq_f23cf628280876a6",
+      "length": 91,
+      "interface_residue_count": 5,
+      "full_sequence_recovery": 0.032967034727334976,
+      "one_step_full_mask_recovery": 0.021978022530674934,
+      "interface_recovery": 0.20000000298023224,
+      "complete_binder_predictions": 91,
+      "mean_final_iteration_confidence": 0.8956584930419922,
+      "mutations_vs_native": 88,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 91,
+          "positions_to_remask": 72,
+          "confidence_mean": 0.1469200849533081,
+          "unmasked_after_pass": 19
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 91,
+          "positions_to_remask": 54,
+          "confidence_mean": 0.3258989751338959,
+          "unmasked_after_pass": 37
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 91,
+          "positions_to_remask": 36,
+          "confidence_mean": 0.5128341913223267,
+          "unmasked_after_pass": 55
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 91,
+          "positions_to_remask": 18,
+          "confidence_mean": 0.7362802624702454,
+          "unmasked_after_pass": 73
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 91,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8956584930419922,
+          "unmasked_after_pass": 91
+        }
+      ]
+    },
+    {
+      "id": "7nsj__P1_K7GP19--7nsj__HA1_F1S8U4",
+      "family": "seq_7a78b8d5bb8a17cd",
+      "length": 148,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.11486486345529556,
+      "one_step_full_mask_recovery": 0.07432432472705841,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 148,
+      "mean_final_iteration_confidence": 0.8657393455505371,
+      "mutations_vs_native": 131,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 148,
+          "positions_to_remask": 118,
+          "confidence_mean": 0.15182918310165405,
+          "unmasked_after_pass": 30
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 148,
+          "positions_to_remask": 88,
+          "confidence_mean": 0.3012208342552185,
+          "unmasked_after_pass": 60
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 148,
+          "positions_to_remask": 59,
+          "confidence_mean": 0.5225051045417786,
+          "unmasked_after_pass": 89
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 148,
+          "positions_to_remask": 29,
+          "confidence_mean": 0.7046008706092834,
+          "unmasked_after_pass": 119
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 148,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8657393455505371,
+          "unmasked_after_pass": 148
+        }
+      ]
+    },
+    {
+      "id": "7ods__PA1_Q8N983--7ods__FA1_Q9BYC9",
+      "family": "seq_2d9651d8d604bd14",
+      "length": 140,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.10000000149011612,
+      "one_step_full_mask_recovery": 0.1071428582072258,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 140,
+      "mean_final_iteration_confidence": 0.8722003102302551,
+      "mutations_vs_native": 126,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 140,
+          "positions_to_remask": 112,
+          "confidence_mean": 0.15246206521987915,
+          "unmasked_after_pass": 28
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 140,
+          "positions_to_remask": 84,
+          "confidence_mean": 0.312869668006897,
+          "unmasked_after_pass": 56
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 140,
+          "positions_to_remask": 56,
+          "confidence_mean": 0.5005903244018555,
+          "unmasked_after_pass": 84
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 140,
+          "positions_to_remask": 27,
+          "confidence_mean": 0.7151180505752563,
+          "unmasked_after_pass": 113
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 140,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8722003102302551,
+          "unmasked_after_pass": 140
+        }
+      ]
+    },
+    {
+      "id": "7pua__V1_Q57WW0--7pua__K1_Q580I0",
+      "family": "seq_c341a69482687bbc",
+      "length": 157,
+      "interface_residue_count": 6,
+      "full_sequence_recovery": 0.08280254900455475,
+      "one_step_full_mask_recovery": 0.08280254900455475,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 157,
+      "mean_final_iteration_confidence": 0.8831202983856201,
+      "mutations_vs_native": 144,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 157,
+          "positions_to_remask": 125,
+          "confidence_mean": 0.15311364829540253,
+          "unmasked_after_pass": 32
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 157,
+          "positions_to_remask": 94,
+          "confidence_mean": 0.31867751479148865,
+          "unmasked_after_pass": 63
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 157,
+          "positions_to_remask": 62,
+          "confidence_mean": 0.5117530226707458,
+          "unmasked_after_pass": 95
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 157,
+          "positions_to_remask": 31,
+          "confidence_mean": 0.7378031611442566,
+          "unmasked_after_pass": 126
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 157,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8831202983856201,
+          "unmasked_after_pass": 157
+        }
+      ]
+    },
+    {
+      "id": "7qoj__G11_A0A385DTH1--7qoj__I11_A0A385DVM6",
+      "family": "seq_60fab7b965a90d68",
+      "length": 107,
+      "interface_residue_count": 3,
+      "full_sequence_recovery": 0.07476635277271271,
+      "one_step_full_mask_recovery": 0.06542056053876877,
+      "interface_recovery": 0.3333333432674408,
+      "complete_binder_predictions": 107,
+      "mean_final_iteration_confidence": 0.8954125046730042,
+      "mutations_vs_native": 99,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 107,
+          "positions_to_remask": 85,
+          "confidence_mean": 0.14879505336284637,
+          "unmasked_after_pass": 22
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 107,
+          "positions_to_remask": 64,
+          "confidence_mean": 0.3481224775314331,
+          "unmasked_after_pass": 43
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 107,
+          "positions_to_remask": 42,
+          "confidence_mean": 0.5265159010887146,
+          "unmasked_after_pass": 65
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 107,
+          "positions_to_remask": 21,
+          "confidence_mean": 0.7424941658973694,
+          "unmasked_after_pass": 86
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 107,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8954125046730042,
+          "unmasked_after_pass": 107
+        }
+      ]
+    },
+    {
+      "id": "7rye__R1_Q56026--7rye__T1_P41784",
+      "family": "seq_ec6f8d1b6862893a",
+      "length": 77,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.06493506580591202,
+      "one_step_full_mask_recovery": 0.06493506580591202,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 77,
+      "mean_final_iteration_confidence": 0.8721951842308044,
+      "mutations_vs_native": 72,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 77,
+          "positions_to_remask": 61,
+          "confidence_mean": 0.145522341132164,
+          "unmasked_after_pass": 16
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 77,
+          "positions_to_remask": 46,
+          "confidence_mean": 0.29941654205322266,
+          "unmasked_after_pass": 31
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 77,
+          "positions_to_remask": 30,
+          "confidence_mean": 0.4899978041648865,
+          "unmasked_after_pass": 47
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 77,
+          "positions_to_remask": 15,
+          "confidence_mean": 0.7049120664596558,
+          "unmasked_after_pass": 62
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 77,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8721951842308044,
+          "unmasked_after_pass": 77
+        }
+      ]
+    },
+    {
+      "id": "7sau__B1_UNDEFINED--7sau__G1_A0A369A7G0",
+      "family": "seq_18478385f2f555f9",
+      "length": 71,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.0845070406794548,
+      "one_step_full_mask_recovery": 0.11267605423927307,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 71,
+      "mean_final_iteration_confidence": 0.9484560489654541,
+      "mutations_vs_native": 65,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 71,
+          "positions_to_remask": 56,
+          "confidence_mean": 0.14615963399410248,
+          "unmasked_after_pass": 15
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 71,
+          "positions_to_remask": 42,
+          "confidence_mean": 0.33575013279914856,
+          "unmasked_after_pass": 29
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 71,
+          "positions_to_remask": 28,
+          "confidence_mean": 0.5438756346702576,
+          "unmasked_after_pass": 43
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 71,
+          "positions_to_remask": 14,
+          "confidence_mean": 0.731375515460968,
+          "unmasked_after_pass": 57
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 71,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.9484560489654541,
+          "unmasked_after_pass": 71
+        }
+      ]
+    },
+    {
+      "id": "7sss__D1_O75208--7sss__G1_Q99807",
+      "family": "seq_5f967ffd3bd0ea97",
+      "length": 173,
+      "interface_residue_count": 1,
+      "full_sequence_recovery": 0.06936416029930115,
+      "one_step_full_mask_recovery": 0.10404624044895172,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 173,
+      "mean_final_iteration_confidence": 0.8608723878860474,
+      "mutations_vs_native": 161,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 173,
+          "positions_to_remask": 138,
+          "confidence_mean": 0.15144047141075134,
+          "unmasked_after_pass": 35
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 173,
+          "positions_to_remask": 103,
+          "confidence_mean": 0.3020261824131012,
+          "unmasked_after_pass": 70
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 173,
+          "positions_to_remask": 69,
+          "confidence_mean": 0.5150445103645325,
+          "unmasked_after_pass": 104
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 173,
+          "positions_to_remask": 34,
+          "confidence_mean": 0.7011426687240601,
+          "unmasked_after_pass": 139
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 173,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8608723878860474,
+          "unmasked_after_pass": 173
+        }
+      ]
+    },
+    {
+      "id": "7teo__N1_P30656--7teo__CA1_P25659",
+      "family": "seq_2c6b7032ca9fc7b5",
+      "length": 81,
+      "interface_residue_count": 3,
+      "full_sequence_recovery": 0.06172839552164078,
+      "one_step_full_mask_recovery": 0.02469135820865631,
+      "interface_recovery": 0.3333333432674408,
+      "complete_binder_predictions": 81,
+      "mean_final_iteration_confidence": 0.8675673604011536,
+      "mutations_vs_native": 76,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 81,
+          "positions_to_remask": 64,
+          "confidence_mean": 0.1445847600698471,
+          "unmasked_after_pass": 17
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 81,
+          "positions_to_remask": 48,
+          "confidence_mean": 0.3173505365848541,
+          "unmasked_after_pass": 33
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 81,
+          "positions_to_remask": 32,
+          "confidence_mean": 0.4847281277179718,
+          "unmasked_after_pass": 49
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 81,
+          "positions_to_remask": 16,
+          "confidence_mean": 0.6896796226501465,
+          "unmasked_after_pass": 65
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 81,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8675673604011536,
+          "unmasked_after_pass": 81
+        }
+      ]
+    },
+    {
+      "id": "7tih__B1_P68530--7tih__K1_P13183",
+      "family": "seq_ba8963db39c440f4",
+      "length": 49,
+      "interface_residue_count": 1,
+      "full_sequence_recovery": 0.08163265138864517,
+      "one_step_full_mask_recovery": 0.08163265138864517,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 49,
+      "mean_final_iteration_confidence": 0.8822492361068726,
+      "mutations_vs_native": 45,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 49,
+          "positions_to_remask": 39,
+          "confidence_mean": 0.17057029902935028,
+          "unmasked_after_pass": 10
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 49,
+          "positions_to_remask": 29,
+          "confidence_mean": 0.33954891562461853,
+          "unmasked_after_pass": 20
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 49,
+          "positions_to_remask": 19,
+          "confidence_mean": 0.4976074695587158,
+          "unmasked_after_pass": 30
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 49,
+          "positions_to_remask": 9,
+          "confidence_mean": 0.7132636308670044,
+          "unmasked_after_pass": 40
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 49,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8822492361068726,
+          "unmasked_after_pass": 49
+        }
+      ]
+    },
+    {
+      "id": "7tk0__V1_P05626--7tk0__AA1_P00856",
+      "family": "seq_a640c933e9c70ff9",
+      "length": 48,
+      "interface_residue_count": 1,
+      "full_sequence_recovery": 0.0416666679084301,
+      "one_step_full_mask_recovery": 0.1041666641831398,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 48,
+      "mean_final_iteration_confidence": 0.8768038153648376,
+      "mutations_vs_native": 46,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 48,
+          "positions_to_remask": 38,
+          "confidence_mean": 0.17164969444274902,
+          "unmasked_after_pass": 10
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 48,
+          "positions_to_remask": 28,
+          "confidence_mean": 0.3498581349849701,
+          "unmasked_after_pass": 20
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 48,
+          "positions_to_remask": 19,
+          "confidence_mean": 0.5263352990150452,
+          "unmasked_after_pass": 29
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 48,
+          "positions_to_remask": 9,
+          "confidence_mean": 0.704698383808136,
+          "unmasked_after_pass": 39
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 48,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8768038153648376,
+          "unmasked_after_pass": 48
+        }
+      ]
+    },
+    {
+      "id": "7ui9__R1_P47822--7ui9__J1_P33308",
+      "family": "seq_0e0e3997421d293a",
+      "length": 83,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.07228915393352509,
+      "one_step_full_mask_recovery": 0.1325301229953766,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 83,
+      "mean_final_iteration_confidence": 0.8671010136604309,
+      "mutations_vs_native": 77,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 83,
+          "positions_to_remask": 66,
+          "confidence_mean": 0.14601033926010132,
+          "unmasked_after_pass": 17
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 83,
+          "positions_to_remask": 49,
+          "confidence_mean": 0.30268964171409607,
+          "unmasked_after_pass": 34
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 83,
+          "positions_to_remask": 33,
+          "confidence_mean": 0.486391544342041,
+          "unmasked_after_pass": 50
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 83,
+          "positions_to_remask": 16,
+          "confidence_mean": 0.7164455056190491,
+          "unmasked_after_pass": 67
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 83,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8671010136604309,
+          "unmasked_after_pass": 83
+        }
+      ]
+    },
+    {
+      "id": "7ukh__C1_Q9NZV8--7ukh__F1_Q9NS61",
+      "family": "seq_ec5b30235be415bf",
+      "length": 181,
+      "interface_residue_count": 4,
+      "full_sequence_recovery": 0.03867403417825699,
+      "one_step_full_mask_recovery": 0.06629834324121475,
+      "interface_recovery": 0.25,
+      "complete_binder_predictions": 181,
+      "mean_final_iteration_confidence": 0.8897169828414917,
+      "mutations_vs_native": 174,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 181,
+          "positions_to_remask": 144,
+          "confidence_mean": 0.1493844985961914,
+          "unmasked_after_pass": 37
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 181,
+          "positions_to_remask": 108,
+          "confidence_mean": 0.30212095379829407,
+          "unmasked_after_pass": 73
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 181,
+          "positions_to_remask": 72,
+          "confidence_mean": 0.48753705620765686,
+          "unmasked_after_pass": 109
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 181,
+          "positions_to_remask": 36,
+          "confidence_mean": 0.7235450744628906,
+          "unmasked_after_pass": 145
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 181,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8897169828414917,
+          "unmasked_after_pass": 181
+        }
+      ]
+    },
+    {
+      "id": "7uwb__I1_Q9MB46--7uwb__J1_A0A067DRZ4",
+      "family": "seq_8e385d1c278791b9",
+      "length": 96,
+      "interface_residue_count": 6,
+      "full_sequence_recovery": 0.0729166641831398,
+      "one_step_full_mask_recovery": 0.0625,
+      "interface_recovery": 0.3333333432674408,
+      "complete_binder_predictions": 96,
+      "mean_final_iteration_confidence": 0.893739640712738,
+      "mutations_vs_native": 89,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 96,
+          "positions_to_remask": 76,
+          "confidence_mean": 0.1549856811761856,
+          "unmasked_after_pass": 20
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 96,
+          "positions_to_remask": 57,
+          "confidence_mean": 0.38443124294281006,
+          "unmasked_after_pass": 39
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 96,
+          "positions_to_remask": 38,
+          "confidence_mean": 0.5427317023277283,
+          "unmasked_after_pass": 58
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 96,
+          "positions_to_remask": 19,
+          "confidence_mean": 0.7404375076293945,
+          "unmasked_after_pass": 77
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 96,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.893739640712738,
+          "unmasked_after_pass": 96
+        }
+      ]
+    },
+    {
+      "id": "7uwc__L1_Q9MB46--7uwc__M1_A0A067DRZ4",
+      "family": "seq_8e385d1c278791b9",
+      "length": 101,
+      "interface_residue_count": 8,
+      "full_sequence_recovery": 0.07920791953802109,
+      "one_step_full_mask_recovery": 0.06930693238973618,
+      "interface_recovery": 0.125,
+      "complete_binder_predictions": 101,
+      "mean_final_iteration_confidence": 0.8933532238006592,
+      "mutations_vs_native": 93,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 101,
+          "positions_to_remask": 80,
+          "confidence_mean": 0.15760640799999237,
+          "unmasked_after_pass": 21
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 101,
+          "positions_to_remask": 60,
+          "confidence_mean": 0.33444944024086,
+          "unmasked_after_pass": 41
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 101,
+          "positions_to_remask": 40,
+          "confidence_mean": 0.5497064590454102,
+          "unmasked_after_pass": 61
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 101,
+          "positions_to_remask": 20,
+          "confidence_mean": 0.7420250773429871,
+          "unmasked_after_pass": 81
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 101,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8933532238006592,
+          "unmasked_after_pass": 101
+        }
+      ]
+    },
+    {
+      "id": "7v5z__C1_Q2FVF8--7v5z__A1_Q2FVF7",
+      "family": "seq_b6ca7dad30740a40",
+      "length": 85,
+      "interface_residue_count": 4,
+      "full_sequence_recovery": 0.05882352963089943,
+      "one_step_full_mask_recovery": 0.05882352963089943,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 85,
+      "mean_final_iteration_confidence": 0.8871992230415344,
+      "mutations_vs_native": 80,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 85,
+          "positions_to_remask": 68,
+          "confidence_mean": 0.14654281735420227,
+          "unmasked_after_pass": 17
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 85,
+          "positions_to_remask": 51,
+          "confidence_mean": 0.3232213258743286,
+          "unmasked_after_pass": 34
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 85,
+          "positions_to_remask": 34,
+          "confidence_mean": 0.4813135862350464,
+          "unmasked_after_pass": 51
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 85,
+          "positions_to_remask": 16,
+          "confidence_mean": 0.7266424894332886,
+          "unmasked_after_pass": 69
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 85,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8871992230415344,
+          "unmasked_after_pass": 85
+        }
+      ]
+    },
+    {
+      "id": "7z76__C1_P40337--7z76__B1_Q15369",
+      "family": "seq_a41748d0627bcf82",
+      "length": 89,
+      "interface_residue_count": 4,
+      "full_sequence_recovery": 0.08988764137029648,
+      "one_step_full_mask_recovery": 0.07865168899297714,
+      "interface_recovery": 0.25,
+      "complete_binder_predictions": 89,
+      "mean_final_iteration_confidence": 0.8633549809455872,
+      "mutations_vs_native": 81,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 89,
+          "positions_to_remask": 71,
+          "confidence_mean": 0.14682534337043762,
+          "unmasked_after_pass": 18
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 89,
+          "positions_to_remask": 53,
+          "confidence_mean": 0.3252321481704712,
+          "unmasked_after_pass": 36
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 89,
+          "positions_to_remask": 35,
+          "confidence_mean": 0.4885239899158478,
+          "unmasked_after_pass": 54
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 89,
+          "positions_to_remask": 17,
+          "confidence_mean": 0.6762603521347046,
+          "unmasked_after_pass": 72
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 89,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8633549809455872,
+          "unmasked_after_pass": 89
+        }
+      ]
+    },
+    {
+      "id": "8b6f__SA1_Q22Z32--8b6f__UA1_I7LT77",
+      "family": "seq_62d20d823ea3c9c2",
+      "length": 148,
+      "interface_residue_count": 3,
+      "full_sequence_recovery": 0.0810810774564743,
+      "one_step_full_mask_recovery": 0.0810810774564743,
+      "interface_recovery": 0.3333333432674408,
+      "complete_binder_predictions": 148,
+      "mean_final_iteration_confidence": 0.8346914052963257,
+      "mutations_vs_native": 136,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 148,
+          "positions_to_remask": 118,
+          "confidence_mean": 0.15632396936416626,
+          "unmasked_after_pass": 30
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 148,
+          "positions_to_remask": 88,
+          "confidence_mean": 0.3139861226081848,
+          "unmasked_after_pass": 60
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 148,
+          "positions_to_remask": 59,
+          "confidence_mean": 0.49413856863975525,
+          "unmasked_after_pass": 89
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 148,
+          "positions_to_remask": 29,
+          "confidence_mean": 0.6890766024589539,
+          "unmasked_after_pass": 119
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 148,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8346914052963257,
+          "unmasked_after_pass": 148
+        }
+      ]
+    },
+    {
+      "id": "8e7s__KA1_P00410--8e7s__MA1_P07255",
+      "family": "seq_ba8963db39c440f4",
+      "length": 55,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.09090909361839294,
+      "one_step_full_mask_recovery": 0.1090909093618393,
+      "interface_recovery": 0.5,
+      "complete_binder_predictions": 55,
+      "mean_final_iteration_confidence": 0.8813159465789795,
+      "mutations_vs_native": 50,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 55,
+          "positions_to_remask": 44,
+          "confidence_mean": 0.16573172807693481,
+          "unmasked_after_pass": 11
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 55,
+          "positions_to_remask": 33,
+          "confidence_mean": 0.31175050139427185,
+          "unmasked_after_pass": 22
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 55,
+          "positions_to_remask": 22,
+          "confidence_mean": 0.48153290152549744,
+          "unmasked_after_pass": 33
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 55,
+          "positions_to_remask": 10,
+          "confidence_mean": 0.6841582655906677,
+          "unmasked_after_pass": 45
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 55,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8813159465789795,
+          "unmasked_after_pass": 55
+        }
+      ]
+    },
+    {
+      "id": "8f29__T1_P00854--8f29__S1_P00856",
+      "family": "seq_3a2418543a843bba",
+      "length": 41,
+      "interface_residue_count": 3,
+      "full_sequence_recovery": 0.024390242993831635,
+      "one_step_full_mask_recovery": 0.024390242993831635,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 41,
+      "mean_final_iteration_confidence": 0.8790231347084045,
+      "mutations_vs_native": 40,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 41,
+          "positions_to_remask": 32,
+          "confidence_mean": 0.18282277882099152,
+          "unmasked_after_pass": 9
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 41,
+          "positions_to_remask": 24,
+          "confidence_mean": 0.3707219064235687,
+          "unmasked_after_pass": 17
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 41,
+          "positions_to_remask": 16,
+          "confidence_mean": 0.5070886015892029,
+          "unmasked_after_pass": 25
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 41,
+          "positions_to_remask": 8,
+          "confidence_mean": 0.7290247678756714,
+          "unmasked_after_pass": 33
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 41,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8790231347084045,
+          "unmasked_after_pass": 41
+        }
+      ]
+    },
+    {
+      "id": "8gym__MI1_UNDEFINED--8gym__WH1_Q951C2",
+      "family": "seq_67d12f846f7d4404",
+      "length": 100,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.10000000149011612,
+      "one_step_full_mask_recovery": 0.10000000149011612,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 100,
+      "mean_final_iteration_confidence": 0.8988816738128662,
+      "mutations_vs_native": 90,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 100,
+          "positions_to_remask": 80,
+          "confidence_mean": 0.15090341866016388,
+          "unmasked_after_pass": 20
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 100,
+          "positions_to_remask": 60,
+          "confidence_mean": 0.3197202682495117,
+          "unmasked_after_pass": 40
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 100,
+          "positions_to_remask": 40,
+          "confidence_mean": 0.5280827879905701,
+          "unmasked_after_pass": 60
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 100,
+          "positions_to_remask": 19,
+          "confidence_mean": 0.7373286485671997,
+          "unmasked_after_pass": 81
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 100,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8988816738128662,
+          "unmasked_after_pass": 100
+        }
+      ]
+    },
+    {
+      "id": "8gzu__AL1_Q233X7--8gzu__CL1_Q22Z32",
+      "family": "seq_0d0ec56eccc581cd",
+      "length": 164,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.14024390280246735,
+      "one_step_full_mask_recovery": 0.12804877758026123,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 164,
+      "mean_final_iteration_confidence": 0.8838809728622437,
+      "mutations_vs_native": 141,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 164,
+          "positions_to_remask": 131,
+          "confidence_mean": 0.1534871608018875,
+          "unmasked_after_pass": 33
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 164,
+          "positions_to_remask": 98,
+          "confidence_mean": 0.30324018001556396,
+          "unmasked_after_pass": 66
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 164,
+          "positions_to_remask": 65,
+          "confidence_mean": 0.513118326663971,
+          "unmasked_after_pass": 99
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 164,
+          "positions_to_remask": 32,
+          "confidence_mean": 0.7261297702789307,
+          "unmasked_after_pass": 132
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 164,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8838809728622437,
+          "unmasked_after_pass": 164
+        }
+      ]
+    },
+    {
+      "id": "8ixk__A1_P69168--8ixk__G1_P69541",
+      "family": "seq_11c1f6a81cbaaa38",
+      "length": 46,
+      "interface_residue_count": 2,
+      "full_sequence_recovery": 0.06521739065647125,
+      "one_step_full_mask_recovery": 0.06521739065647125,
+      "interface_recovery": 0.0,
+      "complete_binder_predictions": 46,
+      "mean_final_iteration_confidence": 0.8721106052398682,
+      "mutations_vs_native": 43,
+      "trace": [
+        {
+          "iteration": 1,
+          "residues_proposed": 46,
+          "positions_to_remask": 36,
+          "confidence_mean": 0.17361818253993988,
+          "unmasked_after_pass": 10
+        },
+        {
+          "iteration": 2,
+          "residues_proposed": 46,
+          "positions_to_remask": 27,
+          "confidence_mean": 0.3588992953300476,
+          "unmasked_after_pass": 19
+        },
+        {
+          "iteration": 3,
+          "residues_proposed": 46,
+          "positions_to_remask": 18,
+          "confidence_mean": 0.5232992768287659,
+          "unmasked_after_pass": 28
+        },
+        {
+          "iteration": 4,
+          "residues_proposed": 46,
+          "positions_to_remask": 9,
+          "confidence_mean": 0.7123394012451172,
+          "unmasked_after_pass": 37
+        },
+        {
+          "iteration": 5,
+          "residues_proposed": 46,
+          "positions_to_remask": 0,
+          "confidence_mean": 0.8721106052398682,
+          "unmasked_after_pass": 46
+        }
+      ]
+    }
+  ],
+  "elapsed_sec": 89.47878657100003
+}

@@ -1,0 +1,71 @@
+{
+  "status": "V61_FULL_BINDER_ESM2_8M_CMLM_GATV2_CPU_INFERENCE_COMPLETED",
+  "input_PDB_sha256": "a03f27572e6e3863001ba5b290c10eed8ac6ad3469a028df0a8fb0e642dc1c25",
+  "target_chain": "A",
+  "binder_chain": "B",
+  "target_residues": 276,
+  "binder_residues": 14,
+  "interface_contacts": 22,
+  "arm": "cmlm_gatv2",
+  "seed": 7,
+  "structure_encoder_decoder": "Original pretrained ByProt ProteinMPNN-CMLM",
+  "language_model": "frozen official ESM2_t6_8M",
+  "original_binder_native_residues_used_as_model_input": false,
+  "pretrained_cmlm_initial_sequence": "KNKIKNLKLLAQAP",
+  "proposed_complete_binder_sequence": "KNKIKNLKLLAQAP",
+  "positions_changed_from_CMLM": 0,
+  "five_step_refinement": [
+    {
+      "iteration": 1,
+      "positions_scored": 14,
+      "unmasked_after_iteration": 3,
+      "remasked_for_next_iteration": 11,
+      "mean_fusion_weight": 0.03749750182032585,
+      "mean_confidence": 0.4035525619983673,
+      "changed_vs_original_cmlm": 0
+    },
+    {
+      "iteration": 2,
+      "positions_scored": 14,
+      "unmasked_after_iteration": 6,
+      "remasked_for_next_iteration": 8,
+      "mean_fusion_weight": 0.045825324952602386,
+      "mean_confidence": 0.39021316170692444,
+      "changed_vs_original_cmlm": 0
+    },
+    {
+      "iteration": 3,
+      "positions_scored": 14,
+      "unmasked_after_iteration": 9,
+      "remasked_for_next_iteration": 5,
+      "mean_fusion_weight": 0.04363508149981499,
+      "mean_confidence": 0.39490899443626404,
+      "changed_vs_original_cmlm": 0
+    },
+    {
+      "iteration": 4,
+      "positions_scored": 14,
+      "unmasked_after_iteration": 12,
+      "remasked_for_next_iteration": 2,
+      "mean_fusion_weight": 0.041429631412029266,
+      "mean_confidence": 0.3984698951244354,
+      "changed_vs_original_cmlm": 0
+    },
+    {
+      "iteration": 5,
+      "positions_scored": 14,
+      "unmasked_after_iteration": 14,
+      "remasked_for_next_iteration": 0,
+      "mean_fusion_weight": 0.03919636458158493,
+      "mean_confidence": 0.4014480412006378,
+      "changed_vs_original_cmlm": 0
+    }
+  ],
+  "experimental_validation": false,
+  "affinity_predicted": false,
+  "native_sequence_comparison_diagnostic_only": {
+    "native_sequence_in_pdb": "RRHMENLELMKLTP",
+    "initial_CMLM_recovery": 0.2857142857142857,
+    "refined_recovery": 0.2857142857142857
+  }
+}
