@@ -1,0 +1,311 @@
+{
+  "status": "V67_FIT_ONLY_DIAGNOSTIC_COMPLETED",
+  "scope": "FROZEN checkpoints on FIT only; not development validation or original publisher test",
+  "fit_count": 935,
+  "sampled_fit_complexes": 128,
+  "fit_sha256": "0376c6102665525f80f875026a85470c4aeefa25be8bbbfa019ae4a6f579c686",
+  "fit_cmlm_feature_sha256": "2d2435a22920e36bf6392863f36ad3de68a6f0672284d067c9f05466fbc51323",
+  "selection": "first 128 sorted by SHA256('v67-20261028:'+id)",
+  "frozen_CMLM_macro": {
+    "full": 0.5165042146109045,
+    "interface": 0.45994587196037173,
+    "contact_nll": 1.7558646094985306
+  },
+  "model_checkpoint_sha256": {
+    "11_gatv2": "7a31bb79746a4568622354bfb51775dd1e64042d1f14e67ae187bb6eca45550b",
+    "11_mean": "1fcb68cec35d211db93a5d91c09bc42e41f739efb1cd1b3c5940a34c1e6df2b8",
+    "11_no_graph": "60ef7c96e52193188ae8602904a565d694e0f8d8fc7fdd77fd7df5594069db19",
+    "23_gatv2": "fc17e0672d1b2ad8e6149da96edd5170d42f4d9017c2b3068266e177519feb62",
+    "23_mean": "3884a03712cc942ce7233efadf9b6ec1a7cf5ea94d1681d4a80332d8b98e0579",
+    "23_no_graph": "7727aed8ff85e33589cbc3db17af93d2e546986146af57276066db00b86805af",
+    "37_gatv2": "9ed374e140068e5b4a035961f4920da690ecca268a1100d0d969b42119a07ced",
+    "37_mean": "fc0e9aa91c8e394e3426bfb0f5610f7e4c87cb1596eb7ff83b5e0f53b9604fca",
+    "37_no_graph": "a615028bc44f639ab455ef18ea64344d6d4145d43ed71acd0d8c8c50f8aefbfc",
+    "51_gatv2": "575d4460ee5277abcfa9d8d3663856216d7e62f79e11a1db1f5052511485c8aa",
+    "51_mean": "9a7454e2c16bc84c367ba1d8ff3a9972625e6eb007d2d8618a6e201ba2913180",
+    "51_no_graph": "51bb82b6050ad7ad2b5346a05f6d7bb492fa91661a845959b6634e2e7ea33491"
+  },
+  "metrics": {
+    "11_gatv2": {
+      "intact": {
+        "full": 0.9292667717672884,
+        "interface": 0.8829476176761091,
+        "contact_nll": 0.3862798565351113
+      },
+      "graph_zero": {
+        "full": 0.883739844430238,
+        "interface": 0.7637434927746654,
+        "contact_nll": 0.8147991889272816,
+        "prediction_l1_probability_shift_from_intact": 0.009209009851474548,
+        "intact_minus_graph_zero_interface": 0.11920412490144372,
+        "intact_better_complexes_interface": 100,
+        "intact_minus_graph_zero_full": 0.04552692733705044,
+        "intact_better_complexes_full": 124,
+        "intact_minus_graph_zero_contact_nll": -0.4285193323921703,
+        "intact_better_complexes_contact_nll": 0
+      },
+      "target_node_shuffled": {
+        "full": 0.8856771821156144,
+        "interface": 0.7695072402711958,
+        "contact_nll": 0.7651664781733416,
+        "prediction_l1_probability_shift_from_intact": 0.00875709934553015,
+        "intact_minus_target_node_shuffled_interface": 0.1134403774049133,
+        "intact_better_complexes_interface": 111,
+        "intact_minus_target_node_shuffled_full": 0.04358958965167403,
+        "intact_better_complexes_full": 120,
+        "intact_minus_target_node_shuffled_contact_nll": -0.3788866216382303,
+        "intact_better_complexes_contact_nll": 1
+      }
+    },
+    "11_mean": {
+      "intact": {
+        "full": 0.9293001517653465,
+        "interface": 0.883111926028505,
+        "contact_nll": 0.39547246470647224
+      },
+      "graph_zero": {
+        "full": 0.8845856669358909,
+        "interface": 0.7665962665341794,
+        "contact_nll": 0.8095939581980929,
+        "prediction_l1_probability_shift_from_intact": 0.00930770094782929,
+        "intact_minus_graph_zero_interface": 0.11651565949432552,
+        "intact_better_complexes_interface": 98,
+        "intact_minus_graph_zero_full": 0.044714484829455614,
+        "intact_better_complexes_full": 119,
+        "intact_minus_graph_zero_contact_nll": -0.41412149349162064,
+        "intact_better_complexes_contact_nll": 1
+      },
+      "target_node_shuffled": {
+        "full": 0.883203892968595,
+        "interface": 0.7658221509773284,
+        "contact_nll": 0.7856571020092815,
+        "prediction_l1_probability_shift_from_intact": 0.008968043293862138,
+        "intact_minus_target_node_shuffled_interface": 0.11728977505117655,
+        "intact_better_complexes_interface": 108,
+        "intact_minus_target_node_shuffled_full": 0.0460962587967515,
+        "intact_better_complexes_full": 120,
+        "intact_minus_target_node_shuffled_contact_nll": -0.3901846373028093,
+        "intact_better_complexes_contact_nll": 0
+      }
+    },
+    "11_no_graph": {
+      "intact": {
+        "full": 0.9157762904651463,
+        "interface": 0.8467311027925462,
+        "contact_nll": 0.5331218605788308
+      }
+    },
+    "23_gatv2": {
+      "intact": {
+        "full": 0.9286592355929315,
+        "interface": 0.8821627758443356,
+        "contact_nll": 0.400938945111875
+      },
+      "graph_zero": {
+        "full": 0.8797192145138979,
+        "interface": 0.7530027809552848,
+        "contact_nll": 0.8578813161002472,
+        "prediction_l1_probability_shift_from_intact": 0.010290288519172464,
+        "intact_minus_graph_zero_interface": 0.12915999488905072,
+        "intact_better_complexes_interface": 103,
+        "intact_minus_graph_zero_full": 0.04894002107903361,
+        "intact_better_complexes_full": 122,
+        "intact_minus_graph_zero_contact_nll": -0.4569423709883722,
+        "intact_better_complexes_contact_nll": 3
+      },
+      "target_node_shuffled": {
+        "full": 0.8818479948677123,
+        "interface": 0.7424212573096156,
+        "contact_nll": 0.8736968632147182,
+        "prediction_l1_probability_shift_from_intact": 0.009070436422916828,
+        "intact_minus_target_node_shuffled_interface": 0.13974151853471994,
+        "intact_better_complexes_interface": 111,
+        "intact_minus_target_node_shuffled_full": 0.04681124072521925,
+        "intact_better_complexes_full": 122,
+        "intact_minus_target_node_shuffled_contact_nll": -0.4727579181028432,
+        "intact_better_complexes_contact_nll": 1
+      }
+    },
+    "23_mean": {
+      "intact": {
+        "full": 0.9286926886998117,
+        "interface": 0.8811310227029026,
+        "contact_nll": 0.4020779998948001
+      },
+      "graph_zero": {
+        "full": 0.8816361823119223,
+        "interface": 0.7643412034958601,
+        "contact_nll": 0.8411075875046663,
+        "prediction_l1_probability_shift_from_intact": 0.009856406799372053,
+        "intact_minus_graph_zero_interface": 0.11678981920704246,
+        "intact_better_complexes_interface": 99,
+        "intact_minus_graph_zero_full": 0.047056506387889385,
+        "intact_better_complexes_full": 119,
+        "intact_minus_graph_zero_contact_nll": -0.4390295876098662,
+        "intact_better_complexes_contact_nll": 0
+      },
+      "target_node_shuffled": {
+        "full": 0.8809063001535833,
+        "interface": 0.7368300331290811,
+        "contact_nll": 0.8542520143309957,
+        "prediction_l1_probability_shift_from_intact": 0.008917735602153698,
+        "intact_minus_target_node_shuffled_interface": 0.14430098957382143,
+        "intact_better_complexes_interface": 112,
+        "intact_minus_target_node_shuffled_full": 0.04778638854622841,
+        "intact_better_complexes_full": 121,
+        "intact_minus_target_node_shuffled_contact_nll": -0.45217401443619565,
+        "intact_better_complexes_contact_nll": 1
+      }
+    },
+    "23_no_graph": {
+      "intact": {
+        "full": 0.9158259071409702,
+        "interface": 0.8469293729867786,
+        "contact_nll": 0.5355501616504625
+      }
+    },
+    "37_gatv2": {
+      "intact": {
+        "full": 0.9310951698571444,
+        "interface": 0.8872343057300895,
+        "contact_nll": 0.39153991598777793
+      },
+      "graph_zero": {
+        "full": 0.8807335318997502,
+        "interface": 0.7621075259521604,
+        "contact_nll": 0.7961183074512519,
+        "prediction_l1_probability_shift_from_intact": 0.009733411025081296,
+        "intact_minus_graph_zero_interface": 0.1251267797779292,
+        "intact_better_complexes_interface": 105,
+        "intact_minus_graph_zero_full": 0.05036163795739412,
+        "intact_better_complexes_full": 125,
+        "intact_minus_graph_zero_contact_nll": -0.40457839146347396,
+        "intact_better_complexes_contact_nll": 1
+      },
+      "target_node_shuffled": {
+        "full": 0.8803565539419651,
+        "interface": 0.7552116736769676,
+        "contact_nll": 0.7833854754571803,
+        "prediction_l1_probability_shift_from_intact": 0.008816895609925268,
+        "intact_minus_target_node_shuffled_interface": 0.13202263205312192,
+        "intact_better_complexes_interface": 113,
+        "intact_minus_target_node_shuffled_full": 0.05073861591517925,
+        "intact_better_complexes_full": 121,
+        "intact_minus_target_node_shuffled_contact_nll": -0.39184555946940236,
+        "intact_better_complexes_contact_nll": 0
+      }
+    },
+    "37_mean": {
+      "intact": {
+        "full": 0.9301919438876212,
+        "interface": 0.8845514648128301,
+        "contact_nll": 0.39212959833821515
+      },
+      "graph_zero": {
+        "full": 0.8828222141601145,
+        "interface": 0.7666070736013353,
+        "contact_nll": 0.7820239024877083,
+        "prediction_l1_probability_shift_from_intact": 0.009497305687546032,
+        "intact_minus_graph_zero_interface": 0.1179443912114948,
+        "intact_better_complexes_interface": 105,
+        "intact_minus_graph_zero_full": 0.04736972972750664,
+        "intact_better_complexes_full": 120,
+        "intact_minus_graph_zero_contact_nll": -0.3898943041494931,
+        "intact_better_complexes_contact_nll": 0
+      },
+      "target_node_shuffled": {
+        "full": 0.8825227255001664,
+        "interface": 0.7627530375029892,
+        "contact_nll": 0.7540213164320448,
+        "prediction_l1_probability_shift_from_intact": 0.008756409468333004,
+        "intact_minus_target_node_shuffled_interface": 0.12179842730984092,
+        "intact_better_complexes_interface": 108,
+        "intact_minus_target_node_shuffled_full": 0.04766921838745475,
+        "intact_better_complexes_full": 118,
+        "intact_minus_target_node_shuffled_contact_nll": -0.3618917180938297,
+        "intact_better_complexes_contact_nll": 3
+      }
+    },
+    "37_no_graph": {
+      "intact": {
+        "full": 0.9144179234281182,
+        "interface": 0.8436833708547056,
+        "contact_nll": 0.5377629405920743
+      }
+    },
+    "51_gatv2": {
+      "intact": {
+        "full": 0.9314425969496369,
+        "interface": 0.888899045297876,
+        "contact_nll": 0.38771751782019237
+      },
+      "graph_zero": {
+        "full": 0.8828960345126688,
+        "interface": 0.762984303990379,
+        "contact_nll": 0.8078567644115537,
+        "prediction_l1_probability_shift_from_intact": 0.009095947341847932,
+        "intact_minus_graph_zero_interface": 0.12591474130749702,
+        "intact_better_complexes_interface": 112,
+        "intact_minus_graph_zero_full": 0.04854656243696809,
+        "intact_better_complexes_full": 125,
+        "intact_minus_graph_zero_contact_nll": -0.42013924659136137,
+        "intact_better_complexes_contact_nll": 0
+      },
+      "target_node_shuffled": {
+        "full": 0.8819129825569689,
+        "interface": 0.7488068449310958,
+        "contact_nll": 0.824738122522831,
+        "prediction_l1_probability_shift_from_intact": 0.00879346802321379,
+        "intact_minus_target_node_shuffled_interface": 0.14009220036678016,
+        "intact_better_complexes_interface": 120,
+        "intact_minus_target_node_shuffled_full": 0.04952961439266801,
+        "intact_better_complexes_full": 124,
+        "intact_minus_target_node_shuffled_contact_nll": -0.4370206047026386,
+        "intact_better_complexes_contact_nll": 1
+      }
+    },
+    "51_mean": {
+      "intact": {
+        "full": 0.9309513666667044,
+        "interface": 0.8882752698846161,
+        "contact_nll": 0.39837890956550837
+      },
+      "graph_zero": {
+        "full": 0.883520795032382,
+        "interface": 0.7618786301463842,
+        "contact_nll": 0.8035919074318372,
+        "prediction_l1_probability_shift_from_intact": 0.008970261944341473,
+        "intact_minus_graph_zero_interface": 0.1263966397382319,
+        "intact_better_complexes_interface": 106,
+        "intact_minus_graph_zero_full": 0.047430571634322405,
+        "intact_better_complexes_full": 119,
+        "intact_minus_graph_zero_contact_nll": -0.4052129978663288,
+        "intact_better_complexes_contact_nll": 1
+      },
+      "target_node_shuffled": {
+        "full": 0.880026810336858,
+        "interface": 0.7452143598347902,
+        "contact_nll": 0.826996884716209,
+        "prediction_l1_probability_shift_from_intact": 0.008949693705289974,
+        "intact_minus_target_node_shuffled_interface": 0.1430609100498259,
+        "intact_better_complexes_interface": 113,
+        "intact_minus_target_node_shuffled_full": 0.05092455632984638,
+        "intact_better_complexes_full": 122,
+        "intact_minus_target_node_shuffled_contact_nll": -0.42861797515070066,
+        "intact_better_complexes_contact_nll": 2
+      }
+    },
+    "51_no_graph": {
+      "intact": {
+        "full": 0.9166778759099543,
+        "interface": 0.844823470339179,
+        "contact_nll": 0.5292684891210229
+      }
+    }
+  },
+  "model_weights_updated": false,
+  "validation_accessed": false,
+  "publisher_test_accessed": false,
+  "caution": "Post-fit on FIT data, not unbiased generalization. Graph-zero is an out-of-distribution intervention to a graph-trained head; target-node-shuffle is not physical target mutation. CMLM already encodes complex backbone.",
+  "runtime_s": 106.239761241
+}
