@@ -1,0 +1,68 @@
+{
+  "status": "V68_LOCAL_FRAME_FIT_TRAINING_COMPLETED",
+  "data": "SAbDab2 v0.3.0 935 FIT; validation absent; test absent",
+  "no_validation_access": true,
+  "no_test_access": true,
+  "v65_original_seeds_preserved_not_retrained": true,
+  "seed_schedule": [
+    11,
+    23,
+    37,
+    51
+  ],
+  "arms": [
+    "gatv2"
+  ],
+  "epochs_target": 4,
+  "optimizer": "AdamW",
+  "lr": 0.0004,
+  "weight_decay": 0.01,
+  "contact_loss_weight": 3.0,
+  "same_graph_parameterization_for_all_arms": true,
+  "zero_no_neighbor_graph_output": true,
+  "v68_single_implementation_change": "GATv2 edge directions expressed in binder-local N-CA-C orthonormal frame; V66 zero-neighbor masking preserved",
+  "note_no_graph": "graph message zero; head, structure residual and frozen ESM+pretrained CMLM unchanged",
+  "runs": [
+    {
+      "seed": 11,
+      "arm": "gatv2",
+      "checkpoint": "v68_local_frame_gatv2_seed11.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 76.46,
+      "last_fit_loss": 0.36715700787736133,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 23,
+      "arm": "gatv2",
+      "checkpoint": "v68_local_frame_gatv2_seed23.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 72.68,
+      "last_fit_loss": 0.36855448626883247,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 37,
+      "arm": "gatv2",
+      "checkpoint": "v68_local_frame_gatv2_seed37.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 73.87,
+      "last_fit_loss": 0.3668140366187887,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 51,
+      "arm": "gatv2",
+      "checkpoint": "v68_local_frame_gatv2_seed51.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 74.64,
+      "last_fit_loss": 0.3698560421345108,
+      "trainable_params": 176918
+    }
+  ],
+  "elapsed_s": 326.31172913599994
+}
