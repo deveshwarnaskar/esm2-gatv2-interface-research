@@ -1,0 +1,111 @@
+{
+  "status": "V72_FROZEN_DEV_VALIDATION_COMPLETE",
+  "validation_count": 128,
+  "previously_repeated_panel": true,
+  "original_publisher_TEST_used": false,
+  "FIT_used": false,
+  "new_training_done": false,
+  "frozen_recipe": "2-seed no-graph mean logit plus 0.25 graph mean difference only if no-graph seed11 != seed23 argmax",
+  "selected_recipe_source": "V71 preregistered inner FIT family A/B/C, 3/3 positive",
+  "predeclared_transfer_gate_passed": true,
+  "model_scores": [
+    {
+      "model": "no_graph_2_seed",
+      "interface_percent": 59.447119501419365,
+      "full_percent": 80.95567943528295,
+      "contact_nll": 1.4014858403243124
+    },
+    {
+      "model": "no_graph_4_seed",
+      "interface_percent": 59.51755379792303,
+      "full_percent": 81.0181925073266,
+      "contact_nll": 1.3938591440673918
+    },
+    {
+      "model": "disagreement_gated_25pct_graph",
+      "interface_percent": 59.86239418853074,
+      "full_percent": 81.15936880931258,
+      "contact_nll": 1.3989097299054265
+    },
+    {
+      "model": "no_graph_seed11",
+      "interface_percent": 59.57535875495523,
+      "full_percent": 80.79886278137565,
+      "contact_nll": 1.4110132190398872
+    },
+    {
+      "model": "no_graph_seed23",
+      "interface_percent": 59.154790826141834,
+      "full_percent": 80.80155663192272,
+      "contact_nll": 1.419404802378267
+    }
+  ],
+  "paired_comparisons": {
+    "gated_minus_no_graph_2_seed": {
+      "interface": {
+        "paired_mean_difference": 0.004152746871113777,
+        "descriptive_family_bootstrap_ci95": [
+          -0.0015701848047750967,
+          0.009566108682262363
+        ],
+        "family_count": 75
+      },
+      "full": {
+        "paired_mean_difference": 0.002036893740296364,
+        "descriptive_family_bootstrap_ci95": [
+          0.00048118016936562276,
+          0.0037061672141082097
+        ],
+        "family_count": 75
+      },
+      "contact_nll": {
+        "paired_mean_difference": -0.0025761104188859463,
+        "descriptive_family_bootstrap_ci95": [
+          -0.005791127201049558,
+          0.0006425092454816475
+        ],
+        "family_count": 75
+      }
+    },
+    "gated_minus_no_graph_4_seed": {
+      "interface": {
+        "paired_mean_difference": 0.0034484039060771465,
+        "descriptive_family_bootstrap_ci95": [
+          -0.003648222857759199,
+          0.01126995732386907
+        ],
+        "family_count": 75
+      },
+      "full": {
+        "paired_mean_difference": 0.0014117630198597908,
+        "descriptive_family_bootstrap_ci95": [
+          -0.0005338622176128885,
+          0.003456752429636874
+        ],
+        "family_count": 75
+      },
+      "contact_nll": {
+        "paired_mean_difference": 0.005050585838034749,
+        "descriptive_family_bootstrap_ci95": [
+          -0.002280809278563252,
+          0.01149679058127933
+        ],
+        "family_count": 75
+      }
+    }
+  },
+  "model_checkpoint_SHA256": {
+    "11_no_graph": "60ef7c96e52193188ae8602904a565d694e0f8d8fc7fdd77fd7df5594069db19",
+    "23_no_graph": "7727aed8ff85e33589cbc3db17af93d2e546986146af57276066db00b86805af",
+    "37_no_graph": "a615028bc44f639ab455ef18ea64344d6d4145d43ed71acd0d8c8c50f8aefbfc",
+    "51_no_graph": "51bb82b6050ad7ad2b5346a05f6d7bb492fa91661a845959b6634e2e7ea33491",
+    "11_gatv2": "d99a5bcfae0b4393d491871471f0db4ab72753c88cef51280c9124bc204f5a56",
+    "23_gatv2": "e47886c8773ab55c8bc165ec2fc772161ed1493f2cbbbb2d07744a428d880997"
+  },
+  "mean_disagreement_fraction": 0.05285919850575738,
+  "mean_actual_changed_prediction_fraction": 0.015780681929754792,
+  "full_gain_pp_vs_2_seed_base": 0.20368937402963638,
+  "dev_validation_sha256": "af3e874e30f3a24feffaba7fac5d33366ef3e0e3d34f3ba5152528795cd947b9",
+  "elapsed_seconds": 106.306789517,
+  "limitations": "Previously visited development validation, not sealed publisher final test; 75 family clusters, native complex inverse folding only, no measured binding, no de novo mechanism proof."
+}
