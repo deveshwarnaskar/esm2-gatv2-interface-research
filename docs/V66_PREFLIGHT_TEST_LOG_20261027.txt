@@ -1,0 +1,34 @@
+PASS synthetic gatv2 noncontact_exact_zero 0.0 attention_grad_present
+PASS synthetic mean noncontact_exact_zero 0.0 mean_value_grad_present
+wsl.exe : /mnt/d/V65_Kaggle_Pilot_20261027/smoke_assets/esm/pretrained.py:70: FutureWarning: You are using 
+`torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. 
+It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See 
+https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the 
+default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during 
+unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly 
+allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` 
+for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues 
+related to this experimental feature.
+At line:1 char:93
++ ... t_test.log';& $w --exec /mnt/d/RA_SACT_ExternalBenchmark_20261021/.ve ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/mnt/d/V65_Kagg...mental feature.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  model_data = torch.load(str(model_location), map_location="cpu")
+/mnt/d/V65_Kaggle_Pilot_20261027/smoke_assets/esm/pretrained.py:74: FutureWarning: You are using `torch.load` with 
+`weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to 
+construct malicious pickle data which will execute arbitrary code during unpickling (See 
+https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the 
+default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during 
+unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly 
+allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` 
+for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues 
+related to this experimental feature.
+  regression_data = torch.load(regression_location, map_location="cpu")
+PASS REAL FIT gatv2 contact_neighbor_residues 32 nonneighbor 89 old_norm 11.974308013916016 new_norm 0.0
+PASS REAL FIT mean contact_neighbor_residues 32 nonneighbor 89 old_norm 11.983263969421387 new_norm 0.0
+CMLM_CACHE_COMPLETE 1 SECONDS 0.5
+PASS FULL FIT gatv2 torch.Size([121, 20]) loss 1.7112685441970825 contacts 22
+PASS FULL FIT mean torch.Size([121, 20]) loss 1.7112685441970825 contacts 22
+ALL_V66_PRE_FLIGHT_PASSED

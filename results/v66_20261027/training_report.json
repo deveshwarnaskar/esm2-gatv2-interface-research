@@ -1,0 +1,109 @@
+{
+  "status": "V66_MASKED_FIT_TRAINING_COMPLETED",
+  "data": "SAbDab2 v0.3.0 935 FIT; validation absent; test absent",
+  "no_validation_access": true,
+  "no_test_access": true,
+  "v65_original_seeds_preserved_not_retrained": true,
+  "seed_schedule": [
+    11,
+    23,
+    37,
+    51
+  ],
+  "arms": [
+    "mean",
+    "gatv2"
+  ],
+  "epochs_target": 4,
+  "optimizer": "AdamW",
+  "lr": 0.0004,
+  "weight_decay": 0.01,
+  "contact_loss_weight": 3.0,
+  "same_graph_parameterization_for_all_arms": true,
+  "zero_no_neighbor_graph_output": true,
+  "v66_single_implementation_change": "graph output masked to zero for binder residues with zero antigen neighbor edges",
+  "note_no_graph": "graph message zero; head, structure residual and frozen ESM+pretrained CMLM unchanged",
+  "runs": [
+    {
+      "seed": 11,
+      "arm": "mean",
+      "checkpoint": "v66_masked_mean_seed11.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 68.05,
+      "last_fit_loss": 0.37601497008335744,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 11,
+      "arm": "gatv2",
+      "checkpoint": "v66_masked_gatv2_seed11.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 71.99,
+      "last_fit_loss": 0.3705121800126657,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 23,
+      "arm": "mean",
+      "checkpoint": "v66_masked_mean_seed23.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 67.72,
+      "last_fit_loss": 0.3755821323506584,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 23,
+      "arm": "gatv2",
+      "checkpoint": "v66_masked_gatv2_seed23.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 73.38,
+      "last_fit_loss": 0.37196942064388194,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 37,
+      "arm": "mean",
+      "checkpoint": "v66_masked_mean_seed37.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 67.72,
+      "last_fit_loss": 0.3752445128544627,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 37,
+      "arm": "gatv2",
+      "checkpoint": "v66_masked_gatv2_seed37.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 72.1,
+      "last_fit_loss": 0.37173389057942574,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 51,
+      "arm": "mean",
+      "checkpoint": "v66_masked_mean_seed51.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 67.19,
+      "last_fit_loss": 0.37676683465058713,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 51,
+      "arm": "gatv2",
+      "checkpoint": "v66_masked_gatv2_seed51.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 71.56,
+      "last_fit_loss": 0.3720140889309406,
+      "trainable_params": 176918
+    }
+  ],
+  "elapsed_s": 588.322970005
+}
