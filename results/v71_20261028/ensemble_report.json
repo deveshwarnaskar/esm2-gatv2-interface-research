@@ -1,0 +1,273 @@
+{
+  "status": "V71_FIT_FAMILY_ENSEMBLE_COMPLETE",
+  "parent_fit_count": 935,
+  "publisher_test_accessed": false,
+  "original_dev_validation_accessed": false,
+  "fit_sha256": "0376c6102665525f80f875026a85470c4aeefa25be8bbbfa019ae4a6f579c686",
+  "frozen_feature_cache_sha256": "2d2435a22920e36bf6392863f36ad3de68a6f0672284d067c9f05466fbc51323",
+  "seeds": [
+    11,
+    23
+  ],
+  "recipe_list": [
+    "base_logit_ensemble",
+    "base_probability_ensemble",
+    "graph_ensemble",
+    "graph_10pct",
+    "graph_25pct",
+    "inverse_graph_10pct",
+    "disagreement_graph_25pct",
+    "uncertainty_graph_10pct"
+  ],
+  "fold_scores": [
+    {
+      "fold": "A",
+      "heldout_count": 189,
+      "family_count": 1,
+      "interface": {
+        "base_logit_ensemble": 0.5915650290944588,
+        "base_probability_ensemble": 0.5918034588691419,
+        "graph_ensemble": 0.5835472495152206,
+        "graph_10pct": 0.5946646249956555,
+        "graph_25pct": 0.5999598023752687,
+        "inverse_graph_10pct": 0.5860097630629464,
+        "disagreement_graph_25pct": 0.5972899000638376,
+        "uncertainty_graph_10pct": 0.5946646249956555
+      },
+      "full": {
+        "base_logit_ensemble": 0.7913609618547732,
+        "base_probability_ensemble": 0.7914629028272376,
+        "graph_ensemble": 0.7854485584314538,
+        "graph_10pct": 0.7927928483360028,
+        "graph_25pct": 0.7946208201388203,
+        "inverse_graph_10pct": 0.7891798453040855,
+        "disagreement_graph_25pct": 0.7936258096858938,
+        "uncertainty_graph_10pct": 0.7927928483360028
+      },
+      "contact_nll": {
+        "base_logit_ensemble": 1.4353739514395043,
+        "base_probability_ensemble": 1.4290538756620317,
+        "graph_ensemble": 1.597869585903864,
+        "graph_10pct": 1.4281170453344072,
+        "graph_25pct": 1.427191326384822,
+        "inverse_graph_10pct": 1.447944516385043,
+        "disagreement_graph_25pct": 1.4318518201037058,
+        "uncertainty_graph_10pct": 1.4314871351554912
+      },
+      "individual_baselines": {
+        "11": {
+          "interface": 0.5906209080780624,
+          "full": 0.7906811817613228,
+          "contact_nll": 1.4435154120758098
+        },
+        "23": {
+          "interface": 0.5892101725730946,
+          "full": 0.7898748521766965,
+          "contact_nll": 1.454495670303466
+        }
+      },
+      "disagreement_fraction": 0.05638917827752059,
+      "uncertain_fraction": 0.21568014961544169
+    },
+    {
+      "fold": "B",
+      "heldout_count": 178,
+      "family_count": 22,
+      "interface": {
+        "base_logit_ensemble": 0.5658893887414022,
+        "base_probability_ensemble": 0.5660902657703067,
+        "graph_ensemble": 0.5577134819010671,
+        "graph_10pct": 0.569022628865885,
+        "graph_25pct": 0.5700143547205443,
+        "inverse_graph_10pct": 0.5654423602678803,
+        "disagreement_graph_25pct": 0.572732958565937,
+        "uncertainty_graph_10pct": 0.569022628865885
+      },
+      "full": {
+        "base_logit_ensemble": 0.8020890582813306,
+        "base_probability_ensemble": 0.8018797612592076,
+        "graph_ensemble": 0.7956944071175007,
+        "graph_10pct": 0.8019374066524292,
+        "graph_25pct": 0.802278313074219,
+        "inverse_graph_10pct": 0.8016461107168305,
+        "disagreement_graph_25pct": 0.8021866193648135,
+        "uncertainty_graph_10pct": 0.8019374066524292
+      },
+      "contact_nll": {
+        "base_logit_ensemble": 1.670291207479627,
+        "base_probability_ensemble": 1.66111351465911,
+        "graph_ensemble": 1.786543546098002,
+        "graph_10pct": 1.6634277289503077,
+        "graph_25pct": 1.6609654671020722,
+        "inverse_graph_10pct": 1.6813451309552354,
+        "disagreement_graph_25pct": 1.6659692301509086,
+        "uncertainty_graph_10pct": 1.6655306457803492
+      },
+      "individual_baselines": {
+        "11": {
+          "interface": 0.5656810030341148,
+          "full": 0.801041664702169,
+          "contact_nll": 1.6747228509924386
+        },
+        "23": {
+          "interface": 0.568257082128123,
+          "full": 0.7996515912956066,
+          "contact_nll": 1.7032654965191745
+        }
+      },
+      "disagreement_fraction": 0.058479368519247246,
+      "uncertain_fraction": 0.199846362171883
+    },
+    {
+      "fold": "C",
+      "heldout_count": 395,
+      "family_count": 1,
+      "interface": {
+        "base_logit_ensemble": 0.6206482145605208,
+        "base_probability_ensemble": 0.6208591630941704,
+        "graph_ensemble": 0.6034630229201497,
+        "graph_10pct": 0.6221800648713414,
+        "graph_25pct": 0.6211590460584133,
+        "inverse_graph_10pct": 0.6218237545671342,
+        "disagreement_graph_25pct": 0.6227734411819071,
+        "uncertainty_graph_10pct": 0.6221800648713414
+      },
+      "full": {
+        "base_logit_ensemble": 0.7631145432025571,
+        "base_probability_ensemble": 0.7633137343805048,
+        "graph_ensemble": 0.7579224396355545,
+        "graph_10pct": 0.7635523343388039,
+        "graph_25pct": 0.7638356721853908,
+        "inverse_graph_10pct": 0.7630564683600317,
+        "disagreement_graph_25pct": 0.7637911701504189,
+        "uncertainty_graph_10pct": 0.7635523343388039
+      },
+      "contact_nll": {
+        "base_logit_ensemble": 1.400828518143183,
+        "base_probability_ensemble": 1.4014717068853257,
+        "graph_ensemble": 1.5587549929377398,
+        "graph_10pct": 1.4087934329539915,
+        "graph_25pct": 1.423987301542789,
+        "inverse_graph_10pct": 1.3946077337747889,
+        "disagreement_graph_25pct": 1.4048856902726088,
+        "uncertainty_graph_10pct": 1.4076407693609407
+      },
+      "individual_baselines": {
+        "11": {
+          "interface": 0.6205812238439729,
+          "full": 0.7643530807917631,
+          "contact_nll": 1.410114838503584
+        },
+        "23": {
+          "interface": 0.6188351391236994,
+          "full": 0.7598900008805191,
+          "contact_nll": 1.4039522382277476
+        }
+      },
+      "disagreement_fraction": 0.061852567937649504,
+      "uncertain_fraction": 0.30704711743547947
+    }
+  ],
+  "model_checkpoint_sha256": {
+    "A_11_no_graph": "2940e061629b62093ac3ed47195e2cec3b4f79772f3b55764ab2f84366d5bb7e",
+    "A_11_gatv2": "791d3576a326ef1faff71bf72a21eebc198d422b822e4b501c7da8da6eb67f27",
+    "A_23_no_graph": "96b6dbaf8ad4ac47b5a6b58e991b53e2ccf54ffe68dbe577e7876efdb79ecbb9",
+    "A_23_gatv2": "fcd09cc58070c05b903d1798df8b7347d2fd896016a5106d85b1d6bf0a5e7d6a",
+    "B_11_no_graph": "3e59829972bb4bbc726ffdbb29d31f894ec560c0c8f865f9d340be2085d12df4",
+    "B_11_gatv2": "d433cb9e84062d434f5bc7f5504741bf938eb7b95435f879809842f7241c6e44",
+    "B_23_no_graph": "f487d75329bd0657804f03c2b862d50e39bb1277a7a63ba7b1a47dcf2e0fa6d9",
+    "B_23_gatv2": "c35f5df9e5ea679af9f28c7be1cb5fbd4df16a7e70ef1f5fe7cd1b04d4290422",
+    "C_11_no_graph": "18a8cec717d3af7c89c473a188921041561404fc00f10e3dd42de7517f44de19",
+    "C_11_gatv2": "b37c7650ca1dcb1a5456de220893c55b882c2946d0bfce2949ff4be921e3379a",
+    "C_23_no_graph": "49bb98c89f8d418e65482e97f5761b2baf34f794f597544492d6d7b21b5542d1",
+    "C_23_gatv2": "42a915e30749536399defbb4c657aae1e5e3baa1d3cf7b4a806ba3173da34760"
+  },
+  "notes": "All model checkpoints trained with heldout family excluded, original FIT only. Native sequence used for scoring AFTER models frozen.",
+  "paired_recipes": {
+    "base_probability_ensemble": {
+      "gain_pp_by_fold": [
+        0.02384297746830244,
+        0.020087702890458914,
+        0.02109485336496686
+      ],
+      "mean_interface_gain_pp": 0.021675177907909404,
+      "positive_folds": 3,
+      "mean_full_gain_pp": 0.0030611709429676872,
+      "meets_internal_gate": true
+    },
+    "graph_ensemble": {
+      "gain_pp_by_fold": [
+        -0.8017779579238216,
+        -0.817590684033509,
+        -1.7185191640371023
+      ],
+      "mean_interface_gain_pp": -1.112629268664811,
+      "positive_folds": 0,
+      "mean_full_gain_pp": -0.5833052718050643,
+      "meets_internal_gate": false
+    },
+    "graph_10pct": {
+      "gain_pp_by_fold": [
+        0.30995959011966834,
+        0.31332401244827945,
+        0.15318503108205928
+      ],
+      "mean_interface_gain_pp": 0.2588228778833357,
+      "positive_folds": 3,
+      "mean_full_gain_pp": 0.057267532952498534,
+      "meets_internal_gate": true
+    },
+    "graph_25pct": {
+      "gain_pp_by_fold": [
+        0.8394773280809842,
+        0.41249659791421367,
+        0.05108314978925499
+      ],
+      "mean_interface_gain_pp": 0.43435235859481763,
+      "positive_folds": 3,
+      "mean_full_gain_pp": 0.13900806865897453,
+      "meets_internal_gate": true
+    },
+    "inverse_graph_10pct": {
+      "gain_pp_by_fold": [
+        -0.5555266031512462,
+        -0.04470284735218488,
+        0.11755400066134625
+      ],
+      "mean_interface_gain_pp": -0.1608918166140283,
+      "positive_folds": 1,
+      "mean_full_gain_pp": -0.08940463192377661,
+      "meets_internal_gate": false
+    },
+    "disagreement_graph_25pct": {
+      "gain_pp_by_fold": [
+        0.5724870969378792,
+        0.6843569824534823,
+        0.2125226621386367
+      ],
+      "mean_interface_gain_pp": 0.48978891384333273,
+      "positive_folds": 3,
+      "mean_full_gain_pp": 0.10130119541550779,
+      "meets_internal_gate": true
+    },
+    "uncertainty_graph_10pct": {
+      "gain_pp_by_fold": [
+        0.30995959011966834,
+        0.31332401244827945,
+        0.15318503108205928
+      ],
+      "mean_interface_gain_pp": 0.2588228778833357,
+      "positive_folds": 3,
+      "mean_full_gain_pp": 0.057267532952498534,
+      "meets_internal_gate": true
+    }
+  },
+  "baseline_ensemble_vs_average_individual_no_graph_pp_by_fold": [
+    0.16494887688803805,
+    -0.10796538397167543,
+    0.09400330766846654
+  ],
+  "baseline_ensemble_positive_all_folds": false,
+  "any_graph_recipe_meets_gate": true,
+  "runtime_sec": 115.78955985900001
+}
