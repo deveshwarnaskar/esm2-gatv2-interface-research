@@ -1,0 +1,31 @@
+{
+  "seeds": [
+    7,
+    11,
+    23,
+    37,
+    51
+  ],
+  "new_fit_seeds": [
+    11,
+    23,
+    37,
+    51
+  ],
+  "reuse_saved_seed7_mean_gat": true,
+  "run_seed7_no_graph": true,
+  "epochs_per_arm": 4,
+  "fit_count": 935,
+  "arms": [
+    "gatv2",
+    "mean",
+    "no_graph"
+  ],
+  "pretrain_model": "official frozen CMLM encoder-decoder plus ESM2 8M",
+  "validation_data_mounted": false,
+  "publisher_test_mounted": false,
+  "contact_ca_angstrom": 10,
+  "edges_ca_angstrom": 12,
+  "max_seconds": 3350,
+  "max_kaggle_gpu_sec": 3450
+}
