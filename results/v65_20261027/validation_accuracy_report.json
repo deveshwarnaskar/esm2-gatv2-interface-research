@@ -1,0 +1,88 @@
+{
+  "status": "VALIDATION_COMPLETED_FROZEN_MODELS_SINGLE_SEED",
+  "task": "VHH resolved-structure one-pass native-sequence recovery, not affinity",
+  "test_accessed": false,
+  "training_accessed": false,
+  "validation_qualified": 128,
+  "validation_fouratom_sha256": "af3e874e30f3a24feffaba7fac5d33366ef3e0e3d34f3ba5152528795cd947b9",
+  "model_checkpoints": {
+    "mean": {
+      "sha256": "805c1369fd875a3f10c9355d2b051be401021b2bd5bdefa4f82fbfeddd43474d",
+      "steps": 3740,
+      "completed_epochs": 4
+    },
+    "gatv2": {
+      "sha256": "351438fd646f0658a3b35fdbc576fa576ba8e4620c81ba1d70eabfccbb8bd395",
+      "steps": 3740,
+      "completed_epochs": 4
+    }
+  },
+  "accuracy": {
+    "cmlm": {
+      "full_macro_accuracy": 0.5367470649071038,
+      "contact_macro_accuracy": 0.4771436565206386,
+      "full_micro_accuracy": 0.5367934817476102,
+      "contact_micro_accuracy": 0.4845178413447361,
+      "full_nll_macro": 1.4480887381359935,
+      "full_accuracy_pct": 53.67470649071038,
+      "interface_accuracy_pct": 47.71436565206386,
+      "n_complexes": 128
+    },
+    "mean": {
+      "full_macro_accuracy": 0.7983062015846372,
+      "contact_macro_accuracy": 0.5722338397754356,
+      "full_micro_accuracy": 0.7984217617245141,
+      "contact_micro_accuracy": 0.5821291654379239,
+      "full_nll_macro": 0.7641491987742484,
+      "full_accuracy_pct": 79.83062015846372,
+      "interface_accuracy_pct": 57.22338397754356,
+      "n_complexes": 128
+    },
+    "gatv2": {
+      "full_macro_accuracy": 0.7998472747858614,
+      "contact_macro_accuracy": 0.5851729395799339,
+      "full_micro_accuracy": 0.8000256624109835,
+      "contact_micro_accuracy": 0.593335299321734,
+      "full_nll_macro": 0.7531396644189954,
+      "full_accuracy_pct": 79.98472747858614,
+      "interface_accuracy_pct": 58.51729395799339,
+      "n_complexes": 128
+    }
+  },
+  "family_cluster_bootstrap": {
+    "gat_minus_mean_interface": {
+      "difference": 0.012939099804498255,
+      "ci95": [
+        0.0035262235925217307,
+        0.022848360950038546
+      ],
+      "n_clusters": 75
+    },
+    "gat_minus_cmlm_interface": {
+      "difference": 0.10802928305929527,
+      "ci95": [
+        0.08720678344800853,
+        0.1305334127611584
+      ],
+      "n_clusters": 75
+    },
+    "mean_minus_cmlm_interface": {
+      "difference": 0.09509018325479701,
+      "ci95": [
+        0.07207029131127567,
+        0.11882135894848034
+      ],
+      "n_clusters": 75
+    },
+    "gat_minus_mean_full": {
+      "difference": 0.0015410732012242079,
+      "ci95": [
+        -0.0016486390548593858,
+        0.00475423518688448
+      ],
+      "n_clusters": 75
+    }
+  },
+  "caution": "One seed, validation only. No sealed test analysis, no experimental binding evidence.",
+  "time_seconds": 86.72155889000001
+}

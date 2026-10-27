@@ -1,0 +1,111 @@
+{
+  "scope": "V65 FIT+VALIDATION ONLY, NO TEST DATA",
+  "artifacts": {
+    "scripts/v65_train_fit_only_20261027.py": {
+      "sha256": "86ada485ce26b263d7aff735ff73b5636034c56d7cc7dfabd5527df925eeb117",
+      "bytes": 12210,
+      "source_origin": "v65_train_fit_only.py"
+    },
+    "scripts/v65_preprocess_split_20261027.py": {
+      "sha256": "304d9c238b46ba9cfde64edadf42dc1eb953f58ae5499e89f1e0496e7e3bb25d",
+      "bytes": 5212,
+      "source_origin": "v65_preprocess_split.py"
+    },
+    "scripts/v65_fit_only_mount_gate_20261027.py": {
+      "sha256": "36f93cc03eb481dd9b30c5def0bc04c04e09c15aa1952293e2fb4b639fbd7c0a",
+      "bytes": 2785,
+      "source_origin": "v65_fit_only_mount_gate.py"
+    },
+    "scripts/v65_fix_kaggle_nested_input_20261027.py": {
+      "sha256": "b5c35e533691753db5be91bd9de2b33fdc8f12974a86e53c6b2cbb1845d02c64",
+      "bytes": 3210,
+      "source_origin": "fix_kaggle_nested_input.py"
+    },
+    "scripts/v65_package_development_only_20261027.py": {
+      "sha256": "60b75c09eea05fbeedcc9987a9cf3e545a5556eadc83ab40f02b9f746176fab7",
+      "bytes": 2794,
+      "source_origin": "package_development_only.py"
+    },
+    "notebooks/v65_vhh_kaggle_pilot_20261027.ipynb": {
+      "sha256": "89f3841c4bc9a55dcffb82b16b982cb15e975b975fde4e9c1a7c4999fc2af229",
+      "bytes": 22606,
+      "source_origin": "v65_pilot.ipynb"
+    },
+    "scripts/v65_evaluate_frozen_validation_20261027.py": {
+      "sha256": "a3c2fe3076de49012ebfce866431bb1df86ab4c9a64fa853e63b92faaadb088e",
+      "bytes": 6259,
+      "source_origin": "evaluate_v65_frozen_validation.py"
+    },
+    "scripts/v65_audit_dev_fit_val_only_20261027.py": {
+      "sha256": "9b0dde895c92a2ecda0aa8970151fdc74a2b45095cc9306d8f38b0f7dd216980",
+      "bytes": 1659,
+      "source_origin": "audit_dev_fit_val_only.py"
+    },
+    "results/v65_20261027/fit_quality_report.json": {
+      "sha256": "f2cbf0f8cf14ee719fc5dff79b36125e6b216f5a262d59e5086bf092507e99ff",
+      "bytes": 378,
+      "source_origin": "fit_quality_report.json"
+    },
+    "results/v65_20261027/validation_quality_report.json": {
+      "sha256": "c5f135718ee561e94bbd86233f508175473333e3b05cb626842edacba128bac6",
+      "bytes": 385,
+      "source_origin": "validation_quality_report.json"
+    },
+    "results/v65_20261027/partition_plan.json": {
+      "sha256": "9d01487cd60588641dea90fa92136b677635db402fe71651505041fbd0a17e73",
+      "bytes": 1275,
+      "source_origin": "partition_plan.json"
+    },
+    "results/v65_20261027/physical_separation_report.json": {
+      "sha256": "ec4770def6479df24d6ae76855ca5aab76cccd351d27143b692d62ec8accf912",
+      "bytes": 636,
+      "source_origin": "physical_separation_report.json"
+    },
+    "results/v65_20261027/development_packages_manifest.json": {
+      "sha256": "cfc793dcf0ae0a9851558853f764aebcbc0708526a2f3480b479f852b018a507",
+      "bytes": 657,
+      "source_origin": "development_packages_manifest.json"
+    },
+    "results/v65_20261027/v65_training_report.json": {
+      "sha256": "6190bba01da376780fefca92559c2926b9c30107df490c33b4ac2cd41236a7ac",
+      "bytes": 1462,
+      "source_origin": "v65_training_report.json"
+    },
+    "results/v65_20261027/validation_accuracy_report.json": {
+      "sha256": "d75821505b38c8e47eb94878aa41c3ec1b484c0f42917fd1f2b36e11e8cb2c45",
+      "bytes": 2788,
+      "source_origin": "validation_accuracy_report.json"
+    },
+    "results/v65_20261027/validation_per_complex.json": {
+      "sha256": "c62ddc40e3cf1b27af43075f603a7b3d1323c5d72bda3a00446a177b78e740ab",
+      "bytes": 81142,
+      "source_origin": "validation_per_complex.json"
+    },
+    "results/v65_20261027/checkpoints/v65_mean_seed7.pt": {
+      "sha256": "805c1369fd875a3f10c9355d2b051be401021b2bd5bdefa4f82fbfeddd43474d",
+      "bytes": 2010489,
+      "source_origin": "v65_mean_seed7.pt"
+    },
+    "results/v65_20261027/checkpoints/v65_gatv2_seed7.pt": {
+      "sha256": "351438fd646f0658a3b35fdbc576fa576ba8e4620c81ba1d70eabfccbb8bd395",
+      "bytes": 2151603,
+      "source_origin": "v65_gatv2_seed7.pt"
+    },
+    "results/v65_20261027/kaggle_version4_execution.log": {
+      "sha256": "1e4e5aa25f4fb34ec4d31897ca7890d60c00a4e20d3ca3ec642b394c69fcd390",
+      "bytes": 12400,
+      "source_origin": "v65-vhh-structural-recovery-one-hour-blinded-pilot.log"
+    },
+    "results/v65_20261027/kaggle_earlier_path_failure.log": {
+      "sha256": "f57193c08ed7afaeaabad5bf5395361982136d41168ead9669903d92f88b31f8",
+      "bytes": 9596,
+      "source_origin": "v65-vhh-structural-recovery-one-hour-blinded-pilot.log"
+    },
+    "results/v65_20261027/kaggle_earlier_torch_failure.log": {
+      "sha256": "87777b43ad71224102eba955a1b1dce03d2b07cfff9c30b49a425673e50e0e38",
+      "bytes": 9432,
+      "source_origin": "v65-vhh-structural-recovery-one-hour-blinded-pilot.log"
+    }
+  },
+  "note": "Sha256 hashes are evidence of local uploaded snapshots, not verification against Kaggle remote versions beyond saved logs."
+}

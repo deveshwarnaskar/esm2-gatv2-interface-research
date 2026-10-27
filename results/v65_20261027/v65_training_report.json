@@ -1,0 +1,65 @@
+{
+  "task": "native sequence recovery on VHH protein-antigen structures",
+  "fit_count": 935,
+  "test_accessed": false,
+  "validation_accessed": false,
+  "esm2_pretrained": true,
+  "cmlm_encoder_decoder_pretrained": true,
+  "arms": {
+    "mean": {
+      "steps": 3740,
+      "completed_epochs": 4,
+      "history": [
+        {
+          "epoch": 1,
+          "steps_in_epoch": 935,
+          "loss_mean": 0.9523844493423553
+        },
+        {
+          "epoch": 2,
+          "steps_in_epoch": 935,
+          "loss_mean": 0.5567158903886769
+        },
+        {
+          "epoch": 3,
+          "steps_in_epoch": 935,
+          "loss_mean": 0.44921559524637733
+        },
+        {
+          "epoch": 4,
+          "steps_in_epoch": 935,
+          "loss_mean": 0.3845996757269523
+        }
+      ],
+      "elapsed_s": 68.47
+    },
+    "gatv2": {
+      "steps": 3740,
+      "completed_epochs": 4,
+      "history": [
+        {
+          "epoch": 1,
+          "steps_in_epoch": 935,
+          "loss_mean": 0.9513392099642498
+        },
+        {
+          "epoch": 2,
+          "steps_in_epoch": 935,
+          "loss_mean": 0.555239128839364
+        },
+        {
+          "epoch": 3,
+          "steps_in_epoch": 935,
+          "loss_mean": 0.44683111568036327
+        },
+        {
+          "epoch": 4,
+          "steps_in_epoch": 935,
+          "loss_mean": 0.3807445345371762
+        }
+      ],
+      "elapsed_s": 72.46
+    }
+  },
+  "time_budget_seconds": 3450
+}

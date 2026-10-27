@@ -1,0 +1,73 @@
+[{"stream_name":"stderr","time":6.770836269,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.770911819,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.770919088,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.770923112,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.408738591,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.408800112,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.408806965,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.408810423,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.444889528,"data":"V65 FIT-ONLY MOUNT VERIFIED: approved files, SHA256 pinned, no validation/test\n"}
+,{"stream_name":"stdout","time":21.328949578,"data":"GPU Tesla T4 FIT 935\n"}
+,{"stream_name":"stderr","time":24.94047488,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":24.941149646,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":24.941162564,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":24.941168685,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":24.941173603,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":24.941178147,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":24.941181998,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":24.941186209,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":24.941190217,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":24.941223524,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":24.941239511,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":24.941244584,"data":"Exception encountered at \"In [2]\":\n"}
+,{"stream_name":"stderr","time":24.941249085,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":24.941252962,"data":"UnpicklingError                           Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":24.941256659,"data":"/tmp/ipykernel_23/1937493228.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":24.941260731,"data":"    255 \n"}
+,{"stream_name":"stderr","time":24.941264671,"data":"    256 import argparse\n"}
+,{"stream_name":"stderr","time":24.941268669,"data":"--\u003e 257 run(argparse.Namespace(assets='/kaggle/working/v65assets',max_seconds=3450))\n"}
+,{"stream_name":"stderr","time":24.941279978,"data":"\n"}
+,{"stream_name":"stderr","time":24.941284421,"data":"/tmp/ipykernel_23/1937493228.py in run(args)\n"}
+,{"stream_name":"stderr","time":24.94131187,"data":"    193  if len(examples)!=935:raise RuntimeError(\"Expected exactly 935 FIT structures\")\n"}
+,{"stream_name":"stderr","time":24.941317182,"data":"    194  print(\"GPU\",torch.cuda.get_device_name(0),\"FIT\",len(examples),flush=True)\n"}
+,{"stream_name":"stderr","time":24.941322014,"data":"--\u003e 195  backbone,alphabet,encoder,decoder=load_pretrained(root,device)\n"}
+,{"stream_name":"stderr","time":24.941325851,"data":"    196  stop_at=start+min(args.max_seconds,3600)\n"}
+,{"stream_name":"stderr","time":24.941374543,"data":"    197  feat_path=out/\"v65_cmlm_features_fit.pt\"\n"}
+,{"stream_name":"stderr","time":24.941401206,"data":"\n"}
+,{"stream_name":"stderr","time":24.941405586,"data":"/tmp/ipykernel_23/1937493228.py in load_pretrained(asset_root, device)\n"}
+,{"stream_name":"stderr","time":24.941409762,"data":"     19  from byprot.encoder import MPNNEncoder\n"}
+,{"stream_name":"stderr","time":24.941413991,"data":"     20  from byprot.decoder import MPNNSequenceDecoder\n"}
+,{"stream_name":"stderr","time":24.941418214,"data":"---\u003e 21  model,alphabet=esm.pretrained.load_model_and_alphabet_local(\n"}
+,{"stream_name":"stderr","time":24.941422458,"data":"     22      str(asset_root/\"esm2_t6_8M_UR50D.pt\"))\n"}
+,{"stream_name":"stderr","time":24.94142677,"data":"     23  model=model.to(device).requires_grad_(False).eval()\n"}
+,{"stream_name":"stderr","time":24.941430646,"data":"\n"}
+,{"stream_name":"stderr","time":24.941434651,"data":"/kaggle/working/v65assets/esm/pretrained.py in load_model_and_alphabet_local(model_location)\n"}
+,{"stream_name":"stderr","time":24.941439035,"data":"     68     \"\"\"Load from local path. The regression weights need to be co-located\"\"\"\n"}
+,{"stream_name":"stderr","time":24.94144319,"data":"     69     model_location = Path(model_location)\n"}
+,{"stream_name":"stderr","time":24.94144732,"data":"---\u003e 70     model_data = torch.load(str(model_location), map_location=\"cpu\")\n"}
+,{"stream_name":"stderr","time":24.941451781,"data":"     71     model_name = model_location.stem\n"}
+,{"stream_name":"stderr","time":24.941456017,"data":"     72     if _has_regression_weights(model_name):\n"}
+,{"stream_name":"stderr","time":24.941460339,"data":"\n"}
+,{"stream_name":"stderr","time":24.941464379,"data":"/usr/local/lib/python3.13/dist-packages/torch/serialization.py in load(f, map_location, pickle_module, weights_only, mmap, **pickle_load_args)\n"}
+,{"stream_name":"stderr","time":24.941469144,"data":"   1576                         )\n"}
+,{"stream_name":"stderr","time":24.941473431,"data":"   1577                     except pickle.UnpicklingError as e:\n"}
+,{"stream_name":"stderr","time":24.941478172,"data":"-\u003e 1578                         raise pickle.UnpicklingError(_get_wo_message(str(e))) from None\n"}
+,{"stream_name":"stderr","time":24.941482613,"data":"   1579                 return _load(\n"}
+,{"stream_name":"stderr","time":24.94148822,"data":"   1580                     opened_zipfile,\n"}
+,{"stream_name":"stderr","time":24.941492512,"data":"\n"}
+,{"stream_name":"stderr","time":24.941496728,"data":"UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, do those steps only if you trust the source of the checkpoint. \n"}
+,{"stream_name":"stderr","time":24.941502798,"data":"\t(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.\n"}
+,{"stream_name":"stderr","time":24.941522162,"data":"\t(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.\n"}
+,{"stream_name":"stderr","time":24.941527077,"data":"\tWeightsUnpickler error: Unsupported global: GLOBAL argparse.Namespace was not an allowed global by default. Please use `torch.serialization.add_safe_globals([argparse.Namespace])` or the `torch.serialization.safe_globals([argparse.Namespace])` context manager to allowlist this global if you trust this class/function.\n"}
+,{"stream_name":"stderr","time":24.941532294,"data":"\n"}
+,{"stream_name":"stderr","time":24.941536208,"data":"Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.\n"}
+,{"stream_name":"stderr","time":24.941541137,"data":"\n"}
+,{"stream_name":"stderr","time":27.284209778,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":27.284236421,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":27.432778537,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":27.432806466,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":28.199264071,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":28.280964382,"data":"[NbConvertApp] Writing 33849 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":31.027272327,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":31.643337751,"data":"[NbConvertApp] Writing 384820 bytes to __results__.html\n"}
+]

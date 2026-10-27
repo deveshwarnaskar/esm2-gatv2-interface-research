@@ -1,0 +1,159 @@
+{
+  "status": "REPLICATION_FIT_TRAINING_COMPLETED",
+  "data": "SAbDab2 v0.3.0 935 FIT; validation absent; test absent",
+  "no_validation_access": true,
+  "no_test_access": true,
+  "original_seed7_mean_gat_reused_not_retrained": true,
+  "seed_schedule": [
+    7,
+    11,
+    23,
+    37,
+    51
+  ],
+  "arms": [
+    "mean",
+    "gatv2",
+    "no_graph"
+  ],
+  "epochs_target": 4,
+  "optimizer": "AdamW",
+  "lr": 0.0004,
+  "weight_decay": 0.01,
+  "contact_loss_weight": 3.0,
+  "same_graph_parameterization_for_all_arms": true,
+  "note_no_graph": "graph message zero; head, structure residual and frozen ESM+pretrained CMLM unchanged",
+  "runs": [
+    {
+      "seed": 7,
+      "arm": "no_graph",
+      "checkpoint": "v65_repl_no_graph_seed7.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 62.94,
+      "last_fit_loss": 0.4486227671640681,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 11,
+      "arm": "mean",
+      "checkpoint": "v65_repl_mean_seed11.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 66.64,
+      "last_fit_loss": 0.39619355460300165,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 11,
+      "arm": "gatv2",
+      "checkpoint": "v65_repl_gatv2_seed11.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 71.34,
+      "last_fit_loss": 0.3936366900761816,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 11,
+      "arm": "no_graph",
+      "checkpoint": "v65_repl_no_graph_seed11.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 62.15,
+      "last_fit_loss": 0.4526289434157272,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 23,
+      "arm": "mean",
+      "checkpoint": "v65_repl_mean_seed23.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 67.87,
+      "last_fit_loss": 0.39484142038254016,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 23,
+      "arm": "gatv2",
+      "checkpoint": "v65_repl_gatv2_seed23.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 70.55,
+      "last_fit_loss": 0.3899708673250886,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 23,
+      "arm": "no_graph",
+      "checkpoint": "v65_repl_no_graph_seed23.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 63.42,
+      "last_fit_loss": 0.44997477091370736,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 37,
+      "arm": "mean",
+      "checkpoint": "v65_repl_mean_seed37.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 65.95,
+      "last_fit_loss": 0.39199389139200275,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 37,
+      "arm": "gatv2",
+      "checkpoint": "v65_repl_gatv2_seed37.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 70.23,
+      "last_fit_loss": 0.3881993207410675,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 37,
+      "arm": "no_graph",
+      "checkpoint": "v65_repl_no_graph_seed37.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 62.01,
+      "last_fit_loss": 0.44945430086756294,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 51,
+      "arm": "mean",
+      "checkpoint": "v65_repl_mean_seed51.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 65.92,
+      "last_fit_loss": 0.3938649481259545,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 51,
+      "arm": "gatv2",
+      "checkpoint": "v65_repl_gatv2_seed51.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 70.46,
+      "last_fit_loss": 0.3903712388197767,
+      "trainable_params": 176918
+    },
+    {
+      "seed": 51,
+      "arm": "no_graph",
+      "checkpoint": "v65_repl_no_graph_seed51.pt",
+      "steps": 3740,
+      "epochs_finished": 4,
+      "elapsed_s": 61.75,
+      "last_fit_loss": 0.4501437398191681,
+      "trainable_params": 176918
+    }
+  ],
+  "elapsed_s": 889.7334623790001
+}
