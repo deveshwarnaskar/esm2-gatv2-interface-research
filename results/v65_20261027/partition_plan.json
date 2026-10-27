@@ -1,0 +1,38 @@
+{
+  "status": "FROZEN_OFFICIAL_ABAG_SPLIT_V65_PRECOORDINATE",
+  "release": "SAbDab2 ML 0.3.0 Zenodo 23343734",
+  "source_md5": "75662fe08cb542177971fa3ded2cd800",
+  "publisher_split_table": "abag_split_sd.csv",
+  "filter": "SD-H + holo + protein-only antigens + nonempty chain/CDRH3 + canonical Hseq",
+  "publisher_train_total": 2812,
+  "publisher_test_total": 678,
+  "publisher_test_eligible_metadata_only": 225,
+  "train_eligible_before_test_identity_overlap_exclusion": 1064,
+  "train_eligible_after_exclusion": 1063,
+  "exact_train_test_overlap_excluded_counts": {
+    "pdb_ids": 1,
+    "Hseq": 0,
+    "agseq": 0
+  },
+  "fit_metadata_count": 935,
+  "validation_metadata_count": 128,
+  "validation_connected_components": 75,
+  "fit_connected_components": 43,
+  "source_connected_component_top_sizes": [
+    395,
+    192,
+    27,
+    23,
+    19,
+    16,
+    15,
+    14,
+    12,
+    11
+  ],
+  "fit_metadata_sha256": "5bbdffbe7999e362908b7c255a20da36c341113831811b0e408983e4e7b2f010",
+  "validation_metadata_sha256": "c18499ac3f78ec9b6c15155d7b7560fdbdb6be44f7a3baf60ed182202c99aa5a",
+  "seed": 20261027,
+  "no_test_coordinate_or_labels_used": true,
+  "still_required": "verify structures coordinates, separate archives, encrypt publisher test, delete staging raw archive"
+}
