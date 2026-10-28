@@ -1,10 +1,16 @@
 # RA-SACT V49 — low-shot sibling-context mutation-landscape completion
 
+
+> **Repository navigation (28 Oct 2026): two distinct research tracks.** This README documents **V49 RA-SACT**, a separate assay-conditioned mutation-landscape transfer project. Newer **V65–V74 antibody inverse-folding / frozen ProteinMPNN-CMLM + ESM-2 + trained GATv2-style adapter** experiments are **exploratory** and are **not components of V49**. For their current architecture, exact validation numbers, negative experiments, locked family-heldout replication, final-test nonaccess, prior-art limits, and reproducibility links, start with **[V65–V74 Research Index](docs/V65_V74_RESEARCH_INDEX_20261028.md)**. The V65–V74 branch chain remains in draft PRs #26–#35; no V65–V74 paper-ready or de novo-binding claim is established.
+
+
 **Current status: frozen publication candidate.**
 
 This repository records the research path that culminated in **V49 RA-SACT (Regime-Adaptive Sequence-Calibrated Transfer)**. Earlier ESM-2/GATv2, structural, and other neural experiments are preserved as research history, but they are **not components of the validated final V49 method**.
 
 RA-SACT is a lightweight, non-parametric transfer policy for a narrow setting: matched mutation-response landscapes are available for related source contexts, a previously unseen target context provides only a small calibration panel, and the remaining target landscape must be ranked without using target evaluation outcomes for model selection. A source-only reliability test determines whether partner-sequence information is safe to admit. If not, RA-SACT returns the matched experimental-only ACST prediction exactly.
+
+For a **from-zero GitHub and Python code reading tutorial** of the separate V65–V74 antibody inverse-folding track, see [the beginner walkthrough](docs/BEGINNER_CODE_WALKTHROUGH_V65_V74.md).
 
 ## Start here
 

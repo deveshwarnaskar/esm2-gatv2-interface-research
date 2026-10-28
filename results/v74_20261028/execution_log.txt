@@ -1,0 +1,44 @@
+V74_BEGIN val 128 ESM ESM2 AA ACDEFGHIKLMNPQRSTVWY
+V74_EVAL_PROGRESS 8 elapsed 6.3
+V74_EVAL_PROGRESS 16 elapsed 10.5
+V74_EVAL_PROGRESS 24 elapsed 14.9
+V74_EVAL_PROGRESS 32 elapsed 19.2
+V74_EVAL_PROGRESS 40 elapsed 23.9
+V74_EVAL_PROGRESS 48 elapsed 28.1
+V74_EVAL_PROGRESS 56 elapsed 32.9
+V74_EVAL_PROGRESS 64 elapsed 38.2
+V74_EVAL_PROGRESS 72 elapsed 42.1
+V74_EVAL_PROGRESS 80 elapsed 45.4
+V74_EVAL_PROGRESS 88 elapsed 49.7
+V74_EVAL_PROGRESS 96 elapsed 53.9
+V74_EVAL_PROGRESS 104 elapsed 58.7
+V74_EVAL_PROGRESS 112 elapsed 63.3
+V74_EVAL_PROGRESS 120 elapsed 67.7
+V74_EVAL_PROGRESS 128 elapsed 72.3
+V74_CMLM_HISTORICAL_MATCH
+V74_COMPONENTS_DONE {
+  "cmlm_only": {
+    "macro_interface_percent": 47.71436565206386,
+    "macro_full_percent": 53.67470649071038,
+    "macro_contact_nll": 1.6966753164306283,
+    "n_complexes": 128
+  },
+  "esm2_all_masked_only": {
+    "macro_interface_percent": 3.3549313491676003,
+    "macro_full_percent": 6.1778466595569625,
+    "macro_contact_nll": 3.09308198466897,
+    "n_complexes": 128
+  },
+  "esm2_CMLM_guess_masked_context": {
+    "macro_interface_percent": 12.66089095006464,
+    "macro_full_percent": 22.134698677109554,
+    "macro_contact_nll": 2.896850936114788,
+    "n_complexes": 128
+  },
+  "cmlm_plus_esm2_fixed_half": {
+    "macro_interface_percent": 46.94246081635356,
+    "macro_full_percent": 53.7686564726755,
+    "macro_contact_nll": 1.7269612262025476,
+    "n_complexes": 128
+  }
+}
