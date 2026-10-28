@@ -78,7 +78,7 @@ A/B/C **were used to select the recipe**, so aggregating their scores with D is 
 - Li et al. **Benchmarking inverse folding models for antibody CDR sequence design** (PLOS ONE 2025): compare ProteinMPNN, LM-Design, AntiFold, ESM-IF, focus on CDRs, sequence-recovery, mutation-effect and antigen-dependence analysis. https://pmc.ncbi.nlm.nih.gov/articles/PMC12136355/
 - **AntiBMPNN** (2025): antibody-specific 3D graph/MPNN with sequence prediction. https://pmc.ncbi.nlm.nih.gov/articles/PMC12463024/
 - Janusz et al. **Benchmarking antigen-aware inverse folding methods for antibody design** (2026): explicitly tests whether structural inverse-folding models provide value in realistic antibody discovery. https://pubmed.ncbi.nlm.nih.gov/42094794/
-  
+
 These are **background/prior-art examples**, not yet a completed exhaustive exact-mechanism novelty screen. Our current results are not directly comparable to their reported accuracies because targets, CDR masks, native inputs, datasets and evaluation protocols differ.
 
 ## Ranked next experiments — do not tune on the used VALIDATION
