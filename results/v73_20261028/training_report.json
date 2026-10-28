@@ -1,0 +1,104 @@
+{
+  "status": "V73_D_TRAINING_COMPLETE",
+  "parent_fit_count": 935,
+  "all_from_original_FIT": true,
+  "publisher_test_accessed": false,
+  "original_external_validation_accessed": false,
+  "fit_data_sha256": "0376c6102665525f80f875026a85470c4aeefa25be8bbbfa019ae4a6f579c686",
+  "frozen_family_groups": {
+    "D": [
+      "10",
+      "1109",
+      "1258",
+      "1542",
+      "1574",
+      "1639",
+      "2047",
+      "2050",
+      "209",
+      "2124",
+      "2541",
+      "2575",
+      "346",
+      "362",
+      "43",
+      "51",
+      "591",
+      "663",
+      "708",
+      "880"
+    ]
+  },
+  "seed_list": [
+    11,
+    23
+  ],
+  "arms": [
+    "no_graph",
+    "gatv2"
+  ],
+  "recipes": [
+    "no_graph",
+    "gatv2",
+    "mix_positive_half",
+    "mix_negative_half",
+    "uncertain_positive_half",
+    "uncertain_negative_half"
+  ],
+  "predeclared_uncertain_threshold": 0.7,
+  "epoch_target": 4,
+  "lr": 0.0004,
+  "weight_decay": 0.01,
+  "run_records": [
+    {
+      "fold": "D",
+      "seed": 11,
+      "arm": "no_graph",
+      "checkpoint": "v73_D_no_graph_seed11.pt",
+      "steps": 3048,
+      "epochs_completed": 4,
+      "train_count": 762,
+      "eval_count": 173,
+      "time_sec": 51.07,
+      "last_fit_loss": 0.42289962714019763
+    },
+    {
+      "fold": "D",
+      "seed": 11,
+      "arm": "gatv2",
+      "checkpoint": "v73_D_gatv2_seed11.pt",
+      "steps": 3048,
+      "epochs_completed": 4,
+      "train_count": 762,
+      "eval_count": 173,
+      "time_sec": 60.95,
+      "last_fit_loss": 0.34793927691439336
+    },
+    {
+      "fold": "D",
+      "seed": 23,
+      "arm": "no_graph",
+      "checkpoint": "v73_D_no_graph_seed23.pt",
+      "steps": 3048,
+      "epochs_completed": 4,
+      "train_count": 762,
+      "eval_count": 173,
+      "time_sec": 52.16,
+      "last_fit_loss": 0.42743756070371297
+    },
+    {
+      "fold": "D",
+      "seed": 23,
+      "arm": "gatv2",
+      "checkpoint": "v73_D_gatv2_seed23.pt",
+      "steps": 3048,
+      "epochs_completed": 4,
+      "train_count": 762,
+      "eval_count": 173,
+      "time_sec": 59.84,
+      "last_fit_loss": 0.3479989582307275
+    }
+  ],
+  "fold_score_records": [],
+  "elapsed_sec": 257.548138753
+}

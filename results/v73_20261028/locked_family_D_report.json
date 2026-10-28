@@ -1,0 +1,59 @@
+{
+  "status": "V73_FOURTH_FAMILY_CONFIRMATION_COMPLETE",
+  "parent_fit_count": 935,
+  "publisher_test_accessed": false,
+  "original_dev_validation_accessed": false,
+  "fit_sha256": "0376c6102665525f80f875026a85470c4aeefa25be8bbbfa019ae4a6f579c686",
+  "frozen_feature_cache_sha256": "2d2435a22920e36bf6392863f36ad3de68a6f0672284d067c9f05466fbc51323",
+  "seeds": [
+    11,
+    23
+  ],
+  "recipe_list": [
+    "base_logit_ensemble",
+    "disagreement_graph_25pct"
+  ],
+  "fold_scores": [
+    {
+      "fold": "D",
+      "heldout_count": 173,
+      "family_count": 20,
+      "interface": {
+        "base_logit_ensemble": 0.5745464431584915,
+        "disagreement_graph_25pct": 0.5760717005226653
+      },
+      "full": {
+        "base_logit_ensemble": 0.8083313000684529,
+        "disagreement_graph_25pct": 0.8097698040780305
+      },
+      "contact_nll": {
+        "base_logit_ensemble": 1.4038270208876946,
+        "disagreement_graph_25pct": 1.404894689604037
+      },
+      "individual_baselines": {
+        "11": {
+          "interface": 0.5725478577303749,
+          "full": 0.8081222813942529,
+          "contact_nll": 1.4012032361388895
+        },
+        "23": {
+          "interface": 0.5662513426101277,
+          "full": 0.8047607699570628,
+          "contact_nll": 1.4306458696464583
+        }
+      },
+      "disagreement_fraction": 0.04900727804879405
+    }
+  ],
+  "model_checkpoint_sha256": {
+    "D_11_no_graph": "03e9ef7d66bbb4fad87631f682a8483cc36c5e75c845cd0db1b1afdb0241424b",
+    "D_11_gatv2": "71d94ad3e962c007fcbd38cb93b4c96281cbf42d774adc14bbecaa330497b34a",
+    "D_23_no_graph": "aa98924bf8a85d404f8c73c2e6776c2e9c9c9d5c76d6a85b05e0e7cda39db82c",
+    "D_23_gatv2": "5cc45d6e5d72f1c1d96c80ec219da7c3778ccb2d0df444f2cde1cd4fb56ea97e"
+  },
+  "notes": "All model checkpoints trained with heldout family excluded, original FIT only. Native sequence used for scoring AFTER models frozen.",
+  "predeclared_primary_interface_gain_pp": 0.15252573641738598,
+  "predeclared_full_accuracy_gain_pp": 0.1438504009577568,
+  "predeclared_confirmatory_internal_gate_pass": true,
+  "runtime_sec": 27.87999406099999
+}
