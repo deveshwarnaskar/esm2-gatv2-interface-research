@@ -1,0 +1,80 @@
+{
+  "status": "V73_POSTHOC_DESCRIPTIVE_CROSSFIT_ROBUSTNESS",
+  "original_fit_only": true,
+  "publisher_test_accessed": false,
+  "original_128_dev_val_accessed": false,
+  "no_training": true,
+  "recipe": "V72 locked two-seed no-graph disagreement-gated positive 25% graph",
+  "folds": {
+    "A": {
+      "number_examples": 189,
+      "family_clusters": 1,
+      "macro_baseline_interface_pct": 59.156502909445884,
+      "macro_gated_interface_pct": 59.72899000638377,
+      "macro_paired_interface_gain_pp": 0.5724870969378759,
+      "macro_paired_full_gain_pp": 0.22648478311205666,
+      "macro_contact_nll_change": -0.0035221313357983947,
+      "fraction_complexes_interface_gain_positive": 0.25396825396825395,
+      "fraction_complexes_interface_loss_negative": 0.15343915343915343
+    },
+    "B": {
+      "number_examples": 178,
+      "family_clusters": 22,
+      "macro_baseline_interface_pct": 56.58893887414022,
+      "macro_gated_interface_pct": 57.2732958565937,
+      "macro_paired_interface_gain_pp": 0.6843569824534855,
+      "macro_paired_full_gain_pp": 0.009756108348289232,
+      "macro_contact_nll_change": -0.004321977328718378,
+      "fraction_complexes_interface_gain_positive": 0.21910112359550563,
+      "fraction_complexes_interface_loss_negative": 0.12359550561797752
+    },
+    "C": {
+      "number_examples": 395,
+      "family_clusters": 1,
+      "macro_baseline_interface_pct": 62.06482145605208,
+      "macro_gated_interface_pct": 62.27734411819071,
+      "macro_paired_interface_gain_pp": 0.2125226621386371,
+      "macro_paired_full_gain_pp": 0.06766269478616835,
+      "macro_contact_nll_change": 0.004057172129425821,
+      "fraction_complexes_interface_gain_positive": 0.10632911392405063,
+      "fraction_complexes_interface_loss_negative": 0.07341772151898734
+    },
+    "D": {
+      "number_examples": 173,
+      "family_clusters": 20,
+      "macro_baseline_interface_pct": 57.454644315849144,
+      "macro_gated_interface_pct": 57.60717005226653,
+      "macro_paired_interface_gain_pp": 0.1525257364173845,
+      "macro_paired_full_gain_pp": 0.14385040095775803,
+      "macro_contact_nll_change": 0.001067668716342463,
+      "fraction_complexes_interface_gain_positive": 0.1791907514450867,
+      "fraction_complexes_interface_loss_negative": 0.14450867052023122
+    }
+  },
+  "all_935_crossfit": {
+    "number_examples": 935,
+    "family_clusters": 44,
+    "macro_baseline_interface_pct": 59.58146322060396,
+    "macro_gated_interface_pct": 59.94547285498145,
+    "macro_paired_interface_gain_pp": 0.3640096343774846,
+    "macro_paired_full_gain_pp": 0.10283967390417416,
+    "macro_contact_nll_change": 0.00037678598082639317,
+    "fraction_complexes_interface_gain_positive": 0.1711229946524064,
+    "fraction_complexes_interface_loss_negative": 0.11229946524064172
+  },
+  "families": 44,
+  "macro_family_average_gain_pp": 0.6787879197487818,
+  "positive_family_count": 24,
+  "negative_family_count": 15,
+  "exact_zero_family_count": 5,
+  "descriptive_cluster_bootstrap_95_macro_complex_gain_pp": [
+    0.15847498903403412,
+    0.6877243108329038
+  ],
+  "descriptive_cluster_bootstrap_95_macro_family_gain_pp": [
+    0.07771053841303445,
+    1.4317814064193113
+  ],
+  "bootstrap_resamples": 6000,
+  "limitations": "Recipe chosen on A/B/C heldout folds, so all-fold bootstrap intervals are selection-contaminated and descriptive only. D is additional locked-rule confirmation, not untouched independent publisher TEST. Shared pretraining and train-set overlap across folds. No de novo binding evidence."
+}
