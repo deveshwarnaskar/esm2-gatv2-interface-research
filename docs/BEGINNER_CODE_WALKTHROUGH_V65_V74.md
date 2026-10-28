@@ -1,7 +1,7 @@
 # Begin at zero: GitHub and code navigation for the V65–V74 antibody sequence-recovery project
 
-**Audience:** a beginner who has never written a Python machine-learning model.  
-**Last checked:** 28 October 2026.  
+**Audience:** a beginner who has never written a Python machine-learning model.
+**Last checked:** 28 October 2026.
 **This document is a reading/navigation map, not a runnable installation guide.** Start with [the current V65–V74 research index](V65_V74_RESEARCH_INDEX_20261028.md). The older V49 RA-SACT project in root README and older `src/interface_esm/` experiments are *different tracks*.
 
 ## Step 0 — Understand GitHub before opening Python
