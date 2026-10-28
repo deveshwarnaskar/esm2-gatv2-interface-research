@@ -83,7 +83,7 @@ def main():
     if len(subset)==0:continue
     assert not seen[subset].any()
     seen[subset]=True
-    token_seq=torch.cat((torch.tensor([alphabet.cls_idx]),guess_toks,torch.tensor([alphabet.eos_idx]))[None].clone()
+    token_seq=torch.cat((torch.tensor([alphabet.cls_idx]),guess_toks,torch.tensor([alphabet.eos_idx])))[None].clone()
     token_seq[0,subset+1]=alphabet.mask_idx
     esm_mask_logits=esm(token_seq)["logits"][0,subset+1][:,aa_vocab_ids]
     contextual[subset]=F.log_softmax(esm_mask_logits,dim=-1)
