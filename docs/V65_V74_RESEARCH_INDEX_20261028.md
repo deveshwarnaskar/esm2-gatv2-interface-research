@@ -4,6 +4,8 @@
 
 > **Important separation of research tracks.** The repository's root README and V49 RA-SACT describe **another project**: assay-conditioned mutation-landscape transfer, with measured sibling-context inputs. **V65–V74 is a separate antibody sequence-recovery research track** using pretrained ProteinMPNN-CMLM and ESM-2 with trained adapters and GATv2-style antigen–binder graph messages. Do not blend these as if they were one validated system. Likewise, older PINDER Gate C experiments have separate datasets/protocols, and their negative results remain authoritative.
 
+> **New to Python or GitHub?** Start with [Step 0: beginner GitHub/code navigation, file-by-file imports, and class/function reading order](BEGINNER_CODE_WALKTHROUGH_V65_V74.md) before exploring the experiments.
+
 ## Quick route for a professor or reviewer
 
 1. This file: purpose, frozen results, and limits.

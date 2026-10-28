@@ -10,6 +10,8 @@ This repository records the research path that culminated in **V49 RA-SACT (Regi
 
 RA-SACT is a lightweight, non-parametric transfer policy for a narrow setting: matched mutation-response landscapes are available for related source contexts, a previously unseen target context provides only a small calibration panel, and the remaining target landscape must be ranked without using target evaluation outcomes for model selection. A source-only reliability test determines whether partner-sequence information is safe to admit. If not, RA-SACT returns the matched experimental-only ACST prediction exactly.
 
+For a **from-zero GitHub and Python code reading tutorial** of the separate V65–V74 antibody inverse-folding track, see [the beginner walkthrough](docs/BEGINNER_CODE_WALKTHROUGH_V65_V74.md).
+
 ## Start here
 
 1. [`docs/V49_FINAL_ARCHITECTURE.md`](docs/V49_FINAL_ARCHITECTURE.md) — frozen method and data flow.
