@@ -31,7 +31,7 @@ def metrics(scores,row):
  return {
    "full":float(hits.float().mean()),
    "interface":float(hits[contact].float().mean()),
-   "contact_nll":float(F.nll_loss(log_probs[contact],target)),
+   "contact_nll":float(F.nll_loss(log_probs[contact],target[contact])),
  }
 def mean(records,key):return statistics.mean(r[key] for r in records)
 def main():
