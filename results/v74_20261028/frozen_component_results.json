@@ -1,0 +1,48 @@
+{
+  "status": "V74_FROZEN_COMPONENT_DIAGNOSTIC_COMPLETE",
+  "validation_count": 128,
+  "validation_sha256": "af3e874e30f3a24feffaba7fac5d33366ef3e0e3d34f3ba5152528795cd947b9",
+  "esm2_checkpoint_sha256": "46f002a9870c9bdecd0ea887acb1f9a38a6b561e8f8bf8a6990b679b9d31b928",
+  "proteinmpnn_cmlm_checkpoint_sha256": "2d0829e7a98c88ed709ca9861246aef378a68bcd19c78e65490478145e92e53a",
+  "predefined_mask_groups": 5,
+  "predefined_fusion_weight": 0.5,
+  "model_weights_updated": false,
+  "fit_data_read": false,
+  "publisher_final_test_read": false,
+  "native_binder_tokens_used_in_prediction": false,
+  "same_previously_visited_development_validation": true,
+  "method_notes": {
+    "cmlm_only": "structural antigen-conditioned pretrained CMLM, binder tokens all masked",
+    "esm2_all_masked_only": "only binder length, ALL positions masked; no antigen/geometry/context; deliberately weak and not comparable to inverse folding",
+    "esm2_CMLM_guess_masked_context": "ESM2 scores CMLM argmax binder pseudo-sequence with every scored position masked, five deterministic groups; not independent of CMLM",
+    "cmlm_plus_esm2_fixed_half": "frozen 50% CMLM log scores + frozen 50% masked-context ESM2 log scores; no trained adapter/head, fixed in advance"
+  },
+  "scores": {
+    "cmlm_only": {
+      "macro_interface_percent": 47.71436565206386,
+      "macro_full_percent": 53.67470649071038,
+      "macro_contact_nll": 1.6966753164306283,
+      "n_complexes": 128
+    },
+    "esm2_all_masked_only": {
+      "macro_interface_percent": 3.3549313491676003,
+      "macro_full_percent": 6.1778466595569625,
+      "macro_contact_nll": 3.09308198466897,
+      "n_complexes": 128
+    },
+    "esm2_CMLM_guess_masked_context": {
+      "macro_interface_percent": 12.66089095006464,
+      "macro_full_percent": 22.134698677109554,
+      "macro_contact_nll": 2.896850936114788,
+      "n_complexes": 128
+    },
+    "cmlm_plus_esm2_fixed_half": {
+      "macro_interface_percent": 46.94246081635356,
+      "macro_full_percent": 53.7686564726755,
+      "macro_contact_nll": 1.7269612262025476,
+      "n_complexes": 128
+    }
+  },
+  "seconds": 72.618768617,
+  "limitations": "Panel previously used many times, not independent. ESM2 standalone has no target-specific information and should not be compared as equivalent baseline. Untrained fusion is not the same architecture as trained structural correction."
+}

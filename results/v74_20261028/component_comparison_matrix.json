@@ -1,0 +1,177 @@
+{
+  "status": "V74_COMPONENT_MATRIX_ARCHIVED",
+  "development_validation_n": 128,
+  "publisher_test_accessed": false,
+  "FIT_training_accessed": false,
+  "weights_updated": false,
+  "used_previously_visited_development_validation": true,
+  "results": [
+    {
+      "name": "ESM-2 only, all masked",
+      "interface_pct": 3.3549313491676003,
+      "full_pct": 6.1778466595569625,
+      "category": "V74 new frozen inference-only",
+      "note": "Only binder length; no antigen sequence, binder sequence or structure. Weak diagnostic, not a fair structure-conditioned baseline.",
+      "source": "results/v74_20261028/frozen_component_results.json"
+    },
+    {
+      "name": "ESM-2 conditional on CMLM guesses",
+      "interface_pct": 12.66089095006464,
+      "full_pct": 22.134698677109554,
+      "category": "V74 new frozen inference-only",
+      "note": "CMLM guesses in other 80 percent positions; scored position masked; not independent of CMLM.",
+      "source": "results/v74_20261028/frozen_component_results.json"
+    },
+    {
+      "name": "ProteinMPNN-CMLM only",
+      "interface_pct": 47.71436565206386,
+      "full_pct": 53.67470649071038,
+      "category": "V74 new frozen inference-only",
+      "note": "Native solved complex backbone + known antigen sequence, native binder AA masked.",
+      "source": "results/v74_20261028/frozen_component_results.json"
+    },
+    {
+      "name": "Frozen CMLM + frozen ESM-2 direct 50/50 log-score blend",
+      "interface_pct": 46.94246081635356,
+      "full_pct": 53.7686564726755,
+      "category": "V74 new frozen inference-only",
+      "note": "No trained correction, ESM2 contextual predictions from masked CMLM pseudo-sequence; coefficients fixed in advance.",
+      "source": "results/v74_20261028/frozen_component_results.json"
+    },
+    {
+      "name": "V65 CMLM + frozen ESM2 + trained correction (no graph), 4-seed mean",
+      "interface_pct": 59.514929074794054,
+      "full_pct": 80.80159603850916,
+      "category": "trained correction",
+      "note": "Four FIT-trained runs with frozen foundation models; no graph. Scores are percent values derived from raw 0-1 proportions.",
+      "source": "results/v65_20261027/replication/validation_report.json"
+    },
+    {
+      "name": "V65 CMLM + ESM2 + correction + mean, 4-seed mean",
+      "interface_pct": 57.45951055723708,
+      "full_pct": 79.76598432287574,
+      "category": "trained graph",
+      "note": "Original global XYZ graph; four-seed average.",
+      "source": "results/v65_20261027/replication/validation_report.json"
+    },
+    {
+      "name": "V65 CMLM + ESM2 + correction + gatv2, 4-seed mean",
+      "interface_pct": 57.07957174599869,
+      "full_pct": 79.65418669045903,
+      "category": "trained graph",
+      "note": "Original global XYZ graph; four-seed average.",
+      "source": "results/v65_20261027/replication/validation_report.json"
+    },
+    {
+      "name": "V66 repaired graph mean, 4-seed mean",
+      "interface_pct": 57.034193885920104,
+      "full_pct": 79.55967737943865,
+      "category": "trained graph",
+      "note": "Zero no-antigen-neighbor message correction; four-seed average.",
+      "source": "results/v66_20261027/validation_report.json"
+    },
+    {
+      "name": "V66 repaired graph gatv2, 4-seed mean",
+      "interface_pct": 57.269591523800045,
+      "full_pct": 79.56258498015814,
+      "category": "trained graph",
+      "note": "Zero no-antigen-neighbor message correction; four-seed average.",
+      "source": "results/v66_20261027/validation_report.json"
+    },
+    {
+      "name": "V68 rotation-invariant local-frame GATv2, 4-seed mean",
+      "interface_pct": 57.039411360165104,
+      "full_pct": 79.57697863457724,
+      "category": "trained graph",
+      "note": "Binder N-CA-C local-frame geometric edge directions; four-seed average.",
+      "source": "results/v68_20261028/trained_local_frame/validation_report.json"
+    },
+    {
+      "name": "V69 trained signed gate aligned, 4-seed mean",
+      "interface_pct": 59.4981262460351,
+      "full_pct": 80.75072016799822,
+      "category": "trained gated graph",
+      "note": "Frozen previously trained no-graph base + new signed graph residual; shuffled is negative control.",
+      "source": "results/v69_20261028/validation_report.json"
+    },
+    {
+      "name": "V69 trained signed gate shuffled, 4-seed mean",
+      "interface_pct": 59.57047006231733,
+      "full_pct": 80.80805741483346,
+      "category": "trained gated graph",
+      "note": "Frozen previously trained no-graph base + new signed graph residual; shuffled is negative control.",
+      "source": "results/v69_20261028/validation_report.json"
+    },
+    {
+      "name": "V72 no_graph_2_seed",
+      "interface_pct": 59.447119501419365,
+      "full_pct": 80.95567943528295,
+      "category": "final fixed ensemble",
+      "note": "Predictions combined from multiple pretrained/CMLM/ESM2-correction checkpoints. Ensemble accuracy differs from individual-model mean.",
+      "source": "results/v72_20261028/frozen_validation_report.json"
+    },
+    {
+      "name": "V72 no_graph_4_seed",
+      "interface_pct": 59.51755379792303,
+      "full_pct": 81.0181925073266,
+      "category": "final fixed ensemble",
+      "note": "Predictions combined from multiple pretrained/CMLM/ESM2-correction checkpoints. Ensemble accuracy differs from individual-model mean.",
+      "source": "results/v72_20261028/frozen_validation_report.json"
+    },
+    {
+      "name": "V72 disagreement_gated_25pct_graph",
+      "interface_pct": 59.86239418853074,
+      "full_pct": 81.15936880931258,
+      "category": "final fixed ensemble",
+      "note": "Predictions combined from multiple pretrained/CMLM/ESM2-correction checkpoints. Ensemble accuracy differs from individual-model mean.",
+      "source": "results/v72_20261028/frozen_validation_report.json"
+    },
+    {
+      "name": "V72 no_graph_seed11",
+      "interface_pct": 59.57535875495523,
+      "full_pct": 80.79886278137565,
+      "category": "final fixed ensemble",
+      "note": "Predictions combined from multiple pretrained/CMLM/ESM2-correction checkpoints. Ensemble accuracy differs from individual-model mean.",
+      "source": "results/v72_20261028/frozen_validation_report.json"
+    },
+    {
+      "name": "V72 no_graph_seed23",
+      "interface_pct": 59.154790826141834,
+      "full_pct": 80.80155663192272,
+      "category": "final fixed ensemble",
+      "note": "Predictions combined from multiple pretrained/CMLM/ESM2-correction checkpoints. Ensemble accuracy differs from individual-model mean.",
+      "source": "results/v72_20261028/frozen_validation_report.json"
+    }
+  ],
+  "key_gains": {
+    "frozen_fusion_minus_cmlm_interface_pp": -0.771904835710302,
+    "frozen_fusion_minus_cmlm_full_pp": 0.09394998196512461,
+    "trained_no_graph_minus_cmlm_interface_pp": 11.800563422730193,
+    "final_gated_minus_2_seed_no_graph_interface_pp": 0.4152746871113777
+  },
+  "frozen_fusion_minus_cmlm_descriptive_family_bootstrap_95_pp": [
+    -1.9004858975862935,
+    0.27518254227754546
+  ],
+  "family_clusters": 75,
+  "unmeasured_matched_ablations": [
+    "ESM2 plus a trainable correction network without CMLM needs an entirely different train-only model.",
+    "ProteinMPNN-CMLM plus trainable structural correction without ESM2 was not separately trained on FIT.",
+    "Structural projection layer versus correction head contribution not causally isolated by original V65 training."
+  ],
+  "artifact_sha256": {
+    "results/v74_20261028/frozen_component_results.json": {
+      "sha256": "349bc430e7485cf72d009eb97db38fde83dec7674fad5e66683048a322c163b5",
+      "bytes": 2387
+    },
+    "results/v74_20261028/frozen_component_per_complex.json": {
+      "sha256": "9372022c2af8e2e0729fa7e4ed30a08fca1786c6c17b2cce022530759b871106",
+      "bytes": 89442
+    },
+    "results/v74_20261028/execution_log.txt": {
+      "sha256": "b1bd7613e82c3bd1b157a336e522ff4f5b682f237b43b6c4b50b2fa34b17787a",
+      "bytes": 1433
+    }
+  },
+  "caution": "ESM2 all-masked standalone is a deliberately context-free and non-comparable reference, not protein model quality. ESM2 mask-group rescore is CMLM-guided. Validity on independent publisher TEST or generated binders unmeasured."
+}
