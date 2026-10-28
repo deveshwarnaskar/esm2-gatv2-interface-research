@@ -1,3 +1,7 @@
+> **Historical status only (September 2026).** This file records prior PINDER/ESM/GAT experiments. For the **separate V65–V74 antibody sequence-recovery continuation as of 28 October 2026**, see [the current research index](docs/V65_V74_RESEARCH_INDEX_20261028.md); for V49 RA-SACT, see [README](README.md). These projects must not be presented as one validated architecture.
+
+---
+
 # 30 September 2026: adaptive fold-plus-sequence successor completed, negative
 
 The three-seed equal-budget fold-plus-sequence ablation completed on the same 228/64 train-derived split: mean family-macro NLL **2.894063** and delta versus frozen ESM-2 **−0.029867 [−0.064706, 0.005195]**. It was worse on average than intra-only (+0.003938 NLL), intra-wide (+0.001189), joint (+0.003616), and sequence-wide (+0.002640); all four direct family-bootstrap intervals cross zero. The stronger training-probe gain (−0.083447) did not generalize. Its [full three-run archive](results/fold_sequence_successor_20260930_1a12e6af/README.md) preserves seed histories, per-example results, checksums and the paired summary. [Hosted run 36736878797](https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/actions/runs/36736878797) and [verification run 36736878654](https://github.com/deveshwarnaskar/esm2-gatv2-interface-research/actions/runs/36736878654) succeeded; the latter reports 74 passed, 3 optional skips.
